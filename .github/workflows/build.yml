@@ -5,6 +5,12 @@ on:
   pull_request:
     paths-ignore: ['docs/**', '**.md']
   workflow_dispatch:
+    inputs:
+      distribution:
+        description: Distribution to build
+        type: choice
+        default: all
+        options: [all, fedora-45]
 permissions:
   contents: read
 concurrency:
@@ -18,25 +24,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: Arch Linux
-            image: archlinux:base-devel
-            artifact: archlinux
-          - name: Debian 13
-            image: debian:13
-            artifact: debian-13
-          - name: Ubuntu 24.04
-            image: ubuntu:24.04
-            artifact: ubuntu-24.04
-          - name: Ubuntu 26.04
-            image: ubuntu:26.04
-            artifact: ubuntu-26.04
-          - name: Ubuntu 26.10
-            image: ubuntu:26.10
-            artifact: ubuntu-26.10
-          - name: Fedora 44
-            image: fedora:44
-            artifact: fedora-44
+        include: ${{ fromJSON(inputs.distribution == 'fedora-45' && '[{"name":"Fedora 45","image":"fedora:45","artifact":"fedora-45"}]' || '[
+          {"name":"Arch Linux","image":"archlinux:base-devel","artifact":"archlinux"},
+          {"name":"Debian 13","image":"debian:13","artifact":"debian-13"},
+          {"name":"Ubuntu 24.04","image":"ubuntu:24.04","artifact":"ubuntu-24.04"},
+          {"name":"Ubuntu 26.04","image":"ubuntu:26.04","artifact":"ubuntu-26.04"},
+          {"name":"Ubuntu 26.10","image":"ubuntu:26.10","artifact":"ubuntu-26.10"},
+          {"name":"Fedora 44","image":"fedora:44","artifact":"fedora-44"},
+          {"name":"Fedora 45","image":"fedora:45","artifact":"fedora-45"}
+          ]') }}
     container:
       image: ${{ matrix.image }}
     defaults:

@@ -1,6 +1,6 @@
 # 发行版构建
 
-支持矩阵为 Arch Linux rolling、Debian 13、Ubuntu 24.04/26.04/26.10、Fedora 44，目标为 x86_64。系统开发库至少需要 GTK 4.8、libadwaita 1.4 与 SQLite3，Rust 使用 1.97.0，依赖由 Cargo.lock 锁定。
+支持矩阵为 Arch Linux rolling、Debian 13、Ubuntu 24.04/26.04/26.10、Fedora 44/45，目标为 x86_64。系统开发库至少需要 GTK 4.8、libadwaita 1.4 与 SQLite3，Rust 使用 1.97.0，依赖由 Cargo.lock 锁定。
 
 ## 本地构建
 
@@ -10,7 +10,7 @@
 
 ## GitHub Actions
 
-`.github/workflows/build.yml` 在 push、pull_request 和手动调度时执行容器矩阵构建。最小容器先安装 Git 与 CA 证书，然后调用依赖脚本，通过 rustup 安装固定 Rust 版本并运行 release 构建脚本。每个发行版分别上传原生安装包、rubbris 二进制、SHA256SUMS 与 ldd 动态库清单；任务失败不阻止其他发行版完成。
+`.github/workflows/build.yml` 在 push、pull_request 和手动调度时执行容器矩阵构建。最小容器先安装 Git 与 CA 证书，然后调用依赖脚本，通过 rustup 安装固定 Rust 版本并运行 release 构建脚本。每个发行版分别上传原生安装包、rubbris 二进制、SHA256SUMS 与 ldd 动态库清单；任务失败不阻止其他发行版完成。手动调度的 distribution 选项可选择 all 执行完整矩阵，或选择 fedora-45 单独构建 Fedora 45。
 
 ## 原生安装包
 
