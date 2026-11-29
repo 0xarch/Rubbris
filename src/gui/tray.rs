@@ -123,24 +123,11 @@ impl Tray for TrayItem
     if self.busy { "Rubbris · 任务运行中" } else { "Rubbris · 就绪" }.into()
   }
 
-  fn icon_name(&self) -> String { "applications-games".into() }
+  fn icon_name(&self) -> String { "rubbris".into() }
 
   fn icon_pixmap(&self) -> Vec<ksni::Icon>
   {
-    // Self-contained ARGB fallback, independent of the host's icon theme.
-    let mut data = vec![0u8; 32 * 32 * 4];
-    for y in 4..28
-    {
-      for x in 4..28
-      {
-        let color = if (9..12).contains(&x) && (11..20).contains(&y)
-          || (6..15).contains(&x) && (14..17).contains(&y)
-          || (21..24).contains(&x) && (11..14).contains(&y)
-          || (24..27).contains(&x) && (17..20).contains(&y)
-        { [255, 240, 245, 255] } else { [255, 44, 90, 170] };
-        data[(y * 32 + x) * 4..(y * 32 + x + 1) * 4].copy_from_slice(&color);
-      }
-    }
+    let data = include_bytes!("../../packaging/assets/rubbris-tray.argb").to_vec();
     vec![ksni::Icon { width: 32, height: 32, data }]
   }
 

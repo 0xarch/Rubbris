@@ -31,4 +31,5 @@ DESTDIR=%{buildroot} bash scripts/build/install.sh
 %files
 %{_bindir}/rubbris
 %{_datadir}/applications/io.github.rubbris.Rubbris.desktop
-%{_datadir}/icons/hicolor/scalable/apps/io.github.rubbris.Rubbris.svg
+%{_datadir}/icons/hicolor/scalable/apps/rubbris.svg
+%{_datadir}/icons/hicolor/symbolic/apps/rubbris-symbolic.svg

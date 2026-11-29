@@ -74,7 +74,7 @@ Rubbris 的基本功能包括只读 Lutris SQLite/YAML 游戏库加载、原生�
 
 T2 gui/tray 使用 ksni 在独立工作线程提供 StatusNotifierItem 与 D-Bus 菜单。托盘不依赖 GTK3 AppIndicator，不加载 Python。T5 AppContext 通过有界应用事件通道和原子可用状态与 GTK 主循环通信；线程间不传递 GTK 对象。主循环保有应用运行引用，隐藏窗口时后台任务与会话配置继续存在。
 
-托盘提供应用标题、图标、任务状态提示，以及显示窗口、停止当前任务和退出菜单。图标使用主题 applications-games 并提供内置 ARGB 像素备用图标。停止菜单仅在任务活动时启用。托盘点击和显示窗口操作通过事件回到 GTK 线程；宿主提供的 Wayland 激活令牌传递给窗口，最终焦点行为由合成器决定。
+托盘提供应用标题、图标、任务状态提示，以及显示窗口、停止当前任务和退出菜单。图标使用 rubbris 并提供由相同应用 SVG 导出的内置 ARGB 像素备用图标。停止菜单仅在任务活动时启用。托盘点击和显示窗口操作通过事件回到 GTK 线程；宿主提供的 Wayland 激活令牌传递给窗口，最终焦点行为由合成器决定。
 
 设置窗口提供“关闭窗口时隐藏到托盘”开关，默认启用。设置加载完成前不创建托盘实例；禁用时不注册 D-Bus 托盘或重试连接，运行中禁用立即请求关闭实例，重新启用才创建实例。仅托盘注册成功且可用时关闭窗口才隐藏；开关关闭或托盘不可用时关闭窗口进入清理退出。界面退出按钮、托盘退出菜单和 Ctrl+Q 执行同一退出流程：禁用表单、取消当前任务、继续消费任务结果，待清理完成后销毁窗口并退出。重复激活应用呈现已有窗口，不创建额外窗口或托盘。
 
@@ -259,3 +259,8 @@ Scoped 表示数据归属 Rubbris，解释器自身的写入受托管目录限�
 ## 发行版构建（0.16.0）
 
 scripts/build/install-deps.sh 按 /etc/os-release 选择 Arch、Debian/Ubuntu、Fedora 的系统开发依赖，要求显式 root，不自动提权。build.sh 检查 GTK/libadwaita 最低版本，使用 cargo build --locked 构建 release 或 debug。GitHub Actions 在发行版容器矩阵运行相同脚本，以 Rust 1.97.0 构建 x86_64 产物并上传二进制、校验和与动态库清单。Ubuntu 目标为 24.04、26.04、26.10，另包括 Arch rolling、Debian 13 和 Fedora 44。原生打包配方位于 packaging/arch、packaging/debian、packaging/fedora；package.sh 使用发行版工具生成 pkg.tar.zst、deb、rpm，install.sh 在 DESTDIR 暂存程序、桌面入口和图标。构建产物依赖发行版动态库，不是跨发行版静态分发。详细操作见 docs/build/DISTRIBUTIONS.md；支持状态以实际 CI 运行结果为准。
+
+
+应用图标源位于 packaging/assets/rubbris.svg，单色版为 rubbris-symbolic.svg。build.rs 使用 glib-compile-resources 编译内嵌图标，T2 初始化时注册 IconTheme resource path，开发运行无需系统安装图标。窗口和托盘引用 rubbris，界面游戏占位使用 rubbris-symbolic；托盘回退读取同源 32×32 ARGB 数据。安装脚本分别安装到 hicolor/scalable/apps 和 hicolor/symbolic/apps，桌面文件 Icon=rubbris，应用 ID 保持 io.github.rubbris.Rubbris。修改彩色 SVG 时需用 resvg 导出 32×32 PNG 并按 A,R,G,B 顺序更新 rubbris-tray.argb。
+
+Cargo 发布命令通过 .cargo/config.toml 转调独立 xtask workspace 成员；cargo release 编译应用，cargo release-package 自动选择当前发行版，release-arch/debian/ubuntu/fedora 校验平台后执行 release.sh。统一入口负责构建、原生包、校验和与动态库清单，Actions 复用相同命令。

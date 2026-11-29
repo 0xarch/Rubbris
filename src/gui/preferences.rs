@@ -51,7 +51,7 @@ impl Preferences
     let steam_root = super::entry("留空自动查找，或指定包含 steamapps 的 Steam 根目录");
     steam.add(&super::field("Steam 目录", &super::path_input(&window, &steam_root, true)));
     let steam_import = gtk::Button::with_label("导入"); steam_import.add_css_class("suggested-action"); steam.add(&super::widgets::action("导入游戏", "读取本地 Steam 游戏库", &steam_import)); library.add(&steam);
-    pages.add_titled(&library, Some("library"), "游戏库").set_icon_name(Some("applications-games-symbolic")); shell.content(&pages);
+    pages.add_titled(&library, Some("library"), "游戏库").set_icon_name(Some("rubbris-symbolic")); shell.content(&pages);
     Self { pages, steam_root, steam_import, window, database, config, runners, read, close_to_tray, tray_status, error, double_click, show_game_type }
   }
 }

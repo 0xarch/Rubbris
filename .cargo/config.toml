@@ -1,0 +1,7 @@
+[alias]
+release = "run --quiet --package xtask -- release"
+release-arch = "run --quiet --package xtask -- release-arch"
+release-debian = "run --quiet --package xtask -- release-debian"
+release-ubuntu = "run --quiet --package xtask -- release-ubuntu"
+release-fedora = "run --quiet --package xtask -- release-fedora"
+release-package = "run --quiet --package xtask -- release-package"

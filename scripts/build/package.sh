@@ -11,7 +11,10 @@ trap 'rm -rf -- "$package_work"' EXIT
 source_dir="$package_work/rubbris-$package_version"
 mkdir -p "$source_dir"
 # Include tracked and new project files, respecting .gitignore for reference repos.
-git -c safe.directory="$project_root" ls-files --cached --others --exclude-standard -z | tar --null -T - -cf - | tar -xf - -C "$source_dir"
+git -c safe.directory="$project_root" ls-files --cached --others --exclude-standard -z |
+  while IFS= read -r -d '' file; do
+    if [[ -f $file || -L $file ]]; then printf '%s\0' "$file"; fi
+  done | tar --null -T - -cf - | tar -xf - -C "$source_dir"
 # A shared Cargo cache makes native recipe builds incremental locally and in CI.
 export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-"$project_root/target"}
 if [[ $CARGO_TARGET_DIR != /* ]]; then export CARGO_TARGET_DIR="$project_root/$CARGO_TARGET_DIR"; fi

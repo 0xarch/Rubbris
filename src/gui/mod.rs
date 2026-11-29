@@ -73,10 +73,13 @@ pub fn build(application: &gtk::Application)
   if let Some(window) = application.windows().into_iter().find(|window| window.is::<gtk::ApplicationWindow>())
   { window.present(); return; }
   adw::init().expect("初始化 libadwaita");
+  let resource = gtk::gio::Resource::from_data(&glib::Bytes::from_static(include_bytes!(concat!(env!("OUT_DIR"), "/icons.gresource")))).expect("icon resources");
+  gtk::gio::resources_register(&resource);
+  if let Some(display) = gtk::gdk::Display::default() { gtk::IconTheme::for_display(&display).add_resource_path("/io/github/rubbris/icons"); }
   let adw_window = adw::ApplicationWindow::builder().application(application).title("Rubbris")
     .default_width(1120).default_height(760).build();
   let window: gtk::ApplicationWindow = adw_window.clone().upcast();
-  window.set_size_request(library::MIN_LIBRARY_WIDTH, 420); window.set_icon_name(Some("applications-games")); window.add_css_class("rubbris-window");
+  window.set_size_request(library::MIN_LIBRARY_WIDTH, 420); window.set_icon_name(Some("rubbris")); window.add_css_class("rubbris-window");
   let provider = gtk::CssProvider::new(); provider.load_from_data(include_str!("style.css"));
   gtk::style_context_add_provider_for_display(&gtk::prelude::WidgetExt::display(&window), &provider, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
   let header = adw::HeaderBar::new();

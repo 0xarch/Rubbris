@@ -34,7 +34,7 @@ impl GameDetails
     let banner = gtk::Picture::new(); banner.set_can_shrink(true); banner.set_content_fit(gtk::ContentFit::Cover); banner.set_hexpand(true);
     let hero = gtk::Overlay::new(); hero.set_size_request(-1, 280); hero.set_child(Some(&banner)); hero.add_css_class("game-banner");
     let fallback = gtk::Box::new(gtk::Orientation::Vertical, 10); fallback.set_halign(gtk::Align::Center); fallback.set_valign(gtk::Align::Center);
-    let image = gtk::Image::from_icon_name("applications-games-symbolic"); image.set_pixel_size(96); fallback.append(&image); hero.add_overlay(&fallback);
+    let image = gtk::Image::from_icon_name("rubbris-symbolic"); image.set_pixel_size(96); fallback.append(&image); hero.add_overlay(&fallback);
     body.append(&hero);
     let reserved = gtk::Box::new(gtk::Orientation::Vertical, 0); reserved.set_size_request(-1, 84); body.append(&reserved);
     let statistics = gtk::Box::new(gtk::Orientation::Vertical, 8); super::margins(&statistics, 24);

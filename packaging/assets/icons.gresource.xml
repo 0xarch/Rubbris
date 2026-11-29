@@ -1,0 +1,8 @@
+<gresources>
+ <gresource prefix="/io/github/rubbris/icons/scalable/apps">
+  <file>rubbris.svg</file>
+ </gresource>
+ <gresource prefix="/io/github/rubbris/icons/symbolic/apps">
+  <file>rubbris-symbolic.svg</file>
+ </gresource>
+</gresources>

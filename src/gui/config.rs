@@ -117,7 +117,7 @@ impl GameForm
       }
       if let Some(group) = pending { page.add(&group); }
       let tab = stack.add_titled(&page, Some(id), label);
-      tab.set_icon_name(Some(match id { "info" => "applications-games-symbolic", "runtime" => "application-x-executable-symbolic", "execution" => "system-run-symbolic", "display" => "video-display-symbolic", _ => "utilities-terminal-symbolic" }));
+      tab.set_icon_name(Some(match id { "info" => "rubbris-symbolic", "runtime" => "application-x-executable-symbolic", "execution" => "system-run-symbolic", "display" => "video-display-symbolic", _ => "utilities-terminal-symbolic" }));
       if id == "runtime"
       {
         tab.set_visible(false);

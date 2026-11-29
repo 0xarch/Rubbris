@@ -2,7 +2,10 @@
 
 ## 0.16.0-beta.2（未发布）
 
+- 统一应用、窗口和托盘为 R 手柄图标，提供 rubbris 与 rubbris-symbolic，内嵌开发运行资源并随原生包安装。
+
 - 添加 Arch、Debian、Ubuntu、Fedora 系统开发依赖与锁定 release/debug 构建脚本。
+- 提供 cargo release、release-package 和 release-arch/debian/ubuntu/fedora 命令；Actions 复用统一打包入口。
 - 添加 GitHub Actions 构建矩阵：Arch rolling、Debian 13、Ubuntu 24.04/26.04/26.10、Fedora 44。
 - 添加 Arch PKGBUILD、Debian/Ubuntu debhelper 配方、Fedora RPM spec 及桌面入口。
 - CI 保存原生安装包、分发行版二进制、SHA-256 与动态库清单，不执行 GUI。
