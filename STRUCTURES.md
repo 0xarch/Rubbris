@@ -170,4 +170,87 @@ Lutris playtime 按小时转换为秒，拒绝负数与非有限值。Rubbris �
 
 命令型弹出菜单由 T2 widgets 使用 GMenu、局部 SimpleActionGroup 与 PopoverMenu 构建，复用已有命令按钮的回调和敏感状态。任务对话框通过 WindowShell 展示进度、停止操作与会话历史。
 
-service 保留平台扩展边界。界面布局和交互细节通过用户反馈调整。
+service 管理平台导入调度。界面布局和交互细节通过用户反馈调整。
+
+
+## Beta 2 与本地 Steam 导入（0.11.0）
+
+根目录 Git 仓库保存 Rubbris 源码和设计文档，main 的基线提交记录 Beta 1 开发状态。lutris、nautilus 参照仓库和 target 构建目录通过 .gitignore 排除，不加入根仓库版本历史。未配置远端。
+
+T2 设置的游戏库页提供 Steam 根目录和导入按钮；空路径由 T4 discovery 构造常见原生、Flatpak、Snap Steam 候选目录，指定路径要求是包含 steamapps 的绝对目录。路径设置随 AppData.steam_root 保存。应用启动和设置初始化不读取 Steam 库；显式导入由 T3 service::import_steam 通过现有任务调度调用 T4 storage::steam，结果通过 TaskEvent::Library 返回主线程。
+
+导入读取根目录及 libraryfolders.vdf 指向的库，在 steamapps 中枚举 appmanifest_<appid>.acf。Valve KeyValues 解析保留嵌套，支持引号转义与注释；Steam 元数据单文件最多 32 MiB、一百万 token、32 层嵌套（库目录发现保留 2 MiB、十万 token 限制），库数量最多 512，每库最多两万直接目录项。损坏清单记录原因并跳过；取消逐项检查。App ID 要与文件名一致且为非零 u32，StateFlags 要包含安装完成位，installdir 只允许单个普通路径分量且安装目录存在。规范库路径与 App ID 分别去重。清单只提供已安装条目，可能包含 Steam 运行时和工具；不读取登录凭据或联网查询应用类型；游玩时长与自定义媒体读取本地 userdata 配置。
+
+GameSettings.steam_app_id 标识平台归属，旧配置缺省为空。重复导入按 App ID 合并，保留已有本地设置，补全空图片；图标和 Banner 优先引用 userdata/<account>/config/grid 的自定义媒体，再查询 appcache/librarycache 的旧式平铺文件、按 App ID 分目录的语义文件名和带 hash 的文件名；支持 PNG/JPEG/WebP/ICO，使用封面和 header 作为缺少图标/hero 时的回退，不下载媒体。userdata 中按 localconfig.vdf 修改时间选择最近更新的一个有效数字账号目录，时长读取 UserLocalConfigStore/Software/Valve/Steam/apps/<id>/Playtime，分钟转换为秒，不叠加不同账号；本地配置缺失或损坏时记录日志并保持零时长。重复导入取已有与导入时长的较大值，保留自选媒体路径。Steam 条目在全部游戏中显示，开启类型显示时标记 Steam，提供独立 Steam 筛选，不计入原生/Wine 筛选。配置编辑保留 App ID，启动方式、可执行程序和参数为平台入口只读项。
+
+启动通过 PATH 中 steam -applaunch <appid> 向客户端提交请求，不将安装目录中的程序直接作为原生或 Wine 游戏执行。Proton、prefix 和平台选项由 Steam 管理。请求进程使用独立进程组，后台回收 launcher；Rubbris 任务在请求创建后完成，不等待 Steam 客户端退出，也不终止客户端。任务成功仅表示启动请求已发送，不能确认游戏实际启动。平台游戏的停止和实时计时由 Steam 管理，Rubbris 仅在导入时读取本地累计时长，不以 launcher 生命周期累计游玩时长。当前调用要求系统 PATH 可找到 Steam 启动器，只有 Flatpak 客户端时需要可用的 steam 包装入口。
+
+/tmp 临时样本验证多库、中文与空格路径、重复目录和 App ID、缺失或未安装完成目录、路径越界、损坏与 App ID 不匹配清单及取消。验证不读取用户 Steam 数据，不执行真实 Steam 客户端。图形导入、持久化与实际启动交由用户人工验证。
+
+0.13.0 的多任务调度与 0.14.0 的自主游戏数据管理属于后续目标；游戏任务可并发，管理任务使用独立串行通道。
+
+
+## 游戏库记录移除
+
+游戏设置的游戏信息页提供游戏库管理分组，通过“删除记录”按钮打开带游戏名称的确认对话框。GameSettings.source 区分 steam、lutris、rubbris 与 unknown；外部导入和未知来源只提供删除记录，rubbris 来源提供“删除数据和记录”，仅对具有有效托管目录的条目启用。旧记录缺失来源时，Steam App ID 可识别的平台映射到 steam，其余标记 unknown；再次导入可补全来源。确认后移除当前 Rubbris 游戏记录并进入自动持久化，恢复游戏库视图；取消不修改记录。确认期间暂停表单自动保存，操作前后验证编辑索引与游戏身份，主库模型刷新前释放可变借用。任务活动期间禁用移除。移除不执行文件删除或平台卸载，不修改 Steam/Lutris 记录，后续显式导入可重新加入。新增游戏在有效条目创建后提供移除。
+
+
+## 收藏与分类（0.12.0）
+
+GameSettings.favorite 与 categories 保存收藏状态及多个分类名称，缺省为空。游戏信息中的收藏与分类分组自动保存，分类使用复选 Row 构成的下拉多选菜单。分类注册表由 AppData.categories 保存，空分类独立于游戏存在；名称修剪首尾空白，按小写键去重并排序。再次导入保留本地收藏与分类。
+
+侧栏提供全部、原生、Wine、Steam 和收藏导航，以及与游戏库相同的 navigation-sidebar 自定义分类 Row 列表。分类注册表与已有游戏中的分类合并，支持空分类。右键菜单提供收藏/取消收藏和添加至分类，分类对话框采用多选 Row 列表，末尾提供添加新分类 Row；主菜单的管理分类打开 Row 对话框，每行默认显示名称文本，右侧为重命名和删除图标；重命名时切换输入框及确认图标，Enter 或再次点击确认，Esc 或失焦取消，末尾提供新增 Row。重命名和删除更新所有游戏归属，删除分类不移除游戏。自定义分类与平台/收藏导航、搜索采用交集筛选。分类切换及窗口宽度变化保持既有选择保护，刷新保留仍存在的分类。右键详情使用局部 SimpleActionGroup 直接调用条目导航，不通过未显示的代理按钮转发。上下文菜单挂在稳定的网格/列表视图，坐标从卡片转换；菜单关闭后以空闲回调执行操作，避免回收卡片和菜单生命周期冲突。
+
+/tmp 临时验证分类分隔符、空白与大小写去重、中文、Steam/收藏/分类交集和多关键词搜索；GUI 菜单激活、分类导航、移除确认与持久化由用户人工验证。
+
+
+## 多游戏与后台任务（0.13.0）
+
+T2 running 管理并发游戏会话，每个会话持有独立的 T5 TaskHandle、取消标志、事件接收器、任务 Row、日志缓冲、计时起点和屏保抑制引用。任务列表可同时显示多个游戏及一个管理任务；每行日志和停止只作用于对应游戏，详情停止作用于当前所选游戏。游戏轮询每次最多消费 64 条事件，日志缓冲有界，完成后释放 Row 和屏保抑制引用，输出按游戏名称写入会话历史。关闭单独日志窗口不取消游戏。日志窗口在游戏完成后销毁，历史继续保留。
+
+不同游戏可并行运行，并与组件下载、扫描、导入之外的管理任务和配置持久化并行。管理操作仍通过原有单任务通道串行执行；不支持同时进行多个安装或导入。相同游戏阻止重复启动，共享规范 Wine prefix 的游戏阻止并行；涉及全局 X11 桌面修改的游戏不与其他游戏并行。运行中的游戏配置禁止编辑，导入与删除记录在任何游戏运行时禁用以保持索引稳定；新增记录只追加，不改变运行索引。Steam 请求仍由平台管理实际游戏生命周期。
+
+每个游戏的 ProcessStarted/ProcessStopped 事件独立累计时长，主页面显示所选游戏的实时累计值。后台保存可在游戏运行时执行。托盘停止请求取消所有游戏及当前管理任务；退出先取消所有任务并继续消费清理事件，全部结束且配置提交完成后退出。该阶段不提供任务队列优先级、任意管理操作并发或任务恢复。
+
+
+## Rubbris 托管游戏数据（0.14.0）
+
+自主添加沿用原生/Wine 启动配置与自动保存。source=rubbris 表示手动管理的条目，不代表其可执行文件所在目录可被删除。GameSettings.managed_directory 仅记录由 Rubbris 创建的专用目录，旧配置缺省为空。游戏信息的管理分组提供创建目录按钮：T3 game/managed 通过任务调度调用 T4 storage/managed，建立 $XDG_DATA_HOME/rubbris/games/game-<timestamp>-<pid>（XDG_DATA_HOME 缺省使用 ~/.local/share），含 files 子目录和固定内容的 .rubbris-managed 标识。空工作目录自动指向 files，空 Wine prefix 指向托管目录的 prefix；可执行程序仍由用户选择，游戏文件需自行放入 files。支持本地 Windows 安装程序向导；不提供安装脚本、归档导入、自动复制现有游戏或存档迁移。
+
+删除记录保留所有文件。删除数据和记录需要额外确认，明确显示路径并提示目录内 prefix 与存档一并移动；只针对 source=rubbris 的托管目录。后台验证路径不是符号链接、规范路径为托管根的直接子目录、名称有 game- 前缀、标识非符号链接且内容匹配，然后调用 gio trash -- <path>。不递归删除文件，不处理托管目录外部的可执行程序、prefix、媒体或存档。缺少 gio、标识失效或回收失败时保留记录。数据成功移至回收站后才发送 ManagedRemoved 事件移除记录并自动持久化；回收站数据恢复由桌面工具处理。创建目录后未形成有效游戏记录的空目录保留在托管根，可由用户后续管理。
+
+目录创建与回收在后台运行，主线程只处理 ManagedCreated/ManagedRemoved 事件。删除期间关闭配置并暂停待提交编辑，游戏运行期间禁用记录与数据移除。/tmp 样本验证目录创建、标识、外部路径与符号链接拒绝，以及模拟 gio 参数；不连接实际桌面回收站、不删除用户数据。实际创建、自动保存和回收站行为由用户人工验证。
+
+
+## Lutris 本地创建流程参照
+
+参照 lutris/lutris/gui/addgameswindow.py、gui/config/add_game_dialog.py、edit_game.py、game_common.py、gui/installerwindow.py 和 game.py。Lutris 以添加方式选择作为入口，区分已有游戏配置和安装程序；安装向导选择名称、运行器、目标目录并执行安装，生成游戏配置。Game.save 持久化元数据与运行配置，Game.uninstall 处理卸载和配置清理，Game.delete 删除库记录；移动目录先完成文件移动再写回路径。
+
+Rubbris 使用既有 T2/T3/T4/T5 分层实现相应本地流程。主窗口添加按钮打开添加方式对话框：手动添加已安装的原生/Wine 游戏、打开平台导入设置、从本地 Windows .exe/.msi 安装。后者要求名称、有效安装程序绝对路径和可执行 Wine，T3 managed::install 在验证输入后创建独立托管目录和 prefix，通过 T3 prepare 与 T4 process 执行安装程序。MSI 使用 msiexec /i。安装任务沿用取消、日志和进程组清理，安装过程不计入游戏时长。
+
+安装程序退出后 GameDraft 事件传回不含启动目标的配置草稿，主线程打开游戏设置，要求用户选择真正的游戏可执行程序；必填项有效后按自动保存逻辑创建库记录。安装失败或取消后也传回目录草稿供检查与后续处理，托管目录保留，避免删除可能已安装的数据。安装程序无论是否成功都不能自动成为游戏的启动目标。标准 Wine 安装使用独立 prefix，不自动转换 Proton 环境，也不自动猜测应启动的 EXE。
+
+/tmp 模拟 Wine 程序通过实际后台任务和进程层验证 MSI 参数、独立 prefix、托管目录标识、安装后草稿和无效安装程序拒绝；测试不运行真实 Wine 或访问桌面。安装向导与游戏配置的 GUI、真实 Windows 安装程序由用户验证。
+
+与完整 Lutris 系统的差距包含社区 YAML 安装脚本解释器、安装资源下载链、卸载后保留未安装条目、游戏移动/重新定位、桌面快捷方式、配置导入导出与安装器 EXE 自动发现。这些功能不由本地安装向导代替，当前库记录与配置仍存于 Rubbris 独立 JSON。
+
+
+## 安装兼容工具与 Lutris JSON/YAML 子集
+
+安装向导复用 WineControls，支持扫描已安装 Wine、Proton、UMU，选择版本或手工填写程序及 Proton 路径；Proton 经 UMU 启动，不直接调用其内部 Wine。选择的 WineOptions 保存在安装草稿中。普通 EXE/MSI 先复制到托管目录 installer 子目录后执行，游戏文件和 prefix 使用同一托管目录。
+
+Lutris 的 installer/__init__.py::read_script 统一使用 yaml.safe_load 读取 JSON/YAML，接受单对象、安装版本列表和官网 results 列表；两种格式使用同一解释逻辑。Rubbris T3 game/script 使用 serde_yaml 解析相同结构，接受顶层安装定义与 script 包装，要求列表只有一个版本；多版本文件要求用户拆分。脚本最多 8 MiB、1000 个步骤。
+
+支持 files 资源列表的字符串 URL 或 url/filename/sha256 对象，HTTP(S) 使用可取消下载并校验可选 SHA-256，本地源只读取并复制到 cache。解释器操作支持 mkdir、单文件 copy、task wineexec/wine.wineexec、create_prefix/wine.create_prefix。支持资源 ID 与 $GAMEDIR/$CACHE 路径变量，game.exe/prefix/arch/args 配置；Proton 由 UMU 首次 wineexec 初始化，独立 create_prefix 不支持 UMU。支持 extract 的 file/src、dst、format、nomerge，解压至暂存区，默认展开单一顶层目录，目标存在时拒绝覆盖；支持 tar、tar.gz/xz/zst 与 ZIP，ZIP 拒绝越界和符号链接。支持 chmodx 与 execute 文件/命令、分词参数、环境变量、工作目录及成功退出码 0；不隐式启用 shell，显式 /bin/sh -c 可执行 shell 语法。未知指令在创建目录和下载前拒绝。资源、原始脚本、文件和 prefix 均保存在 Rubbris 托管目录，执行失败保留草稿及目录。脚本路径禁止越界与经过符号链接，copy 仅支持单文件。
+
+Scoped 表示数据归属 Rubbris，解释器自身的写入受托管目录限制；安装程序拥有普通用户进程权限，不构成操作系统沙箱。兼容工具程序本身可以来自系统或用户组件目录。尚未支持 extract nested、非零成功码、终端 execute、winetricks/注册表任务、交互输入、资源提示 N/A、任意变量和脚本全部字段，不宣称完整 Lutris 安装器兼容。
+
+/tmp 实际后台任务验证 YAML 与官网 results JSON 的等价安装、本地资源缓存、文件复制、脚本保留、最终启动目标和未知指令预检；不访问用户数据或实际桌面。
+
+
+添加界面使用方式选择页，分别进入原生/本地游戏配置、Wine 安装、脚本安装或平台导入；兼容工具位于独立选择页，Wine 和脚本表单引用同一工具配置。ZIP 解压使用 Rust zip crate，归档条目与展开体积限制沿用归档层。临时脚本通过实际后台任务验证 ZIP 解压、单目录展开、chmodx、文件与系统命令 execute，测试资源位于 /tmp。
+
+
+## 界面初步优化（0.15.0）
+
+依据 docs/design/HIG.md 的离线 HIG 参照检查导航、标题栏、表单错误、主要操作和键盘入口。添加选择页采用带副标题的 ActionRow，子页面标题明确当前流程，兼容工具页保存来源返回路径；错误提示在公共内容区可见。视图按钮采用 linked 组，字体使用相对单位，应用动作提供搜索与添加快捷键。实际尺寸、主题、缩放和辅助技术行为交由人工验证。

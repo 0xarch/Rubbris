@@ -1,3 +1,5 @@
+pub mod managed;
+pub mod steam;
 pub mod discovery;
 pub mod state;
 pub mod components;
@@ -188,7 +190,7 @@ fn settings(config: &Path, runner: &str, config_id: &str, directory: &str, fallb
   {
     runner: runner.into(), executable: path.to_string_lossy().into_owned(),
     arguments: text(&data, "args"), working_directory: working,
-    wine: text(&options, "version"), custom_wine: text(&options, "custom_wine_path"), prefix, arch: text(&data, "arch"), environment: env, notes, tools, execution, wine_options, runtime_directory: String::new(), icon_path: String::new(), banner_path: String::new(), full_icon_card: false, playtime_seconds: 0,
+    wine: text(&options, "version"), custom_wine: text(&options, "custom_wine_path"), prefix, arch: text(&data, "arch"), environment: env, notes, tools, execution, wine_options, runtime_directory: String::new(), icon_path: String::new(), banner_path: String::new(), full_icon_card: false, managed_directory: String::new(), source: "lutris".into(), favorite: false, categories: Vec::new(), steam_app_id: String::new(), playtime_seconds: 0,
   })
 }
 
@@ -204,7 +206,7 @@ pub fn read_library(database: &Path, config: &Path, context: &TaskContext) -> Re
     let (mut settings, error) = match result
     {
       Ok(settings) => (settings, None),
-      Err(error) => (GameSettings { runner, ..Default::default() }, Some(error)),
+      Err(error) => (GameSettings { runner, source: "lutris".into(), ..Default::default() }, Some(error)),
     };
     settings.playtime_seconds = playtime.parse::<f64>().ok().filter(|n| n.is_finite() && *n >= 0.0).map(|hours| (hours * 3600.0) as u64).unwrap_or(0);
     if !slug.is_empty() && !slug.contains(['/', '\\']) && slug != "." && slug != ".."

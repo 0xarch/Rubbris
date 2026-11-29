@@ -40,7 +40,7 @@ pub fn group(title: &str, description: &str) -> adw::PreferencesGroup
 pub fn toggle(label: &str, control: &gtk::CheckButton) -> adw::ActionRow
 {
   // Retain the CheckButton as the state source used by the application.
-  control.set_label(None); control.set_valign(gtk::Align::Center);
+  control.set_label(None); control.set_tooltip_text(Some(label)); control.set_valign(gtk::Align::Center);
   let row = adw::ActionRow::builder().title(label).activatable_widget(control).build();
   row.add_suffix(control); row
 }
@@ -73,4 +73,11 @@ pub fn command_menu(commands: &[(&str, &gtk::Button)]) -> gtk::PopoverMenu
   }
   let popover = gtk::PopoverMenu::from_model(Some(&model));
   popover.insert_action_group("commands", Some(&actions)); popover
+}
+
+pub fn action(title: &str, subtitle: &str, button: &gtk::Button) -> adw::ActionRow
+{
+  button.set_valign(gtk::Align::Center);
+  let row = adw::ActionRow::builder().title(title).subtitle(subtitle).activatable_widget(button).build();
+  row.add_suffix(button); row
 }

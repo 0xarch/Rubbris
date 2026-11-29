@@ -8,6 +8,14 @@ pub struct GameForm
 {
   pub window: gtk::Window,
   pub apply: gtk::Button,
+  pub remove: gtk::Button,
+  source: Rc<RefCell<String>>,
+  favorite: gtk::CheckButton,
+  categories: super::categories::Picker,
+  remove_data_row: adw::ActionRow,
+  pub remove_data: gtk::Button,
+  pub create_data: gtk::Button,
+  managed_directory: gtk::Entry,
   saved: Rc<RefCell<String>>,
   pending: Rc<RefCell<Option<(String, Instant)>>>,
   closing: Rc<Cell<bool>>,
@@ -16,6 +24,7 @@ pub struct GameForm
   name: gtk::Entry,
   icon: gtk::Entry,
   banner: gtk::Entry,
+  steam_app_id: Rc<RefCell<String>>,
   full_icon_card: Rc<std::cell::Cell<bool>>,
   playtime: Rc<std::cell::Cell<u64>>,
   runner: gtk::ComboBoxText,
@@ -53,6 +62,17 @@ impl GameForm
     info.append(&super::field("可执行文件", &super::path_input(&window, &executable, false)));
     info.append(&super::field("启动参数", &arguments));
     info.append(&super::field("工作目录", &super::path_input(&window, &directory, true)));
+    let collection = super::widgets::group("收藏与分类", "分类名称以逗号或换行分隔，一个游戏可属于多个分类。");
+    let favorite = gtk::CheckButton::new(); collection.add(&super::widgets::toggle("收藏游戏", &favorite));
+    let categories = super::categories::Picker::new(); collection.add(&super::field("分类", &categories.button)); info.append(&collection);
+    let management = super::widgets::group("游戏库管理", "");
+    let remove = gtk::Button::with_label("删除记录"); remove.add_css_class("destructive-action"); remove.set_valign(gtk::Align::Center);
+    let row = adw::ActionRow::builder().title("移除游戏").subtitle("保留游戏文件和平台安装记录").build(); row.add_suffix(&remove); management.add(&row);
+    let managed_directory = super::entry("尚未创建托管目录"); managed_directory.set_editable(false);
+    let create_data = gtk::Button::builder().icon_name("folder-new-symbolic").tooltip_text("创建 Rubbris 游戏数据目录").valign(gtk::Align::Center).build();
+    let location = super::field("游戏数据目录", &managed_directory); location.add_suffix(&create_data); management.add(&location);
+    let remove_data = gtk::Button::with_label("删除数据和记录"); remove_data.add_css_class("destructive-action"); remove_data.set_valign(gtk::Align::Center);
+    let remove_data_row = adw::ActionRow::builder().title("移除托管游戏").subtitle("仅将 Rubbris 创建的数据目录移至回收站").build(); remove_data_row.add_suffix(&remove_data); management.add(&remove_data_row); info.append(&management);
     let runtime_page = gtk::Box::new(gtk::Orientation::Vertical, 16);
     let wine = super::entry("Wine 程序绝对路径或 PATH 命令名"); wine.set_text("wine");
     let prefix = super::entry("Wine prefix 绝对路径");
@@ -115,16 +135,25 @@ impl GameForm
     let closing = Rc::new(Cell::new(false));
     let close_pending = closing.clone(); window.connect_close_request(move |_| { close_pending.set(true); gtk::glib::Propagation::Proceed });
     let initial = name.downgrade(); window.connect_map(move |_| { if let Some(name) = initial.upgrade() { name.grab_focus(); } });
-    Self { window, apply, saved: Rc::new(RefCell::new(String::new())), pending: Rc::new(RefCell::new(None)), closing, wine, runtime, name, icon, banner, full_icon_card: Rc::new(std::cell::Cell::new(false)), playtime: Rc::new(std::cell::Cell::new(0)), runner, executable, arguments, directory, prefix, arch, environment, execution, wine_options, tools, error, notes: Rc::new(RefCell::new(vec![])) }
+    Self { source: Rc::new(RefCell::new(String::new())), favorite, categories, remove_data_row, remove_data, create_data, managed_directory, steam_app_id: Rc::new(RefCell::new(String::new())), window, apply, remove, saved: Rc::new(RefCell::new(String::new())), pending: Rc::new(RefCell::new(None)), closing, wine, runtime, name, icon, banner, full_icon_card: Rc::new(std::cell::Cell::new(false)), playtime: Rc::new(std::cell::Cell::new(0)), runner, executable, arguments, directory, prefix, arch, environment, execution, wine_options, tools, error, notes: Rc::new(RefCell::new(vec![])) }
   }
 
   pub fn load(&self, game: &LibraryGame)
   {
     let s = &game.settings;
+    *self.source.borrow_mut() = s.source.clone();
+    self.favorite.set_active(s.favorite); self.categories.load(&s.categories, &s.categories);
+    self.remove_data_row.set_visible(s.source == "rubbris" && s.steam_app_id.is_empty());
+    self.managed_directory.set_text(&s.managed_directory);
+    self.remove_data.set_sensitive(!s.managed_directory.is_empty());
+    self.create_data.set_sensitive(s.source == "rubbris" && s.managed_directory.is_empty());
+    *self.steam_app_id.borrow_mut() = s.steam_app_id.clone();
     self.full_icon_card.set(s.full_icon_card);
     self.name.set_text(&game.name); self.icon.set_text(&s.icon_path); self.banner.set_text(&s.banner_path); self.playtime.set(s.playtime_seconds);
     if !self.runner.set_active_id(Some(&s.runner)) { self.runner.set_active(None); }
     self.executable.set_text(&s.executable); self.arguments.set_text(&s.arguments); self.directory.set_text(&s.working_directory);
+    self.runner.set_sensitive(s.steam_app_id.is_empty());
+    self.executable.set_sensitive(s.steam_app_id.is_empty()); self.arguments.set_sensitive(s.steam_app_id.is_empty());
     let resolved = s.wine_options.mode == "umu" || s.wine.starts_with('/') || matches!(s.wine.as_str(), "wine" | "wine64");
     self.wine.set_text(if resolved { &s.wine } else { "" }); self.prefix.set_text(&s.prefix);
     self.arch.set_active_id(Some(if s.arch.is_empty() { "auto" } else { &s.arch })); self.runtime.set_text(&s.runtime_directory);
@@ -137,9 +166,41 @@ impl GameForm
     self.pending.borrow_mut().take(); self.closing.set(false);
   }
 
+  pub fn load_draft(&self, game: &LibraryGame)
+  {
+    self.load(game);
+    // A valid installation draft is not an existing persisted record.
+    // Keep it dirty so autosave inserts it without requiring another edit.
+    self.saved.borrow_mut().clear();
+  }
+
+  pub fn dismiss(&self)
+  {
+    self.closing.set(false); self.pending.borrow_mut().take();
+    self.window.set_visible(false);
+  }
+
+  pub fn managed_created(&self, path: &std::path::Path)
+  {
+    self.managed_directory.set_text(&path.to_string_lossy());
+    self.create_data.set_sensitive(false); self.remove_data.set_sensitive(true);
+    if self.directory.text().is_empty() { self.directory.set_text(&path.join("files").to_string_lossy()); }
+    if self.prefix.text().is_empty() { self.prefix.set_text(&path.join("prefix").to_string_lossy()); }
+  }
+
+  pub fn rename_category(&self, old: &str, new: &str, names: &[String])
+  {
+    let mut selected = self.categories.selected(); let had = selected.iter().any(|name| name == old);
+    selected.retain(|name| name != old);
+    if had && !new.is_empty() { selected.push(new.into()); }
+    self.categories.load(names, &selected);
+  }
+
+  pub fn category_choices(&self, names: &[String]) { let selected = self.categories.selected(); self.categories.load(names, &selected); }
+
   pub fn autosave(&self)
   {
-    if !self.window.is_visible() && !self.closing.get() { return; }
+    if !self.window.is_sensitive() || (!self.window.is_visible() && !self.closing.get()) { return; }
     let game = match self.read()
     {
       Ok(game) => game,
@@ -175,7 +236,8 @@ impl GameForm
     let execution = self.execution.read()?;
     let wine_options = self.wine_options.read()?;
     Ok(LibraryGame { name, settings: GameSettings {
-      runner: runner.to_string(), executable: self.executable.text().to_string(), arguments: self.arguments.text().to_string(),
+      managed_directory: self.managed_directory.text().into(), source: self.source.borrow().clone(), favorite: self.favorite.is_active(), categories: self.categories.selected(),
+      steam_app_id: self.steam_app_id.borrow().clone(), runner: runner.to_string(), executable: self.executable.text().to_string(), arguments: self.arguments.text().to_string(),
       working_directory: self.directory.text().to_string(), wine: self.wine.text().to_string(), custom_wine: String::new(),
       runtime_directory: self.runtime.text().to_string(), prefix: self.prefix.text().to_string(),
       icon_path: if self.icon.text().is_empty() { String::new() } else { crate::util::expand_home(&self.icon.text())?.to_string_lossy().into_owned() },

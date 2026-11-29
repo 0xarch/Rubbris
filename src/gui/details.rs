@@ -95,7 +95,7 @@ impl GameDetails
     self.update_time(game.settings.playtime_seconds);
     self.info.set_text(game.error.as_deref().unwrap_or(""));
     self.info.set_visible(game.error.is_some());
-    self.wine_button.set_visible(game.settings.runner == "wine");
+    self.wine_button.set_visible(game.settings.runner == "wine" && game.settings.steam_app_id.is_empty());
     self.scroll.vadjustment().set_value(0.0);
   }
 

@@ -17,6 +17,8 @@ struct Row
   error: Option<String>,
   icon: String,
   full_icon: bool,
+  favorite: bool,
+  categories: Vec<String>,
 }
 
 #[derive(Clone)]
@@ -60,12 +62,14 @@ pub struct LibraryView
   list: gtk::ListView,
   search: gtk::SearchEntry,
   categories: gtk::ListBox,
+  custom: gtk::ListBox,
+  selected_category: Rc<std::cell::Cell<i32>>,
   state: Rc<RefCell<LibraryFilter>>,
   filter: gtk::CustomFilter,
   status: ViewStatus,
 }
 
-type ContextAction = Rc<RefCell<Option<Box<dyn Fn(usize)>>>>;
+type ContextAction = Rc<RefCell<Option<Box<dyn Fn(usize, &str)>>>>;
 
 fn factory(grid: bool, selection: gtk::SingleSelection, context_action: ContextAction, show_type: Rc<std::cell::Cell<bool>>) -> gtk::SignalListItemFactory
 {
@@ -109,14 +113,31 @@ fn factory(grid: bool, selection: gtk::SingleSelection, context_action: ContextA
       selection.set_selected(item.position());
       let Some(object) = item.item().and_then(|o| o.downcast::<glib::BoxedAnyObject>().ok()) else { return; };
       let index = object.borrow::<Row>().index;
-      let button = gtk::Button::with_label("查看游戏详情");
-      let menu = super::widgets::command_menu(&[("查看游戏详情", &button)]);
-      let popover: gtk::Popover = menu.upcast(); popover.set_parent(&card); popover.set_pointing_to(Some(&gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
-      let action = context_action.clone(); let closing = popover.downgrade();
-      button.connect_clicked(move |_| { if let Some(action) = action.borrow().as_ref() { action(index); }
-        if let Some(popover) = closing.upgrade() { popover.popdown(); } });
-      popover.connect_closed(|popover| popover.unparent()); popover.popup(); gesture.set_state(gtk::EventSequenceState::Claimed);
+      // Parent menus to a stable view, not a recycled/clipped card. Refreshing
+      // favorites or opening details can unbind the card during activation.
+      let Some(host) = card.ancestor(gtk::GridView::static_type()).or_else(|| card.ancestor(gtk::ListView::static_type())) else { return; };
+      let Some(point) = card.compute_point(&host, &gtk::graphene::Point::new(x as f32, y as f32)) else { return; };
+      let model = gtk::gio::Menu::new();
+      let menu = gtk::PopoverMenu::from_model(Some(&model));
+      let actions = gtk::gio::SimpleActionGroup::new(); host.insert_action_group("game", Some(&actions));
+      for (id, label) in [("details", "查看游戏详情"), ("favorite", if object.borrow::<Row>().favorite { "取消收藏" } else { "收藏" }), ("categories", "添加至分类")]
+      {
+        model.append(Some(label), Some(&format!("game.{id}")));
+        let command = gtk::gio::SimpleAction::new(id, None); let callback = context_action.clone(); let closing = menu.downgrade();
+        command.connect_activate(move |_, _| {
+          if let Some(menu) = closing.upgrade() { menu.popdown(); }
+          let callback = callback.clone();
+          gtk::glib::idle_add_local_once(move || { if let Some(callback) = callback.borrow().as_ref() { callback(index, id); } });
+        }); actions.add_action(&command);
+      }
+      menu.set_parent(&host); menu.set_pointing_to(Some(&gtk::gdk::Rectangle::new(point.x() as i32, point.y() as i32, 1, 1)));
+      menu.connect_closed(|menu| {
+        // PopoverMenu can close before dispatching its selected action. Keep the
+        // widget hierarchy alive until that dispatch has returned to the loop.
+        let menu = menu.clone(); gtk::glib::idle_add_local_once(move || { if menu.parent().is_some() { menu.unparent(); } });
+      }); gesture.set_state(gtk::EventSequenceState::Claimed); menu.popup();
     });
+    gesture.set_propagation_phase(gtk::PropagationPhase::Bubble);
     card.add_controller(gesture);
   });
   factory.connect_bind(move |_, object| {
@@ -140,7 +161,7 @@ fn factory(grid: bool, selection: gtk::SingleSelection, context_action: ContextA
     if full { card.add_css_class("full-icon-card"); } else { card.remove_css_class("full-icon-card"); }
     if let Some(texture) = texture { image.set_paintable(Some(&texture)); } else { image.set_icon_name(Some("applications-games-symbolic")); }
     title.set_text(&row.name);
-    let kind = match row.runner.as_str() { "linux" => "原生程序", "wine" => "Wine", other => other };
+    let kind = match row.runner.as_str() { "linux" => "原生程序", "wine" => "Wine", "steam" => "Steam", other => other };
     runner.set_text(&if show_type.get() { format!("{kind}{}", if row.error.is_some() { " · 配置需检查" } else { "" }) } else { "配置需检查".into() });
     runner.set_visible(show_type.get() || row.error.is_some());
     card.set_tooltip_text(Some(&row.error.clone().unwrap_or_else(|| row.name.clone())));
@@ -157,7 +178,7 @@ impl LibraryView
     let filter_state = state.clone();
     let filter = gtk::CustomFilter::new(move |object| {
       let row = object.downcast_ref::<glib::BoxedAnyObject>().expect("row").borrow::<Row>();
-      filter_state.borrow().matches(&row.name, &row.runner)
+      filter_state.borrow().matches(&row.name, &row.runner, row.favorite, &row.categories)
     });
     let filtered = gtk::FilterListModel::new(Some(store.clone()), Some(filter.clone()));
     filtered.set_incremental(false);
@@ -182,8 +203,8 @@ impl LibraryView
     display.add_named(&views, Some("games")); display.add_named(&empty, Some("empty")); display.set_visible_child_name("empty");
     let sidebar = gtk::Box::new(gtk::Orientation::Vertical, 0); sidebar.set_size_request(190, -1); sidebar.add_css_class("library-sidebar");
     let heading = gtk::Label::new(Some("游戏库")); heading.set_xalign(0.0); heading.add_css_class("section-heading"); sidebar.append(&heading);
-    let categories = gtk::ListBox::new(); categories.add_css_class("navigation-sidebar"); categories.set_activate_on_single_click(true);
-    for (icon, label) in [("view-grid-symbolic", "全部游戏"), ("computer-symbolic", "原生游戏"), ("applications-games-symbolic", "Wine 游戏")]
+    let categories = gtk::ListBox::new(); categories.set_tooltip_text(Some("游戏库筛选")); categories.add_css_class("navigation-sidebar"); categories.set_activate_on_single_click(true);
+    for (icon, label) in [("view-grid-symbolic", "全部游戏"), ("computer-symbolic", "原生游戏"), ("applications-games-symbolic", "Wine 游戏"), ("steam-symbolic", "Steam 游戏"), ("starred-symbolic", "收藏")]
     {
       let content = gtk::Box::new(gtk::Orientation::Horizontal, 8);
       content.append(&gtk::Image::from_icon_name(icon));
@@ -191,6 +212,13 @@ impl LibraryView
       let row = gtk::ListBoxRow::new(); row.set_child(Some(&content)); row.set_focus_on_click(false); categories.append(&row);
     }
     categories.select_row(categories.row_at_index(0).as_ref()); sidebar.append(&categories);
+    let custom = gtk::ListBox::new(); custom.add_css_class("navigation-sidebar");
+    sidebar.append(&custom);
+    let category_state = state.clone(); let category_filter = filter.clone();
+    custom.connect_row_activated(move |_, row| {
+      category_state.borrow_mut().category = row.widget_name().strip_prefix("category:").filter(|s| !s.is_empty()).map(str::to_owned);
+      category_filter.changed(gtk::FilterChange::Different);
+    });
     let spacer = gtk::Box::new(gtk::Orientation::Vertical, 0); spacer.set_vexpand(true); sidebar.append(&spacer);
     let footer = gtk::Box::new(gtk::Orientation::Vertical, 4); footer.add_css_class("sidebar-footer"); sidebar.append(&footer);
     let tasks_slot = gtk::Box::new(gtk::Orientation::Vertical, 0); footer.append(&tasks_slot);
@@ -211,23 +239,27 @@ impl LibraryView
     let search = gtk::SearchEntry::builder().placeholder_text("搜索游戏").hexpand(true).width_request(100).build(); header_controls.append(&search);
     let grid_button = gtk::ToggleButton::builder().icon_name("view-grid-symbolic").tooltip_text("网格视图").active(true).build();
     let list_button = gtk::ToggleButton::builder().icon_name("view-list-symbolic").tooltip_text("列表视图").build(); list_button.set_group(Some(&grid_button));
-    let view_buttons = gtk::Box::new(gtk::Orientation::Horizontal, 0);  view_buttons.append(&grid_button); view_buttons.append(&list_button); header_controls.append(&view_buttons);
+    let view_buttons = gtk::Box::new(gtk::Orientation::Horizontal, 0);  view_buttons.add_css_class("linked"); view_buttons.append(&grid_button); view_buttons.append(&list_button); header_controls.append(&view_buttons);
     let stack = views.clone(); grid_button.connect_toggled(move |button| { if button.is_active() { stack.set_visible_child_name("grid"); } });
     list_button.connect_toggled(move |button| { if button.is_active() { views.set_visible_child_name("list"); } });
     let (search_state, search_filter) = (state.clone(), filter.clone());
     search.connect_search_changed(move |entry| { search_state.borrow_mut().query = entry.text().to_string(); search_filter.changed(gtk::FilterChange::Different); });
+    let selected_category = Rc::new(std::cell::Cell::new(0));
+    let active_category = selected_category.clone();
     let (category_state, category_filter) = (state.clone(), filter.clone());
     categories.connect_row_activated(move |list, row| {
       let index = row.index();
-      category_state.borrow_mut().runner = match index { 1 => Some("linux".into()), 2 => Some("wine".into()), _ => None };
-      heading.set_text(match index { 1 => "原生游戏", 2 => "Wine 游戏", _ => "全部游戏" });
+      active_category.set(index);
+      category_state.borrow_mut().runner = match index { 1 => Some("linux".into()), 2 => Some("wine".into()), 3 => Some("steam".into()), _ => None };
+      category_state.borrow_mut().favorite = index == 4;
+      heading.set_text(match index { 1 => "原生游戏", 2 => "Wine 游戏", 3 => "Steam 游戏", 4 => "收藏", _ => "全部游戏" });
       list.select_row(Some(row));
       category_filter.changed(gtk::FilterChange::Different);
     });
     // Focus restoration during split-view layout changes must not select a new location.
-    let selected_category = state.clone();
+    let active_category = selected_category.clone();
     categories.connect_row_selected(move |list, row| {
-      let index = match selected_category.borrow().runner.as_deref() { Some("linux") => 1, Some("wine") => 2, _ => 0 };
+      let index = active_category.get();
       if row.map(|row| row.index()) != Some(index) { list.select_row(list.row_at_index(index).as_ref()); }
     });
     let status = ViewStatus { count, display: display.clone(), title: empty_title, hint: empty_hint };
@@ -243,7 +275,7 @@ impl LibraryView
     widget.set_min_sidebar_width(200.0); widget.set_max_sidebar_width(260.0);
     widget.set_sidebar(Some(&sidebar_toolbar));
     widget.set_content(Some(&content_toolbar));
-    Self { widget, sidebar_toolbar, content_toolbar, content, header_controls, components, preferences, tasks_slot, show_type, pages, context_action, store, filtered, selection, grid, list, search, categories, state, filter, status }
+    Self { widget, sidebar_toolbar, content_toolbar, content, header_controls, components, preferences, tasks_slot, show_type, pages, context_action, store, filtered, selection, grid, list, search, categories, custom, selected_category, state, filter, status }
   }
 
   pub fn set_show_game_type(&self, show: bool)
@@ -255,19 +287,34 @@ impl LibraryView
     if let Some(index) = selected { self.select(index); }
   }
 
+  pub fn category_choices(&self, names: &[String])
+  {
+    let selected = self.state.borrow().category.clone();
+    while let Some(child) = self.custom.first_child() { self.custom.remove(&child); }
+    for name in std::iter::once(&String::new()).chain(names.iter())
+    {
+      let row = gtk::ListBoxRow::new(); row.set_widget_name(&format!("category:{name}")); row.set_focus_on_click(false);
+      let content = gtk::Box::new(gtk::Orientation::Horizontal, 8); content.append(&gtk::Image::from_icon_name("folder-symbolic"));
+      content.append(&gtk::Label::builder().label(if name.is_empty() { "所有分类" } else { name }).xalign(0.0).build()); row.set_child(Some(&content)); self.custom.append(&row);
+      if selected.as_deref().unwrap_or("") == name { self.custom.select_row(Some(&row)); }
+    }
+  }
+
+  pub fn focus_search(&self) { self.search.grab_focus(); }
+
   pub fn add_details(&self, widget: &impl IsA<gtk::Widget>) { self.pages.add_named(widget, Some("details")); }
 
   pub fn show_details(&self) { self.pages.set_visible_child_name("details"); }
 
   pub fn show_library(&self) { self.pages.set_visible_child_name("library"); }
 
-  pub fn connect_context(&self, callback: impl Fn(usize) + 'static) { *self.context_action.borrow_mut() = Some(Box::new(callback)); }
+  pub fn connect_context(&self, callback: impl Fn(usize, &str) + 'static) { *self.context_action.borrow_mut() = Some(Box::new(callback)); }
 
   pub fn refresh(&self, games: &[LibraryGame])
   {
     let selected = self.selected();
     let rows: Vec<_> = games.iter().enumerate().map(|(index, game)| glib::BoxedAnyObject::new(Row {
-      index, name: game.name.clone(), runner: game.settings.runner.clone(), error: game.error.clone(), icon: game.settings.icon_path.clone(), full_icon: game.settings.full_icon_card,
+      index, name: game.name.clone(), runner: if game.settings.steam_app_id.is_empty() { game.settings.runner.clone() } else { "steam".into() }, error: game.error.clone(), icon: game.settings.icon_path.clone(), full_icon: game.settings.full_icon_card, favorite: game.settings.favorite, categories: game.settings.categories.clone(),
     })).collect();
     self.store.splice(0, self.store.n_items(), &rows);
     self.status.update(self.filtered.n_items(), self.store.n_items());
@@ -292,6 +339,8 @@ impl LibraryView
   {
     self.state.borrow_mut().query.clear();
     self.state.borrow_mut().runner = None;
+    self.state.borrow_mut().favorite = false; self.selected_category.set(0);
+    self.state.borrow_mut().category = None; self.custom.unselect_all();
     self.search.set_text("");
     if let Some(row) = self.categories.row_at_index(0) { self.categories.emit_by_name::<()>("row-activated", &[&row]); }
     self.filter.changed(gtk::FilterChange::Different);

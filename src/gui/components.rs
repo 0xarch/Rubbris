@@ -30,7 +30,7 @@ impl Components
     let root = super::entry("选择组件安装根目录"); location.add(&super::field("根目录", &super::path_input(&window, &root, true))); page.add(&location);
     let download = super::widgets::group("下载与安装", "兼容工具应用到开始安装时选中的游戏。DLL 包需要另行部署到 prefix。");
     let progress = gtk::ProgressBar::builder().show_text(true).build(); progress.set_margin_top(8); download.add(&progress);
-    let install = gtk::Button::with_label("下载并安装"); install.add_css_class("suggested-action"); install.set_sensitive(false); install.set_halign(gtk::Align::Center); install.set_margin_top(16); download.add(&install); page.add(&download);
+    let install = gtk::Button::with_label("下载并安装"); install.add_css_class("suggested-action"); install.set_sensitive(false); download.add(&super::widgets::action("安装所选版本", "下载并安装到指定目录", &install)); page.add(&download);
     let tasks = gtk::Button::builder().icon_name("view-list-symbolic").tooltip_text("查看任务与历史").build(); shell.header.pack_start(&tasks);
     shell.content(&page);
     Self { window, source, refresh, releases, root, install, tasks, progress }

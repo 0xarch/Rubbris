@@ -1,6 +1,6 @@
 .rubbris-window .library-sidebar { padding: 0; }
 .rubbris-window .section-heading { font-weight: bold; font-size: 12px; opacity: 0.65; margin: 8px 12px 0; }
-.library-title, .empty-title { font-size: 20px; font-weight: bold; }
+.library-title, .empty-title { font-size: 1.35em; font-weight: bold; }
 .rubbris-window .library-grid, .rubbris-window .library-list { padding: 8px 12px; background: @theme_bg_color; }
 /* Only style GridView cells; a descendant selector also changes GtkOverlay's
  * internal child nodes and offsets the picture relative to its surface. */

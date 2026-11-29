@@ -14,6 +14,11 @@ pub struct LaunchSpec
 #[serde(default)]
 pub struct GameSettings
 {
+  pub managed_directory: String,
+  pub source: String,
+  pub favorite: bool,
+  pub categories: Vec<String>,
+  pub steam_app_id: String,
   pub runner: String,
   pub executable: String,
   pub arguments: String,
@@ -45,6 +50,9 @@ pub struct LibraryGame
 #[derive(Debug)]
 pub enum TaskEvent
 {
+  GameDraft(Box<LibraryGame>),
+  ManagedCreated(PathBuf),
+  ManagedRemoved(usize),
   ProcessStarted,
   ProcessStopped,
   Loaded(Box<AppData>),
@@ -112,11 +120,13 @@ pub enum AppEvent
 #[serde(default)]
 pub struct AppData
 {
+  pub categories: Vec<String>,
   pub games: Vec<LibraryGame>,
   pub defaults: GameSettings,
   pub database: String,
   pub config: String,
   pub runners: String,
+  pub steam_root: String,
   pub component_root: String,
   pub close_to_tray: bool,
   pub double_click_launch: bool,

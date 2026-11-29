@@ -9,6 +9,7 @@ pub struct TaskPanel
   pub window: gtk::Window,
   pub history_window: gtk::Window,
   pub log_window: gtk::Window,
+  pub list: gtk::ListBox,
   current: gtk::TextBuffer,
   running_row: gtk::ListBoxRow,
   empty: gtk::Label,
@@ -117,7 +118,7 @@ impl TaskPanel
     });
     shell.content(&content);
     let dialog = window.clone(); button.connect_clicked(move |_| dialog.present());
-    Self { button, window, history_window, log_window, current, running_row, empty, history, recording: Cell::new(false), sequence: Cell::new(0), status, progress, stop, ring, fraction, phase, indicator, symbol, icon, visual, determinate: Cell::new(false), summary }
+    Self { list, button, window, history_window, log_window, current, running_row, empty, history, recording: Cell::new(false), sequence: Cell::new(0), status, progress, stop, ring, fraction, phase, indicator, symbol, icon, visual, determinate: Cell::new(false), summary }
   }
 
   pub fn begin(&self)
@@ -145,22 +146,22 @@ impl TaskPanel
     self.indicator.borrow_mut().finish(success, Instant::now());
   }
 
-  pub fn update(&self, busy: bool)
+  pub fn update(&self, busy: bool, games_busy: bool)
   {
-    self.running_row.set_visible(busy); self.empty.set_visible(!busy);
+    self.running_row.set_visible(busy); self.empty.set_visible(!busy && !games_busy);
     self.stop.set_sensitive(busy);
-    self.summary.set_text(if busy { "任务进行中" } else { "任务" });
-    if busy && self.progress.is_visible() && self.determinate.get()
+    self.summary.set_text(if busy || games_busy { "任务进行中" } else { "任务" });
+    if busy && !games_busy && self.progress.is_visible() && self.determinate.get()
     {
       self.fraction.set(Some(self.progress.fraction()));
     }
-    else if busy
+    else if busy || games_busy
     {
       let phase = (self.phase.get() + 0.015) % 1.0;
       self.phase.set(phase);
       self.fraction.set(None);
     }
-    let (symbol, success, failure) = self.indicator.borrow().appearance(busy, Instant::now());
+    let (symbol, success, failure) = self.indicator.borrow().appearance(busy || games_busy, Instant::now());
     self.symbol.set(symbol);
     self.visual.set_visible_child_name(if symbol == Symbol::Task { "task" } else { "indicator" });
     for widget in [self.icon.upcast_ref::<gtk::Widget>(), self.ring.upcast_ref()]

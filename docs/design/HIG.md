@@ -34,3 +34,18 @@ Wine 与启动选项采用分组控件列表；自动发现列表保留手工配
 ## Nautilus 本地参照
 
 设置与属性参照 nautilus/src/resources/ui/nautilus-preferences-dialog.blp 和 nautilus-properties-window.blp 的分组列表、紧凑标题栏与关闭交互。参照 nautilus/src/resources/ui/nautilus-sidebar-row.blp、nautilus-progress-indicator.blp、nautilus-progress-info-widget.blp 和 nautilus/src/resources/style.css 的行式导航、侧栏任务入口与操作面板布局。Rubbris 保留自己的任务状态语义与实现。游戏外观由独立面板设置图标、Banner 与逐游戏全图标卡片模式，详情功能栏的眼睛按钮打开面板。网格卡片通过 AspectFrame 保持正方形，使用 libadwaita 的 card 阴影表面，AspectFrame 保持透明，由其约束为正方形的子容器提供阴影表面，内部 Overlay 统一裁切图片与文字；网格样式仅匹配直接单元，外层单元背景透明，悬停与选中效果作用于卡片表面；全图标卡片使用图片背景和渐变前景以保证文字可读；游戏类型默认隐藏，可在设置中开启。游戏详情采用 Banner、功能栏、统计与预留内容，功能栏到顶固定，正文持续滚动；功能栏上的滚轮和触控板事件转交同一页面滚动调整量，占位高度在布局阶段同步。
+
+
+分类交互采用统一的 Row：侧栏使用 navigation-sidebar 分类导航列表，游戏右键的“添加至分类”打开带复选控件的 ActionRow 对话框，末尾为新建分类 Row。主菜单提供管理分类入口，对话框每行右侧放重命名与删除图标，末尾为新增 Row。游戏设置使用相同复选 Row 的下拉多选菜单。空分类保存在独立注册表中，分类删除仅解除归属，不删除游戏。
+
+分类管理的名称默认显示文本，点击重命名图标进入输入状态并显示确认图标。Enter 或确认按钮提交，Esc 或输入框失焦恢复原名称。卡片上下文菜单与动作组挂在稳定的 GridView/ListView 上，关闭菜单后延迟解除挂载，在空闲回调中执行导航或模型更新，保留菜单项激活时的动作解析链路。重命名确认图标使用普通平面图标按钮的主题颜色。
+
+
+## 0.15.0 初步检查范围
+
+添加方式采用整行可激活的 ActionRow，右侧统一前进图标，副标题解释结果。添加子页面标题反映当前步骤；首页隐藏返回按钮，兼容工具页返回来源表单，切换采用 Stack 动画并服从 GTK 动画设置。表单错误位于公共内容区域，Wine 与脚本页均可见；主要安装操作使用 suggested-action。视图切换使用 linked 图标按钮组；标题使用相对字号响应系统字体大小。Ctrl+F 聚焦搜索，Ctrl+N 打开添加入口，Ctrl+Q 退出；可见控件状态限制快捷操作。
+
+此轮按已有离线 HIG 文档进行代码层检查，窗口尺寸、缩放、对比度、键盘焦点和辅助技术体验由人工验证，不视为完整 HIG 一致性认证。
+
+
+设置中的 Lutris 与 Steam 导入采用相同的布局：来源分组、路径 ActionRow、导入 ActionRow 和右侧“导入”按钮。表单分组中的操作放在 ActionRow 的后缀区域，通过 activatable_widget 支持整行激活；不在 Row 下方单独摆放普通按钮。该约定适用于导入、组件安装、安装程序、脚本执行与兼容工具选择。标题栏操作、详情功能栏与导航控件按各自容器设计。

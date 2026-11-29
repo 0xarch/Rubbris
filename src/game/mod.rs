@@ -1,3 +1,5 @@
+pub mod script;
+pub mod managed;
 pub mod persistence;
 mod enhancements;
 pub mod execution;
@@ -9,6 +11,20 @@ pub fn launch(settings: GameSettings) -> TaskHandle
 {
   task::spawn(move |context|
   {
+    if !settings.steam_app_id.is_empty()
+    {
+      let id = settings.steam_app_id.parse::<u32>().ok().filter(|id| *id > 0).ok_or("Steam App ID 无效")?;
+      context.log(format!("请求 Steam 启动 App {id}；游戏生命周期由 Steam 管理。\n"));
+      context.check()?;
+      use std::os::unix::process::CommandExt;
+      let mut child = std::process::Command::new(util::executable("steam")?).args(["-applaunch", &id.to_string()])
+        .stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null())
+        .process_group(0).spawn().map_err(|e| format!("Steam 启动请求失败：{e}"))?;
+      // Steam may keep the launcher alive for the entire client session.
+      // Reap it independently; cancelling Rubbris must not terminate the client.
+      std::thread::spawn(move || { let _ = child.wait(); });
+      return Ok(format!("已向 Steam 发送 App {id} 启动请求"));
+    }
     let spec = prepare(&settings)?;
     for note in &settings.notes { context.log(format!("提示：{note}\n")); }
     context.log(format!("启动：{} {:?}\n", spec.executable.display(), spec.arguments));
@@ -119,4 +135,13 @@ pub fn scan_runners(runners: String, components: String) -> TaskHandle
     context.events.send(TaskEvent::LocalRunners(found)).map_err(|e| e.to_string())?;
     Ok(format!("发现 {count} 个本机 Wine、Proton 或 UMU 入口"))
   })
+}
+
+
+pub fn categories(text: &str) -> Vec<String>
+{
+  let mut names = std::collections::BTreeMap::new();
+  for name in text.split([',', '，', '\n']).map(str::trim).filter(|name| !name.is_empty())
+  { names.entry(name.to_lowercase()).or_insert_with(|| name.to_string()); }
+  names.into_values().collect()
 }

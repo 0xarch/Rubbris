@@ -45,8 +45,13 @@ impl Store
   {
     let mut revision = self.revision.lock().map_err(|e| e.to_string())?;
     let Some(bytes) = self.read()? else { *revision = Some(String::new()); return Ok(None); };
-    let document: Document = serde_json::from_slice(&bytes).map_err(|e| format!("配置损坏，原文件保留：{e}"))?;
+    let mut document: Document = serde_json::from_slice(&bytes).map_err(|e| format!("配置损坏，原文件保留：{e}"))?;
     if document.schema != 1 { return Err(format!("不支持配置版本 {}，原文件保留", document.schema)); }
+    for game in &mut document.data.games
+    {
+      if game.settings.source.is_empty() { game.settings.source = if game.settings.steam_app_id.is_empty() { "unknown" } else { "steam" }.into(); }
+    }
+    document.data.defaults.source = "rubbris".into();
     *revision = Some(format!("{:x}", Sha256::digest(&bytes)));
     Ok(Some(document.data))
   }
