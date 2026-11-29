@@ -1,0 +1,78 @@
+name: Distribution builds
+on:
+  push:
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: distro-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Arch Linux
+            image: archlinux:base-devel
+            artifact: archlinux
+          - name: Debian 13
+            image: debian:13
+            artifact: debian-13
+          - name: Ubuntu 24.04
+            image: ubuntu:24.04
+            artifact: ubuntu-24.04
+          - name: Ubuntu 26.04
+            image: ubuntu:26.04
+            artifact: ubuntu-26.04
+          - name: Ubuntu 26.10
+            image: ubuntu:26.10
+            artifact: ubuntu-26.10
+          - name: Fedora 44
+            image: fedora:44
+            artifact: fedora-44
+    container:
+      image: ${{ matrix.image }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: always
+    steps:
+      # Bootstrap before checkout: minimal images may not include git or CA roots.
+      - name: Bootstrap checkout dependencies
+        run: |
+          source /etc/os-release
+          case "$ID" in
+            arch) pacman -Syu --noconfirm --needed git ca-certificates ;;
+            debian|ubuntu) apt-get update && apt-get install -y --no-install-recommends git ca-certificates ;;
+            fedora) dnf install -y git ca-certificates ;;
+          esac
+      - uses: actions/checkout@v4
+      - name: Install distribution dependencies
+        run: bash scripts/build/install-deps.sh
+      - name: Install Rust toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup-init.sh
+          sh /tmp/rustup-init.sh -y --profile minimal --default-toolchain 1.97.0
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Build release
+        run: bash scripts/build/build.sh release
+      - name: Stage artifact
+        run: |
+          mkdir -p dist
+          cp target/release/rubbris dist/rubbris
+          sha256sum dist/rubbris > dist/SHA256SUMS
+          ldd dist/rubbris > dist/runtime-libraries.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubbris-${{ matrix.artifact }}-x86_64
+          path: dist/
+          if-no-files-found: error

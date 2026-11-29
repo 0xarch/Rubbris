@@ -254,3 +254,8 @@ Scoped 表示数据归属 Rubbris，解释器自身的写入受托管目录限�
 ## 界面初步优化（0.15.0）
 
 依据 docs/design/HIG.md 的离线 HIG 参照检查导航、标题栏、表单错误、主要操作和键盘入口。添加选择页采用带副标题的 ActionRow，子页面标题明确当前流程，兼容工具页保存来源返回路径；错误提示在公共内容区可见。视图按钮采用 linked 组，字体使用相对单位，应用动作提供搜索与添加快捷键。实际尺寸、主题、缩放和辅助技术行为交由人工验证。
+
+
+## 发行版构建（0.16.0）
+
+scripts/build/install-deps.sh 按 /etc/os-release 选择 Arch、Debian/Ubuntu、Fedora 的系统开发依赖，要求显式 root，不自动提权。build.sh 检查 GTK/libadwaita 最低版本，使用 cargo build --locked 构建 release 或 debug。GitHub Actions 在发行版容器矩阵运行相同脚本，以 Rust 1.97.0 构建 x86_64 产物并上传二进制、校验和与动态库清单。Ubuntu 目标为 24.04、26.04、26.10，另包括 Arch rolling、Debian 13 和 Fedora 44。构建产物依赖发行版动态库，不是安装包或跨发行版静态分发。详细操作见 docs/build/DISTRIBUTIONS.md；支持状态以实际 CI 运行结果为准。

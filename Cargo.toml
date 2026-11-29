@@ -1,6 +1,6 @@
 [package]
 name = "rubbris"
-version = "0.15.0-beta.2"
+version = "0.16.0-beta.2"
 edition = "2024"
 
 [[bin]]

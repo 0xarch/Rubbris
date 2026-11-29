@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.15.0-beta.2（未发布）
+## 0.16.0-beta.2（未发布）
+
+- 添加 Arch、Debian、Ubuntu、Fedora 系统开发依赖与锁定 release/debug 构建脚本。
+- 添加 GitHub Actions 构建矩阵：Arch rolling、Debian 13、Ubuntu 24.04/26.04/26.10、Fedora 44。
+- CI 保存分发行版二进制、SHA-256 与动态库清单，不执行 GUI。
+
 
 - 添加入口统一导航 Row，步骤标题与返回路径随页面变化，错误提示覆盖 Wine/脚本表单。
 - 统一主要安装操作样式与视图按钮分组，标题字号跟随系统字体。
