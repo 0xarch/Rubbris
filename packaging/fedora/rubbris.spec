@@ -2,8 +2,7 @@ Name:           rubbris
 Version:        0.16.0~beta2
 Release:        1%{?dist}
 Summary:        GTK4 game library and launcher
-# Pending an upstream license declaration; local/CI packaging only.
-License:        LicenseRef-Unknown
+License:        GPL-3.0-only
 URL:            https://github.com/0xarch/Rubbris
 Source0:        rubbris-0.16.0beta2.tar.gz
 BuildRequires:  gcc
@@ -29,6 +28,7 @@ bash scripts/build/build.sh release
 DESTDIR=%{buildroot} bash scripts/build/install.sh
 
 %files
+%license %{_datadir}/licenses/rubbris/LICENSE
 %{_bindir}/rubbris
 %{_datadir}/applications/io.github.rubbris.Rubbris.desktop
 %{_datadir}/icons/hicolor/scalable/apps/rubbris.svg

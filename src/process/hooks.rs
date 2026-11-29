@@ -4,7 +4,6 @@ use crate::{context::TaskContext, types::LaunchSpec, util};
 pub struct Hook
 {
   child: Child,
-  reaped: bool,
 }
 
 impl Hook
@@ -21,7 +20,7 @@ impl Hook
     let mut child = command.spawn().map_err(|e| e.to_string())?;
     if let Some(output) = child.stdout.take() { super::forward(output, context.clone()); }
     if let Some(output) = child.stderr.take() { super::forward(output, context.clone()); }
-    Ok(Self { child, reaped: false })
+    Ok(Self { child })
   }
 
   pub fn wait(&mut self, context: &TaskContext) -> Result<(), String>
@@ -30,7 +29,7 @@ impl Hook
     {
       context.check()?;
       if let Some(status) = self.child.try_wait().map_err(|e| e.to_string())?
-      { self.reaped = true; return if status.success() { Ok(()) } else { Err(format!("脚本退出异常：{status}")) }; }
+      { return if status.success() { Ok(()) } else { Err(format!("脚本退出异常：{status}")) }; }
       thread::sleep(Duration::from_millis(50));
     }
   }
@@ -40,10 +39,6 @@ impl Drop for Hook
 {
   fn drop(&mut self)
   {
-    if self.reaped { return; }
-    super::signal_group(self.child.id() as i32, libc::SIGTERM);
-    if self.child.try_wait().ok().flatten().is_none()
-    { super::signal_group(self.child.id() as i32, libc::SIGKILL); }
-    let _ = self.child.wait();
+    super::terminate_group(self.child.id() as i32, &mut self.child);
   }
 }

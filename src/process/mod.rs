@@ -61,14 +61,7 @@ fn run_game(spec: &LaunchSpec, context: TaskContext) -> Result<String, String>
   {
     if context.is_cancelled() || (!spec.execution.killswitch.is_empty() && !std::path::Path::new(&spec.execution.killswitch).exists())
     {
-      signal_group(group, libc::SIGTERM);
-      let deadline = Instant::now() + Duration::from_secs(2);
-      while Instant::now() < deadline && group_alive(group)
-      {
-        let _ = child.try_wait();
-        thread::sleep(Duration::from_millis(50));
-      }
-      if group_alive(group) { signal_group(group, libc::SIGKILL); }
+      terminate_group(group, &mut child);
       let _ = child.wait();
       return Ok("已停止进程组".into());
     }
@@ -88,12 +81,26 @@ fn run_game(spec: &LaunchSpec, context: TaskContext) -> Result<String, String>
     if let Some(status) = exit_status
       && !group_monitored(group, &spec.execution)
     {
-        if group_alive(group) { signal_group(group, libc::SIGTERM); }
+        terminate_group(group, &mut child);
         return if status.success() { Ok(format!("进程组已退出：{status}")) }
           else { Err(format!("进程退出异常：{status}")) };
     }
     thread::sleep(Duration::from_millis(100));
   }
+}
+
+fn terminate_group(group: i32, child: &mut std::process::Child)
+{
+  if !group_alive(group) { let _ = child.try_wait(); return; }
+  signal_group(group, libc::SIGTERM);
+  let deadline = Instant::now() + Duration::from_secs(2);
+  while Instant::now() < deadline && group_alive(group)
+  {
+    let _ = child.try_wait();
+    thread::sleep(Duration::from_millis(50));
+  }
+  if group_alive(group) { signal_group(group, libc::SIGKILL); }
+  let _ = child.wait();
 }
 
 fn signal_group(group: i32, signal: i32)

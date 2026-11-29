@@ -146,6 +146,12 @@ impl TaskPanel
     self.indicator.borrow_mut().finish(success, Instant::now());
   }
 
+  pub fn game_finished(&self, success: bool)
+  {
+    // A concurrent management task retains its own log and recording state.
+    self.indicator.borrow_mut().finish(success, Instant::now());
+  }
+
   pub fn update(&self, busy: bool, games_busy: bool)
   {
     self.running_row.set_visible(busy); self.empty.set_visible(!busy && !games_busy);

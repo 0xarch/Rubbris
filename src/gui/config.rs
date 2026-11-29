@@ -198,6 +198,19 @@ impl GameForm
 
   pub fn category_choices(&self, names: &[String]) { let selected = self.categories.selected(); self.categories.load(names, &selected); }
 
+  // Shutdown bypasses debounce and insensitive widgets, but only flushes an
+  // active editor. Hidden, previously saved forms must not restore stale data.
+  pub fn flush(&self) -> Option<LibraryGame>
+  {
+    if !self.window.is_visible() && !self.closing.get() { return None; }
+    let game = match self.read() { Ok(game) => game, Err(error) => { self.error(&error); return None; } };
+    let fingerprint = serde_json::to_string(&game).ok()?;
+    if *self.saved.borrow() == fingerprint { return None; }
+    *self.saved.borrow_mut() = fingerprint;
+    self.pending.borrow_mut().take(); self.closing.set(false);
+    Some(game)
+  }
+
   pub fn autosave(&self)
   {
     if !self.window.is_sensitive() || (!self.window.is_visible() && !self.closing.get()) { return; }

@@ -4,8 +4,7 @@ pkgrel=1
 pkgdesc='GTK4 game library and launcher'
 arch=('x86_64')
 url='https://github.com/0xarch/Rubbris'
-# The project has not declared a license; do not assert an SPDX license here.
-license=('custom')
+license=('GPL-3.0-only')
 depends=('gtk4' 'libadwaita' 'sqlite' 'xz' 'zstd' 'glib2')
 makedepends=('rust' 'cargo' 'pkgconf' 'gcc')
 options=('!lto')

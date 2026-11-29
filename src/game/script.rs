@@ -91,6 +91,7 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
         "copy" => {
           let src = path(text(get(data,"src"))?, &root, &vars)?; let dst = path(text(get(data,"dst"))?, &root, &vars)?;
           let dst = if dst.is_dir() { dst.join(src.file_name().ok_or("源文件无名称")?) } else { dst };
+          let dst = path(dst.to_str().ok_or("目标路径编码无效")?, &root, &vars)?;
           if let Some(parent) = dst.parent() { fs::create_dir_all(parent).map_err(|e| e.to_string())?; } fs::copy(src,dst).map_err(|e| e.to_string())?;
         }
         "chmodx" => {
@@ -108,6 +109,7 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
           storage::archive::extract(&src, suffix, &staging, context)?;
           let entries: Vec<_> = fs::read_dir(&staging).map_err(|e| e.to_string())?.collect::<Result<_,_>>().map_err(|e| e.to_string())?;
           let source = if data.get("nomerge").is_none() && entries.len() == 1 && entries[0].file_type().map_err(|e| e.to_string())?.is_dir() { entries[0].path() } else { staging.clone() };
+          validate_moved_links(&source, &dst, &root, context)?;
           move_contents(&source, &dst, context)?;
         }
         "execute" => {
@@ -159,4 +161,59 @@ fn move_contents(source: &Path, destination: &Path, context: &TaskContext) -> Re
     if fs::symlink_metadata(&target).is_ok() { return Err(format!("解压目标已存在：{}", target.display())); }
     fs::rename(entry.path(),target).map_err(|e| e.to_string())?;
   } Ok(())
+}
+
+
+// Resolve links against their projected location before moving any archive entry.
+// Relative links can change meaning when the archive's top directory is flattened.
+fn validate_moved_links(source: &Path, destination: &Path, root: &Path, context: &TaskContext) -> Result<(), String>
+{
+  fn resolve(candidate: &Path, source: &Path, destination: &Path, root: &Path) -> Result<(), String>
+  {
+    use std::{collections::VecDeque, ffi::OsString};
+    let mut pending: VecDeque<OsString> = candidate.strip_prefix(root).map_err(|_| "解压链接超出托管目录")?
+      .components().map(|part| part.as_os_str().to_owned()).collect();
+    let mut current = root.to_path_buf(); let mut links = 0;
+    while let Some(part) = pending.pop_front()
+    {
+      if part == "." { continue; }
+      if part == ".."
+      {
+        if current == root { return Err("解压链接超出托管目录".into()); }
+        current.pop(); continue;
+      }
+      current.push(&part);
+      let projected = current.strip_prefix(destination).ok().map(|relative| source.join(relative));
+      let actual = projected.as_ref().filter(|path| fs::symlink_metadata(path).is_ok()).unwrap_or(&current);
+      if fs::symlink_metadata(actual).is_ok_and(|metadata| metadata.file_type().is_symlink())
+      {
+        links += 1; if links > 40 { return Err("解压链接形成循环或层级过深".into()); }
+        let target = fs::read_link(actual).map_err(|e| e.to_string())?;
+        current.pop();
+        let target = if target.is_absolute()
+        {
+          current = root.to_path_buf();
+          target.strip_prefix(root).map_err(|_| "解压链接超出托管目录")?.to_path_buf()
+        } else { target };
+        for part in target.components().rev() { pending.push_front(part.as_os_str().to_owned()); }
+      }
+    }
+    Ok(())
+  }
+  fn visit(directory: &Path, source: &Path, destination: &Path, root: &Path, context: &TaskContext) -> Result<(), String>
+  {
+    for entry in fs::read_dir(directory).map_err(|e| e.to_string())?
+    {
+      context.check()?; let entry = entry.map_err(|e| e.to_string())?;
+      let kind = entry.file_type().map_err(|e| e.to_string())?;
+      if kind.is_symlink()
+      {
+        let relative = entry.path().strip_prefix(source).map_err(|e| e.to_string())?.to_path_buf();
+        resolve(&destination.join(relative), source, destination, root)?;
+      }
+      else if kind.is_dir() { visit(&entry.path(), source, destination, root, context)?; }
+    }
+    Ok(())
+  }
+  visit(source, source, destination, root, context)
 }

@@ -501,7 +501,7 @@ pub fn build(application: &gtk::Application)
       if !online && !quitting.get() && !main_window.is_visible() { main_window.present(); } last_online = online;
     }
     if quitting.get() { running.cancel(None); }
-    running.poll(&games, &task_panel.list, &app, |message| task_panel.record(message));
+    running.poll(&games, &task_panel.list, &app, |message| task_panel.record(message), |success| task_panel.game_finished(success));
     let mut finished = false;
     if let Some(handle) = active.borrow().as_ref()
     {
@@ -605,6 +605,18 @@ pub fn build(application: &gtk::Application)
     }
     form.apply.set_sensitive(active.borrow().is_none() && !quitting.get());
     form.autosave();
+    if quitting.get() && active.borrow().is_none() && !running.busy() && persistence_ready
+      && let Some(mut game) = form.flush()
+    {
+      let mut library = games.borrow_mut();
+      if let Some(index) = editing.get().filter(|index| *index < library.len())
+      {
+        // The editor snapshot predates any running session's final playtime.
+        game.settings.playtime_seconds = game.settings.playtime_seconds.max(library[index].settings.playtime_seconds);
+        library[index] = game;
+      }
+      else { editing.set(Some(library.len())); library.push(game); }
+    }
     save_tick += 1;
     if active.borrow().is_none() && persistence_ready && !save_failed && (save_tick.is_multiple_of(10) || quitting.get())
     {

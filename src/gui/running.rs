@@ -48,7 +48,7 @@ impl Games
     let handle = crate::game::launch(game.settings);
     self.0.borrow_mut().push(Running { index, name: game.name, prefix, desktop, handle, started: None, cookie, row, output: buffer, log: shell.window }); Ok(())
   }
-  pub fn poll(&self, games: &Rc<RefCell<Vec<LibraryGame>>>, list: &gtk::ListBox, app: &gtk::Application, mut record: impl FnMut(&str))
+  pub fn poll(&self, games: &Rc<RefCell<Vec<LibraryGame>>>, list: &gtk::ListBox, app: &gtk::Application, mut record: impl FnMut(&str), mut completed: impl FnMut(bool))
   {
     let mut tasks = self.0.borrow_mut(); let mut remove = Vec::new();
     for (position, task) in tasks.iter_mut().enumerate()
@@ -63,8 +63,8 @@ impl Games
             if let Some(start) = task.started.take() && let Some(game) = games.borrow_mut().get_mut(task.index) { game.settings.playtime_seconds = game.settings.playtime_seconds.saturating_add(start.elapsed().as_secs()); }
           }
           Ok(TaskEvent::Log(message)) => { task.output.insert(&mut task.output.end_iter(), &message); record(&format!("[{}] {message}", task.name)); }
-          Ok(TaskEvent::Finished(result)) => { record(&format!("[{}] {}\n", task.name, result.unwrap_or_else(|error| error))); done = true; break; }
-          Err(std::sync::mpsc::TryRecvError::Disconnected) => { record(&format!("[{}] 后台任务断开\n", task.name)); done = true; break; }
+          Ok(TaskEvent::Finished(result)) => { let success = result.is_ok(); record(&format!("[{}] {}\n", task.name, result.unwrap_or_else(|error| error))); completed(success); done = true; break; }
+          Err(std::sync::mpsc::TryRecvError::Disconnected) => { record(&format!("[{}] 后台任务断开\n", task.name)); completed(false); done = true; break; }
           Err(std::sync::mpsc::TryRecvError::Empty) => break,
           _ => {},
         }
