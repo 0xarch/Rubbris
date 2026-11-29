@@ -1,0 +1,116 @@
+use std::{collections::BTreeMap, path::PathBuf};
+use crate::{types::{ExecutionOptions, LaunchSpec}, util};
+
+pub fn environment(options: &ExecutionOptions, env: &mut BTreeMap<String, String>) -> Result<(), String>
+{
+  if !options.gpu.is_empty()
+  {
+    if options.gpu == "nvidia"
+    {
+      env.insert("__NV_PRIME_RENDER_OFFLOAD".into(), "1".into()); env.insert("__GLX_VENDOR_LIBRARY_NAME".into(), "nvidia".into());
+      env.insert("__VK_LAYER_NV_optimus".into(), "NVIDIA_only".into());
+    }
+    else { env.insert("DRI_PRIME".into(), options.gpu.clone()); }
+  }
+  if !options.locale.is_empty() { env.insert("LANG".into(), options.locale.clone()); env.insert("LC_ALL".into(), options.locale.clone()); }
+  if options.pulse_latency { env.entry("PULSE_LATENCY_MSEC".into()).or_insert("60".into()); }
+  if !options.sdl_video_fullscreen.is_empty() && options.sdl_video_fullscreen != "off"
+  { env.insert("SDL_VIDEO_FULLSCREEN_DISPLAY".into(), options.sdl_video_fullscreen.clone()); }
+  if !options.sdl_gamecontrollerconfig.is_empty()
+  {
+    let path = util::expand_home(&options.sdl_gamecontrollerconfig)?;
+    let value = if path.is_file() { std::fs::read_to_string(path).map_err(|e| e.to_string())? }
+      else { options.sdl_gamecontrollerconfig.clone() };
+    env.insert("SDL_GAMECONTROLLERCONFIG".into(), value);
+  }
+  for (option, variable, separator) in [(&options.ld_preload, "LD_PRELOAD", " "), (&options.ld_library_path, "LD_LIBRARY_PATH", ":")]
+  {
+    if !option.is_empty()
+    {
+      let value = util::expand_home(option)?.to_string_lossy().into_owned();
+      let previous = env.get(variable).cloned().or_else(|| std::env::var(variable).ok()).unwrap_or_default();
+      env.insert(variable.into(), if previous.is_empty() { value } else { format!("{value}{separator}{previous}") });
+    }
+  }
+  Ok(())
+}
+
+pub fn command(value: &str) -> Result<(PathBuf, Vec<String>), String>
+{
+  let mut args = util::arguments(value)?;
+  if args.is_empty() { return Err("命令不能为空".into()); }
+  let executable = util::executable(&args.remove(0))?;
+  Ok((executable, args))
+}
+
+fn prepend(spec: &mut LaunchSpec, program: PathBuf, mut arguments: Vec<String>)
+{
+  arguments.push(spec.executable.to_string_lossy().into_owned()); arguments.append(&mut spec.arguments);
+  spec.executable = program; spec.arguments = arguments;
+}
+
+pub fn wrap(mut spec: LaunchSpec) -> Result<LaunchSpec, String>
+{
+  let options = spec.execution.clone();
+  for value in [&options.prelaunch_command, &options.postexit_command]
+  {
+    if !value.is_empty() { command(value)?; }
+  }
+  crate::util::arguments(&options.include_processes)?;
+  crate::util::arguments(&options.exclude_processes)?;
+  if !options.killswitch.is_empty()
+  {
+    let path = util::expand_home(&options.killswitch)?;
+    if !path.is_absolute() || !path.exists() { return Err("killswitch 须为已存在的绝对路径".into()); }
+    spec.execution.killswitch = path.to_string_lossy().into_owned();
+  }
+  if !options.prefix_command.is_empty()
+  {
+    let (program, args) = command(&options.prefix_command)?; prepend(&mut spec, program, args);
+  }
+  if options.single_cpu
+  {
+    let count = if options.limit_cpu_count.is_empty() { 1 } else { options.limit_cpu_count.parse::<usize>().map_err(|_| "CPU 数量须为正整数")? };
+    if count == 0 { return Err("CPU 数量须为正整数".into()); }
+    // Respect the launcher's actual cpuset rather than assuming CPU 0 is available.
+    let status = std::fs::read_to_string("/proc/self/status").map_err(|e| e.to_string())?;
+    let list = status.lines().find_map(|line| line.strip_prefix("Cpus_allowed_list:\t")).ok_or("无法读取可用 CPU")?;
+    let mut available = vec![];
+    for part in list.split(',')
+    {
+      let (start, end) = part.split_once('-').unwrap_or((part, part));
+      let start = start.parse::<u32>().map_err(|e| e.to_string())?;
+      let end = end.parse::<u32>().map_err(|e| e.to_string())?;
+      available.extend(start..=end);
+    }
+    if count > available.len() { return Err(format!("CPU 数量超过可用的 {} 个", available.len())); }
+    let cpus = available[..count].iter().map(u32::to_string).collect::<Vec<_>>().join(",");
+    prepend(&mut spec, util::executable("taskset")?, vec!["-c".into(), cpus]);
+  }
+  if options.use_sniper_runtime
+  {
+    let program = util::executable(if options.sniper_program.is_empty() { "run-in-sniper" } else { &options.sniper_program })?;
+    prepend(&mut spec, program, vec!["--".into()]);
+  }
+  if options.terminal
+  {
+    let (terminal, mut args) = command(if options.terminal_app.is_empty() { "xterm" } else { &options.terminal_app })?;
+    let name = terminal.file_name().and_then(|n| n.to_str()).unwrap_or("");
+    args.push(if matches!(name, "gnome-terminal" | "kgx" | "ptyxis") { "--" } else { "-e" }.into());
+    // A separate terminal process is required for reliable process-group tracking.
+    if matches!(name, "gnome-terminal" | "kgx" | "ptyxis")
+    { return Err("此终端通过后台服务启动，暂不能可靠监控；请选 xterm、foot、kitty 或 konsole --separate".into()); }
+    if name == "konsole" { args.insert(0, "--separate".into()); }
+    prepend(&mut spec, terminal, args);
+  }
+  Ok(spec)
+}
+
+pub fn prefer_system_libraries(env: &mut BTreeMap<String, String>) -> Result<(), String>
+{
+  let mut paths: Vec<PathBuf> = ["/usr/lib/x86_64-linux-gnu", "/usr/lib/i386-linux-gnu", "/usr/lib64", "/usr/lib", "/lib64", "/lib"]
+    .into_iter().map(PathBuf::from).filter(|p| p.is_dir()).collect();
+  if let Some(current) = env.get("LD_LIBRARY_PATH") { paths.extend(std::env::split_paths(current)); }
+  env.insert("LD_LIBRARY_PATH".into(), std::env::join_paths(paths).map_err(|e| e.to_string())?.to_string_lossy().into_owned());
+  Ok(())
+}

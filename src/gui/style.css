@@ -1,0 +1,30 @@
+.rubbris-window .library-sidebar { padding: 0; }
+.rubbris-window .section-heading { font-weight: bold; font-size: 12px; opacity: 0.65; margin: 8px 12px 0; }
+.library-title, .empty-title { font-size: 20px; font-weight: bold; }
+.rubbris-window .library-grid, .rubbris-window .library-list { padding: 8px 12px; background: @theme_bg_color; }
+/* Only style GridView cells; a descendant selector also changes GtkOverlay's
+ * internal child nodes and offsets the picture relative to its surface. */
+.rubbris-window .library-grid > child { padding: 0; margin: 5px; background: transparent; box-shadow: none; border-radius: 12px; }
+.rubbris-window .library-grid > child:hover,
+.rubbris-window .library-grid > child:selected { background: transparent; box-shadow: none; }
+.rubbris-window .library-grid > child:selected .game-card-surface { outline: 2px solid @accent_color; outline-offset: -2px; }
+.rubbris-window .library-grid > child:hover .game-card-surface { box-shadow: 0 3px 9px alpha(black, 0.35); }
+.rubbris-window .sidebar-footer { margin: 6px 8px 8px; }
+.rubbris-window .game-card { padding: 14px; }
+.rubbris-window .game-card-surface { border-radius: 12px; box-shadow: 0 1px 3px alpha(black, 0.2); transition: box-shadow 150ms ease; }
+.rubbris-window .game-card-clip { border-radius: 12px; }
+.rubbris-window .game-name { font-weight: bold; }
+.rubbris-window .game-row { padding: 14px 12px; }
+.rubbris-window .task-button > button:not(:hover):not(:active):not(:checked) { background: transparent; box-shadow: none; }
+.task-success { color: @success_color; }
+.task-failure { color: @error_color; }
+.rubbris-window .detail-actions { padding: 14px 16px; background: @theme_bg_color; border-bottom: 1px solid alpha(@theme_fg_color, 0.12); }
+.rubbris-window .game-banner { background: linear-gradient(120deg, alpha(@accent_color, 0.3), alpha(@theme_fg_color, 0.06)); }
+.rubbris-window .detail-placeholder { border-radius: 12px; background: alpha(@theme_fg_color, 0.035); }
+.rubbris-window .task-button { margin: 0; }
+.rubbris-window .task-button > button { padding: 10px; font-weight: normal; }
+.operation-panel { background: transparent; }
+
+.rubbris-window .full-icon-card { background: transparent; padding: 0; }
+.rubbris-window .full-icon-card > box { padding: 32px 12px 12px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: white; }
+.rubbris-window .full-icon-card .dim-label { opacity: 1; }
