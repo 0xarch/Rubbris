@@ -3,7 +3,7 @@ set -euo pipefail
 project_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 cd "$project_root"
 source /etc/os-release
-package_version=0.16.0beta2
+package_version=0.16.1
 output="$project_root/dist"
 mkdir -p "$output"
 package_work=$(mktemp -d)

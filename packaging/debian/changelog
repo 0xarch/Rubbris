@@ -1,3 +1,10 @@
+rubbris (0.16.1-1) unstable; urgency=medium
+
+  * Fix configuration shutdown saves, task indicators and process cleanup.
+  * Validate installer symlink boundaries and correct distribution packaging.
+
+ -- Rubbris Developers <alanqa-ops@outlook.com>  Mon, 30 Nov 2026 12:00:00 +0000
+
 rubbris (0.16.0~beta2-1) unstable; urgency=medium
 
   * Initial distribution build recipes.
