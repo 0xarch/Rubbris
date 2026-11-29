@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Rubbris
+Source: https://github.com/0xarch/Rubbris
+
+Files: *
+Copyright: Rubbris contributors
+License: unspecified
+ Upstream has not declared a distribution license.
+ This packaging metadata does not grant additional redistribution rights.

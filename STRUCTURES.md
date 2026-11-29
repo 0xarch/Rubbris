@@ -258,4 +258,4 @@ Scoped 表示数据归属 Rubbris，解释器自身的写入受托管目录限�
 
 ## 发行版构建（0.16.0）
 
-scripts/build/install-deps.sh 按 /etc/os-release 选择 Arch、Debian/Ubuntu、Fedora 的系统开发依赖，要求显式 root，不自动提权。build.sh 检查 GTK/libadwaita 最低版本，使用 cargo build --locked 构建 release 或 debug。GitHub Actions 在发行版容器矩阵运行相同脚本，以 Rust 1.97.0 构建 x86_64 产物并上传二进制、校验和与动态库清单。Ubuntu 目标为 24.04、26.04、26.10，另包括 Arch rolling、Debian 13 和 Fedora 44。构建产物依赖发行版动态库，不是安装包或跨发行版静态分发。详细操作见 docs/build/DISTRIBUTIONS.md；支持状态以实际 CI 运行结果为准。
+scripts/build/install-deps.sh 按 /etc/os-release 选择 Arch、Debian/Ubuntu、Fedora 的系统开发依赖，要求显式 root，不自动提权。build.sh 检查 GTK/libadwaita 最低版本，使用 cargo build --locked 构建 release 或 debug。GitHub Actions 在发行版容器矩阵运行相同脚本，以 Rust 1.97.0 构建 x86_64 产物并上传二进制、校验和与动态库清单。Ubuntu 目标为 24.04、26.04、26.10，另包括 Arch rolling、Debian 13 和 Fedora 44。原生打包配方位于 packaging/arch、packaging/debian、packaging/fedora；package.sh 使用发行版工具生成 pkg.tar.zst、deb、rpm，install.sh 在 DESTDIR 暂存程序、桌面入口和图标。构建产物依赖发行版动态库，不是跨发行版静态分发。详细操作见 docs/build/DISTRIBUTIONS.md；支持状态以实际 CI 运行结果为准。

@@ -44,6 +44,8 @@ jobs:
         shell: bash
     env:
       CARGO_INCREMENTAL: '0'
+      CARGO_HOME: /opt/cargo
+      RUSTUP_HOME: /opt/rustup
       CARGO_TERM_COLOR: always
     steps:
       # Bootstrap before checkout: minimal images may not include git or CA roots.
@@ -62,14 +64,24 @@ jobs:
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup-init.sh
           sh /tmp/rustup-init.sh -y --profile minimal --default-toolchain 1.97.0
-          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
       - name: Build release
         run: bash scripts/build/build.sh release
+      - name: Build native package
+        run: |
+          source /etc/os-release
+          if [[ "$ID" == arch ]]; then
+            useradd --create-home builder
+            chown -R builder:builder "$GITHUB_WORKSPACE" "$CARGO_HOME" "$RUSTUP_HOME"
+            runuser -u builder -- env PATH="$PATH" CARGO_HOME="$CARGO_HOME" RUSTUP_HOME="$RUSTUP_HOME" bash scripts/build/package.sh
+          else
+            bash scripts/build/package.sh
+          fi
       - name: Stage artifact
         run: |
           mkdir -p dist
           cp target/release/rubbris dist/rubbris
-          sha256sum dist/rubbris > dist/SHA256SUMS
+          find dist -maxdepth 1 -type f ! -name SHA256SUMS ! -name runtime-libraries.txt -print0 | sort -z | xargs -0 sha256sum > dist/SHA256SUMS
           ldd dist/rubbris > dist/runtime-libraries.txt
       - uses: actions/upload-artifact@v7
         with:

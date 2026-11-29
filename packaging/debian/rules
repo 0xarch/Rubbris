@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+export CARGO_TARGET_DIR = $(CURDIR)/target
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	bash scripts/build/build.sh release
+
+override_dh_auto_install:
+	DESTDIR=$(CURDIR)/debian/rubbris bash scripts/build/install.sh
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -rf target

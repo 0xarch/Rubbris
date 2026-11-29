@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Rubbris
+Comment=Manage and launch games
+Comment[zh_CN]=管理和启动游戏
+Exec=rubbris
+Icon=io.github.rubbris.Rubbris
+Terminal=false
+Categories=Game;
+StartupNotify=true
+StartupWMClass=io.github.rubbris.Rubbris

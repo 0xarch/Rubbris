@@ -1,0 +1,23 @@
+pkgname=rubbris
+pkgver=0.16.0beta2
+pkgrel=1
+pkgdesc='GTK4 game library and launcher'
+arch=('x86_64')
+url='https://github.com/0xarch/Rubbris'
+# The project has not declared a license; do not assert an SPDX license here.
+license=('custom')
+depends=('gtk4' 'libadwaita' 'sqlite' 'xz' 'zstd' 'glib2')
+makedepends=('rust' 'cargo' 'pkgconf' 'gcc')
+options=('!lto')
+source=("rubbris-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "rubbris-${pkgver}"
+  bash scripts/build/build.sh release
+}
+
+package() {
+  cd "rubbris-${pkgver}"
+  DESTDIR="$pkgdir" bash scripts/build/install.sh
+}

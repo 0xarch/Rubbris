@@ -10,6 +10,14 @@
 
 ## GitHub Actions
 
-`.github/workflows/build.yml` 在 push、pull_request 和手动调度时执行容器矩阵构建。最小容器先安装 Git 与 CA 证书，然后调用依赖脚本，通过 rustup 安装固定 Rust 版本并运行 release 构建脚本。每个发行版分别上传 rubbris 二进制、SHA256SUMS 与 ldd 动态库清单；任务失败不阻止其他发行版完成。
+`.github/workflows/build.yml` 在 push、pull_request 和手动调度时执行容器矩阵构建。最小容器先安装 Git 与 CA 证书，然后调用依赖脚本，通过 rustup 安装固定 Rust 版本并运行 release 构建脚本。每个发行版分别上传原生安装包、rubbris 二进制、SHA256SUMS 与 ldd 动态库清单；任务失败不阻止其他发行版完成。
 
-产物不是静态通用 Linux 二进制，不是 deb/rpm/Arch 安装包，也不声明跨发行版兼容。CI 不运行 GUI，不安装真实游戏；实际桌面功能由人工验证。发行版镜像标签不可用或上游依赖下载失败会使相应矩阵失败，应以 Actions 运行结果确认实际支持状态。
+## 原生安装包
+
+发行版配方分别在 `packaging/arch/PKGBUILD`、`packaging/debian/` 和 `packaging/fedora/rubbris.spec`。桌面文件与图标位于 `packaging/assets/`，`scripts/build/install.sh` 安装到显式指定的 DESTDIR 暂存目录，不直接写入主机 /usr。
+
+依赖安装后，执行 `bash scripts/build/package.sh`，按照 /etc/os-release 调用 makepkg、dpkg-buildpackage 或 rpmbuild，产物位于 dist/。Arch 必须使用普通用户，CI 单独创建 builder 用户；Debian/Ubuntu 需要 debhelper 与 dpkg-dev，Fedora 需要 rpm-build，依赖脚本包含这些工具。Rust 由外部 toolchain 提供，脚本不使用发行版可能较旧的 Rust。Arch PKGBUILD 消费包装脚本现场生成的源码包；不是可独立提交 AUR 的发布配方，源码校验和由正式发布流程补全。
+
+安装包包含 /usr/bin/rubbris、桌面入口与可缩放图标。Debian/RPM 使用构建工具提取动态库依赖，Arch 显式声明 GTK/libadwaita、SQLite、XZ/Zstd 和 GLib 依赖。项目未提供发行许可证，配方如实记录未指定状态；这些配方不代表已符合 AUR、Debian 或 Fedora 官方仓库准入规则。
+
+产物不是静态通用 Linux 二进制，不声明跨发行版兼容。CI 不运行 GUI，不安装真实游戏；实际桌面功能由人工验证。发行版镜像标签不可用或上游依赖下载失败会使相应矩阵失败，应以 Actions 运行结果确认实际支持状态。
