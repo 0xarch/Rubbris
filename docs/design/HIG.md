@@ -33,7 +33,7 @@ Wine 与启动选项采用分组控件列表；自动发现列表保留手工配
 
 ## Nautilus 本地参照
 
-设置与属性参照 nautilus/src/resources/ui/nautilus-preferences-dialog.blp 和 nautilus-properties-window.blp 的分组列表、紧凑标题栏与关闭交互。参照 nautilus/src/resources/ui/nautilus-sidebar-row.blp、nautilus-progress-indicator.blp、nautilus-progress-info-widget.blp 和 nautilus/src/resources/style.css 的行式导航、侧栏任务入口与操作面板布局。Rubbris 保留自己的任务状态语义与实现。游戏外观由独立面板设置图标、Banner 与逐游戏全图标卡片模式，详情功能栏的眼睛按钮打开面板。网格卡片通过 AspectFrame 保持正方形，使用 libadwaita 的 card 阴影表面，AspectFrame 保持透明，由其约束为正方形的子容器提供阴影表面，内部 Overlay 统一裁切图片与文字；网格样式仅匹配直接单元，外层单元背景透明，悬停与选中效果作用于卡片表面；全图标卡片使用图片背景和渐变前景以保证文字可读；游戏类型默认隐藏，可在设置中开启。游戏详情采用 Banner、功能栏、统计与预留内容，功能栏到顶固定，正文持续滚动；功能栏上的滚轮和触控板事件转交同一页面滚动调整量，占位高度在布局阶段同步。
+设置与属性参照 nautilus/src/resources/ui/nautilus-preferences-dialog.blp 和 nautilus-properties-window.blp 的分组列表、紧凑标题栏与关闭交互。参照 nautilus/src/resources/ui/nautilus-sidebar-row.blp、nautilus-progress-indicator.blp、nautilus-progress-info-widget.blp 和 nautilus/src/resources/style.css 的行式导航、侧栏任务入口与操作面板布局。Rubbris 保留自己的任务状态语义与实现。 应用图标 rubbris 与 rubbris-symbolic 仅用于表达 Rubbris 应用身份，如桌面入口、窗口、托盘和关于信息。游戏内容、默认封面、空游戏库及游戏配置使用主题通用游戏图标 applications-games-symbolic；Wine 分类使用 application-x-executable-symbolic 表达兼容程序。图标按控件语义选择，手柄外形不作为复用应用标识的依据。游戏外观由独立面板设置图标、Banner 与逐游戏全图标卡片模式，详情功能栏的眼睛按钮打开面板。网格卡片通过 AspectFrame 保持正方形，使用 libadwaita 的 card 阴影表面，AspectFrame 保持透明，由其约束为正方形的子容器提供阴影表面，内部 Overlay 统一裁切图片与文字；网格样式仅匹配直接单元，外层单元背景透明，悬停与选中效果作用于卡片表面；全图标卡片使用图片背景和渐变前景以保证文字可读；游戏类型默认隐藏，可在设置中开启。游戏详情采用 Banner、功能栏、统计与预留内容，功能栏到顶固定，正文持续滚动；功能栏上的滚轮和触控板事件转交同一页面滚动调整量，占位高度在布局阶段同步。
 
 
 分类交互采用统一的 Row：侧栏使用 navigation-sidebar 分类导航列表，游戏右键的“添加至分类”打开带复选控件的 ActionRow 对话框，末尾为新建分类 Row。主菜单提供管理分类入口，对话框每行右侧放重命名与删除图标，末尾为新增 Row。游戏设置使用相同复选 Row 的下拉多选菜单。空分类保存在独立注册表中，分类删除仅解除归属，不删除游戏。

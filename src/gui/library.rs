@@ -78,7 +78,7 @@ fn factory(grid: bool, selection: gtk::SingleSelection, context_action: ContextA
     let item = object.downcast_ref::<gtk::ListItem>().expect("list item");
     let card = gtk::Box::new(if grid { gtk::Orientation::Vertical } else { gtk::Orientation::Horizontal }, 12);
     card.add_css_class(if grid { "game-card" } else { "game-row" });
-    let image = gtk::Image::from_icon_name("rubbris-symbolic");
+    let image = gtk::Image::from_icon_name("applications-games-symbolic");
     image.set_pixel_size(if grid { 64 } else { 32 });
     if grid { image.set_margin_top(12); image.set_margin_bottom(12); }
     let labels = gtk::Box::new(gtk::Orientation::Vertical, 5);
@@ -159,7 +159,7 @@ fn factory(grid: bool, selection: gtk::SingleSelection, context_action: ContextA
     image.set_visible(!full); labels.set_valign(if full { gtk::Align::End } else { gtk::Align::Fill });
     labels.set_vexpand(full);
     if full { card.add_css_class("full-icon-card"); } else { card.remove_css_class("full-icon-card"); }
-    if let Some(texture) = texture { image.set_paintable(Some(&texture)); } else { image.set_icon_name(Some("rubbris-symbolic")); }
+    if let Some(texture) = texture { image.set_paintable(Some(&texture)); } else { image.set_icon_name(Some("applications-games-symbolic")); }
     title.set_text(&row.name);
     let kind = match row.runner.as_str() { "linux" => "原生程序", "wine" => "Wine", "steam" => "Steam", other => other };
     runner.set_text(&if show_type.get() { format!("{kind}{}", if row.error.is_some() { " · 配置需检查" } else { "" }) } else { "配置需检查".into() });
@@ -195,7 +195,7 @@ impl LibraryView
     views.add_named(&gtk::ScrolledWindow::builder().child(&list).vexpand(true).build(), Some("list"));
     let empty = gtk::Box::new(gtk::Orientation::Vertical, 16);
     empty.set_halign(gtk::Align::Center); empty.set_valign(gtk::Align::Center);
-    let image = gtk::Image::from_icon_name("rubbris-symbolic"); image.set_pixel_size(72); image.add_css_class("dim-label");
+    let image = gtk::Image::from_icon_name("applications-games-symbolic"); image.set_pixel_size(72); image.add_css_class("dim-label");
     let empty_title = gtk::Label::new(Some("你的游戏库为空")); empty_title.add_css_class("empty-title");
     let empty_hint = gtk::Label::new(Some("读取 Lutris 游戏库，或点击左上角添加游戏")); empty_hint.add_css_class("dim-label"); empty_hint.set_wrap(true);
     empty.append(&image); empty.append(&empty_title); empty.append(&empty_hint);
@@ -204,7 +204,7 @@ impl LibraryView
     let sidebar = gtk::Box::new(gtk::Orientation::Vertical, 0); sidebar.set_size_request(190, -1); sidebar.add_css_class("library-sidebar");
     let heading = gtk::Label::new(Some("游戏库")); heading.set_xalign(0.0); heading.add_css_class("section-heading"); sidebar.append(&heading);
     let categories = gtk::ListBox::new(); categories.set_tooltip_text(Some("游戏库筛选")); categories.add_css_class("navigation-sidebar"); categories.set_activate_on_single_click(true);
-    for (icon, label) in [("view-grid-symbolic", "全部游戏"), ("computer-symbolic", "原生游戏"), ("rubbris-symbolic", "Wine 游戏"), ("steam-symbolic", "Steam 游戏"), ("starred-symbolic", "收藏")]
+    for (icon, label) in [("view-grid-symbolic", "全部游戏"), ("computer-symbolic", "原生游戏"), ("application-x-executable-symbolic", "Wine 游戏"), ("steam-symbolic", "Steam 游戏"), ("starred-symbolic", "收藏")]
     {
       let content = gtk::Box::new(gtk::Orientation::Horizontal, 8);
       content.append(&gtk::Image::from_icon_name(icon));
