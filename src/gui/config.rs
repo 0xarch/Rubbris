@@ -45,46 +45,46 @@ impl GameForm
 {
   pub fn new(parent: &gtk::ApplicationWindow) -> Self
   {
-    let shell = super::widgets::WindowShell::new(parent, "游戏配置", 900, 700);
+    let shell = super::widgets::WindowShell::new(parent, &crate::tr!("Game configuration"), 900, 700);
     let window = shell.window.clone();
     let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
     let stack = adw::ViewStack::new(); stack.set_vexpand(true); stack.set_hexpand(true);
     let navigation = adw::ViewSwitcher::builder().stack(&stack).policy(adw::ViewSwitcherPolicy::Wide).build();
     navigation.set_halign(gtk::Align::Center); shell.header.set_title_widget(Some(&navigation)); root.append(&stack);
     let info = gtk::Box::new(gtk::Orientation::Vertical, 16);
-    let name = super::entry("游戏名称");
-    let runner = gtk::ComboBoxText::new(); for (id, label) in crate::types::RUNNERS { runner.append(Some(id), label); } runner.set_active_id(Some("linux"));
-    let executable = super::entry("选择游戏可执行文件");
-    let arguments = super::entry("支持引号，不执行 shell 展开");
-    let directory = super::entry("留空使用可执行文件所在目录");
-    let icon = super::entry("游戏图标（可选）"); let banner = super::entry("详情页 Banner（可选）");
-    info.append(&super::field("名称", &name)); info.append(&super::field("运行方式", &runner));
-    info.append(&super::field("可执行文件", &super::path_input(&window, &executable, false)));
-    info.append(&super::field("启动参数", &arguments));
-    info.append(&super::field("工作目录", &super::path_input(&window, &directory, true)));
-    let collection = super::widgets::group("收藏与分类", "分类名称以逗号或换行分隔，一个游戏可属于多个分类。");
-    let favorite = gtk::CheckButton::new(); collection.add(&super::widgets::toggle("收藏游戏", &favorite));
-    let categories = super::categories::Picker::new(); collection.add(&super::field("分类", &categories.button)); info.append(&collection);
-    let management = super::widgets::group("游戏库管理", "");
-    let remove = gtk::Button::with_label("删除记录"); remove.add_css_class("destructive-action"); remove.set_valign(gtk::Align::Center);
-    let row = adw::ActionRow::builder().title("移除游戏").subtitle("保留游戏文件和平台安装记录").build(); row.add_suffix(&remove); management.add(&row);
-    let managed_directory = super::entry("尚未创建托管目录"); managed_directory.set_editable(false);
-    let create_data = gtk::Button::builder().icon_name("folder-new-symbolic").tooltip_text("创建 Rubbris 游戏数据目录").valign(gtk::Align::Center).build();
-    let location = super::field("游戏数据目录", &managed_directory); location.add_suffix(&create_data); management.add(&location);
-    let remove_data = gtk::Button::with_label("删除数据和记录"); remove_data.add_css_class("destructive-action"); remove_data.set_valign(gtk::Align::Center);
-    let remove_data_row = adw::ActionRow::builder().title("移除托管游戏").subtitle("仅将 Rubbris 创建的数据目录移至回收站").build(); remove_data_row.add_suffix(&remove_data); management.add(&remove_data_row); info.append(&management);
+    let name = super::entry(&crate::tr!("Game name"));
+    let runner = gtk::ComboBoxText::new(); for (id, label) in crate::types::RUNNERS { runner.append(Some(id), &crate::tr!(label)); } runner.set_active_id(Some("linux"));
+    let executable = super::entry(&crate::tr!("Select game executable"));
+    let arguments = super::entry(&crate::tr!("Supports quotes; shell expansion is not performed"));
+    let directory = super::entry(&crate::tr!("Leave blank to use the executable's directory"));
+    let icon = super::entry(&crate::tr!("Game icon (optional)")); let banner = super::entry(&crate::tr!("Details banner (optional)"));
+    info.append(&super::field(&crate::tr!("Name"), &name)); info.append(&super::field(&crate::tr!("Runner"), &runner));
+    info.append(&super::field(&crate::tr!("Executable"), &super::path_input(&window, &executable, false)));
+    info.append(&super::field(&crate::tr!("Launch arguments"), &arguments));
+    info.append(&super::field(&crate::tr!("Working directory"), &super::path_input(&window, &directory, true)));
+    let collection = super::widgets::group(&crate::tr!("Favorites and categories"), &crate::tr!("Separate category names with commas or newlines. A game can belong to multiple categories."));
+    let favorite = gtk::CheckButton::new(); collection.add(&super::widgets::toggle(&crate::tr!("Favorite game"), &favorite));
+    let categories = super::categories::Picker::new(); collection.add(&super::field(&crate::tr!("Categories"), &categories.button)); info.append(&collection);
+    let management = super::widgets::group(&crate::tr!("Library management"), "");
+    let remove = gtk::Button::with_label(&crate::tr!("Delete record")); remove.add_css_class("destructive-action"); remove.set_valign(gtk::Align::Center);
+    let row = adw::ActionRow::builder().title(crate::tr!("Remove game")).subtitle(crate::tr!("Keep game files and platform installation records")).build(); row.add_suffix(&remove); management.add(&row);
+    let managed_directory = super::entry(&crate::tr!("No managed directory created")); managed_directory.set_editable(false);
+    let create_data = gtk::Button::builder().icon_name("folder-new-symbolic").tooltip_text(crate::tr!("Create a Rubbris game data directory")).valign(gtk::Align::Center).build();
+    let location = super::field(&crate::tr!("Game data directory"), &managed_directory); location.add_suffix(&create_data); management.add(&location);
+    let remove_data = gtk::Button::with_label(&crate::tr!("Delete data and record")); remove_data.add_css_class("destructive-action"); remove_data.set_valign(gtk::Align::Center);
+    let remove_data_row = adw::ActionRow::builder().title(crate::tr!("Remove managed game")).subtitle(crate::tr!("Move only data directories created by Rubbris to Trash")).build(); remove_data_row.add_suffix(&remove_data); management.add(&remove_data_row); info.append(&management);
     let runtime_page = gtk::Box::new(gtk::Orientation::Vertical, 16);
-    let wine = super::entry("Wine 程序绝对路径或 PATH 命令名"); wine.set_text("wine");
-    let prefix = super::entry("Wine prefix 绝对路径");
+    let wine = super::entry(&crate::tr!("Absolute Wine executable path or command in PATH")); wine.set_text("wine");
+    let prefix = super::entry(&crate::tr!("Absolute Wine prefix path"));
     let arch = gtk::ComboBoxText::new(); for id in ["auto", "win32", "win64"] { arch.append(Some(id), id); } arch.set_active_id(Some("auto"));
-    let wine_fields = super::widgets::group("Wine prefix", "");
+    let wine_fields = super::widgets::group(&crate::tr!("Wine prefix"), "");
 
-    wine_fields.add(&super::field("Wine prefix", &super::path_input(&window, &prefix, true)));
-    wine_fields.add(&super::field("Prefix 架构", &arch));
+    wine_fields.add(&super::field(&crate::tr!("Wine prefix"), &super::path_input(&window, &prefix, true)));
+    wine_fields.add(&super::field(&crate::tr!("Prefix architecture"), &arch));
     runtime_page.append(&wine_fields);
-    let runtime = super::entry("可选：共享库目录，或包含 lib / lib64 的目录");
-    let runtime_group = super::widgets::group("库运行时", "原生程序和 Wine 均可使用共享库运行时。");
-    runtime_group.add(&super::field("运行时目录", &super::path_input(&window, &runtime, true))); info.append(&runtime_group);
+    let runtime = super::entry(&crate::tr!("Optional: a shared-library directory or a directory containing lib / lib64"));
+    let runtime_group = super::widgets::group(&crate::tr!("Library runtime"), &crate::tr!("Native applications and Wine can both use a shared-library runtime."));
+    runtime_group.add(&super::field(&crate::tr!("Runtime directory"), &super::path_input(&window, &runtime, true))); info.append(&runtime_group);
     let wine_options = WineControls::new(&window, &wine);
     while let Some(section) = wine_options.widget.first_child()
     { wine_options.widget.remove(&section); runtime_page.append(&section); }
@@ -92,11 +92,11 @@ impl GameForm
     let tools = ToolControls::new();
     let advanced = gtk::Box::new(gtk::Orientation::Vertical, 16);
     let environment = gtk::TextView::builder().monospace(true).wrap_mode(gtk::WrapMode::None).build();
-    advanced.append(&super::widgets::text_group("环境变量", "每行 KEY=VALUE。仅应用于该游戏及其子进程。", &environment));
+    advanced.append(&super::widgets::text_group(&crate::tr!("Environment variables"), &crate::tr!("One KEY=VALUE per line. Applies only to this game and its child processes."), &environment));
     let execution = ExecutionControls::new();
-    for (id, label, child) in [("info", "游戏信息", info), ("runtime", "Wine", runtime_page),
-      ("execution", "启动选项", execution.widget.clone()),
-      ("display", "显示与性能", tools.widget.clone()), ("advanced", "环境变量", advanced)]
+    for (id, label, child) in [("info", crate::tr!("Game information"), info), ("runtime", crate::tr!("Wine"), runtime_page),
+      ("execution", crate::tr!("Launch options"), execution.widget.clone()),
+      ("display", crate::tr!("Display and performance"), tools.widget.clone()), ("advanced", crate::tr!("Environment variables"), advanced)]
     {
       let page = adw::PreferencesPage::new();
       let mut pending: Option<adw::PreferencesGroup> = None;
@@ -111,12 +111,12 @@ impl GameForm
         }
         else
         {
-          let group = pending.get_or_insert_with(|| super::widgets::group(if id == "info" { "游戏属性" } else { label }, ""));
+          let group = pending.get_or_insert_with(|| super::widgets::group(&if id == "info" { crate::tr!("Game properties") } else { label.clone() }, ""));
           group.add(&widget);
         }
       }
       if let Some(group) = pending { page.add(&group); }
-      let tab = stack.add_titled(&page, Some(id), label);
+      let tab = stack.add_titled(&page, Some(id), &label);
       tab.set_icon_name(Some(match id { "info" => "applications-games-symbolic", "runtime" => "application-x-executable-symbolic", "execution" => "system-run-symbolic", "display" => "video-display-symbolic", _ => "utilities-terminal-symbolic" }));
       if id == "runtime"
       {
@@ -240,10 +240,10 @@ impl GameForm
 
   pub fn read(&self) -> Result<LibraryGame, String>
   {
-    let runner = self.runner.active_id().ok_or("请选择原生程序或 Wine")?;
+    let runner = self.runner.active_id().ok_or(crate::tr!("Select a native application or Wine"))?;
     let name = self.name.text().trim().to_string();
-    if name.is_empty() { return Err("请填写游戏名称".into()); }
-    if self.executable.text().is_empty() { return Err("请选择游戏可执行文件".into()); }
+    if name.is_empty() { return Err(crate::tr!("Enter a game name")); }
+    if self.executable.text().is_empty() { return Err(crate::tr!("Select the game executable")); }
     let buffer = self.environment.buffer();
     let environment = crate::game::parse_environment(&buffer.text(&buffer.start_iter(), &buffer.end_iter(), false))?;
     let execution = self.execution.read()?;

@@ -8,7 +8,7 @@ fn client(url: &str) -> Result<Client, String>
   let url = Url::parse(url).map_err(|e| e.to_string())?;
   let loopback = matches!(url.host_str(), Some("127.0.0.1" | "[::1]" | "localhost"));
   if url.scheme() != "https" && !(url.scheme() == "http" && loopback)
-  { return Err("下载地址须为 HTTPS（本地回环测试可用 HTTP）".into()); }
+  { return Err(crate::tr!("Download URL must use HTTPS (HTTP is allowed for loopback tests)")); }
   Client::builder().user_agent("Rubbris/0.9.0")
     .https_only(!loopback).connect_timeout(Duration::from_secs(15))
     .read_timeout(Duration::from_secs(30)).redirect(reqwest::redirect::Policy::limited(8))
@@ -33,7 +33,7 @@ pub fn json(url: &str, context: &TaskContext) -> Result<serde_json::Value, Strin
       let mut data = Vec::new();
       while let Some(chunk) = response.chunk().await.map_err(|e| e.to_string())?
       {
-        if data.len() + chunk.len() > 8 * 1024 * 1024 { return Err("组件目录超过 8 MiB".into()); }
+        if data.len() + chunk.len() > 8 * 1024 * 1024 { return Err(crate::tr!("Component catalog exceeds 8 MiB")); }
         data.extend_from_slice(&chunk);
       }
       serde_json::from_slice(&data).map_err(|e| e.to_string())
@@ -41,7 +41,7 @@ pub fn json(url: &str, context: &TaskContext) -> Result<serde_json::Value, Strin
     tokio::select!
     {
       result = operation => result,
-      _ = cancelled(context) => Err("任务已取消".into()),
+      _ = cancelled(context) => Err(crate::tr!("Task cancelled")),
     }
   })
 }
@@ -69,27 +69,27 @@ pub fn download(url: &str, target: &Path, expected: Option<&str>, context: &Task
       {
         context.check()?;
         current += chunk.len() as u64;
-        if current > 8 * 1024 * 1024 * 1024 { return Err("下载超过 8 GiB 限制".into()); }
+        if current > 8 * 1024 * 1024 * 1024 { return Err(crate::tr!("Download exceeds the 8 GiB limit")); }
         file.write_all(&chunk).map_err(|e| e.to_string())?;
         hash.update(&chunk);
         if last.elapsed() >= Duration::from_millis(100)
         {
-          context.progress("下载组件", current, total);
+          context.progress(&crate::tr!("Downloading component"), current, total);
           last = Instant::now();
         }
       }
-      if total.is_some_and(|size| size != current) { return Err("下载长度不符".into()); }
+      if total.is_some_and(|size| size != current) { return Err(crate::tr!("Download size mismatch")); }
       file.sync_all().map_err(|e| e.to_string())?;
       let digest = format!("{:x}", hash.finalize());
-      if expected.is_some_and(|value| !value.eq_ignore_ascii_case(&digest)) { return Err("SHA-256 校验失败，组件未安装".into()); }
-      context.progress("下载完成", current, total);
-      context.log(format!("SHA-256：{digest}\n"));
+      if expected.is_some_and(|value| !value.eq_ignore_ascii_case(&digest)) { return Err(crate::tr!("SHA-256 verification failed; the component was not installed")); }
+      context.progress(&crate::tr!("Download complete"), current, total);
+      context.log(crate::tr!("SHA-256: {digest}\n", digest = digest));
       Ok(digest)
     };
     tokio::select!
     {
       result = operation => result,
-      _ = cancelled(context) => Err("任务已取消".into()),
+      _ = cancelled(context) => Err(crate::tr!("Task cancelled")),
     }
   })
 }

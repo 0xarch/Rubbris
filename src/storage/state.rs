@@ -23,7 +23,7 @@ impl Store
   {
     let base = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).filter(|p| p.is_absolute())
       .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".config")))
-      .ok_or("无法确定配置目录")?;
+      .ok_or_else(|| crate::tr!("Cannot determine the configuration directory"))?;
     Ok(base.join("rubbris/state.json"))
   }
 
@@ -33,11 +33,11 @@ impl Store
     {
       Ok(file) => file,
       Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
-      Err(error) => return Err(format!("读取 {} 失败：{error}", self.path.display())),
+      Err(error) => return Err(crate::tr!("Failed to read {path}: {error}", path = self.path.display(), error = error)),
     };
     let mut data = vec![];
     file.take(32 * 1024 * 1024 + 1).read_to_end(&mut data).map_err(|e| e.to_string())?;
-    if data.len() > 32 * 1024 * 1024 { return Err("配置文件超过 32 MiB".into()); }
+    if data.len() > 32 * 1024 * 1024 { return Err(crate::tr!("Configuration file exceeds 32 MiB")); }
     Ok(Some(data))
   }
 
@@ -45,8 +45,8 @@ impl Store
   {
     let mut revision = self.revision.lock().map_err(|e| e.to_string())?;
     let Some(bytes) = self.read()? else { *revision = Some(String::new()); return Ok(None); };
-    let mut document: Document = serde_json::from_slice(&bytes).map_err(|e| format!("配置损坏，原文件保留：{e}"))?;
-    if document.schema != 1 { return Err(format!("不支持配置版本 {}，原文件保留", document.schema)); }
+    let mut document: Document = serde_json::from_slice(&bytes).map_err(|e| crate::tr!("Configuration is damaged; the original file was preserved: {e}", e = e))?;
+    if document.schema != 1 { return Err(crate::tr!("Unsupported configuration version {schema}; the original file was preserved", schema = document.schema)); }
     for game in &mut document.data.games
     {
       if game.settings.source.is_empty() { game.settings.source = if game.settings.steam_app_id.is_empty() { "unknown" } else { "steam" }.into(); }
@@ -59,12 +59,12 @@ impl Store
   pub fn save(&self, data: AppData) -> Result<(), String>
   {
     let mut revision = self.revision.lock().map_err(|e| e.to_string())?;
-    let expected = revision.as_ref().ok_or("配置未成功读取，拒绝覆盖")?;
+    let expected = revision.as_ref().ok_or_else(|| crate::tr!("Configuration was not successfully loaded; refusing to overwrite"))?;
     let current = self.read()?.map(|bytes| format!("{:x}", Sha256::digest(bytes))).unwrap_or_default();
-    if &current != expected { return Err("配置被外部修改，请重启加载后再保存；原文件保留".into()); }
+    if &current != expected { return Err(crate::tr!("Configuration was modified externally; restart to reload before saving. The original file was preserved")); }
     let bytes = serde_json::to_vec_pretty(&Document { schema: 1, data }).map_err(|e| e.to_string())?;
-    if bytes.len() > 32 * 1024 * 1024 { return Err("配置超过 32 MiB，未保存".into()); }
-    let parent = self.path.parent().ok_or("配置路径缺少父目录")?;
+    if bytes.len() > 32 * 1024 * 1024 { return Err(crate::tr!("Configuration exceeds 32 MiB and was not saved")); }
+    let parent = self.path.parent().ok_or_else(|| crate::tr!("Configuration path has no parent directory"))?;
     fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     let mut temporary = tempfile::NamedTempFile::new_in(parent).map_err(|e| e.to_string())?;
     temporary.write_all(&bytes).map_err(|e| e.to_string())?;

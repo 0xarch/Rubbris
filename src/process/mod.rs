@@ -27,8 +27,8 @@ pub fn run(spec: LaunchSpec, context: TaskContext) -> Result<String, String>
   let _desktop = desktop::Session::start(&spec.execution, &context)?;
   let _controller = if spec.execution.antimicro_config.is_empty() { None } else {
     let profile = crate::util::expand_home(&spec.execution.antimicro_config)?;
-    if !profile.is_file() { return Err("AntiMicroX 配置文件不存在".into()); }
-    let args = shlex::try_join(["antimicrox", "--hidden", "--profile", profile.to_str().ok_or("配置路径编码无效")?]).map_err(|e| e.to_string())?;
+    if !profile.is_file() { return Err(crate::tr!("AntiMicroX configuration file does not exist")); }
+    let args = shlex::try_join(["antimicrox", "--hidden", "--profile", profile.to_str().ok_or_else(|| crate::tr!("Invalid configuration path encoding"))?]).map_err(|e| e.to_string())?;
     Some(hooks::Hook::start(&args, &spec, &context)?)
   };
   let mut prelaunch = if spec.execution.prelaunch_command.is_empty() { None }
@@ -46,12 +46,12 @@ pub fn run(spec: LaunchSpec, context: TaskContext) -> Result<String, String>
 
 fn run_game(spec: &LaunchSpec, context: TaskContext) -> Result<String, String>
 {
-  if context.is_cancelled() { return Ok("已取消".into()); }
+  if context.is_cancelled() { return Ok(crate::tr!("Cancelled")); }
   let mut command = Command::new(&spec.executable);
   command.process_group(0).envs(&spec.environment);
   command.args(&spec.arguments).stdout(Stdio::piped()).stderr(Stdio::piped()).stdin(Stdio::null());
   if let Some(directory) = &spec.working_directory { command.current_dir(directory); }
-  let mut child = command.spawn().map_err(|error| format!("启动失败：{error}"))?;
+  let mut child = command.spawn().map_err(|error| crate::tr!("Launch failed: {error}", error = error))?;
   let _ = context.events.send(crate::types::TaskEvent::ProcessStarted);
   if let Some(output) = child.stdout.take() { forward(output, context.clone()); }
   if let Some(output) = child.stderr.take() { forward(output, context.clone()); }
@@ -63,7 +63,7 @@ fn run_game(spec: &LaunchSpec, context: TaskContext) -> Result<String, String>
     {
       terminate_group(group, &mut child);
       let _ = child.wait();
-      return Ok("已停止进程组".into());
+      return Ok(crate::tr!("Process group stopped"));
     }
     if exit_status.is_none()
     {
@@ -82,8 +82,8 @@ fn run_game(spec: &LaunchSpec, context: TaskContext) -> Result<String, String>
       && !group_monitored(group, &spec.execution)
     {
         terminate_group(group, &mut child);
-        return if status.success() { Ok(format!("进程组已退出：{status}")) }
-          else { Err(format!("进程退出异常：{status}")) };
+        return if status.success() { Ok(crate::tr!("Process group exited: {status}", status = status)) }
+          else { Err(crate::tr!("Process exited abnormally: {status}", status = status)) };
     }
     thread::sleep(Duration::from_millis(100));
   }

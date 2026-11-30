@@ -11,9 +11,9 @@ impl Hook
   pub fn start(value: &str, spec: &LaunchSpec, context: &TaskContext) -> Result<Self, String>
   {
     let mut args = util::arguments(value)?;
-    if args.is_empty() { return Err("脚本命令为空".into()); }
+    if args.is_empty() { return Err(crate::tr!("Script command is empty")); }
     let program = util::executable(&args.remove(0))?;
-    context.log(format!("执行命令：{} {:?}\n", program.display(), args));
+    context.log(crate::tr!("Running command: {program} {arguments}\n", program = program.display(), arguments = format!("{:?}", args)));
     let mut command = Command::new(program);
     command.args(args).envs(&spec.environment).process_group(0).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     if let Some(path) = &spec.working_directory { command.current_dir(path); }
@@ -29,7 +29,7 @@ impl Hook
     {
       context.check()?;
       if let Some(status) = self.child.try_wait().map_err(|e| e.to_string())?
-      { return if status.success() { Ok(()) } else { Err(format!("脚本退出异常：{status}")) }; }
+      { return if status.success() { Ok(()) } else { Err(crate::tr!("Script exited abnormally: {status}", status = status)) }; }
       thread::sleep(Duration::from_millis(50));
     }
   }

@@ -11,7 +11,7 @@ pub struct Locations
 
 pub fn locations(runners: &str, components: &str) -> Result<Locations, String>
 {
-  let home = std::env::var_os("HOME").map(PathBuf::from).ok_or("无法取得 HOME")?;
+  let home = std::env::var_os("HOME").map(PathBuf::from).ok_or_else(|| crate::tr!("Cannot determine HOME"))?;
   let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|p| p.is_absolute()).unwrap_or_else(|| home.join(".local/share"));
   let steam = [".steam/root", ".steam/steam", ".steam/debian-installation", ".steam", ".local/share/Steam", ".local/share/steam",
     ".var/app/com.valvesoftware.Steam/.local/share/Steam", ".var/app/com.valvesoftware.Steam/.local/share/steam",
@@ -42,12 +42,12 @@ pub fn library_paths(text: &str) -> Result<Vec<PathBuf>, String>
           if c == '"' { closed = true; break; }
           if c == '\\'
           {
-            let next = chars.next().ok_or("VDF 转义不完整")?;
+            let next = chars.next().ok_or_else(|| crate::tr!("Incomplete VDF escape sequence"))?;
             if !matches!(next, '\\' | '"') { token.push('\\'); } token.push(next);
           }
           else { token.push(c); }
         }
-        if !closed { return Err("VDF 引号不完整".into()); }
+        if !closed { return Err(crate::tr!("Unterminated VDF quote")); }
         tokens.push(token);
       }
       _ => {
@@ -56,26 +56,26 @@ pub fn library_paths(text: &str) -> Result<Vec<PathBuf>, String>
         tokens.push(token);
       }
     }
-    if tokens.len() > 100_000 { return Err("VDF 条目过多".into()); }
+    if tokens.len() > 100_000 { return Err(crate::tr!("Too many VDF entries")); }
   }
   fn entries(tokens: &[String], position: &mut usize, depth: usize, in_libraries: bool, out: &mut Vec<PathBuf>) -> Result<(), String>
   {
-    if depth > 32 { return Err("VDF 嵌套过深".into()); }
+    if depth > 32 { return Err(crate::tr!("VDF nesting exceeds the depth limit")); }
     while *position < tokens.len()
     {
       let key = &tokens[*position]; *position += 1;
-      if key == "}" { return if depth > 0 { Ok(()) } else { Err("VDF 多余的闭括号".into()) }; }
-      if key == "{" { return Err("VDF 缺少键".into()); }
-      let value = tokens.get(*position).ok_or("VDF 缺少值")?; *position += 1;
+      if key == "}" { return if depth > 0 { Ok(()) } else { Err(crate::tr!("Unexpected closing brace in VDF")) }; }
+      if key == "{" { return Err(crate::tr!("Missing VDF key")); }
+      let value = tokens.get(*position).ok_or_else(|| crate::tr!("Missing VDF value"))?; *position += 1;
       if value == "{"
       { entries(tokens, position, depth + 1, in_libraries || key.eq_ignore_ascii_case("libraryfolders"), out)?; }
-      else if value == "}" { return Err("VDF 缺少值".into()); }
+      else if value == "}" { return Err(crate::tr!("Missing VDF value")); }
       else if in_libraries && (key.eq_ignore_ascii_case("path") || key.parse::<u32>().is_ok())
       {
         let path = PathBuf::from(value); if path.is_absolute() { out.push(path); }
       }
     }
-    if depth > 0 { return Err("VDF 缺少闭括号".into()); } Ok(())
+    if depth > 0 { return Err(crate::tr!("Missing closing brace in VDF")); } Ok(())
   }
   let mut out = vec![]; entries(&tokens, &mut 0, 0, false, &mut out)?; Ok(out)
 }
@@ -95,16 +95,16 @@ pub fn scan(locations: Locations, context: &TaskContext) -> Result<Vec<LocalRunn
       {
         Ok(file) => {
           let mut text = String::new();
-          if let Err(error) = file.take(2 * 1024 * 1024 + 1).read_to_string(&mut text) { context.log(format!("Steam 库目录读取失败：{error}\n")); continue; }
-          if text.len() > 2 * 1024 * 1024 { context.log("Steam 库配置超过 2 MiB，跳过\n".into()); continue; }
-          match library_paths(&text) { Ok(paths) => libraries.extend(paths), Err(error) => context.log(format!("Steam 库配置跳过：{error}\n")) }
+          if let Err(error) = file.take(2 * 1024 * 1024 + 1).read_to_string(&mut text) { context.log(crate::tr!("Failed to read Steam library directories: {error}\n", error = error)); continue; }
+          if text.len() > 2 * 1024 * 1024 { context.log(crate::tr!("Steam library configuration exceeds 2 MiB; skipping\n")); continue; }
+          match library_paths(&text) { Ok(paths) => libraries.extend(paths), Err(error) => context.log(crate::tr!("Skipping Steam library configuration: {error}\n", error = error)) }
         }
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {},
-        Err(error) => context.log(format!("Steam 库目录读取失败：{error}\n")),
+        Err(error) => context.log(crate::tr!("Failed to read Steam library directories: {error}\n", error = error)),
       }
     }
   }
-  if libraries.len() > 512 { return Err("Steam 库数量超过 512".into()); }
+  if libraries.len() > 512 { return Err(crate::tr!("Steam library count exceeds 512")); }
   let mut found = vec![];
   let mut visited = BTreeSet::new();
   let mut seen = BTreeSet::new();
@@ -118,36 +118,36 @@ pub fn scan(locations: Locations, context: &TaskContext) -> Result<Vec<LocalRunn
     let Ok(canonical) = path.canonicalize() else { return; };
     if seen.insert((kind.into(), canonical.clone()))
     {
-      let name = if source == "PATH" { format!("系统 {}", path.file_name().unwrap_or_default().to_string_lossy()) } else if kind == "wine" { path.parent().filter(|p| p.file_name().is_some_and(|n| n == "bin")).and_then(Path::parent).and_then(Path::file_name).map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "系统 Wine".into()) }
+      let name = if source == "PATH" { crate::tr!("System {program}", program = path.file_name().unwrap_or_default().to_string_lossy()) } else if kind == "wine" { path.parent().filter(|p| p.file_name().is_some_and(|n| n == "bin")).and_then(Path::parent).and_then(Path::file_name).map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| crate::tr!("System Wine")) }
         else { path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default() };
       found.push(LocalRunner { name, kind: kind.into(), path: canonical, source: source.into() });
     }
   }
-  let mut directories: Vec<(PathBuf, &str)> = vec![];
-  for root in roots { directories.push((root.join("compatibilitytools.d"), "Steam 自定义工具")); }
-  for library in libraries { directories.push((library.join("steamapps/common"), "Steam 游戏库")); directories.push((library.join("steamapps"), "Steam 游戏库")); }
-  for root in locations.wine { directories.push((root, "Lutris runners")); }
+  let mut directories: Vec<(PathBuf, String)> = vec![];
+  for root in roots { directories.push((root.join("compatibilitytools.d"), crate::tr!("Steam custom tools"))); }
+  for library in libraries { directories.push((library.join("steamapps/common"), crate::tr!("Steam library"))); directories.push((library.join("steamapps"), crate::tr!("Steam library"))); }
+  for root in locations.wine { directories.push((root, crate::tr!("Lutris runners"))); }
   if let Some(root) = locations.components
   {
-    directories.push((root.join("proton/proton"), "Rubbris 组件"));
-    directories.push((root.join("wine/wine"), "Rubbris 组件"));
-    directories.push((root.join("umu/umu"), "Rubbris 组件"));
+    directories.push((root.join("proton/proton"), crate::tr!("Rubbris components")));
+    directories.push((root.join("wine/wine"), crate::tr!("Rubbris components")));
+    directories.push((root.join("umu/umu"), crate::tr!("Rubbris components")));
   }
   for (directory, source) in directories
   {
     context.check()?;
     let Ok(canonical) = directory.canonicalize() else { continue; };
     if !visited.insert(canonical) { continue; }
-    let entries = match fs::read_dir(&directory) { Ok(entries) => entries, Err(error) => { context.log(format!("跳过 {}：{error}\n", directory.display())); continue; } };
+    let entries = match fs::read_dir(&directory) { Ok(entries) => entries, Err(error) => { context.log(crate::tr!("Skipping {path}: {error}\n", path = directory.display(), error = error)); continue; } };
     for (index, entry) in entries.enumerate()
     {
       context.check()?;
-      if index >= 10_000 { return Err("扫描目录条目超过 10000".into()); }
+      if index >= 10_000 { return Err(crate::tr!("Scanned directory exceeds 10000 entries")); }
       let Ok(entry) = entry else { continue; };
       let path = entry.path();
-      add(path.clone(), "proton", source, &mut found, &mut seen);
-      add(path.join("bin/wine"), "wine", source, &mut found, &mut seen);
-      add(path.join("umu-run"), "umu", source, &mut found, &mut seen);
+      add(path.clone(), "proton", &source, &mut found, &mut seen);
+      add(path.join("bin/wine"), "wine", &source, &mut found, &mut seen);
+      add(path.join("umu-run"), "umu", &source, &mut found, &mut seen);
     }
   }
   for directory in locations.programs

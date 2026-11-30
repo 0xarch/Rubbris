@@ -11,11 +11,11 @@ impl Installation
 {
   pub fn new(root: &Path, release: &ComponentRelease) -> Result<Self, String>
   {
-    if !root.is_absolute() { return Err("安装根目录须为绝对路径".into()); }
+    if !root.is_absolute() { return Err(crate::tr!("Installation root must be an absolute path")); }
     for value in [&release.name, &release.version, &release.kind]
     {
       let mut parts = Path::new(value).components();
-      if !matches!(parts.next(), Some(Component::Normal(_))) || parts.next().is_some() { return Err("组件名称或版本无效".into()); }
+      if !matches!(parts.next(), Some(Component::Normal(_))) || parts.next().is_some() { return Err(crate::tr!("Invalid component name or version")); }
     }
     let parent = root.join(&release.kind).join(&release.name);
     fs::create_dir_all(&parent).map_err(|e| e.to_string())?;
@@ -26,11 +26,11 @@ impl Installation
   pub fn is_installed(&self, release: &ComponentRelease) -> Result<bool, String>
   {
     if fs::symlink_metadata(&self.destination).is_err() { return Ok(false); }
-    if self.destination.is_symlink() { return Err("安装位置是符号链接，拒绝覆盖".into()); }
+    if self.destination.is_symlink() { return Err(crate::tr!("Installation destination is a symbolic link; refusing to overwrite")); }
     let marker = self.destination.join(".rubbris-install.json");
-    let manifest: serde_json::Value = serde_json::from_slice(&fs::read(marker).map_err(|_| "目标目录已存在且不属于此组件安装，未覆盖")?).map_err(|e| e.to_string())?;
+    let manifest: serde_json::Value = serde_json::from_slice(&fs::read(marker).map_err(|_| crate::tr!("Destination exists and does not belong to this component installation; it was not overwritten"))?).map_err(|e| e.to_string())?;
     let installed: ComponentRelease = serde_json::from_value(manifest["release"].clone()).map_err(|e| e.to_string())?;
-    if installed != *release { return Err("此目录的安装记录与所选组件不符，未覆盖".into()); }
+    if installed != *release { return Err(crate::tr!("Installation record does not match the selected component; the directory was not overwritten")); }
     Ok(true)
   }
 
@@ -45,8 +45,8 @@ impl Installation
     let payload = if children.len() == 1 && children[0].file_type().map_err(|e| e.to_string())?.is_dir()
     { children[0].path() } else { content.to_path_buf() };
     validate_links(&payload, &payload, context)?;
-    if release.kind == "wine" && !payload.join("bin/wine").is_file() { return Err("Wine 归档缺少 bin/wine".into()); }
-    if release.kind == "proton" && !payload.join("proton").is_file() { return Err("Proton 归档缺少 proton 文件".into()); }
+    if release.kind == "wine" && !payload.join("bin/wine").is_file() { return Err(crate::tr!("Wine archive is missing bin/wine")); }
+    if release.kind == "proton" && !payload.join("proton").is_file() { return Err(crate::tr!("Proton archive is missing the proton file")); }
     let marker = payload.join(".rubbris-install.json");
     let mut file = fs::File::options().write(true).create_new(true).open(marker).map_err(|e| e.to_string())?;
     use std::io::Write;
@@ -57,7 +57,7 @@ impl Installation
     // Linux atomic publication without replacing any existing user directory.
     context.check()?;
     let status = unsafe { libc::renameat2(libc::AT_FDCWD, source.as_ptr(), libc::AT_FDCWD, target.as_ptr(), libc::RENAME_NOREPLACE) };
-    if status != 0 { return Err(format!("安装提交失败：{}", std::io::Error::last_os_error())); }
+    if status != 0 { return Err(crate::tr!("Failed to finalize installation: {error}", error = std::io::Error::last_os_error())); }
     Ok(())
   }
 }
@@ -72,8 +72,8 @@ fn validate_links(directory: &Path, root: &Path, context: &TaskContext) -> Resul
     let kind = child.file_type().map_err(|e| e.to_string())?;
     if kind.is_symlink()
     {
-      let target = child.path().canonicalize().map_err(|_| format!("归档存在无法解析的链接：{}", child.path().display()))?;
-      if !target.starts_with(&canonical_root) { return Err("归档链接超出组件目录".into()); }
+      let target = child.path().canonicalize().map_err(|_| crate::tr!("Archive contains an unresolvable link: {path}", path = child.path().display()))?;
+      if !target.starts_with(&canonical_root) { return Err(crate::tr!("Archive link escapes the component directory")); }
     }
     else if kind.is_dir() { validate_links(&child.path(), root, context)?; }
   }

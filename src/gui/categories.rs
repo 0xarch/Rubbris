@@ -12,7 +12,7 @@ impl Picker
 {
   pub fn new() -> Self
   {
-    let button = gtk::MenuButton::builder().label("选择分类").build();
+    let button = gtk::MenuButton::builder().label(crate::tr!("Select categories")).build();
     let list = gtk::ListBox::new(); list.set_selection_mode(gtk::SelectionMode::None); list.add_css_class("boxed-list");
     let popover = gtk::Popover::new(); popover.set_child(Some(&gtk::ScrolledWindow::builder().child(&list).max_content_height(360).propagate_natural_height(true).min_content_width(240).build())); button.set_popover(Some(&popover));
     Self { button, list, checks: Rc::new(RefCell::new(Vec::new())) }
@@ -39,14 +39,14 @@ fn management_row(group: &adw::PreferencesGroup, name: &str, change: &Change)
   let label = gtk::Label::builder().label(name).xalign(0.0).hexpand(true).build();
   let entry = gtk::Entry::builder().text(name).hexpand(true).build();
   let text = gtk::Stack::new(); text.set_hexpand(true); text.add_named(&label, Some("label")); text.add_named(&entry, Some("entry")); text.set_visible_child_name("label"); row.add_prefix(&text);
-  let rename = gtk::Button::builder().icon_name("document-edit-symbolic").tooltip_text("重命名分类").valign(gtk::Align::Center).focus_on_click(false).build(); rename.add_css_class("flat");
-  let delete = gtk::Button::builder().icon_name("user-trash-symbolic").tooltip_text("删除分类").valign(gtk::Align::Center).build(); delete.add_css_class("flat");
+  let rename = gtk::Button::builder().icon_name("document-edit-symbolic").tooltip_text(crate::tr!("Rename category")).valign(gtk::Align::Center).focus_on_click(false).build(); rename.add_css_class("flat");
+  let delete = gtk::Button::builder().icon_name("user-trash-symbolic").tooltip_text(crate::tr!("Delete category")).valign(gtk::Align::Center).build(); delete.add_css_class("flat");
   row.add_suffix(&rename); row.add_suffix(&delete); group.add(&row);
   let old = Rc::new(RefCell::new(name.to_owned()));
   let editing = Rc::new(std::cell::Cell::new(false));
   let reset: Rc<dyn Fn()> = {
     let (text, entry, rename, old, editing) = (text.clone(), entry.clone(), rename.clone(), old.clone(), editing.clone());
-    Rc::new(move || { editing.set(false); entry.set_text(&old.borrow()); text.set_visible_child_name("label"); rename.set_icon_name("document-edit-symbolic"); rename.set_tooltip_text(Some("重命名分类")); rename.remove_css_class("suggested-action"); })
+    Rc::new(move || { editing.set(false); entry.set_text(&old.borrow()); text.set_visible_child_name("label"); rename.set_icon_name("document-edit-symbolic"); rename.set_tooltip_text(Some(&crate::tr!("Rename category"))); rename.remove_css_class("suggested-action"); })
   };
   let confirm: Rc<dyn Fn()> = {
     let (entry, label, old, change, reset) = (entry.clone(), label.clone(), old.clone(), change.clone(), reset.clone());
@@ -55,7 +55,7 @@ fn management_row(group: &adw::PreferencesGroup, name: &str, change: &Change)
   {
     let (text, entry, editing, confirm) = (text.clone(), entry.clone(), editing.clone(), confirm.clone());
     rename.connect_clicked(move |button| {
-      if editing.get() { confirm(); } else { editing.set(true); text.set_visible_child_name("entry"); button.set_icon_name("object-select-symbolic"); button.set_tooltip_text(Some("确认改名")); entry.grab_focus(); entry.select_region(0, -1); }
+      if editing.get() { confirm(); } else { editing.set(true); text.set_visible_child_name("entry"); button.set_icon_name("object-select-symbolic"); button.set_tooltip_text(Some(&crate::tr!("Confirm rename"))); entry.grab_focus(); entry.select_region(0, -1); }
     });
   }
   let commit = confirm.clone(); entry.connect_activate(move |_| commit());
@@ -67,12 +67,12 @@ fn management_row(group: &adw::PreferencesGroup, name: &str, change: &Change)
 
 pub fn manager(parent: &gtk::ApplicationWindow, names: &[String], change: Change)
 {
-  let shell = super::widgets::WindowShell::new(parent, "管理分类", 560, 520);
-  let page = adw::PreferencesPage::new(); let group = super::widgets::group("分类", ""); page.add(&group);
+  let shell = super::widgets::WindowShell::new(parent, &crate::tr!("Manage categories"), 560, 520);
+  let page = adw::PreferencesPage::new(); let group = super::widgets::group(&crate::tr!("Categories"), ""); page.add(&group);
   for name in names { management_row(&group, name, &change); }
-  let new = gtk::Entry::builder().placeholder_text("新分类名称").hexpand(true).build();
+  let new = gtk::Entry::builder().placeholder_text(crate::tr!("New category name")).hexpand(true).build();
   let row = adw::ActionRow::new(); row.add_prefix(&new);
-  let add = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text("添加分类").valign(gtk::Align::Center).build(); row.add_suffix(&add); group.add(&row);
+  let add = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text(crate::tr!("Add category")).valign(gtk::Align::Center).build(); row.add_suffix(&add); group.add(&row);
   let known = Rc::new(RefCell::new(names.to_vec()));
   add.connect_clicked(move |_| {
     let name = new.text().trim().to_string();
@@ -85,8 +85,8 @@ pub fn manager(parent: &gtk::ApplicationWindow, names: &[String], change: Change
 
 pub fn assign(parent: &gtk::ApplicationWindow, names: &[String], selected: &[String], apply: Rc<dyn Fn(Vec<String>)>, add: Rc<dyn Fn(String)>)
 {
-  let shell = super::widgets::WindowShell::new(parent, "添加至分类", 520, 500);
-  let page = adw::PreferencesPage::new(); let group = super::widgets::group("分类", "可选择多个分类"); page.add(&group);
+  let shell = super::widgets::WindowShell::new(parent, &crate::tr!("Add to categories"), 520, 500);
+  let page = adw::PreferencesPage::new(); let group = super::widgets::group(&crate::tr!("Categories"), &crate::tr!("Select one or more categories")); page.add(&group);
   let checks = Rc::new(RefCell::new(Vec::<(String, gtk::CheckButton)>::new()));
   for name in names
   {
@@ -94,8 +94,8 @@ pub fn assign(parent: &gtk::ApplicationWindow, names: &[String], selected: &[Str
     let row = adw::ActionRow::builder().title(name).activatable_widget(&check).build(); row.add_suffix(&check); group.add(&row); checks.borrow_mut().push((name.clone(),check.clone()));
     let values = checks.clone(); let callback = apply.clone(); check.connect_toggled(move |_| callback(values.borrow().iter().filter(|(_,c)| c.is_active()).map(|(n,_)| n.clone()).collect()));
   }
-  let new = gtk::Entry::builder().placeholder_text("新分类名称").hexpand(true).build(); let row = adw::ActionRow::new(); row.add_prefix(&new);
-  let create = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text("添加新分类").valign(gtk::Align::Center).build(); row.add_suffix(&create); group.add(&row);
+  let new = gtk::Entry::builder().placeholder_text(crate::tr!("New category name")).hexpand(true).build(); let row = adw::ActionRow::new(); row.add_prefix(&new);
+  let create = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text(crate::tr!("Add new category")).valign(gtk::Align::Center).build(); row.add_suffix(&create); group.add(&row);
   let group_copy = group.clone(); create.connect_clicked(move |_| {
     let name = new.text().trim().to_string(); if name.is_empty() || checks.borrow().iter().any(|(n,_)| n.to_lowercase()==name.to_lowercase()) { return; }
     add(name.clone()); let check = gtk::CheckButton::new(); check.set_active(true);

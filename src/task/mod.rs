@@ -31,7 +31,7 @@ pub fn spawn(work: impl FnOnce(TaskContext) -> Result<String, String> + Send + '
   thread::spawn(move ||
   {
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| work(context.clone())))
-      .unwrap_or_else(|_| Err("后台任务异常终止".into()));
+      .unwrap_or_else(|_| Err(crate::tr!("Background task terminated unexpectedly")));
     let _ = context.events.send(TaskEvent::Finished(result));
   });
   TaskHandle { cancelled, events }

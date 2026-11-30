@@ -24,34 +24,34 @@ impl Preferences
 
   pub fn new(parent: &gtk::ApplicationWindow) -> Self
   {
-    let shell = super::widgets::WindowShell::new(parent, "设置", 720, 640);
+    let shell = super::widgets::WindowShell::new(parent, &crate::tr!("Settings"), 720, 640);
     let window = shell.window.clone();
     let pages = adw::ViewStack::new();
     let switcher = adw::ViewSwitcher::builder().stack(&pages).policy(adw::ViewSwitcherPolicy::Wide).build(); shell.header.set_title_widget(Some(&switcher));
     let general = adw::PreferencesPage::new();
-    let behavior = super::widgets::group("游戏库", "");
-    let double_click = gtk::ComboBoxText::new(); double_click.append(Some("details"), "进入游戏详情"); double_click.append(Some("launch"), "直接启动游戏"); double_click.set_active_id(Some("details"));
-    behavior.add(&super::field("双击游戏", &double_click)); let show_game_type = gtk::CheckButton::new(); behavior.add(&super::widgets::toggle("显示游戏类型", &show_game_type)); general.add(&behavior);
-    let background = super::widgets::group("后台运行", "托盘不可用时，关闭主窗口会退出应用。");
+    let behavior = super::widgets::group(&crate::tr!("Library"), "");
+    let double_click = gtk::ComboBoxText::new(); double_click.append(Some("details"), &crate::tr!("Open game details")); double_click.append(Some("launch"), &crate::tr!("Launch game directly")); double_click.set_active_id(Some("details"));
+    behavior.add(&super::field(&crate::tr!("Double-click a game"), &double_click)); let show_game_type = gtk::CheckButton::new(); behavior.add(&super::widgets::toggle(&crate::tr!("Show game type"), &show_game_type)); general.add(&behavior);
+    let background = super::widgets::group(&crate::tr!("Run in background"), &crate::tr!("Closing the main window quits the application when the tray is unavailable."));
     let close_to_tray = gtk::CheckButton::new(); close_to_tray.set_active(true);
-    background.add(&super::widgets::toggle("启用托盘并在关闭窗口时隐藏", &close_to_tray));
-    let tray_status = gtk::Label::new(Some("正在加载托盘设置")); tray_status.set_xalign(0.0); tray_status.set_wrap(true); tray_status.add_css_class("dim-label"); background.add(&tray_status); general.add(&background);
-    pages.add_titled(&general, Some("general"), "常规").set_icon_name(Some("preferences-system-symbolic"));
+    background.add(&super::widgets::toggle(&crate::tr!("Enable the tray and hide the window when closed"), &close_to_tray));
+    let tray_status = gtk::Label::new(Some(&crate::tr!("Loading tray settings"))); tray_status.set_xalign(0.0); tray_status.set_wrap(true); tray_status.add_css_class("dim-label"); background.add(&tray_status); general.add(&background);
+    pages.add_titled(&general, Some("general"), &crate::tr!("General")).set_icon_name(Some("preferences-system-symbolic"));
     let library = adw::PreferencesPage::new();
-    let paths = super::widgets::group("Lutris", "导入已安装游戏，保留本地修改并补全空图片与时长。");
-    let database = super::entry("pga.db 路径"); let config = super::entry("包含 games 与 runners 的目录"); let runners = super::entry("包含 wine 子目录的目录（可选）");
+    let paths = super::widgets::group(&crate::tr!("Lutris"), &crate::tr!("Import installed games, preserve local changes, and fill in missing images and playtime."));
+    let database = super::entry(&crate::tr!("Path to pga.db")); let config = super::entry(&crate::tr!("Directory containing games and runners")); let runners = super::entry(&crate::tr!("Directory containing the wine subdirectory (optional)"));
     let base = crate::util::expand_home("~/.local/share/lutris").unwrap_or_else(|_| std::path::PathBuf::from("~/.local/share/lutris"));
     database.set_text(&base.join("pga.db").to_string_lossy()); config.set_text(&base.to_string_lossy()); runners.set_text(&base.join("runners").to_string_lossy());
-    paths.add(&super::field("数据库", &super::path_input(&window, &database, false)));
-    paths.add(&super::field("配置目录", &super::path_input(&window, &config, true)));
-    paths.add(&super::field("运行器目录", &super::path_input(&window, &runners, true)));
-    let read = gtk::Button::with_label("导入"); read.add_css_class("suggested-action"); paths.add(&super::widgets::action("导入游戏", "读取本地 Lutris 游戏库", &read));
+    paths.add(&super::field(&crate::tr!("Database"), &super::path_input(&window, &database, false)));
+    paths.add(&super::field(&crate::tr!("Configuration directory"), &super::path_input(&window, &config, true)));
+    paths.add(&super::field(&crate::tr!("Runner directory"), &super::path_input(&window, &runners, true)));
+    let read = gtk::Button::with_label(&crate::tr!("Import")); read.add_css_class("suggested-action"); paths.add(&super::widgets::action(&crate::tr!("Import games"), &crate::tr!("Read the local Lutris library"), &read));
     let error = gtk::Label::new(None); error.set_wrap(true); error.set_xalign(0.0); error.add_css_class("error"); error.set_visible(false); paths.add(&error); library.add(&paths);
-    let steam = super::widgets::group("Steam", "读取本机已安装条目，通过 PATH 中的 Steam 客户端启动。游戏的运行、停止和时长由 Steam 管理。");
-    let steam_root = super::entry("留空自动查找，或指定包含 steamapps 的 Steam 根目录");
-    steam.add(&super::field("Steam 目录", &super::path_input(&window, &steam_root, true)));
-    let steam_import = gtk::Button::with_label("导入"); steam_import.add_css_class("suggested-action"); steam.add(&super::widgets::action("导入游戏", "读取本地 Steam 游戏库", &steam_import)); library.add(&steam);
-    pages.add_titled(&library, Some("library"), "游戏库").set_icon_name(Some("applications-games-symbolic")); shell.content(&pages);
+    let steam = super::widgets::group(&crate::tr!("Steam"), &crate::tr!("Read locally installed games and launch them using the Steam client in PATH. Steam manages game execution, stopping, and playtime."));
+    let steam_root = super::entry(&crate::tr!("Leave blank to detect automatically, or specify a Steam root directory containing steamapps"));
+    steam.add(&super::field(&crate::tr!("Steam directory"), &super::path_input(&window, &steam_root, true)));
+    let steam_import = gtk::Button::with_label(&crate::tr!("Import")); steam_import.add_css_class("suggested-action"); steam.add(&super::widgets::action(&crate::tr!("Import games"), &crate::tr!("Read the local Steam library"), &steam_import)); library.add(&steam);
+    pages.add_titled(&library, Some("library"), &crate::tr!("Library")).set_icon_name(Some("applications-games-symbolic")); shell.content(&pages);
     Self { pages, steam_root, steam_import, window, database, config, runners, read, close_to_tray, tray_status, error, double_click, show_game_type }
   }
 }

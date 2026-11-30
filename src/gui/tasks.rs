@@ -74,36 +74,36 @@ impl TaskPanel
     });
     let icon = gtk::Image::from_icon_name("view-list-symbolic"); icon.set_pixel_size(20);
     let visual = gtk::Stack::new(); visual.add_named(&icon, Some("task")); visual.add_named(&ring, Some("indicator"));
-    let summary = gtk::Label::new(Some("任务")); summary.set_xalign(0.0); summary.set_hexpand(true); summary.set_ellipsize(gtk::pango::EllipsizeMode::End); summary.set_max_width_chars(20);
+    let summary = gtk::Label::new(Some(crate::tr!("Tasks").as_str())); summary.set_xalign(0.0); summary.set_hexpand(true); summary.set_ellipsize(gtk::pango::EllipsizeMode::End); summary.set_max_width_chars(20);
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 9); row.append(&visual); row.append(&summary);
-    let button = gtk::Button::builder().child(&row).tooltip_text("查看任务").build();
+    let button = gtk::Button::builder().child(&row).tooltip_text(crate::tr!("View tasks").as_str()).build();
     button.add_css_class("flat"); button.add_css_class("task-button");
-    let shell = super::widgets::WindowShell::new(parent, "任务", 720, 600);
+    let shell = super::widgets::WindowShell::new(parent, crate::tr!("Tasks").as_str(), 720, 600);
     let window = shell.window.clone();
     let content = gtk::Box::new(gtk::Orientation::Vertical, 12); super::margins(&content, 12);
-    let history_shell = super::widgets::WindowShell::new(parent, "任务历史 · 本次会话", 720, 600);
+    let history_shell = super::widgets::WindowShell::new(parent, crate::tr!("Task History · Current Session").as_str(), 720, 600);
     let history_window = history_shell.window.clone(); history_window.set_transient_for(Some(&window));
     let history_view = gtk::TextView::builder().editable(false).monospace(true).wrap_mode(gtk::WrapMode::WordChar).build();
     let history = history_view.buffer(); super::margins(&history_view, 12);
     history_shell.content(&gtk::ScrolledWindow::builder().child(&history_view).vexpand(true).build());
-    let history_button = gtk::Button::builder().icon_name("document-open-recent-symbolic").tooltip_text("查看历史任务记录").build(); shell.header.pack_start(&history_button);
+    let history_button = gtk::Button::builder().icon_name("document-open-recent-symbolic").tooltip_text(crate::tr!("View task history").as_str()).build(); shell.header.pack_start(&history_button);
     let history_dialog = history_window.clone(); history_button.connect_clicked(move |_| history_dialog.present());
-    let log_shell = super::widgets::WindowShell::new(parent, "任务日志", 720, 560);
+    let log_shell = super::widgets::WindowShell::new(parent, crate::tr!("Task Log").as_str(), 720, 560);
     let log_window = log_shell.window.clone(); log_window.set_transient_for(Some(&window));
     let log_view = gtk::TextView::builder().editable(false).monospace(true).wrap_mode(gtk::WrapMode::WordChar).build();
     let current = log_view.buffer(); super::margins(&log_view, 12);
     log_shell.content(&gtk::ScrolledWindow::builder().child(&log_view).vexpand(true).build());
-    let status = gtk::Label::new(Some("暂无运行中的任务")); status.set_wrap(true); status.set_xalign(0.0); status.set_selectable(true); status.set_hexpand(true);
+    let status = gtk::Label::new(Some(crate::tr!("No running tasks").as_str())); status.set_wrap(true); status.set_xalign(0.0); status.set_selectable(true); status.set_hexpand(true);
     let progress = gtk::ProgressBar::builder().show_text(true).visible(false).build();
-    let stop = gtk::Button::builder().icon_name("process-stop-symbolic").tooltip_text("终止任务").valign(gtk::Align::Center).build(); stop.add_css_class("flat"); stop.set_sensitive(false);
-    let logs = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text("查看任务日志").valign(gtk::Align::Center).build(); logs.add_css_class("flat");
+    let stop = gtk::Button::builder().icon_name("process-stop-symbolic").tooltip_text(crate::tr!("Stop task").as_str()).valign(gtk::Align::Center).build(); stop.add_css_class("flat"); stop.set_sensitive(false);
+    let logs = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text(crate::tr!("View task log").as_str()).valign(gtk::Align::Center).build(); logs.add_css_class("flat");
     let dialog = log_window.clone(); logs.connect_clicked(move |_| dialog.present());
     let operation = gtk::Box::new(gtk::Orientation::Horizontal, 12); super::margins(&operation, 12);
     let text = gtk::Box::new(gtk::Orientation::Vertical, 8); text.set_hexpand(true); text.append(&status); text.append(&progress);
     operation.append(&text); operation.append(&logs); operation.append(&stop);
     let running_row = gtk::ListBoxRow::new(); running_row.set_activatable(false); running_row.set_selectable(false); running_row.set_child(Some(&operation)); running_row.set_visible(false);
     let list = gtk::ListBox::new(); list.set_selection_mode(gtk::SelectionMode::None); list.add_css_class("boxed-list"); list.append(&running_row);
-    let empty = gtk::Label::new(Some("暂无运行中的任务")); empty.add_css_class("dim-label"); super::margins(&empty, 24);
+    let empty = gtk::Label::new(Some(crate::tr!("No running tasks").as_str())); empty.add_css_class("dim-label"); super::margins(&empty, 24);
     content.append(&list); content.append(&empty);
     let acknowledged = indicator.clone();
     let weak_icon = icon.downgrade();
@@ -127,7 +127,7 @@ impl TaskPanel
     self.current.set_text("");
     self.sequence.set(self.sequence.get() + 1);
     let time = gtk::glib::DateTime::now_local().ok().and_then(|time| time.format("%H:%M:%S").ok()).map(|time| time.to_string()).unwrap_or_default();
-    self.record(&format!("\n── 任务 {} · {} ──\n{}\n", self.sequence.get(), time, self.status.text()));
+    self.record(&crate::tr!("\n── Task {number} · {time} ──\n{status}\n", number = self.sequence.get(), time = time, status = self.status.text()));
   }
 
   pub fn record(&self, message: &str)
@@ -140,7 +140,7 @@ impl TaskPanel
 
   pub fn finished(&self, success: bool)
   {
-    self.record(&format!("\n[{}] {}\n", if success { "完成" } else { "失败或取消" }, self.status.text()));
+    self.record(&crate::tr!("\n[{result}] {status}\n", result = if success { crate::tr!("Completed") } else { crate::tr!("Failed or canceled") }, status = self.status.text()));
     self.recording.set(false);
     self.determinate.set(false);
     self.indicator.borrow_mut().finish(success, Instant::now());
@@ -156,7 +156,7 @@ impl TaskPanel
   {
     self.running_row.set_visible(busy); self.empty.set_visible(!busy && !games_busy);
     self.stop.set_sensitive(busy);
-    self.summary.set_text(if busy || games_busy { "任务进行中" } else { "任务" });
+    self.summary.set_text(&if busy || games_busy { crate::tr!("Tasks in progress") } else { crate::tr!("Tasks") });
     if busy && !games_busy && self.progress.is_visible() && self.determinate.get()
     {
       self.fraction.set(Some(self.progress.fraction()));
@@ -175,7 +175,7 @@ impl TaskPanel
       if failure { widget.add_css_class("task-failure"); } else { widget.remove_css_class("task-failure"); }
       if success && !failure { widget.add_css_class("task-success"); } else { widget.remove_css_class("task-success"); }
     }
-    self.button.set_tooltip_text(Some(&format!("任务 · {}", self.status.text())));
+    self.button.set_tooltip_text(Some(&crate::tr!("Tasks · {status}", status = self.status.text())));
     if symbol != Symbol::Task { self.ring.queue_draw(); }
   }
 }

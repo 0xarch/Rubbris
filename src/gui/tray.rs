@@ -30,7 +30,7 @@ impl TrayController
 
   pub fn set_enabled(&self, enabled: bool)
   {
-    if !enabled { self.context.tray_offline("托盘已禁用".into()); }
+    if !enabled { self.context.tray_offline(crate::tr!("System tray disabled")); }
     let _ = self.commands.send(Command::Enabled(enabled));
   }
 
@@ -84,7 +84,7 @@ fn worker(receiver: Receiver<Command>, context: AppContext)
         if !enabled
         {
           if let Some(handle) = handle.take() { handle.shutdown().wait(); }
-          context.tray_offline("托盘已禁用".into());
+          context.tray_offline(crate::tr!("System tray disabled"));
           previous_error.clear();
         }
       }
@@ -102,7 +102,7 @@ fn worker(receiver: Receiver<Command>, context: AppContext)
     }
     if handle.as_ref().is_some_and(|handle| handle.is_closed())
     {
-      context.tray_offline("托盘连接已断开".into());
+      context.tray_offline(crate::tr!("System tray disconnected"));
       handle = None;
     }
   }
@@ -120,7 +120,7 @@ impl Tray for TrayItem
 
   fn title(&self) -> String
   {
-    if self.busy { "Rubbris · 任务运行中" } else { "Rubbris · 就绪" }.into()
+    "Rubbris".into()
   }
 
   fn icon_name(&self) -> String { "rubbris".into() }
@@ -133,7 +133,7 @@ impl Tray for TrayItem
 
   fn tool_tip(&self) -> ksni::ToolTip
   {
-    ksni::ToolTip { title: self.title(), description: "显示窗口、停止当前任务或退出 Rubbris".into(), ..Default::default() }
+    ksni::ToolTip { title: self.title(), description: crate::tr!("Show the window, stop current tasks or quit Rubbris"), ..Default::default() }
   }
 
   fn activate(&mut self, _x: i32, _y: i32)
@@ -145,18 +145,18 @@ impl Tray for TrayItem
   {
     vec![
       StandardItem {
-        label: "显示窗口".into(),
+        label: crate::tr!("Show Window"),
         activate: Box::new(|tray: &mut Self| tray.activate(0, 0)),
         ..Default::default()
       }.into(),
       StandardItem {
-        label: "停止当前任务".into(), enabled: self.busy,
+        label: crate::tr!("Stop Current Tasks"), enabled: self.busy,
         activate: Box::new(|tray: &mut Self| tray.context.send(AppEvent::StopTask)),
         ..Default::default()
       }.into(),
       ksni::MenuItem::Separator,
       StandardItem {
-        label: "退出 Rubbris".into(), icon_name: "application-exit".into(),
+        label: crate::tr!("Quit Rubbris"), icon_name: "application-exit".into(),
         activate: Box::new(|tray: &mut Self| tray.context.send(AppEvent::Quit)),
         ..Default::default()
       }.into(),

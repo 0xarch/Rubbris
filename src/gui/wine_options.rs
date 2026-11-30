@@ -34,7 +34,7 @@ pub struct WineControls
 fn toggle() -> gtk::ComboBoxText
 {
   let combo = gtk::ComboBoxText::new();
-  for (id, text) in [("auto", "继承 / 默认"), ("on", "启用"), ("off", "禁用")]
+  for (id, text) in [("auto", crate::tr!("Inherit / Default").as_str()), ("on", crate::tr!("Enabled").as_str()), ("off", crate::tr!("Disabled").as_str())]
   { combo.append(Some(id), text); }
   combo.set_active_id(Some("auto")); combo
 }
@@ -54,41 +54,41 @@ impl WineControls
   pub fn new(parent: &gtk::Window, wine: &gtk::Entry) -> Self
   {
     let widget = gtk::Box::new(gtk::Orientation::Vertical, 14);
-    let compatibility = super::widgets::group("兼容工具", "选择已安装版本，或手动填写程序路径。"); widget.append(&compatibility);
-    let mode = gtk::ComboBoxText::new(); mode.append(Some("wine"), "标准 Wine"); mode.append(Some("umu"), "Proton（通过 UMU）"); mode.set_active_id(Some("wine"));
-    let versions = gtk::ComboBoxText::new(); versions.set_hexpand(true); versions.append(Some("manual"), "手动指定路径 / 当前配置"); versions.set_active_id(Some("manual"));
+    let compatibility = super::widgets::group(crate::tr!("Compatibility tools").as_str(), crate::tr!("Select an installed version or enter an executable path.").as_str()); widget.append(&compatibility);
+    let mode = gtk::ComboBoxText::new(); mode.append(Some("wine"), crate::tr!("Standard Wine").as_str()); mode.append(Some("umu"), crate::tr!("Proton (via UMU)").as_str()); mode.set_active_id(Some("wine"));
+    let versions = gtk::ComboBoxText::new(); versions.set_hexpand(true); versions.append(Some("manual"), crate::tr!("Manual path / Current configuration").as_str()); versions.set_active_id(Some("manual"));
     for cell in versions.cells()
     {
       if let Ok(text) = cell.downcast::<gtk::CellRendererText>() { text.set_max_width_chars(28); text.set_ellipsize(gtk::pango::EllipsizeMode::Middle); }
     }
-    let scan = gtk::Button::builder().icon_name("view-refresh-symbolic").build(); scan.set_tooltip_text(Some("检查 Steam 库、compatibilitytools.d、Lutris runners、Rubbris 组件和 PATH，不执行发现的程序"));
+    let scan = gtk::Button::builder().icon_name("view-refresh-symbolic").build(); scan.set_tooltip_text(Some(crate::tr!("Search Steam libraries, compatibilitytools.d, Lutris runners, Rubbris components and PATH without running discovered executables").as_str()));
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 8); row.append(&versions); row.append(&scan);
-    let scan_status = gtk::Label::new(Some("打开配置时自动扫描；也可手动刷新。扫描不切换当前版本。")); scan_status.set_wrap(true); scan_status.set_xalign(0.0); scan_status.add_css_class("dim-label");
-    compatibility.add(&super::field("兼容工具", &row)); compatibility.add(&scan_status); compatibility.add(&super::field("启动模式", &mode));
-    compatibility.add(&super::field("Wine 程序", &super::path_input(parent, wine, false)));
-    let proton = super::entry("Proton 目录，或 GE-Proton 自动选择器");
-    let umu = super::entry("留空使用 PATH 中的 umu-run");
-    let game_id = super::entry("留空使用 umu-default"); let store = super::entry("可选：steam 等");
+    let scan_status = gtk::Label::new(Some(crate::tr!("Scan automatically when opening settings, or refresh manually. Scanning keeps the selected version.").as_str())); scan_status.set_wrap(true); scan_status.set_xalign(0.0); scan_status.add_css_class("dim-label");
+    compatibility.add(&super::field(crate::tr!("Compatibility tools").as_str(), &row)); compatibility.add(&scan_status); compatibility.add(&super::field(crate::tr!("Launch mode").as_str(), &mode));
+    compatibility.add(&super::field(crate::tr!("Wine executable").as_str(), &super::path_input(parent, wine, false)));
+    let proton = super::entry(crate::tr!("Proton directory or GE-Proton automatic selector").as_str());
+    let umu = super::entry(crate::tr!("Leave blank to use umu-run from PATH").as_str());
+    let game_id = super::entry(crate::tr!("Leave blank to use umu-default").as_str()); let store = super::entry(crate::tr!("Optional: steam, etc.").as_str());
     let verb = gtk::ComboBoxText::new();
-    for (id, label) in [("", "默认（初始化后启动）"), ("waitforexitandrun", "waitforexitandrun"), ("run", "run"), ("runinprefix", "runinprefix")]
+    for (id, label) in [("", crate::tr!("Default (initialize, then launch)").as_str()), ("waitforexitandrun", "waitforexitandrun"), ("run", "run"), ("runinprefix", "runinprefix")]
     { verb.append(Some(id), label); } verb.set_active_id(Some(""));
-    let umu_fields = super::widgets::group("Proton 与 UMU", "Proton 建议使用独立 prefix。");
-    umu_fields.add(&super::field("Proton 安装目录", &super::path_input(parent, &proton, true)));
-    umu_fields.add(&super::field("UMU 程序", &super::path_input(parent, &umu, false)));
-    umu_fields.add(&super::field("UMU 游戏标识", &game_id)); umu_fields.add(&super::field("来源商店", &store)); umu_fields.add(&super::field("Proton 启动方式", &verb));
-    let conversion = gtk::CheckButton::with_label("允许 Proton 转换已有普通 Wine prefix（建议使用独立 prefix）"); conversion.set_tooltip_text(Some("转换可能修改 prefix 内容，不能靠切回版本撤销。")); umu_fields.add(&super::widgets::toggle("允许转换已有 Wine prefix", &conversion));
+    let umu_fields = super::widgets::group(crate::tr!("Proton and UMU").as_str(), crate::tr!("A separate prefix is recommended for Proton.").as_str());
+    umu_fields.add(&super::field(crate::tr!("Proton installation directory").as_str(), &super::path_input(parent, &proton, true)));
+    umu_fields.add(&super::field(crate::tr!("UMU executable").as_str(), &super::path_input(parent, &umu, false)));
+    umu_fields.add(&super::field(crate::tr!("UMU game ID").as_str(), &game_id)); umu_fields.add(&super::field(crate::tr!("Source store").as_str(), &store)); umu_fields.add(&super::field(crate::tr!("Proton launch method").as_str(), &verb));
+    let conversion = gtk::CheckButton::with_label(crate::tr!("Allow Proton to convert an existing Wine prefix (a separate prefix is recommended)").as_str()); conversion.set_tooltip_text(Some(crate::tr!("Conversion may modify the prefix. Switching versions does not undo those changes.").as_str())); umu_fields.add(&super::widgets::toggle(crate::tr!("Allow conversion of an existing Wine prefix").as_str(), &conversion));
     widget.append(&umu_fields); umu_fields.set_sensitive(false);
     let wine_entry = wine.clone(); mode.connect_changed(move |mode| { let umu = mode.active_id().as_deref() == Some("umu"); umu_fields.set_sensitive(umu); wine_entry.set_sensitive(!umu); });
-    let tuning = super::widgets::group("兼容与显示", "未指定的选项使用运行器默认值。"); widget.append(&tuning);
-    let debug = super::entry("可选：-all、+all、+seh 等 WINEDEBUG 值"); tuning.add(&super::field("Wine 调试输出", &debug));
+    let tuning = super::widgets::group(crate::tr!("Compatibility and Display").as_str(), crate::tr!("Unspecified options use runner defaults.").as_str()); widget.append(&tuning);
+    let debug = super::entry(crate::tr!("Optional WINEDEBUG value, e.g. -all, +all or +seh").as_str()); tuning.add(&super::field(crate::tr!("Wine debug output").as_str(), &debug));
     let (esync, fsync, fsr, large) = (toggle(), toggle(), toggle(), toggle());
-    for (label, combo) in [("Esync", &esync), ("Fsync", &fsync), ("Wine FSR", &fsr), ("大地址感知", &large)] { tuning.add(&super::field(label, combo)); }
-    let wayland = gtk::CheckButton::with_label("Proton 原生 Wayland"); let hdr = gtk::CheckButton::with_label("Proton HDR"); tuning.add(&super::widgets::toggle("Proton 原生 Wayland", &wayland)); tuning.add(&super::widgets::toggle("Proton HDR", &hdr));
+    for (label, combo) in [(crate::tr!("Esync").as_str(), &esync), (crate::tr!("Fsync").as_str(), &fsync), (crate::tr!("Wine FSR").as_str(), &fsr), (crate::tr!("Large address awareness").as_str(), &large)] { tuning.add(&super::field(label, combo)); }
+    let wayland = gtk::CheckButton::with_label(crate::tr!("Proton native Wayland").as_str()); let hdr = gtk::CheckButton::with_label(crate::tr!("Proton HDR").as_str()); tuning.add(&super::widgets::toggle(crate::tr!("Proton native Wayland").as_str(), &wayland)); tuning.add(&super::widgets::toggle(crate::tr!("Proton HDR").as_str(), &hdr));
     let overrides = gtk::TextView::builder().monospace(true).build();
-    widget.append(&super::widgets::text_group("DLL overrides", "每行 DLL=加载顺序，例如 d3d11=n,b。", &overrides));
-    let anticheat = super::widgets::group("反作弊运行时", "使用已安装的运行时目录。"); widget.append(&anticheat);
-    let battleye = super::entry("已安装的 BattleEye 运行时目录（可选）"); let eac = super::entry("已安装的 EAC 运行时目录（可选）");
-    anticheat.add(&super::field("BattleEye", &super::path_input(parent, &battleye, true))); anticheat.add(&super::field("EAC", &super::path_input(parent, &eac, true)));
+    widget.append(&super::widgets::text_group(crate::tr!("DLL overrides").as_str(), crate::tr!("One DLL=load-order per line, e.g. d3d11=n,b.").as_str(), &overrides));
+    let anticheat = super::widgets::group(crate::tr!("Anti-Cheat Runtimes").as_str(), crate::tr!("Use installed runtime directories.").as_str()); widget.append(&anticheat);
+    let battleye = super::entry(crate::tr!("Installed BattlEye runtime directory (optional)").as_str()); let eac = super::entry(crate::tr!("Installed EAC runtime directory (optional)").as_str());
+    anticheat.add(&super::field(crate::tr!("BattlEye").as_str(), &super::path_input(parent, &battleye, true))); anticheat.add(&super::field(crate::tr!("EAC").as_str(), &super::path_input(parent, &eac, true)));
     let controls = Self { widget, scan, mode, versions, discovered: Rc::new(RefCell::new(vec![])), loading: Rc::new(Cell::new(false)), wine: wine.clone(),
       umu, proton, game_id, store, verb, conversion, debug, esync, fsync, fsr, large, overrides, wayland, hdr, battleye, eac, scan_status };
     let selection = controls.clone(); controls.versions.connect_changed(move |combo| {
@@ -107,11 +107,11 @@ impl WineControls
 
   pub fn found(&self, runners: Vec<LocalRunner>)
   {
-    self.loading.set(true); self.versions.remove_all(); self.versions.append(Some("manual"), "手动指定路径 / 当前配置");
+    self.loading.set(true); self.versions.remove_all(); self.versions.append(Some("manual"), crate::tr!("Manual path / Current configuration").as_str());
     for (index, runner) in runners.iter().enumerate()
-    { self.versions.append(Some(&index.to_string()), &format!("{} · {} · {}", runner.kind, runner.name, runner.source)); }
+    { self.versions.append(Some(&index.to_string()), &crate::tr!("{kind} · {name} · {source}", kind = runner.kind, name = runner.name, source = runner.source)); }
     if self.umu.text().is_empty() && let Some(umu) = runners.iter().find(|r| r.kind == "umu") { self.umu.set_text(&umu.path.to_string_lossy()); }
-    self.scan_status.set_text(&format!("发现 {} 个入口；选择版本后应用到当前游戏。", runners.len()));
+    self.scan_status.set_text(&crate::tr!("Found {count} entries. Select a version to apply it to this game.", count = runners.len()));
     *self.discovered.borrow_mut() = runners;
     self.match_current(); self.loading.set(false);
   }

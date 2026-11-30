@@ -1,3 +1,4 @@
+#[path = "../i18n/mod.rs"] mod i18n;
 #[path = "../types/mod.rs"] mod types;
 #[path = "../context/mod.rs"] mod context;
 #[path = "../task/mod.rs"] mod task;
@@ -14,6 +15,11 @@ use gtk::prelude::*;
 
 fn main()
 {
+  let _catalogs = match i18n::init()
+  {
+    Ok(catalogs) => Some(catalogs),
+    Err(error) => { eprintln!("Translation initialization failed: {error}"); None },
+  };
   let application = gtk::Application::builder()
     .application_id("io.github.rubbris.Rubbris")
     .build();

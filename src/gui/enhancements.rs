@@ -29,38 +29,38 @@ impl ToolControls
   pub fn new() -> Self
   {
     let layout = gtk::Box::new(gtk::Orientation::Vertical, 8);
-    let mangohud = gtk::CheckButton::with_label("MangoHud（与 Gamescope 同用时采用 MangoApp）");
-    let dlsym = gtk::CheckButton::with_label("MangoHud OpenGL DLSYM 支持（单独使用 MangoHud 时）");
-    let config = super::entry("MangoHud 配置（可选，例如 fps,cpu_stats,gpu_stats）");
-    let gamescope = gtk::CheckButton::with_label("Gamescope（需系统已安装）");
-    let game_resolution = super::entry("游戏分辨率（可选，例如 1280x720）");
-    let output_resolution = super::entry("输出分辨率（可选，例如 1920x1080）");
+    let mangohud = gtk::CheckButton::with_label(crate::tr!("MangoHud (uses MangoApp with Gamescope)").as_str());
+    let dlsym = gtk::CheckButton::with_label(crate::tr!("MangoHud OpenGL DLSYM support (without Gamescope)").as_str());
+    let config = super::entry(crate::tr!("MangoHud configuration (optional, e.g. fps,cpu_stats,gpu_stats)").as_str());
+    let gamescope = gtk::CheckButton::with_label(crate::tr!("Gamescope (must be installed)").as_str());
+    let game_resolution = super::entry(crate::tr!("Game resolution (optional, e.g. 1280x720)").as_str());
+    let output_resolution = super::entry(crate::tr!("Output resolution (optional, e.g. 1920x1080)").as_str());
     let mode = gtk::ComboBoxText::new();
-    for (id, label) in [("", "Gamescope 窗口模式：窗口"), ("-f", "Gamescope 窗口模式：全屏"), ("-b", "Gamescope 窗口模式：无边框")]
+    for (id, label) in [("", crate::tr!("Gamescope window mode: Windowed").as_str()), ("-f", crate::tr!("Gamescope window mode: Fullscreen").as_str()), ("-b", crate::tr!("Gamescope window mode: Borderless").as_str())]
     { mode.append(Some(id), label); }
     mode.set_active_id(Some(""));
-    let fps = super::entry("Gamescope 帧率上限（可选，0 为不限）");
-    let fsr = super::entry("Gamescope FSR 锐度（留空关闭，0–20；0 最锐利）");
-    let hdr = gtk::CheckButton::with_label("Gamescope HDR（需显示器与桌面支持）");
-    let grab = gtk::CheckButton::with_label("Gamescope 强制捕获鼠标");
-    let flags = super::entry("Gamescope 附加参数（支持引号，不含 -- 分隔符）");
-    let gamemode = gtk::CheckButton::with_label("GameMode（需系统已安装 gamemoderun 与服务）");
-    let mangohud_program = super::entry("自定义 mangohud 程序（留空查找 PATH）");
-    let mangoapp_program = super::entry("自定义 mangoapp 程序（留空查找 PATH，文件名须为 mangoapp）");
-    let gamescope_program = super::entry("自定义 gamescope 程序（留空查找 PATH）");
-    let gamemode_program = super::entry("自定义 gamemoderun 程序（留空查找 PATH）");
-    let mango = super::widgets::group("MangoHud", "与 Gamescope 同用时采用 MangoApp。");
-    mango.add(&super::widgets::toggle("显示游戏性能叠加层", &mangohud));
-    mango.add(&super::widgets::toggle("OpenGL DLSYM 支持", &dlsym)); mango.add(&super::field("叠加层配置", &config)); layout.append(&mango);
-    let scope = super::widgets::group("Gamescope", "在独立合成器中运行游戏，需系统已安装工具。");
-    scope.add(&super::widgets::toggle("启用 Gamescope", &gamescope));
-    for (label, input) in [("游戏分辨率", game_resolution.upcast_ref::<gtk::Widget>()), ("输出分辨率", output_resolution.upcast_ref()),
-      ("窗口模式", mode.upcast_ref()), ("帧率上限", fps.upcast_ref()), ("FSR 锐度", fsr.upcast_ref()), ("附加参数", flags.upcast_ref())]
+    let fps = super::entry(crate::tr!("Gamescope frame limit (optional, 0 for unlimited)").as_str());
+    let fsr = super::entry(crate::tr!("Gamescope FSR sharpness (blank to disable, 0–20; 0 is sharpest)").as_str());
+    let hdr = gtk::CheckButton::with_label(crate::tr!("Gamescope HDR (requires display and desktop support)").as_str());
+    let grab = gtk::CheckButton::with_label(crate::tr!("Gamescope force mouse grab").as_str());
+    let flags = super::entry(crate::tr!("Additional Gamescope arguments (quotes supported; omit the -- separator)").as_str());
+    let gamemode = gtk::CheckButton::with_label(crate::tr!("GameMode (requires gamemoderun and the service)").as_str());
+    let mangohud_program = super::entry(crate::tr!("Custom mangohud executable (blank to search PATH)").as_str());
+    let mangoapp_program = super::entry(crate::tr!("Custom mangoapp executable (blank to search PATH; filename must be mangoapp)").as_str());
+    let gamescope_program = super::entry(crate::tr!("Custom gamescope executable (blank to search PATH)").as_str());
+    let gamemode_program = super::entry(crate::tr!("Custom gamemoderun executable (blank to search PATH)").as_str());
+    let mango = super::widgets::group(crate::tr!("MangoHud").as_str(), crate::tr!("Uses MangoApp when combined with Gamescope.").as_str());
+    mango.add(&super::widgets::toggle(crate::tr!("Show performance overlay").as_str(), &mangohud));
+    mango.add(&super::widgets::toggle(crate::tr!("OpenGL DLSYM support").as_str(), &dlsym)); mango.add(&super::field(crate::tr!("Overlay configuration").as_str(), &config)); layout.append(&mango);
+    let scope = super::widgets::group(crate::tr!("Gamescope").as_str(), crate::tr!("Run games in a separate compositor. Requires Gamescope to be installed.").as_str());
+    scope.add(&super::widgets::toggle(crate::tr!("Enable Gamescope").as_str(), &gamescope));
+    for (label, input) in [(crate::tr!("Game resolution").as_str(), game_resolution.upcast_ref::<gtk::Widget>()), (crate::tr!("Output resolution").as_str(), output_resolution.upcast_ref()),
+      (crate::tr!("Window mode").as_str(), mode.upcast_ref()), (crate::tr!("Frame limit").as_str(), fps.upcast_ref()), (crate::tr!("FSR sharpness").as_str(), fsr.upcast_ref()), (crate::tr!("Additional arguments").as_str(), flags.upcast_ref())]
     { scope.add(&super::field(label, input)); }
-    scope.add(&super::widgets::toggle("HDR 输出", &hdr)); scope.add(&super::widgets::toggle("强制捕获鼠标", &grab)); layout.append(&scope);
-    let performance = super::widgets::group("性能", "GameMode 需要系统服务支持。"); performance.add(&super::widgets::toggle("启用 GameMode", &gamemode)); layout.append(&performance);
-    let paths = super::widgets::group("工具程序", "留空时从 PATH 查找；仅影响当前游戏。");
-    for (label, entry) in [("MangoHud", &mangohud_program), ("MangoApp", &mangoapp_program), ("Gamescope", &gamescope_program), ("GameMode", &gamemode_program)]
+    scope.add(&super::widgets::toggle(crate::tr!("HDR output").as_str(), &hdr)); scope.add(&super::widgets::toggle(crate::tr!("Force mouse grab").as_str(), &grab)); layout.append(&scope);
+    let performance = super::widgets::group(crate::tr!("Performance").as_str(), crate::tr!("GameMode requires its system service.").as_str()); performance.add(&super::widgets::toggle(crate::tr!("Enable GameMode").as_str(), &gamemode)); layout.append(&performance);
+    let paths = super::widgets::group(crate::tr!("Tool executables").as_str(), crate::tr!("Leave blank to search PATH. Applies only to this game.").as_str());
+    for (label, entry) in [(crate::tr!("MangoHud").as_str(), &mangohud_program), (crate::tr!("MangoApp").as_str(), &mangoapp_program), (crate::tr!("Gamescope").as_str(), &gamescope_program), (crate::tr!("GameMode").as_str(), &gamemode_program)]
     { paths.add(&super::field(label, entry)); }
     layout.append(&paths);
     let widget = layout;

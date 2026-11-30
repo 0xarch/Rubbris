@@ -1,12 +1,12 @@
 pkgname=rubbris
-pkgver=0.16.1
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='GTK4 game library and launcher'
 arch=('x86_64')
 url='https://github.com/0xarch/Rubbris'
 license=('GPL-3.0-only')
 depends=('gtk4' 'libadwaita' 'sqlite' 'xz' 'zstd' 'glib2')
-makedepends=('rust' 'cargo' 'pkgconf' 'gcc')
+makedepends=('rust' 'cargo' 'pkgconf' 'gcc' 'gettext')
 options=('!lto')
 source=("rubbris-${pkgver}.tar.gz")
 sha256sums=('SKIP')

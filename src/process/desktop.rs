@@ -17,10 +17,10 @@ fn command(program: &str, args: &[String], context: &TaskContext) -> Result<Stri
   let deadline = Instant::now() + Duration::from_secs(5);
   loop
   {
-    if context.is_cancelled() || Instant::now() > deadline { let _ = child.kill(); let _ = child.wait(); return Err(format!("{program} 已取消或超时")); }
+    if context.is_cancelled() || Instant::now() > deadline { let _ = child.kill(); let _ = child.wait(); return Err(crate::tr!("{program} was cancelled or timed out", program = program)); }
     if let Some(status) = child.try_wait().map_err(|e| e.to_string())?
     {
-      if !status.success() { return Err(format!("{program} 操作失败：{status}")); }
+      if !status.success() { return Err(crate::tr!("{program} operation failed: {status}", program = program, status = status)); }
       return receive.recv_timeout(Duration::from_secs(1)).map_err(|e| e.to_string())?;
     }
     thread::sleep(Duration::from_millis(20));
@@ -41,8 +41,8 @@ impl Session
     let resolution_requested = !options.resolution.is_empty() && options.resolution != "off";
     if !(display_requested || resolution_requested || options.reset_desktop || options.use_us_layout || options.disable_compositor) { return Ok(session); }
     if std::env::var("XDG_SESSION_TYPE").as_deref() == Ok("wayland") || std::env::var_os("WAYLAND_DISPLAY").is_some()
-    { return Err("桌面显示/键盘/合成器操作仅支持 X11；Wayland 请使用 Gamescope 分辨率和窗口选项".into()); }
-    if std::env::var_os("DISPLAY").is_none() { return Err("未找到 X11 DISPLAY".into()); }
+    { return Err(crate::tr!("Desktop display, keyboard and compositor operations require X11; use Gamescope resolution and window options on Wayland")); }
+    if std::env::var_os("DISPLAY").is_none() { return Err(crate::tr!("X11 DISPLAY was not found")); }
     if display_requested || resolution_requested || options.reset_desktop
     {
       let query = command("xrandr", &[], context)?;
@@ -57,14 +57,14 @@ impl Session
         if let Some(geometry) = words.iter().find(|word| word.contains('x') && word.contains('+'))
         {
           let values: Vec<_> = geometry.split('+').collect();
-          if values.len() != 3 { return Err("无法解析显示器布局".into()); }
+          if values.len() != 3 { return Err(crate::tr!("Cannot parse monitor layout")); }
           restore.extend(["--mode".into(), values[0].into(), "--pos".into(), format!("{}x{}", values[1], values[2])]);
           if words.contains(&"primary") { restore.push("--primary".into()); }
         }
         else { restore.push("--off".into()); }
       }
       let selected = if options.display == "primary" || !display_requested { if primary.is_empty() { outputs.first().cloned().unwrap_or_default() } else { primary } } else { options.display.clone() };
-      if !outputs.contains(&selected) { return Err("所选显示器不在连接列表中".into()); }
+      if !outputs.contains(&selected) { return Err(crate::tr!("Selected monitor is not connected")); }
       session.restore.push(("xrandr".into(), restore));
       let mut args = vec![];
       if display_requested { for output in outputs.iter().filter(|name| **name != selected) { args.extend(["--output".into(), output.clone(), "--off".into()]); } }
@@ -100,6 +100,6 @@ impl Drop for Session
     let (events, _receiver) = std::sync::mpsc::sync_channel(1);
     let context = TaskContext { events, cancelled: std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)) };
     for (program, args) in self.restore.iter().rev()
-    { if let Err(error) = command(program, args, &context) { eprintln!("恢复桌面设置失败：{error}"); } }
+    { if let Err(error) = command(program, args, &context) { eprintln!("{}", crate::tr!("Failed to restore desktop settings: {error}", error = error)); } }
   }
 }

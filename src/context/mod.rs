@@ -17,7 +17,7 @@ impl TaskContext
 
   pub fn check(&self) -> Result<(), String>
   {
-    if self.is_cancelled() { Err("任务已取消".into()) } else { Ok(()) }
+    if self.is_cancelled() { Err(crate::tr!("Task cancelled")) } else { Ok(()) }
   }
 
   pub fn progress(&self, label: &str, current: u64, total: Option<u64>)

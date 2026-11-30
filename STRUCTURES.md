@@ -8,7 +8,13 @@ Rubbris 使用 Rust 和 gtk4-rs。模块按五层划分，只允许同层及向�
 | T2 | src/gui | 展示界面，触发操作，消费任务结果 |
 | T3 | src/game、src/service、src/runtime | 游戏启动协调、平台边界、组件目录与安装协调 |
 | T4 | src/net、src/process、src/storage、src/util | HTTPS 下载、进程组、SQLite/YAML 读取、归档与安装存储、路径及参数工具 |
-| T5 | src/types、src/context、src/task | 公共数据、任务上下文和后台任务执行 |
+| T5 | src/types、src/context、src/task、src/i18n | 公共数据、任务上下文、后台任务执行和 gettext 文本接口 |
+
+## 国际化
+
+`src/i18n` 封装系统 GNU gettext，启动入口在创建 GTK 应用及工作线程前初始化进程 locale、rubbris domain 与 UTF-8 编码。各层通过 `tr!` 翻译显示消息，命令、配置标识、文件名、游戏数据与协议键保持原值。动态消息使用命名占位符，先翻译整句再一次性替换参数，允许译文调整语序并避免参数内容被重复解释。
+
+`po/rubbris.pot` 保存英文消息模板，`po/zh_CN.po` 保存简体中文译文。消息标识使用英文原文，C/POSIX locale、缺失目录与未翻译消息直接回退到英文。静态表格通过 mark! 标记消息并在展示点翻译。构建脚本调用 msgfmt 校验并生成 MO，程序内嵌目录以支持开发运行；安装脚本同时生成标准 share/locale 目录。后台任务只生成文本，不依赖 GTK。语言跟随 LC_ALL、LC_MESSAGES、LANG 与 GNU gettext 的 LANGUAGE 规则；运行期间不修改全局 locale。
 
 ## 线程与任务
 

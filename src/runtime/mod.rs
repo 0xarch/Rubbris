@@ -5,19 +5,19 @@ pub fn wine_path(version: &str, custom: &str, runners: &Path) -> Result<String, 
   let lower = version.to_ascii_lowercase();
   if lower.contains("proton") || lower.contains("umu")
   {
-    return Err("此条目使用 Proton/UMU；0.2.0 支持标准 Wine，请手动选择兼容的 Wine 与 prefix".into());
+    return Err(crate::tr!("This entry uses Proton/UMU; version 0.2.0 supports standard Wine. Select a compatible Wine executable and prefix manually"));
   }
   match version
   {
-    "" => Err("Lutris 未显式指定 Wine 版本，请在 Wine 程序栏选择版本，避免隐式切换 prefix".into()),
+    "" => Err(crate::tr!("Lutris did not specify a Wine version; select one in the Wine executable field to avoid implicitly switching the prefix")),
     "system" | "System" | "System wine" => Ok("wine".into()),
     "System wine64" => Ok("wine64".into()),
-    "custom" => if custom.is_empty() { Err("缺少 custom_wine_path".into()) } else { Ok(custom.into()) },
+    "custom" => if custom.is_empty() { Err(crate::tr!("Missing custom_wine_path")) } else { Ok(custom.into()) },
     _ =>
     {
       if Path::new(version).components().count() != 1 || !matches!(Path::new(version).components().next(), Some(Component::Normal(_)))
       {
-        return Err("Wine 版本名称无效".into());
+        return Err(crate::tr!("Invalid Wine version name"));
       }
       Ok(runners.join("wine").join(version).join("bin/wine").to_string_lossy().into_owned())
     }
@@ -34,7 +34,7 @@ pub fn refresh(source: String) -> TaskHandle
     let releases = catalog(&source, &context)?;
     let count = releases.len();
     context.events.send(TaskEvent::Catalog(releases)).map_err(|e| e.to_string())?;
-    Ok(format!("已获取 {count} 个组件版本"))
+    Ok(crate::tr!("Retrieved {count} component versions", count = count))
   })
 }
 
@@ -44,7 +44,7 @@ pub fn catalog(source: &str, context: &TaskContext) -> Result<Vec<ComponentRelea
   if source == "lutris-runtime"
   {
     let metadata = net::json("https://lutris.net/api/runtimes/versions", context)?;
-    let runtimes = metadata["runtimes"].as_object().ok_or("Lutris 运行时目录格式错误")?;
+    let runtimes = metadata["runtimes"].as_object().ok_or_else(|| crate::tr!("Invalid Lutris runtime catalog format"))?;
     let mut result = vec![];
     for (name, data) in runtimes
     {
@@ -63,10 +63,10 @@ pub fn catalog(source: &str, context: &TaskContext) -> Result<Vec<ComponentRelea
     "wine" => ("lutris/wine", "wine"),
     "proton" => ("GloriousEggroll/proton-ge-custom", "proton"),
     "umu" => ("Open-Wine-Components/umu-launcher", "umu"),
-    _ => return Err("未知组件源".into()),
+    _ => return Err(crate::tr!("Unknown component source")),
   };
   let metadata = net::json(&format!("https://api.github.com/repos/{repository}/releases?per_page=5"), context)?;
-  let releases = metadata.as_array().ok_or("GitHub 发布目录格式错误")?;
+  let releases = metadata.as_array().ok_or_else(|| crate::tr!("Invalid GitHub release catalog format"))?;
   let mut result = vec![];
   for release in releases
   {
@@ -96,7 +96,7 @@ pub fn install(release: ComponentRelease, root: PathBuf) -> TaskHandle
   {
     let destination = install_release(&release, &root, &context)?;
     context.events.send(TaskEvent::Installed { kind: release.kind.clone(), path: destination.clone() }).map_err(|e| e.to_string())?;
-    Ok(format!("已安装 {} {}：{}", release.name, release.version, destination.display()))
+    Ok(crate::tr!("Installed {name} {version}: {destination}", name = release.name, version = release.version, destination = destination.display()))
   })
 }
 
@@ -106,12 +106,12 @@ pub fn install_release(release: &ComponentRelease, root: &Path, context: &TaskCo
   let installation = storage::components::Installation::new(root, release)?;
   if installation.is_installed(release)?
   {
-    context.log("该版本已安装，跳过下载\n".into());
+    context.log(crate::tr!("This version is installed; skipping download\n"));
     return Ok(installation.destination.clone());
   }
   let work = installation.workspace()?;
   let archive = work.path().join("download.part");
-  if release.sha256.is_none() { context.log("上游未提供 SHA-256；通过 HTTPS 下载并记录本地摘要\n".into()); }
+  if release.sha256.is_none() { context.log(crate::tr!("Upstream provides no SHA-256; downloading over HTTPS and recording the local digest\n")); }
   let mut downloaded = None;
   for attempt in 0..3
   {
@@ -124,12 +124,12 @@ pub fn install_release(release: &ComponentRelease, root: &Path, context: &TaskCo
       {
         context.check()?;
         if attempt == 2 { return Err(error); }
-        context.log(format!("下载失败，重新尝试（{}/3）：{error}\n", attempt + 2));
+        context.log(crate::tr!("Download failed; retrying ({attempt}/3): {error}\n", attempt = attempt + 2, error = error));
         for _ in 0..10 { context.check()?; std::thread::sleep(std::time::Duration::from_millis(100)); }
       }
     }
   }
-  let (archive, digest) = downloaded.ok_or("下载未完成")?;
+  let (archive, digest) = downloaded.ok_or_else(|| crate::tr!("Download did not complete"))?;
   context.check()?;
   let content = work.path().join("content");
   std::fs::create_dir(&content).map_err(|e| e.to_string())?;
@@ -143,7 +143,7 @@ pub fn apply_environment(directory: &str, environment: &mut std::collections::BT
 {
   if directory.is_empty() { return Ok(()); }
   let path = crate::util::expand_home(directory)?;
-  if !path.is_absolute() || !path.is_dir() { return Err("运行时目录须为有效的绝对路径".into()); }
+  if !path.is_absolute() || !path.is_dir() { return Err(crate::tr!("Runtime directory must be a valid absolute path")); }
   let mut libraries = vec![];
   // Lutris Ubuntu runtime archives place shared libraries directly at their root.
   let has_libraries = std::fs::read_dir(&path).map_err(|e| e.to_string())?.flatten().any(|entry|
@@ -154,7 +154,7 @@ pub fn apply_environment(directory: &str, environment: &mut std::collections::BT
     let candidate = path.join(suffix);
     if candidate.is_dir() { libraries.push(candidate); }
   }
-  if libraries.is_empty() { return Err("运行时目录中没有共享库或受支持的库目录（lib、lib64、usr/lib 等）".into()); }
+  if libraries.is_empty() { return Err(crate::tr!("Runtime directory contains no shared libraries or supported library directories (lib, lib64, usr/lib, etc.)")); }
   let inherited = environment.get("LD_LIBRARY_PATH").cloned().or_else(|| std::env::var("LD_LIBRARY_PATH").ok());
   if let Some(value) = inherited { libraries.extend(std::env::split_paths(&value)); }
   let value = std::env::join_paths(libraries).map_err(|e| e.to_string())?;

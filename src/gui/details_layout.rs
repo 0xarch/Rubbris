@@ -7,7 +7,7 @@ pub fn banner_position(height: f64, offset: f64) -> (f64, i32)
 
 pub fn format_playtime(seconds: u64) -> String
 {
-  if seconds < 60 { format!("{seconds} 秒") }
-  else if seconds < 3600 { format!("{} 分钟", seconds / 60) }
-  else { format!("{} 小时 {} 分钟", seconds / 3600, seconds % 3600 / 60) }
+  if seconds < 60 { crate::tr!("{seconds} seconds", seconds = seconds) }
+  else if seconds < 3600 { crate::tr!("{minutes} minutes", minutes = seconds / 60) }
+  else { crate::tr!("{hours} hours {minutes} minutes", hours = seconds / 3600, minutes = seconds % 3600 / 60) }
 }

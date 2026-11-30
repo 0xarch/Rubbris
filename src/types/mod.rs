@@ -100,7 +100,7 @@ pub struct LaunchTools
 }
 
 /// Runner identifiers supported by the Rust launch pipeline.
-pub const RUNNERS: [(&str, &str); 2] = [("linux", "原生程序"), ("wine", "Wine 游戏")];
+pub const RUNNERS: [(&str, &str); 2] = [("linux", crate::mark!("Native application")), ("wine", crate::mark!("Wine games"))];
 
 pub fn supports_runner(runner: &str) -> bool
 {

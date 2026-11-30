@@ -8,15 +8,15 @@ fi
 source /etc/os-release
 case "$ID" in
   arch)
-    pacman -Syu --noconfirm --needed base-devel pkgconf gtk4 libadwaita sqlite openssl git curl ca-certificates
+    pacman -Syu --noconfirm --needed base-devel gettext pkgconf gtk4 libadwaita sqlite openssl git curl ca-certificates
     ;;
   debian|ubuntu)
     export DEBIAN_FRONTEND=noninteractive
     apt-get update
-    apt-get install -y --no-install-recommends build-essential pkg-config libgtk-4-dev libadwaita-1-dev libsqlite3-dev libssl-dev liblzma-dev libzstd-dev git curl ca-certificates debhelper dpkg-dev
+    apt-get install -y --no-install-recommends build-essential gettext pkg-config libgtk-4-dev libadwaita-1-dev libsqlite3-dev libssl-dev liblzma-dev libzstd-dev git curl ca-certificates debhelper dpkg-dev
     ;;
   fedora)
-    dnf install -y gcc gcc-c++ make pkgconf-pkg-config gtk4-devel libadwaita-devel sqlite-devel openssl-devel xz-devel libzstd-devel git curl ca-certificates rpm-build
+    dnf install -y gcc gcc-c++ make gettext pkgconf-pkg-config gtk4-devel libadwaita-devel sqlite-devel openssl-devel xz-devel libzstd-devel git curl ca-certificates rpm-build
     ;;
   *) echo "Unsupported distribution: $ID" >&2; exit 1 ;;
 esac

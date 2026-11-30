@@ -27,7 +27,7 @@ impl GameDetails
   pub fn new() -> Self
   {
     let widget = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    let back = gtk::Button::builder().icon_name("go-previous-symbolic").tooltip_text("返回游戏库").build();
+    let back = gtk::Button::builder().icon_name("go-previous-symbolic").tooltip_text(crate::tr!("Back to library").as_str()).build();
     let navigation = gtk::Box::new(gtk::Orientation::Horizontal, 12); super::margins(&navigation, 12); navigation.append(&back);
     let title = gtk::Label::new(None); title.set_xalign(0.0); title.set_ellipsize(gtk::pango::EllipsizeMode::End); title.add_css_class("library-title"); navigation.append(&title); widget.append(&navigation);
     let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -38,27 +38,27 @@ impl GameDetails
     body.append(&hero);
     let reserved = gtk::Box::new(gtk::Orientation::Vertical, 0); reserved.set_size_request(-1, 84); body.append(&reserved);
     let statistics = gtk::Box::new(gtk::Orientation::Vertical, 8); super::margins(&statistics, 24);
-    let heading = gtk::Label::new(Some("游戏时长")); heading.set_xalign(0.0); heading.add_css_class("heading");
-    let time = gtk::Label::new(Some("尚未游玩")); time.set_xalign(0.0); time.add_css_class("library-title"); statistics.append(&heading); statistics.append(&time);
+    let heading = gtk::Label::new(Some(crate::tr!("Play Time").as_str())); heading.set_xalign(0.0); heading.add_css_class("heading");
+    let time = gtk::Label::new(Some(crate::tr!("Not played yet").as_str())); time.set_xalign(0.0); time.add_css_class("library-title"); statistics.append(&heading); statistics.append(&time);
     let info = gtk::Label::new(None); info.set_xalign(0.0); info.set_wrap(true); info.add_css_class("dim-label"); statistics.append(&info); body.append(&statistics);
-    for label in ["游戏动态", "游戏信息", "其他内容"]
+    for label in [crate::tr!("Game Activity").as_str(), crate::tr!("Game information").as_str(), crate::tr!("Other Content").as_str()]
     {
       let placeholder = gtk::Box::new(gtk::Orientation::Vertical, 16); super::margins(&placeholder, 24); placeholder.set_size_request(-1, 220); placeholder.add_css_class("detail-placeholder");
       let heading = gtk::Label::new(Some(label)); heading.set_xalign(0.0); heading.add_css_class("heading"); placeholder.append(&heading);
-      let empty = gtk::Label::new(Some("预留内容区域")); empty.set_vexpand(true); empty.add_css_class("dim-label"); placeholder.append(&empty); body.append(&placeholder);
+      let empty = gtk::Label::new(Some(crate::tr!("Reserved content area").as_str())); empty.set_vexpand(true); empty.add_css_class("dim-label"); placeholder.append(&empty); body.append(&placeholder);
     }
     let scroll = gtk::ScrolledWindow::builder().child(&body).vexpand(true).hscrollbar_policy(gtk::PolicyType::Never).build();
     let overlay = gtk::Overlay::new(); overlay.set_child(Some(&scroll)); overlay.set_vexpand(true);
     let actions = gtk::Box::new(gtk::Orientation::Horizontal, 8); actions.add_css_class("detail-actions"); actions.set_size_request(-1, 84); actions.set_valign(gtk::Align::Start); actions.set_margin_top(280);
-    let launch = gtk::Button::with_label("启动游戏"); launch.add_css_class("suggested-action"); let stop = gtk::Button::with_label("停止游戏"); stop.set_sensitive(false); actions.append(&launch); actions.append(&stop);
+    let launch = gtk::Button::with_label(crate::tr!("Play").as_str()); launch.add_css_class("suggested-action"); let stop = gtk::Button::with_label(crate::tr!("Stop Game").as_str()); stop.set_sensitive(false); actions.append(&launch); actions.append(&stop);
     let wine_actions = gtk::Box::new(gtk::Orientation::Vertical, 0); let popover = gtk::Popover::new();
-    let wine_button = gtk::MenuButton::builder().label("Wine 工具").popover(&popover).build(); actions.append(&wine_button);
+    let wine_button = gtk::MenuButton::builder().label(crate::tr!("Wine Tools").as_str()).popover(&popover).build(); actions.append(&wine_button);
     for button in [&launch, &stop] { button.set_valign(gtk::Align::Center); }
     wine_button.set_valign(gtk::Align::Center);
     let spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0); spacer.set_hexpand(true); actions.append(&spacer);
-    let edit = gtk::Button::builder().icon_name("emblem-system-symbolic").tooltip_text("游戏设置").build();
+    let edit = gtk::Button::builder().icon_name("emblem-system-symbolic").tooltip_text(crate::tr!("Game Settings").as_str()).build();
     edit.add_css_class("circular"); edit.set_valign(gtk::Align::Center);
-    let appearance = gtk::Button::builder().icon_name("view-reveal-symbolic").tooltip_text("游戏外观").build(); appearance.add_css_class("circular"); appearance.set_valign(gtk::Align::Center); actions.append(&appearance);
+    let appearance = gtk::Button::builder().icon_name("view-reveal-symbolic").tooltip_text(crate::tr!("Game appearance").as_str()).build(); appearance.add_css_class("circular"); appearance.set_valign(gtk::Align::Center); actions.append(&appearance);
     actions.append(&edit); overlay.add_overlay(&actions); widget.append(&overlay);
     // Keep wheel/touchpad scrolling connected to the same page above the overlay.
     let controller = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);

@@ -13,21 +13,21 @@ pub fn launch(settings: GameSettings) -> TaskHandle
   {
     if !settings.steam_app_id.is_empty()
     {
-      let id = settings.steam_app_id.parse::<u32>().ok().filter(|id| *id > 0).ok_or("Steam App ID 无效")?;
-      context.log(format!("请求 Steam 启动 App {id}；游戏生命周期由 Steam 管理。\n"));
+      let id = settings.steam_app_id.parse::<u32>().ok().filter(|id| *id > 0).ok_or_else(|| crate::tr!("Invalid Steam App ID"))?;
+      context.log(crate::tr!("Requesting Steam launch for app {id}; Steam manages the game lifecycle.\n", id = id));
       context.check()?;
       use std::os::unix::process::CommandExt;
       let mut child = std::process::Command::new(util::executable("steam")?).args(["-applaunch", &id.to_string()])
         .stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null())
-        .process_group(0).spawn().map_err(|e| format!("Steam 启动请求失败：{e}"))?;
+        .process_group(0).spawn().map_err(|e| crate::tr!("Steam launch request failed: {e}", e = e))?;
       // Steam may keep the launcher alive for the entire client session.
       // Reap it independently; cancelling Rubbris must not terminate the client.
       std::thread::spawn(move || { let _ = child.wait(); });
-      return Ok(format!("已向 Steam 发送 App {id} 启动请求"));
+      return Ok(crate::tr!("Launch request sent to Steam for app {id}", id = id));
     }
     let spec = prepare(&settings)?;
-    for note in &settings.notes { context.log(format!("提示：{note}\n")); }
-    context.log(format!("启动：{} {:?}\n", spec.executable.display(), spec.arguments));
+    for note in &settings.notes { context.log(crate::tr!("Note: {note}\n", note = note)); }
+    context.log(crate::tr!("Launching: {program} {arguments}\n", program = spec.executable.display(), arguments = format!("{:?}", spec.arguments)));
     process::run(spec, context)
   })
 }
@@ -46,7 +46,7 @@ pub fn read_library(database: PathBuf, config: PathBuf, runners: PathBuf) -> Tas
           game.settings.wine_options.mode = "umu".into();
           game.settings.wine_options.proton_path = if game.settings.wine == "ge-proton" { "GE-Proton".into() }
             else { game.settings.wine.clone() };
-          game.settings.notes.push("Proton 条目已选择 UMU；具体版本须填写 Proton 安装目录，禁止静默切换为最新版本".into());
+          game.settings.notes.push(crate::tr!("UMU selected for this Proton entry; specify its Proton installation directory to avoid silently switching to the latest version"));
           continue;
         }
         match crate::runtime::wine_path(&game.settings.wine, &game.settings.custom_wine, &runners)
@@ -64,7 +64,7 @@ pub fn read_library(database: PathBuf, config: PathBuf, runners: PathBuf) -> Tas
     }
     let count = games.len();
     context.events.send(TaskEvent::Library(games)).map_err(|e| e.to_string())?;
-    Ok(format!("已读取 {count} 个已安装游戏；选择条目可载入配置"))
+    Ok(crate::tr!("Loaded {count} installed games; select an entry to load its configuration", count = count))
   })
 }
 
@@ -72,7 +72,7 @@ pub fn prepare(settings: &GameSettings) -> Result<LaunchSpec, String>
 {
   if !crate::types::supports_runner(&settings.runner)
   {
-    return Err(format!("不支持 runner：{}；请选择原生程序或标准 Wine", settings.runner));
+    return Err(crate::tr!("Unsupported runner: {runner}; select a native application or standard Wine", runner = settings.runner));
   }
   let mut environment = settings.environment.clone();
   if !settings.execution.disable_runtime { crate::runtime::apply_environment(&settings.runtime_directory, &mut environment)?;
@@ -82,13 +82,13 @@ pub fn prepare(settings: &GameSettings) -> Result<LaunchSpec, String>
   {
     if key.is_empty() || key.contains(['=', '\0']) || value.contains('\0')
     {
-      return Err(format!("环境变量无效：{key:?}"));
+      return Err(crate::tr!("Invalid environment variable: {key}", key = format!("{:?}", key)));
     }
   }
   let target = util::expand_home(&settings.executable)?;
   if !target.is_absolute() || !target.is_file()
   {
-    return Err("游戏程序须为有效的文件绝对路径".into());
+    return Err(crate::tr!("Game executable must be a valid absolute file path"));
   }
   let working_directory = if settings.working_directory.is_empty()
   {
@@ -97,7 +97,7 @@ pub fn prepare(settings: &GameSettings) -> Result<LaunchSpec, String>
   else { Some(util::expand_home(&settings.working_directory)?) };
   if let Some(path) = &working_directory
     && (!path.is_absolute() || !path.is_dir())
-  { return Err("工作目录须为有效的绝对路径".into()); }
+  { return Err(crate::tr!("Working directory must be a valid absolute path")); }
   let mut arguments = util::arguments(&settings.arguments)?;
   let executable = match settings.runner.as_str()
   {
@@ -110,7 +110,7 @@ pub fn prepare(settings: &GameSettings) -> Result<LaunchSpec, String>
       { arguments.insert(0, "/i".into()); arguments.insert(0, "msiexec".into()); }
       program
     }
-    other => return Err(format!("尚未支持 runner：{other}")),
+    other => return Err(crate::tr!("Unsupported runner: {other}", other = other)),
   };
   let spec = enhancements::apply(LaunchSpec { executable, arguments, working_directory, environment, execution: settings.execution.clone() }, &settings.tools)?;
   execution::wrap(spec)
@@ -120,8 +120,8 @@ pub fn parse_environment(text: &str) -> Result<BTreeMap<String, String>, String>
 {
   text.lines().filter(|line| !line.trim().is_empty()).map(|line|
   {
-    let (key, value) = line.split_once('=').ok_or("环境变量请每行填写 KEY=VALUE")?;
-    if key.is_empty() || key.contains('\0') || value.contains('\0') { return Err("环境变量名称或值无效".into()); }
+    let (key, value) = line.split_once('=').ok_or_else(|| crate::tr!("Enter one KEY=VALUE environment variable per line"))?;
+    if key.is_empty() || key.contains('\0') || value.contains('\0') { return Err(crate::tr!("Invalid environment variable name or value")); }
     Ok((key.to_string(), value.to_string()))
   }).collect()
 }
@@ -133,7 +133,7 @@ pub fn scan_runners(runners: String, components: String) -> TaskHandle
     let found = storage::discovery::scan(locations, &context)?;
     let count = found.len();
     context.events.send(TaskEvent::LocalRunners(found)).map_err(|e| e.to_string())?;
-    Ok(format!("发现 {count} 个本机 Wine、Proton 或 UMU 入口"))
+    Ok(crate::tr!("Found {count} local Wine, Proton or UMU launchers", count = count))
   })
 }
 

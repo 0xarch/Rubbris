@@ -5,3 +5,5 @@ AGENTS.md
 *.swp
 
 /dist/
+
+__pycache__/

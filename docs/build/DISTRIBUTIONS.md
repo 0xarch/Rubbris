@@ -1,6 +1,6 @@
 # 发行版构建
 
-支持矩阵为 Arch Linux rolling、Debian 13、Ubuntu 24.04/26.04/26.10、Fedora 44/45，目标为 x86_64。系统开发库至少需要 GTK 4.8、libadwaita 1.4 与 SQLite3，Rust 使用 1.97.0，依赖由 Cargo.lock 锁定。
+支持矩阵为 Arch Linux rolling、Debian 13、Ubuntu 24.04/26.04/26.10、Fedora 44/45，目标为 x86_64。系统开发库至少需要 GTK 4.8、libadwaita 1.4 与 SQLite3，构建需要 GNU gettext 的 msgfmt，Rust 使用 1.97.0，依赖由 Cargo.lock 锁定。
 
 ## 本地构建
 
@@ -18,7 +18,7 @@
 
 依赖安装后，执行 `cargo release-package` 自动选择当前发行版，或使用 `cargo release-arch`、`cargo release-debian`、`cargo release-ubuntu`、`cargo release-fedora`；指定发行版必须与当前系统匹配，不提供跨发行版交叉打包。命令调用 `scripts/build/release.sh` 统一编译、打包并整理校验和及动态库清单。Git checkout 使用 Git 文件清单生成打包源码，发布源码归档使用固定项目目录清单，排除 .git、target、dist 和参考仓库。底层 `bash scripts/build/package.sh` 仅负责打包，按照 /etc/os-release 调用 makepkg、dpkg-buildpackage 或 rpmbuild，产物位于 dist/。Arch 必须使用普通用户，CI 单独创建 builder 用户；Debian/Ubuntu 需要 debhelper 与 dpkg-dev，Fedora 需要 rpm-build，依赖脚本包含这些工具。Rust 由外部 toolchain 提供，脚本不使用发行版可能较旧的 Rust。Arch PKGBUILD 消费包装脚本现场生成的源码包；不是可独立提交 AUR 的发布配方，源码校验和由正式发布流程补全。
 
-安装包包含 /usr/bin/rubbris、桌面入口、可缩放图标及 /usr/share/licenses/rubbris/LICENSE。项目与配方使用 GPL-3.0-only 许可证。Debian/RPM 使用构建工具提取动态库依赖，Arch 显式声明 GTK/libadwaita、SQLite、XZ/Zstd 和 GLib 依赖。这些配方不代表已符合 AUR、Debian 或 Fedora 官方仓库准入规则。
+安装包包含 /usr/bin/rubbris、桌面入口、可缩放图标、/usr/share/locale 下的 zh_CN 翻译目录及 /usr/share/licenses/rubbris/LICENSE。项目与配方使用 GPL-3.0-only 许可证。Debian/RPM 使用构建工具提取动态库依赖，Arch 显式声明 GTK/libadwaita、SQLite、XZ/Zstd 和 GLib 依赖。这些配方不代表已符合 AUR、Debian 或 Fedora 官方仓库准入规则。
 
 产物不是静态通用 Linux 二进制，不声明跨发行版兼容。CI 不运行 GUI，不安装真实游戏；实际桌面功能由人工验证。发行版镜像标签不可用或上游依赖下载失败会使相应矩阵失败，应以 Actions 运行结果确认实际支持状态。
 

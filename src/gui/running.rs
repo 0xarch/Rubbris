@@ -26,25 +26,25 @@ impl Games
   pub fn elapsed(&self, index: usize) -> u64 { self.0.borrow().iter().find(|task| task.index == index).and_then(|task| task.started).map(|time| time.elapsed().as_secs()).unwrap_or(0) }
   pub fn start(&self, index: usize, game: LibraryGame, parent: &gtk::ApplicationWindow, list: &gtk::ListBox) -> Result<(), String>
   {
-    if self.contains(index) { return Err("该游戏已经在运行".into()); }
+    if self.contains(index) { return Err(crate::tr!("This game is already running")); }
     let desktop = &game.settings.execution;
     let desktop = !desktop.display.is_empty() || !desktop.resolution.is_empty() || desktop.reset_desktop || desktop.use_us_layout || desktop.disable_compositor;
     if self.busy() && (desktop || self.0.borrow().iter().any(|task| task.desktop))
-    { return Err("已有游戏运行，不能并发修改全局桌面配置".into()); }
+    { return Err(crate::tr!("A game is running. Global desktop settings cannot be changed concurrently")); }
     let prefix = if game.settings.runner == "wine" { crate::util::expand_home(&game.settings.prefix)?.canonicalize().unwrap_or(crate::util::expand_home(&game.settings.prefix)?).to_string_lossy().into_owned() } else { String::new() };
-    if !prefix.is_empty() && self.0.borrow().iter().any(|task| task.prefix == prefix) { return Err("同一 Wine prefix 已有游戏运行，请先停止该任务".into()); }
-    let shell = super::widgets::WindowShell::new(parent, &format!("日志 · {}", game.name), 720, 560);
+    if !prefix.is_empty() && self.0.borrow().iter().any(|task| task.prefix == prefix) { return Err(crate::tr!("A game is using this Wine prefix. Stop that task first")); }
+    let shell = super::widgets::WindowShell::new(parent, &crate::tr!("Log · {name}", name = game.name), 720, 560);
     let output = gtk::TextView::builder().editable(false).monospace(true).wrap_mode(gtk::WrapMode::WordChar).build();
     let buffer = output.buffer(); shell.content(&gtk::ScrolledWindow::builder().child(&output).vexpand(true).build());
     let row = gtk::ListBoxRow::new(); row.set_activatable(false); row.set_selectable(false);
     let content = gtk::Box::new(gtk::Orientation::Horizontal, 12); super::margins(&content, 12);
     let title = gtk::Label::builder().label(&game.name).xalign(0.0).hexpand(true).build(); content.append(&title);
-    let logs = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text("查看日志").build(); logs.add_css_class("flat");
+    let logs = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text(crate::tr!("View logs").as_str()).build(); logs.add_css_class("flat");
     let dialog = shell.window.clone(); logs.connect_clicked(move |_| dialog.present()); content.append(&logs);
-    let stop = gtk::Button::builder().icon_name("process-stop-symbolic").tooltip_text("终止任务").build(); stop.add_css_class("flat");
+    let stop = gtk::Button::builder().icon_name("process-stop-symbolic").tooltip_text(crate::tr!("Stop task").as_str()).build(); stop.add_css_class("flat");
     let tasks = self.clone(); stop.connect_clicked(move |_| tasks.cancel(Some(index))); content.append(&stop); row.set_child(Some(&content)); list.append(&row);
-    let cookie = if game.settings.execution.disable_screen_saver { parent.application().map(|app| app.inhibit(Some(parent), gtk::ApplicationInhibitFlags::IDLE, Some("游戏正在运行"))) } else { None };
-    buffer.set_text(&format!("启动：{}\n", game.name));
+    let cookie = if game.settings.execution.disable_screen_saver { parent.application().map(|app| app.inhibit(Some(parent), gtk::ApplicationInhibitFlags::IDLE, Some(crate::tr!("Game is running").as_str()))) } else { None };
+    buffer.set_text(&crate::tr!("Starting: {name}\n", name = game.name));
     let handle = crate::game::launch(game.settings);
     self.0.borrow_mut().push(Running { index, name: game.name, prefix, desktop, handle, started: None, cookie, row, output: buffer, log: shell.window }); Ok(())
   }
@@ -62,9 +62,9 @@ impl Games
           Ok(TaskEvent::ProcessStopped) => {
             if let Some(start) = task.started.take() && let Some(game) = games.borrow_mut().get_mut(task.index) { game.settings.playtime_seconds = game.settings.playtime_seconds.saturating_add(start.elapsed().as_secs()); }
           }
-          Ok(TaskEvent::Log(message)) => { task.output.insert(&mut task.output.end_iter(), &message); record(&format!("[{}] {message}", task.name)); }
-          Ok(TaskEvent::Finished(result)) => { let success = result.is_ok(); record(&format!("[{}] {}\n", task.name, result.unwrap_or_else(|error| error))); completed(success); done = true; break; }
-          Err(std::sync::mpsc::TryRecvError::Disconnected) => { record(&format!("[{}] 后台任务断开\n", task.name)); completed(false); done = true; break; }
+          Ok(TaskEvent::Log(message)) => { task.output.insert(&mut task.output.end_iter(), &message); record(&crate::tr!("[{name}] {message}", name = task.name, message = message)); }
+          Ok(TaskEvent::Finished(result)) => { let success = result.is_ok(); record(&crate::tr!("[{name}] {result}\n", name = task.name, result = result.unwrap_or_else(|error| error))); completed(success); done = true; break; }
+          Err(std::sync::mpsc::TryRecvError::Disconnected) => { record(&crate::tr!("[{name}] Background task disconnected\n", name = task.name)); completed(false); done = true; break; }
           Err(std::sync::mpsc::TryRecvError::Empty) => break,
           _ => {},
         }

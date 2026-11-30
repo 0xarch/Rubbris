@@ -19,7 +19,7 @@ fn yaml(path: &Path, required: bool) -> Result<Value, String>
   };
   let value: Value = serde_yaml::from_str(&text).map_err(|e| format!("{}：{e}", path.display()))?;
   if value.is_null() { return Ok(Value::Mapping(Mapping::new())); }
-  if !value.is_mapping() { return Err(format!("{}：配置须为映射", path.display())); }
+  if !value.is_mapping() { return Err(crate::tr!("{path}: configuration must be a mapping", path = path.display())); }
   Ok(value)
 }
 
@@ -29,7 +29,7 @@ fn section(value: &Value, key: &str) -> Result<Mapping, String>
   {
     Value::Null => Ok(Mapping::new()),
     Value::Mapping(map) => Ok(map.clone()),
-    _ => Err(format!("配置段 {key} 须为映射")),
+    _ => Err(crate::tr!("Configuration section {key} must be a mapping", key = key)),
   }
 }
 
@@ -45,7 +45,7 @@ fn scalar(value: &Value) -> Result<String, String>
     Value::String(s) => Ok(s.clone()),
     Value::Bool(b) => Ok(b.to_string()),
     Value::Number(n) => Ok(n.to_string()),
-    _ => Err("环境变量或 DLL override 须为字符串、数字或布尔值".into()),
+    _ => Err(crate::tr!("Environment variables and DLL overrides must be strings, numbers or booleans")),
   }
 }
 
@@ -56,10 +56,10 @@ fn environment(map: &Mapping) -> Result<BTreeMap<String, String>, String>
     None | Some(Value::Null) => Ok(BTreeMap::new()),
     Some(Value::Mapping(env)) => env.iter().map(|(k,v)|
     {
-      let key = k.as_str().filter(|s| !s.is_empty()).ok_or("环境变量名称无效")?;
+      let key = k.as_str().filter(|s| !s.is_empty()).ok_or_else(|| crate::tr!("Invalid environment variable name"))?;
       Ok((key.to_string(), scalar(v)?))
     }).collect(),
-    _ => Err("system.env 须为映射".into()),
+    _ => Err(crate::tr!("system.env must be a mapping")),
   }
 }
 
@@ -69,7 +69,7 @@ fn boolean(map: &Mapping, key: &str, default: bool) -> Result<bool, String>
   {
     None | Some(Value::Null) => Ok(default),
     Some(Value::Bool(value)) => Ok(*value),
-    _ => Err(format!("system.{key} 须为布尔值")),
+    _ => Err(crate::tr!("system.{key} must be a boolean", key = key)),
   }
 }
 
@@ -86,7 +86,7 @@ fn launch_tools(map: &Mapping) -> Result<LaunchTools, String>
 {
   let window_mode = if map.contains_key(Value::String("gamescope_window_mode".into()))
     { option_text(map, "gamescope_window_mode")? } else { "-f".into() };
-  if !matches!(window_mode.as_str(), "" | "-f" | "-b") { return Err("system.gamescope_window_mode 无效".into()); }
+  if !matches!(window_mode.as_str(), "" | "-f" | "-b") { return Err(crate::tr!("Invalid system.gamescope_window_mode")); }
   Ok(LaunchTools {
     mangohud: boolean(map, "mangohud", false)?, mangohud_dlsym: true,
     gamescope: boolean(map, "gamescope", false)?, gamemode: boolean(map, "gamemode", false)?,
@@ -101,12 +101,12 @@ fn settings(config: &Path, runner: &str, config_id: &str, directory: &str, fallb
 {
   if !crate::types::supports_runner(runner)
   {
-    return Err(format!("不支持 runner：{runner}；此条目需要原生程序或标准 Wine 配置"));
+    return Err(crate::tr!("Unsupported runner: {runner}; this entry requires a native application or standard Wine configuration", runner = runner));
   }
   for value in [runner, config_id]
   {
     if Path::new(value).components().count() != 1 || !matches!(Path::new(value).components().next(), Some(Component::Normal(_)))
-    { return Err("runner 或 configpath 无效".into()); }
+    { return Err(crate::tr!("Invalid runner or configpath")); }
   }
   let system = yaml(&config.join("system.yml"), false)?;
   let runner_config = yaml(&config.join("runners").join(format!("{runner}.yml")), false)?;
@@ -177,8 +177,8 @@ fn settings(config: &Path, runner: &str, config_id: &str, directory: &str, fallb
     "gamescope_window_mode", "gamescope_fps_limiter", "gamescope_fsr_sharpness", "gamescope_hdr", "gamescope_force_grab_cursor", "gamescope_flags", "prefix_command", "terminal", "terminal_app", "single_cpu", "limit_cpu_count", "locale", "pulse_latency",
     "sdl_gamecontrollerconfig", "sdl_video_fullscreen", "prelaunch_command", "prelaunch_wait", "postexit_command", "include_processes", "exclude_processes", "killswitch", "disable_runtime", "prefer_system_libs", "use_sniper_runtime", "gpu", "manual_command", "disable_screen_saver", "antimicro_config", "display", "resolution", "reset_desktop", "use_us_layout", "disable_compositor"];
   let extra: Vec<_> = merged.keys().filter_map(Value::as_str).filter(|k| !supported.contains(k)).collect();
-  if !extra.is_empty() { notes.push(format!("未应用的 system 选项：{}", extra.join(", "))); }
-  if runner == "wine" { notes.push("启动使用 prefix 已有组件，不自动部署 DXVK/VKD3D DLL 或修改注册表；UMU/Proton 需要配置对应模式和运行时。".into()); }
+  if !extra.is_empty() { notes.push(crate::tr!("Unapplied system options: {options}", options = extra.join(", "))); }
+  if runner == "wine" { notes.push(crate::tr!("Launch uses existing prefix components without automatically installing DXVK/VKD3D DLLs or changing the registry; UMU/Proton requires its corresponding mode and runtime configuration.")); }
   let wine_options = crate::types::WineOptions {
     esync: options.get(Value::String("esync".into())).and_then(Value::as_bool),
     fsync: options.get(Value::String("fsync".into())).and_then(Value::as_bool),
@@ -200,7 +200,7 @@ pub fn read_library(database: &Path, config: &Path, context: &TaskContext) -> Re
   let mut games = vec![];
   for row in rows
   {
-    if context.is_cancelled() { return Err("读取已取消".into()); }
+    if context.is_cancelled() { return Err(crate::tr!("Loading cancelled")); }
     let [name, runner, id, directory, exe, slug, playtime] = row;
     let result = settings(config, &runner, &id, &directory, &exe);
     let (mut settings, error) = match result

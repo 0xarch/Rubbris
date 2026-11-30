@@ -16,17 +16,17 @@ impl Appearance
 {
   pub fn new(parent: &gtk::ApplicationWindow) -> Self
   {
-    let shell = super::widgets::WindowShell::new(parent, "游戏外观", 640, 460);
+    let shell = super::widgets::WindowShell::new(parent, &crate::tr!("Game appearance"), 640, 460);
     let window = shell.window.clone();
     let page = adw::PreferencesPage::new();
-    let images = super::widgets::group("图片", "");
-    let icon = super::entry("选择游戏图标"); let banner = super::entry("选择 Banner 图片");
-    images.add(&super::field("游戏图标", &super::path_input(&window, &icon, false)));
-    images.add(&super::field("Banner", &super::path_input(&window, &banner, false))); page.add(&images);
-    let cards = super::widgets::group("游戏卡片", "全图标模式将图标铺满卡片，并在前景显示名称。");
-    let full = gtk::CheckButton::new(); cards.add(&super::widgets::toggle("全图标模式", &full)); page.add(&cards);
+    let images = super::widgets::group(&crate::tr!("Images"), "");
+    let icon = super::entry(&crate::tr!("Select game icon")); let banner = super::entry(&crate::tr!("Select banner image"));
+    images.add(&super::field(&crate::tr!("Game icon"), &super::path_input(&window, &icon, false)));
+    images.add(&super::field(&crate::tr!("Banner"), &super::path_input(&window, &banner, false))); page.add(&images);
+    let cards = super::widgets::group(&crate::tr!("Game cards"), &crate::tr!("Fill the card with the game image and display the name over it."));
+    let full = gtk::CheckButton::new(); cards.add(&super::widgets::toggle(&crate::tr!("Full-image cards"), &full)); page.add(&cards);
     let error = gtk::Label::new(None); error.set_wrap(true); error.add_css_class("error"); error.set_visible(false); cards.add(&error);
-    let cancel = gtk::Button::with_label("取消"); let save = gtk::Button::with_label("保存"); save.add_css_class("suggested-action");
+    let cancel = gtk::Button::with_label(&crate::tr!("Cancel")); let save = gtk::Button::with_label(&crate::tr!("Save")); save.add_css_class("suggested-action");
     shell.header.set_show_start_title_buttons(false); shell.header.set_show_end_title_buttons(false);
     shell.header.pack_start(&cancel); shell.header.pack_end(&save); shell.content(&page);
     let closing = window.downgrade(); cancel.connect_clicked(move |_| { if let Some(window) = closing.upgrade() { window.close(); } });

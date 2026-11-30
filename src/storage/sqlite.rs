@@ -28,7 +28,7 @@ pub fn read_games(path: &Path) -> Result<Vec<[String; 7]>, String>
   let mut pointer = std::ptr::null_mut();
   // SQLite owns returned handles until close/finalize. Text is copied before stepping.
   let result = unsafe { sqlite3_open_v2(path.as_ptr(), &mut pointer, 1, std::ptr::null()) };
-  if pointer.is_null() { return Err("无法分配 SQLite 连接".into()); }
+  if pointer.is_null() { return Err(crate::tr!("Cannot allocate an SQLite connection")); }
   let db = Database(pointer);
   if result != 0 { return Err(db.error()); }
   unsafe { sqlite3_busy_timeout(db.0, 2000); }

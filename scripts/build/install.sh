@@ -10,3 +10,8 @@ install -Dm644 packaging/assets/io.github.rubbris.Rubbris.desktop "$DESTDIR$pref
 install -Dm644 packaging/assets/rubbris.svg "$DESTDIR$prefix/share/icons/hicolor/scalable/apps/rubbris.svg"
 install -Dm644 packaging/assets/rubbris-symbolic.svg "$DESTDIR$prefix/share/icons/hicolor/symbolic/apps/rubbris-symbolic.svg"
 install -Dm644 LICENSE "$DESTDIR$prefix/share/licenses/rubbris/LICENSE"
+for language in zh_CN; do
+  locale_file="$DESTDIR$prefix/share/locale/$language/LC_MESSAGES/rubbris.mo"
+  mkdir -p "$(dirname -- "$locale_file")"
+  msgfmt --check --check-format -o "$locale_file" "po/$language.po"
+done

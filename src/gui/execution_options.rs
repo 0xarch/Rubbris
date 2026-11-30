@@ -16,31 +16,31 @@ impl ExecutionControls
 {
   pub fn new() -> Self
   {
-    let widget = gtk::Box::new(gtk::Orientation::Vertical, 14); 
-    let hint = gtk::Label::new(Some("命令支持引号，不隐式执行 shell。需 shell 语法时显式指定 /bin/sh -c。X11 桌面选项不适用于 Wayland。"));
+    let widget = gtk::Box::new(gtk::Orientation::Vertical, 14);
+    let hint = gtk::Label::new(Some(crate::tr!("Commands support quotes and do not implicitly invoke a shell. Specify /bin/sh -c for shell syntax. X11 desktop options do not apply to Wayland.").as_str()));
     hint.set_wrap(true); hint.set_xalign(0.0); hint.add_css_class("dim-label"); widget.append(&hint);
     let mut inputs = BTreeMap::new();
     for (heading, fields) in [
-      ("命令与脚本", vec![
-        ("prefix_command", "命令前缀", false), ("manual_command", "手动脚本", false),
-        ("prelaunch_command", "启动前命令", false), ("prelaunch_wait", "等待启动前命令完成", true),
-        ("postexit_command", "退出后命令", false), ("terminal", "在终端中运行", true), ("terminal_app", "终端程序和参数", false)]),
-      ("CPU 与运行时", vec![
-        ("single_cpu", "限制 CPU 数量", true), ("limit_cpu_count", "CPU 数量（默认 1）", false),
-        ("disable_runtime", "禁用库运行时", true), ("prefer_system_libs", "优先使用系统库", true),
-        ("use_sniper_runtime", "使用 Steam Sniper 运行时", true), ("sniper_program", "run-in-sniper 程序路径", false),
-        ("gpu", "GPU（Mesa DRI_PRIME 值或 nvidia）", false), ("ld_preload", "预加载库（LD_PRELOAD）", false), ("ld_library_path", "附加动态库目录", false)]),
-      ("语言、音频与输入", vec![
-        ("locale", "语言环境（例如 zh_CN.UTF-8）", false), ("pulse_latency", "降低 PulseAudio 延迟", true),
-        ("sdl_gamecontrollerconfig", "SDL 手柄映射或映射文件路径", false), ("sdl_video_fullscreen", "SDL 全屏显示器序号", false),
-        ("antimicro_config", "AntiMicroX 配置路径", false), ("disable_screen_saver", "游戏运行时抑制屏保", true)]),
-      ("进程管理", vec![
-        ("include_processes", "纳入监控的进程名（空格分隔）", false), ("exclude_processes", "排除监控的进程名（空格分隔）", false),
-        ("killswitch", "删除后停止游戏的文件路径", false)]),
-      ("X11 桌面", vec![
-        ("display", "仅启用指定显示器（off / primary / 显示器名称）", false), ("resolution", "桌面分辨率（off / 宽x高）", false),
-        ("reset_desktop", "退出后恢复桌面显示设置", true), ("use_us_layout", "运行时切换 US 键盘布局", true),
-        ("disable_compositor", "运行时暂停 KWin 合成器", true)]),
+      (crate::tr!("Commands and Scripts").as_str(), vec![
+        ("prefix_command", crate::tr!("Command prefix").as_str(), false), ("manual_command", crate::tr!("Manual script").as_str(), false),
+        ("prelaunch_command", crate::tr!("Pre-launch command").as_str(), false), ("prelaunch_wait", crate::tr!("Wait for pre-launch command").as_str(), true),
+        ("postexit_command", crate::tr!("Post-exit command").as_str(), false), ("terminal", crate::tr!("Run in a terminal").as_str(), true), ("terminal_app", crate::tr!("Terminal executable and arguments").as_str(), false)]),
+      (crate::tr!("CPU and Runtime").as_str(), vec![
+        ("single_cpu", crate::tr!("Limit CPU count").as_str(), true), ("limit_cpu_count", crate::tr!("CPU count (default: 1)").as_str(), false),
+        ("disable_runtime", crate::tr!("Disable library runtime").as_str(), true), ("prefer_system_libs", crate::tr!("Prefer system libraries").as_str(), true),
+        ("use_sniper_runtime", crate::tr!("Use Steam Sniper runtime").as_str(), true), ("sniper_program", crate::tr!("run-in-sniper executable path").as_str(), false),
+        ("gpu", crate::tr!("GPU (Mesa DRI_PRIME value or nvidia)").as_str(), false), ("ld_preload", crate::tr!("Preloaded libraries (LD_PRELOAD)").as_str(), false), ("ld_library_path", crate::tr!("Additional library directories").as_str(), false)]),
+      (crate::tr!("Language, Audio and Input").as_str(), vec![
+        ("locale", crate::tr!("Locale (e.g. zh_CN.UTF-8)").as_str(), false), ("pulse_latency", crate::tr!("Reduce PulseAudio latency").as_str(), true),
+        ("sdl_gamecontrollerconfig", crate::tr!("SDL controller mapping or mapping file path").as_str(), false), ("sdl_video_fullscreen", crate::tr!("SDL fullscreen display index").as_str(), false),
+        ("antimicro_config", crate::tr!("AntiMicroX configuration path").as_str(), false), ("disable_screen_saver", crate::tr!("Inhibit screen saver while running").as_str(), true)]),
+      (crate::tr!("Process Management").as_str(), vec![
+        ("include_processes", crate::tr!("Monitored process names (space-separated)").as_str(), false), ("exclude_processes", crate::tr!("Excluded process names (space-separated)").as_str(), false),
+        ("killswitch", crate::tr!("Stop game when this file is removed").as_str(), false)]),
+      (crate::tr!("X11 Desktop").as_str(), vec![
+        ("display", crate::tr!("Enable only this display (off / primary / display name)").as_str(), false), ("resolution", crate::tr!("Desktop resolution (off / widthxheight)").as_str(), false),
+        ("reset_desktop", crate::tr!("Restore desktop display settings on exit").as_str(), true), ("use_us_layout", crate::tr!("Use US keyboard layout while running").as_str(), true),
+        ("disable_compositor", crate::tr!("Suspend KWin compositor while running").as_str(), true)]),
     ]
     {
       let section = super::widgets::group(heading, "");

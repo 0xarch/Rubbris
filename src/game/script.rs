@@ -3,7 +3,7 @@ use serde_yaml::Value;
 use crate::{context::TaskContext, storage, task::{self, TaskHandle}, types::{GameSettings, LibraryGame, TaskEvent}};
 
 fn get<'a>(value: &'a Value, key: &str) -> &'a Value { value.get(key).unwrap_or(&Value::Null) }
-fn text(value: &Value) -> Result<&str, String> { value.as_str().ok_or_else(|| "脚本字段须为文本".into()) }
+fn text(value: &Value) -> Result<&str, String> { value.as_str().ok_or_else(|| crate::tr!("Script field must be text")) }
 fn substitute(value: &str, vars: &BTreeMap<String, String>) -> Result<String, String>
 {
   let mut result = vars.get(value).cloned().unwrap_or_else(|| value.into());
@@ -16,12 +16,12 @@ fn path(value: &str, root: &Path, vars: &BTreeMap<String, String>) -> Result<Pat
   let mut value = vars.get(value).cloned().unwrap_or_else(|| value.to_string());
   let mut ordered: Vec<_> = vars.iter().collect(); ordered.sort_by_key(|(name,_)| std::cmp::Reverse(name.len()));
   for (name, replacement) in ordered { value = value.replace(&format!("${name}"), replacement); }
-  if value.contains('$') { return Err(format!("未支持的脚本变量：{value}")); }
+  if value.contains('$') { return Err(crate::tr!("Unsupported script variable: {value}", value = value)); }
   let candidate = PathBuf::from(value); let candidate = if candidate.is_absolute() { candidate } else { root.join(candidate) };
-  if candidate.components().any(|part| matches!(part, Component::ParentDir)) || !candidate.starts_with(root) { return Err("脚本路径超出托管目录".into()); }
+  if candidate.components().any(|part| matches!(part, Component::ParentDir)) || !candidate.starts_with(root) { return Err(crate::tr!("Script path escapes the managed directory")); }
   let mut ancestor = Some(candidate.as_path());
   while let Some(part) = ancestor { if part == root { break; }
-    if fs::symlink_metadata(part).is_ok_and(|m| m.file_type().is_symlink()) { return Err("脚本路径经过符号链接".into()); } ancestor = part.parent(); }
+    if fs::symlink_metadata(part).is_ok_and(|m| m.file_type().is_symlink()) { return Err(crate::tr!("Script path traverses a symbolic link")); } ancestor = part.parent(); }
   Ok(candidate)
 }
 
@@ -34,25 +34,25 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
 {
   let file = crate::util::expand_home(file)?;
   let mut bytes = Vec::new(); fs::File::open(&file).map_err(|e| e.to_string())?.take(8 * 1024 * 1024 + 1).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
-  if bytes.len() > 8 * 1024 * 1024 { return Err("安装脚本超过 8 MiB".into()); }
+  if bytes.len() > 8 * 1024 * 1024 { return Err(crate::tr!("Installation script exceeds 8 MiB")); }
   let document: Value = serde_yaml::from_slice(&bytes).map_err(|e| e.to_string())?;
   let document = document.get("results").unwrap_or(&document);
-  let document = if let Some(items) = document.as_sequence() { if items.len() != 1 { return Err("请提供只包含一个安装版本的脚本".into()); } &items[0] } else { document };
+  let document = if let Some(items) = document.as_sequence() { if items.len() != 1 { return Err(crate::tr!("Provide a script containing exactly one installation version")); } &items[0] } else { document };
   let body = document.get("script").unwrap_or(document);
   let runner = get(document, "runner").as_str().or_else(|| get(body, "runner").as_str()).unwrap_or("wine");
-  if !matches!(runner, "wine" | "linux") { return Err(format!("不支持脚本运行器：{runner}")); }
-  let name = get(document, "name").as_str().or_else(|| get(body, "name").as_str()).unwrap_or("脚本游戏").to_string();
-  let steps = get(body, "installer").as_sequence().ok_or("脚本缺少 installer 列表")?;
-  if steps.len() > 1000 { return Err("脚本步骤超过限制".into()); }
+  if !matches!(runner, "wine" | "linux") { return Err(crate::tr!("Unsupported script runner: {runner}", runner = runner)); }
+  let name = get(document, "name").as_str().or_else(|| get(body, "name").as_str()).map(str::to_string).unwrap_or_else(|| crate::tr!("Script game"));
+  let steps = get(body, "installer").as_sequence().ok_or_else(|| crate::tr!("Script is missing the installer list"))?;
+  if steps.len() > 1000 { return Err(crate::tr!("Script exceeds the step limit")); }
   // Preflight every command before creating or downloading anything.
   for step in steps {
-    let map = step.as_mapping().ok_or("安装步骤须为单指令映射")?;
-    if map.len() != 1 { return Err("每个步骤只能包含一个指令".into()); }
-    let (command, data) = map.iter().next().ok_or("空步骤")?;
+    let map = step.as_mapping().ok_or_else(|| crate::tr!("Installation steps must be single-command mappings"))?;
+    if map.len() != 1 { return Err(crate::tr!("Each step must contain exactly one command")); }
+    let (command, data) = map.iter().next().ok_or_else(|| crate::tr!("Empty step"))?;
     match text(command)? {
       "mkdir" | "copy" | "extract" | "execute" | "chmodx" => {},
       "task" if matches!(get(data,"name").as_str(), Some("wineexec" | "wine.wineexec" | "create_prefix" | "wine.create_prefix")) => {},
-      other => return Err(format!("尚不支持指令 {other}，脚本未执行")),
+      other => return Err(crate::tr!("Unsupported command {other}; the script was not executed", other = other)),
     }
   }
   let root = storage::managed::create(context)?.canonicalize().map_err(|e| e.to_string())?;
@@ -62,17 +62,17 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
   let result = (|| -> Result<(), String> {
     if let Some(files) = get(body,"files").as_sequence() {
       for entry in files {
-        context.check()?; let map = entry.as_mapping().ok_or("files 条目须为映射")?;
+        context.check()?; let map = entry.as_mapping().ok_or_else(|| crate::tr!("Each files entry must be a mapping"))?;
         for (id, source) in map {
-          let id = text(id)?; if id.is_empty() || !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') { return Err("资源标识无效".into()); }
-          let url = source.as_str().or_else(|| get(source,"url").as_str()).ok_or("资源缺少 url")?;
+          let id = text(id)?; if id.is_empty() || !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') { return Err(crate::tr!("Invalid resource identifier")); }
+          let url = source.as_str().or_else(|| get(source,"url").as_str()).ok_or_else(|| crate::tr!("Resource is missing a URL"))?;
           let fallback = if url.starts_with("http") { url.split('?').next().and_then(|url| url.rsplit('/').next()).filter(|name| !name.is_empty()).unwrap_or(id) } else { Path::new(url).file_name().and_then(|name| name.to_str()).unwrap_or(id) };
           let filename = get(source,"filename").as_str().unwrap_or(fallback); let target = path(filename, &cache, &BTreeMap::new())?;
           if let Some(parent) = target.parent() { fs::create_dir_all(parent).map_err(|e| e.to_string())?; }
           if url.starts_with("https://") || url.starts_with("http://") { crate::net::download(url, &target, get(source,"sha256").as_str(), context)?; }
           else {
             let source = url.strip_prefix("file://").unwrap_or(url); let source = PathBuf::from(source);
-            let source = if source.is_absolute() { source } else { file.parent().ok_or("脚本目录缺失")?.join(source) };
+            let source = if source.is_absolute() { source } else { file.parent().ok_or_else(|| crate::tr!("Missing script directory"))?.join(source) };
             fs::copy(source, &target).map_err(|e| e.to_string())?;
           }
           vars.insert(id.into(), target.to_string_lossy().into_owned());
@@ -83,15 +83,15 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
     if let Some(prefix) = get(game,"prefix").as_str() { settings.prefix = path(prefix, &root, &vars)?.to_string_lossy().into_owned(); }
     if let Some(arch) = get(game,"arch").as_str() { settings.arch = arch.into(); }
     for (index, step) in steps.iter().enumerate() {
-      context.check()?; context.progress("执行安装脚本", index as u64, Some(steps.len() as u64));
-      let (command,data) = step.as_mapping().and_then(|m| m.iter().next()).ok_or("无效步骤")?;
-      context.log(format!("步骤 {}：{}\n",index+1,text(command)?));
+      context.check()?; context.progress(&crate::tr!("Running installation script"), index as u64, Some(steps.len() as u64));
+      let (command,data) = step.as_mapping().and_then(|m| m.iter().next()).ok_or_else(|| crate::tr!("Invalid step"))?;
+      context.log(crate::tr!("Step {number}: {command}\n", number = index + 1, command = text(command)?));
       match text(command)? {
         "mkdir" => fs::create_dir_all(path(text(data)?, &root, &vars)?).map_err(|e| e.to_string())?,
         "copy" => {
           let src = path(text(get(data,"src"))?, &root, &vars)?; let dst = path(text(get(data,"dst"))?, &root, &vars)?;
-          let dst = if dst.is_dir() { dst.join(src.file_name().ok_or("源文件无名称")?) } else { dst };
-          let dst = path(dst.to_str().ok_or("目标路径编码无效")?, &root, &vars)?;
+          let dst = if dst.is_dir() { dst.join(src.file_name().ok_or_else(|| crate::tr!("The source file has no name"))?) } else { dst };
+          let dst = path(dst.to_str().ok_or_else(|| crate::tr!("Invalid destination path encoding"))?, &root, &vars)?;
           if let Some(parent) = dst.parent() { fs::create_dir_all(parent).map_err(|e| e.to_string())?; } fs::copy(src,dst).map_err(|e| e.to_string())?;
         }
         "chmodx" => {
@@ -99,13 +99,13 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
           let file = path(text(data)?, &root, &vars)?; let mut mode = fs::metadata(&file).map_err(|e| e.to_string())?.permissions(); mode.set_mode(mode.mode() | 0o100); fs::set_permissions(file, mode).map_err(|e| e.to_string())?;
         }
         "extract" => {
-          if get(data,"nested").as_bool() == Some(true) { return Err("extract nested 暂不支持".into()); }
-          let src = path(text(data.get("file").or_else(|| data.get("src")).ok_or("extract 缺少 file/src")?)?, &root, &vars)?;
+          if get(data,"nested").as_bool() == Some(true) { return Err(crate::tr!("The extract nested option is unsupported")); }
+          let src = path(text(data.get("file").or_else(|| data.get("src")).ok_or_else(|| crate::tr!("The extract command is missing file/src"))?)?, &root, &vars)?;
           let dst = path(get(data,"dst").as_str().unwrap_or("$GAMEDIR"), &root, &vars)?;
           fs::create_dir_all(&dst).map_err(|e| e.to_string())?;
           let staging = root.join(format!(".extract-{index}")); fs::create_dir(&staging).map_err(|e| e.to_string())?;
           let format = get(data,"format").as_str();
-          let suffix = match format { Some("tgz" | "tar.gz") => "archive.tar.gz", Some("txz" | "tar.xz") => "archive.tar.xz", Some("tar") => "archive.tar", Some("zip") => "archive.zip", Some(other) => return Err(format!("extract 不支持格式：{other}")), None => src.to_str().ok_or("归档名称无效")? };
+          let suffix = match format { Some("tgz" | "tar.gz") => "archive.tar.gz", Some("txz" | "tar.xz") => "archive.tar.xz", Some("tar") => "archive.tar", Some("zip") => "archive.zip", Some(other) => return Err(crate::tr!("Unsupported extract format: {other}", other = other)), None => src.to_str().ok_or_else(|| crate::tr!("Invalid archive name"))? };
           storage::archive::extract(&src, suffix, &staging, context)?;
           let entries: Vec<_> = fs::read_dir(&staging).map_err(|e| e.to_string())?.collect::<Result<_,_>>().map_err(|e| e.to_string())?;
           let source = if data.get("nomerge").is_none() && entries.len() == 1 && entries[0].file_type().map_err(|e| e.to_string())?.is_dir() { entries[0].path() } else { staging.clone() };
@@ -117,14 +117,14 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
           let (program,args) = if let Some(command) = raw {
             let mut values = crate::util::arguments(command)?;
             values.extend(crate::util::arguments(get(data,"args").as_str().unwrap_or(""))?);
-            let (program,args) = values.split_first().ok_or("execute 命令为空")?;
+            let (program,args) = values.split_first().ok_or_else(|| crate::tr!("The execute command is empty"))?;
             (substitute(program,&vars)?, args.iter().map(|arg| substitute(arg,&vars)).collect::<Result<Vec<_>,_>>()?)
           } else {
             let program = path(text(get(data,"file"))?,&root,&vars)?.to_string_lossy().into_owned();
             let args = crate::util::arguments(get(data,"args").as_str().unwrap_or(""))?.iter().map(|arg| substitute(arg,&vars)).collect::<Result<Vec<_>,_>>()?; (program,args)
           };
-          if data.get("return_code").is_some_and(|value| value.as_str() != Some("0") && value.as_u64() != Some(0)) { return Err("execute 目前只支持成功退出码 0".into()); }
-          if get(data,"terminal").as_bool() == Some(true) { return Err("execute terminal 暂不支持".into()); }
+          if data.get("return_code").is_some_and(|value| value.as_str() != Some("0") && value.as_u64() != Some(0)) { return Err(crate::tr!("The execute command only supports successful exit code 0")); }
+          if get(data,"terminal").as_bool() == Some(true) { return Err(crate::tr!("The execute terminal option is unsupported")); }
           let working = path(get(data,"working_dir").as_str().unwrap_or("$GAMEDIR"), &root,&vars)?;
           let mut environment = settings.environment.clone();
           if let Some(env) = get(data,"env").as_mapping() { for (key,value) in env { environment.insert(text(key)?.into(),substitute(text(value)?,&vars)?); } }
@@ -133,7 +133,7 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
         "task" => {
           if let Some(prefix) = get(data,"prefix").as_str() { settings.prefix = path(prefix,&root,&vars)?.to_string_lossy().into_owned(); }
           if get(data,"name").as_str().is_some_and(|s| s.ends_with("create_prefix")) {
-            if settings.wine_options.mode == "umu" { return Err("Proton prefix 由 UMU 首次运行初始化，不支持独立 create_prefix 步骤".into()); }
+            if settings.wine_options.mode == "umu" { return Err(crate::tr!("UMU initializes Proton prefixes on first launch; standalone create_prefix steps are unsupported")); }
             let mut environment = settings.environment.clone(); let program = super::wine::prepare(&settings,&mut environment)?;
             crate::process::run(crate::types::LaunchSpec { executable: program, arguments: vec!["wineboot".into(),"-u".into()], environment, ..Default::default() },context.clone())?;
           } else {
@@ -150,7 +150,7 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
   })();
   if result.is_err() { settings.executable.clear(); }
   context.events.send(TaskEvent::GameDraft(Box::new(LibraryGame { name, settings, error: None }))).map_err(|e| e.to_string())?;
-  result.map(|_| "脚本执行结束，请核对游戏启动配置".into())
+  result.map(|_| crate::tr!("Script finished; check the game launch configuration"))
 }
 
 
@@ -158,7 +158,7 @@ fn move_contents(source: &Path, destination: &Path, context: &TaskContext) -> Re
 {
   for entry in fs::read_dir(source).map_err(|e| e.to_string())? {
     context.check()?; let entry = entry.map_err(|e| e.to_string())?; let target = destination.join(entry.file_name());
-    if fs::symlink_metadata(&target).is_ok() { return Err(format!("解压目标已存在：{}", target.display())); }
+    if fs::symlink_metadata(&target).is_ok() { return Err(crate::tr!("Extraction destination already exists: {path}", path = target.display())); }
     fs::rename(entry.path(),target).map_err(|e| e.to_string())?;
   } Ok(())
 }
@@ -171,7 +171,7 @@ fn validate_moved_links(source: &Path, destination: &Path, root: &Path, context:
   fn resolve(candidate: &Path, source: &Path, destination: &Path, root: &Path) -> Result<(), String>
   {
     use std::{collections::VecDeque, ffi::OsString};
-    let mut pending: VecDeque<OsString> = candidate.strip_prefix(root).map_err(|_| "解压链接超出托管目录")?
+    let mut pending: VecDeque<OsString> = candidate.strip_prefix(root).map_err(|_| crate::tr!("Extracted link escapes the managed directory"))?
       .components().map(|part| part.as_os_str().to_owned()).collect();
     let mut current = root.to_path_buf(); let mut links = 0;
     while let Some(part) = pending.pop_front()
@@ -179,7 +179,7 @@ fn validate_moved_links(source: &Path, destination: &Path, root: &Path, context:
       if part == "." { continue; }
       if part == ".."
       {
-        if current == root { return Err("解压链接超出托管目录".into()); }
+        if current == root { return Err(crate::tr!("Extracted link escapes the managed directory")); }
         current.pop(); continue;
       }
       current.push(&part);
@@ -187,13 +187,13 @@ fn validate_moved_links(source: &Path, destination: &Path, root: &Path, context:
       let actual = projected.as_ref().filter(|path| fs::symlink_metadata(path).is_ok()).unwrap_or(&current);
       if fs::symlink_metadata(actual).is_ok_and(|metadata| metadata.file_type().is_symlink())
       {
-        links += 1; if links > 40 { return Err("解压链接形成循环或层级过深".into()); }
+        links += 1; if links > 40 { return Err(crate::tr!("Extracted link is cyclic or exceeds the depth limit")); }
         let target = fs::read_link(actual).map_err(|e| e.to_string())?;
         current.pop();
         let target = if target.is_absolute()
         {
           current = root.to_path_buf();
-          target.strip_prefix(root).map_err(|_| "解压链接超出托管目录")?.to_path_buf()
+          target.strip_prefix(root).map_err(|_| crate::tr!("Extracted link escapes the managed directory"))?.to_path_buf()
         } else { target };
         for part in target.components().rev() { pending.push_front(part.as_os_str().to_owned()); }
       }

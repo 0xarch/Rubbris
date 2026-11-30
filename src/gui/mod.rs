@@ -41,14 +41,14 @@ fn field(label: &str, widget: &impl IsA<gtk::Widget>) -> adw::ActionRow
 fn path_input(parent: &gtk::Window, entry: &gtk::Entry, folder: bool) -> gtk::Box
 {
   let row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-  let browse = gtk::Button::builder().icon_name("folder-open-symbolic").tooltip_text(if folder { "选择目录" } else { "选择文件" }).build();
+  let browse = gtk::Button::builder().icon_name("folder-open-symbolic").tooltip_text(if folder { crate::tr!("Select directory") } else { crate::tr!("Select file") }).build();
   row.append(entry); row.append(&browse);
   let (parent, entry) = (parent.downgrade(), entry.clone());
   browse.connect_clicked(move |_| {
     let Some(parent) = parent.upgrade() else { return; };
-    let chooser = gtk::FileChooserNative::builder().title(if folder { "选择目录" } else { "选择文件" })
+    let chooser = gtk::FileChooserNative::builder().title(if folder { crate::tr!("Select directory") } else { crate::tr!("Select file") })
       .transient_for(&parent).modal(true).action(if folder { gtk::FileChooserAction::SelectFolder } else { gtk::FileChooserAction::Open })
-      .accept_label("选择").cancel_label("取消").build();
+      .accept_label(crate::tr!("Select")).cancel_label(crate::tr!("Cancel")).build();
     let entry = entry.clone();
     chooser.connect_response(move |chooser, response| {
       if response == gtk::ResponseType::Accept && let Some(path) = chooser.file().and_then(|file| file.path())
@@ -64,7 +64,7 @@ fn request_exit(quitting: &Cell<bool>, active: &RefCell<Option<TaskHandle>>, sta
 {
   if quitting.replace(true) { return; }
   window.set_sensitive(false); for dialog in dialogs { dialog.set_sensitive(false); }
-  status.set_text("正在退出，等待当前任务清理…");
+  status.set_text(&crate::tr!("Quitting; waiting for task cleanup…"));
   if let Some(handle) = active.borrow().as_ref() { handle.cancel(); }
 }
 
@@ -72,11 +72,11 @@ pub fn build(application: &gtk::Application)
 {
   if let Some(window) = application.windows().into_iter().find(|window| window.is::<gtk::ApplicationWindow>())
   { window.present(); return; }
-  adw::init().expect("初始化 libadwaita");
+  adw::init().expect(&crate::tr!("Initialize libadwaita"));
   let resource = gtk::gio::Resource::from_data(&glib::Bytes::from_static(include_bytes!(concat!(env!("OUT_DIR"), "/icons.gresource")))).expect("icon resources");
   gtk::gio::resources_register(&resource);
   if let Some(display) = gtk::gdk::Display::default() { gtk::IconTheme::for_display(&display).add_resource_path("/io/github/rubbris/icons"); }
-  let adw_window = adw::ApplicationWindow::builder().application(application).title("Rubbris")
+  let adw_window = adw::ApplicationWindow::builder().application(application).title(crate::tr!("Rubbris"))
     .default_width(1120).default_height(760).build();
   let window: gtk::ApplicationWindow = adw_window.clone().upcast();
   window.set_size_request(library::MIN_LIBRARY_WIDTH, 420); window.set_icon_name(Some("rubbris")); window.add_css_class("rubbris-window");
@@ -84,11 +84,11 @@ pub fn build(application: &gtk::Application)
   gtk::style_context_add_provider_for_display(&gtk::prelude::WidgetExt::display(&window), &provider, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
   let header = adw::HeaderBar::new();
 
-  let add = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text("添加游戏").build();
-  let logs_button = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text("查看日志").build();
-  let exit = gtk::Button::builder().icon_name("application-exit-symbolic").tooltip_text("退出 Rubbris（Ctrl+Q）").build(); let menu = gtk::MenuButton::builder().icon_name("open-menu-symbolic").tooltip_text("主菜单").build();
-  let manage_categories = gtk::Button::with_label("管理分类");
-  let popover = widgets::command_menu(&[("管理分类", &manage_categories), ("查看日志", &logs_button), ("退出 Rubbris", &exit)]);
+  let add = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text(crate::tr!("Add game")).build();
+  let logs_button = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text(crate::tr!("View logs")).build();
+  let exit = gtk::Button::builder().icon_name("application-exit-symbolic").tooltip_text(crate::tr!("Quit Rubbris (Ctrl+Q)")).build(); let menu = gtk::MenuButton::builder().icon_name("open-menu-symbolic").tooltip_text(crate::tr!("Main menu")).build();
+  let manage_categories = gtk::Button::with_label(&crate::tr!("Manage categories"));
+  let popover = widgets::command_menu(&[(&crate::tr!("Manage categories"), &manage_categories), (&crate::tr!("View logs"), &logs_button), (&crate::tr!("Quit Rubbris"), &exit)]);
   menu.set_popover(Some(&popover)); header.pack_end(&menu);
   for button in [&manage_categories, &logs_button, &exit] { let popover = popover.clone(); button.connect_clicked(move |_| popover.popdown()); }
 
@@ -96,13 +96,13 @@ pub fn build(application: &gtk::Application)
   let view = library::LibraryView::new(); view.widget.set_vexpand(true); layout.append(&view.widget);
   header.set_title_widget(Some(&view.header_controls));
   header.set_centering_policy(adw::CenteringPolicy::Loose);
-  let sidebar_toggle = gtk::ToggleButton::builder().icon_name("sidebar-show-symbolic").tooltip_text("显示或隐藏侧栏").active(true).build();
+  let sidebar_toggle = gtk::ToggleButton::builder().icon_name("sidebar-show-symbolic").tooltip_text(crate::tr!("Show or hide sidebar")).active(true).build();
   view.widget.bind_property("show-sidebar", &sidebar_toggle, "active").bidirectional().sync_create().build();
   header.pack_start(&sidebar_toggle);
   header.pack_start(&add);
   view.content_toolbar.add_top_bar(&header);
   let sidebar_header = adw::HeaderBar::new();
-  sidebar_header.set_title_widget(Some(&gtk::Label::new(Some("Rubbris"))));
+  sidebar_header.set_title_widget(Some(&gtk::Label::new(Some(&crate::tr!("Rubbris")))));
   view.sidebar_toolbar.add_top_bar(&sidebar_header);
   let storage_warning = gtk::Label::new(None); storage_warning.set_wrap(true); storage_warning.add_css_class("error"); storage_warning.set_visible(false); view.content.prepend(&storage_warning);
   let detail = details::GameDetails::new(); view.add_details(&detail.widget);
@@ -124,13 +124,13 @@ pub fn build(application: &gtk::Application)
   let form = config::GameForm::new(&window);
   let components = components::Components::new(&window);
   let preferences = preferences::Preferences::new(&window);
-  let log_shell = widgets::WindowShell::new(&window, "运行日志", 860, 560);
+  let log_shell = widgets::WindowShell::new(&window, &crate::tr!("Runtime logs"), 860, 560);
   let logs_window = log_shell.window.clone();
   let logs = gtk::TextView::builder().editable(false).monospace(true).wrap_mode(gtk::WrapMode::WordChar).build();
   logs.set_top_margin(16); logs.set_bottom_margin(16); logs.set_left_margin(16); logs.set_right_margin(16);
   let log_scroll = gtk::ScrolledWindow::builder().child(&logs).vexpand(true).build(); log_shell.content(&log_scroll);
-  let copy_log = gtk::Button::builder().icon_name("edit-copy-symbolic").tooltip_text("复制全部日志").build();
-  let clear_log = gtk::Button::builder().icon_name("edit-clear-all-symbolic").tooltip_text("清空显示的日志").build();
+  let copy_log = gtk::Button::builder().icon_name("edit-copy-symbolic").tooltip_text(crate::tr!("Copy all logs")).build();
+  let clear_log = gtk::Button::builder().icon_name("edit-clear-all-symbolic").tooltip_text(crate::tr!("Clear displayed logs")).build();
   log_shell.header.pack_end(&copy_log); log_shell.header.pack_end(&clear_log);
   { let logs = logs.clone(); copy_log.connect_clicked(move |_| { let buffer = logs.buffer(); logs.clipboard().set_text(&buffer.text(&buffer.start_iter(), &buffer.end_iter(), false)); }); }
   { let logs = logs.clone(); clear_log.connect_clicked(move |_| logs.buffer().set_text("")); }
@@ -267,7 +267,7 @@ pub fn build(application: &gtk::Application)
     add_game.install.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       if let Some((name, setup, settings)) = dialog.request() {
-        *active.borrow_mut() = Some(game::managed::install(name, setup, settings)); dialog.window.close(); status.set_text("正在运行 Windows 安装程序…");
+        *active.borrow_mut() = Some(game::managed::install(name, setup, settings)); dialog.window.close(); status.set_text(&crate::tr!("Running Windows installer…"));
       }
     });
   }
@@ -275,7 +275,7 @@ pub fn build(application: &gtk::Application)
     let (active, dialog, status) = (active.clone(), add_game.clone(), status.clone());
     add_game.script_install.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
-      if let Some(settings) = dialog.settings() { *active.borrow_mut() = Some(game::script::install(dialog.script_path(), settings)); dialog.window.close(); status.set_text("正在安装 Lutris 脚本…"); }
+      if let Some(settings) = dialog.settings() { *active.borrow_mut() = Some(game::script::install(dialog.script_path(), settings)); dialog.window.close(); status.set_text(&crate::tr!("Installing from Lutris script…")); }
     });
   }
   {
@@ -283,7 +283,7 @@ pub fn build(application: &gtk::Application)
     add_game.local.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       editing.set(None); form.load_draft(&LibraryGame { name: String::new(), settings: defaults.borrow().clone(), error: None });
-      form.category_choices(&names.borrow()); form.window.set_title(Some("添加游戏")); form.window.present(); form.wine_options.scan.emit_clicked();
+      form.category_choices(&names.borrow()); form.window.set_title(Some(&crate::tr!("Add game"))); form.window.present(); form.wine_options.scan.emit_clicked();
     });
   }
   {
@@ -291,14 +291,14 @@ pub fn build(application: &gtk::Application)
     edit.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       if let Some(index) = view.selected() && let Some(game) = games.borrow().get(index)
-      { editing.set(Some(index)); form.load(game); form.category_choices(&names.borrow()); form.window.set_title(Some("游戏配置")); form.window.present(); form.wine_options.scan.emit_clicked(); }
+      { editing.set(Some(index)); form.load(game); form.category_choices(&names.borrow()); form.window.set_title(Some(&crate::tr!("Game configuration"))); form.window.present(); form.wine_options.scan.emit_clicked(); }
     });
   }
   {
     let (active, form, status) = (active.clone(), form.clone(), status.clone());
     let button = form.create_data.clone(); button.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
-      form.create_data.set_sensitive(false); *active.borrow_mut() = Some(game::managed::create()); status.set_text("正在创建游戏数据目录…");
+      form.create_data.set_sensitive(false); *active.borrow_mut() = Some(game::managed::create()); status.set_text(&crate::tr!("Creating game data directory…"));
     });
   }
   {
@@ -310,8 +310,8 @@ pub fn build(application: &gtk::Application)
       let Some(game) = games.borrow().get(index).cloned() else { return; };
       if game.settings.source != "rubbris" || game.settings.managed_directory.is_empty() { return; }
       let dialog = adw::MessageDialog::builder().transient_for(&form.window).modal(true)
-        .heading("删除数据和记录？").body(format!("将“{}”的数据目录移至回收站并删除记录：\n{}\n目录中包含的游戏文件、prefix 和存档都会一并移动。", game.name, game.settings.managed_directory)).build();
-      dialog.add_responses(&[("cancel", "取消"), ("remove", "移至回收站并删除记录")]); dialog.set_close_response("cancel"); dialog.set_default_response(Some("cancel")); dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
+        .heading(crate::tr!("Delete data and record?")).body(crate::tr!("Move the data directory for “{name}” to Trash and delete its record:\n{directory}\nGame files, the prefix, and saves in this directory will all be moved.", name = game.name, directory = game.settings.managed_directory)).build();
+      dialog.add_responses(&[("cancel", &crate::tr!("Cancel")), ("remove", &crate::tr!("Move to Trash and delete record"))]); dialog.set_close_response("cancel"); dialog.set_default_response(Some("cancel")); dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
       form.window.set_sensitive(false);
       let (active, form, running) = (active.clone(), form.clone(), running.clone());
       dialog.connect_response(None, move |dialog, response| {
@@ -330,9 +330,9 @@ pub fn build(application: &gtk::Application)
       let Some(index) = editing.get() else { return; };
       let Some(expected) = games.borrow().get(index).cloned() else { return; };
       let dialog = adw::MessageDialog::builder().transient_for(&form.window).modal(true).destroy_with_parent(true)
-        .heading("从游戏库移除？").body(format!("将移除“{}”的 Rubbris 记录，保留游戏文件和平台安装记录。重新导入可再次添加。", expected.name)).build();
+        .heading(crate::tr!("Remove from library?")).body(crate::tr!("Remove the Rubbris record for “{name}”, keeping game files and platform installation records. Import the game again to add it back.", name = expected.name)).build();
       dialog.set_application(form.window.application().as_ref());
-      dialog.add_responses(&[("cancel", "取消"), ("remove", "移除")]); dialog.set_close_response("cancel"); dialog.set_default_response(Some("cancel"));
+      dialog.add_responses(&[("cancel", &crate::tr!("Cancel")), ("remove", &crate::tr!("Remove"))]); dialog.set_close_response("cancel"); dialog.set_default_response(Some("cancel"));
       dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
       form.window.set_sensitive(false);
       let (active, games, view, form, editing, status) = (active.clone(), games.clone(), view.clone(), form.clone(), editing.clone(), status.clone());
@@ -345,7 +345,7 @@ pub fn build(application: &gtk::Application)
           library.remove(index);
         }
         editing.set(None); form.dismiss();
-        view.clear_selection(); view.refresh(&games.borrow()); view.show_library(); status.set_text("游戏已从游戏库移除，等待自动保存");
+        view.clear_selection(); view.refresh(&games.borrow()); view.show_library(); status.set_text(&crate::tr!("Game removed from library; waiting for autosave"));
       });
       dialog.present();
     });
@@ -353,7 +353,7 @@ pub fn build(application: &gtk::Application)
   {
     let (active, games, view, form, editing, status) = (active.clone(), games.clone(), view.clone(), form.clone(), editing.clone(), status.clone());
     let apply = form.apply.clone(); apply.connect_clicked(move |_| {
-      if active.borrow().is_some() { form.error("请等待当前任务完成"); return; }
+      if active.borrow().is_some() { form.error(&crate::tr!("Wait for the current task to finish")); return; }
       let game = match form.read() { Ok(game) => game, Err(error) => { form.error(&error); return; } };
       let index;
       {
@@ -362,7 +362,7 @@ pub fn build(application: &gtk::Application)
         else { index = games.len(); games.push(game); }
       }
       editing.set(Some(index));
-      view.refresh(&games.borrow()); view.reveal(index); view.show_details(); status.set_text("配置已应用，等待自动保存");
+      view.refresh(&games.borrow()); view.reveal(index); view.show_details(); status.set_text(&crate::tr!("Configuration applied; waiting for autosave"));
     });
   }
   {
@@ -379,26 +379,26 @@ pub fn build(application: &gtk::Application)
     let scan = form.wine_options.scan.clone(); add_game.tools.scan.connect_clicked(move |_| scan.emit_clicked());
   }
   let mut wine_commands = Vec::new();
-  for (id, label) in [("winecfg", "Wine 配置"), ("regedit", "注册表编辑器"), ("wineconsole", "Wine 控制台"), ("control", "控制面板"), ("taskmgr", "任务管理器"), ("winetricks", "Winetricks")]
+  for (id, label) in [("winecfg", crate::tr!("Wine configuration")), ("regedit", crate::tr!("Registry Editor")), ("wineconsole", crate::tr!("Wine console")), ("control", crate::tr!("Control Panel")), ("taskmgr", crate::tr!("Task Manager")), ("winetricks", crate::tr!("Winetricks"))]
   {
-    let button = gtk::Button::with_label(label); wine_actions.append(&button); wine_commands.push((label, button.clone()));
+    let button = gtk::Button::with_label(&label); wine_actions.append(&button); wine_commands.push((label, button.clone()));
     let (active, games, view, status, menu) = (active.clone(), games.clone(), view.clone(), status.clone(), wine_button.clone());
     button.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       if let Some(game) = view.selected().and_then(|index| games.borrow().get(index).cloned())
       {
-        menu.popdown(); status.set_text("执行 Wine 工具…"); *active.borrow_mut() = Some(game::wine::utility(game.settings, id.to_string()));
+        menu.popdown(); status.set_text(&crate::tr!("Running Wine tool…")); *active.borrow_mut() = Some(game::wine::utility(game.settings, id.to_string()));
       }
     });
   }
-  let wine_menu = widgets::command_menu(&wine_commands.iter().map(|(label, button)| (*label, button)).collect::<Vec<_>>());
+  let wine_menu = widgets::command_menu(&wine_commands.iter().map(|(label, button)| (label.as_str(), button)).collect::<Vec<_>>());
   wine_button.set_popover(Some(&wine_menu));
   {
     let (active, preferences, components, status) = (active.clone(), preferences.clone(), components.clone(), status.clone());
     form.wine_options.scan.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       *active.borrow_mut() = Some(game::scan_runners(preferences.runners.text().to_string(), components.root.text().to_string()));
-      status.set_text("正在扫描本机 Wine 与 Proton…");
+      status.set_text(&crate::tr!("Scanning local Wine and Proton installations…"));
     });
   }
   {
@@ -415,8 +415,8 @@ pub fn build(application: &gtk::Application)
       if active.borrow().is_some() { return; }
       let db = std::path::PathBuf::from(preferences.database.text().as_str()); let cfg = std::path::PathBuf::from(preferences.config.text().as_str()); let runners = std::path::PathBuf::from(preferences.runners.text().as_str());
       if !db.is_absolute() || !cfg.is_absolute() || (!preferences.runners.text().is_empty() && !runners.is_absolute())
-      { preferences.error.set_text("数据库与配置目录须为绝对路径"); preferences.error.set_visible(true); return; }
-      preferences.error.set_visible(false); *active.borrow_mut() = Some(game::read_library(db, cfg, runners)); preferences.window.set_visible(false); status.set_text("正在读取 Lutris 游戏库…");
+      { preferences.error.set_text(&crate::tr!("Database and configuration directories must use absolute paths")); preferences.error.set_visible(true); return; }
+      preferences.error.set_visible(false); *active.borrow_mut() = Some(game::read_library(db, cfg, runners)); preferences.window.set_visible(false); status.set_text(&crate::tr!("Reading Lutris library…"));
     });
   }
   {
@@ -424,7 +424,7 @@ pub fn build(application: &gtk::Application)
     let button = preferences.steam_import.clone(); button.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       *active.borrow_mut() = Some(crate::service::import_steam(preferences.steam_root.text().into()));
-      preferences.window.close(); status.set_text("正在读取本地 Steam 游戏…");
+      preferences.window.close(); status.set_text(&crate::tr!("Reading local Steam games…"));
     });
   }
   {
@@ -433,16 +433,16 @@ pub fn build(application: &gtk::Application)
       if active.borrow().is_some() { return; }
       available.borrow_mut().clear(); components.releases.remove_all(); components.install.set_sensitive(false);
       *active.borrow_mut() = Some(runtime::refresh(components.source.active_id().map(|s| s.to_string()).unwrap_or_default()));
-      components.progress.set_fraction(0.0); components.progress.set_text(Some("正在获取组件目录")); status.set_text("正在获取组件目录…");
+      components.progress.set_fraction(0.0); components.progress.set_text(Some(&crate::tr!("Fetching component catalog"))); status.set_text(&crate::tr!("Fetching component catalog…"));
     });
   }
   {
     let (active, available, components, view, install_target, status) = (active.clone(), available.clone(), components.clone(), view.clone(), install_target.clone(), status.clone());
     let install = components.install.clone(); install.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
-      let Some(release) = components.releases.active().and_then(|index| available.borrow().get(index as usize).cloned()) else { components.progress.set_text(Some("请先获取并选择组件版本")); return; };
-      let root = std::path::PathBuf::from(components.root.text().as_str()); if !root.is_absolute() { components.progress.set_text(Some("请填写组件安装根目录绝对路径")); return; }
-      install_target.set(view.selected()); *active.borrow_mut() = Some(runtime::install(release, root)); components.progress.set_fraction(0.0); components.progress.set_text(Some("准备下载")); status.set_text("正在下载并安装组件…");
+      let Some(release) = components.releases.active().and_then(|index| available.borrow().get(index as usize).cloned()) else { components.progress.set_text(Some(&crate::tr!("Fetch and select a component version first"))); return; };
+      let root = std::path::PathBuf::from(components.root.text().as_str()); if !root.is_absolute() { components.progress.set_text(Some(&crate::tr!("Enter an absolute path for the component installation root"))); return; }
+      install_target.set(view.selected()); *active.borrow_mut() = Some(runtime::install(release, root)); components.progress.set_fraction(0.0); components.progress.set_text(Some(&crate::tr!("Preparing download"))); status.set_text(&crate::tr!("Downloading and installing component…"));
     });
   }
   { let (running, view) = (running.clone(), view.clone()); stop.connect_clicked(move |_| running.cancel(view.selected())); }
@@ -480,11 +480,11 @@ pub fn build(application: &gtk::Application)
       match tray_events.try_recv()
       {
         Ok(AppEvent::ShowWindow(token)) if !quitting.get() => { if let Some(token) = token { main_window.set_startup_id(&token); } main_window.present(); }
-        Ok(AppEvent::StopTask) if !quitting.get() => { running.cancel(None); if let Some(handle) = active.borrow().as_ref() { handle.cancel(); status.set_text("正在停止当前任务…"); } }
+        Ok(AppEvent::StopTask) if !quitting.get() => { running.cancel(None); if let Some(handle) = active.borrow().as_ref() { handle.cancel(); status.set_text(&crate::tr!("Stopping current task…")); } }
         Ok(AppEvent::Quit) => request_exit(&quitting, &active, &status, &main_window, &dialogs),
         Ok(AppEvent::TrayChanged(reason)) => {
           let online = tray.context.tray_available();
-          preferences.tray_status.set_text(if online { "托盘已连接" } else if !tray_enabled { "托盘已禁用，关闭窗口会退出" } else { "托盘不可用，关闭窗口会退出" });
+          preferences.tray_status.set_text(&if online { crate::tr!("Tray connected") } else if !tray_enabled { crate::tr!("Tray disabled; closing the window quits") } else { crate::tr!("Tray unavailable; closing the window quits") });
           preferences.tray_status.set_tooltip_text(if reason.is_empty() { None } else { Some(&reason) });
           if !online && !quitting.get() && !main_window.is_visible() { main_window.present(); }
         }
@@ -493,11 +493,11 @@ pub fn build(application: &gtk::Application)
     }
     let desired_tray = persistence_ready && preferences.close_to_tray.is_active();
     if desired_tray != tray_enabled { tray.set_enabled(desired_tray); tray_enabled = desired_tray; }
-    if !desired_tray { preferences.tray_status.set_text("托盘已禁用，关闭窗口会退出"); }
+    if !desired_tray { preferences.tray_status.set_text(&crate::tr!("Tray disabled; closing the window quits")); }
     let online = tray.context.tray_available();
     if online != last_online
     {
-      preferences.tray_status.set_text(if online { "托盘已连接" } else if !tray_enabled { "托盘已禁用，关闭窗口会退出" } else { "托盘不可用，关闭窗口会退出" });
+      preferences.tray_status.set_text(&if online { crate::tr!("Tray connected") } else if !tray_enabled { crate::tr!("Tray disabled; closing the window quits") } else { crate::tr!("Tray unavailable; closing the window quits") });
       if !online && !quitting.get() && !main_window.is_visible() { main_window.present(); } last_online = online;
     }
     if quitting.get() { running.cancel(None); }
@@ -512,7 +512,7 @@ pub fn build(application: &gtk::Application)
         {
           Ok(TaskEvent::GameDraft(game)) => {
             editing.set(None); form.load_draft(&game); form.category_choices(&category_names.borrow());
-            form.window.set_title(Some("完成游戏安装 · 选择启动程序")); form.window.present();
+            form.window.set_title(Some(&crate::tr!("Complete installation · Select executable"))); form.window.present();
           }
           Ok(TaskEvent::ManagedCreated(path)) => { form.managed_created(&path); }
           Ok(TaskEvent::ManagedRemoved(index)) => {
@@ -549,7 +549,7 @@ pub fn build(application: &gtk::Application)
             view.refresh(&games.borrow());
           }
           Ok(TaskEvent::LocalRunners(result)) => { add_game.tools.found(result.clone()); form.wine_options.found(result); }
-          Ok(TaskEvent::Catalog(result)) => { components.releases.remove_all(); for release in &result { components.releases.append_text(&format!("{} {} · {}", release.name, release.version, if release.sha256.is_some() { "SHA-256" } else { "上游无摘要" })); } *available.borrow_mut() = result; if !available.borrow().is_empty() { components.releases.set_active(Some(0)); } }
+          Ok(TaskEvent::Catalog(result)) => { components.releases.remove_all(); for release in &result { components.releases.append_text(&crate::tr!("{name} {version} · {checksum}", name = release.name, version = release.version, checksum = if release.sha256.is_some() { crate::tr!("SHA-256") } else { crate::tr!("No upstream checksum") })); } *available.borrow_mut() = result; if !available.borrow().is_empty() { components.releases.set_active(Some(0)); } }
           Ok(TaskEvent::Installed { kind, path }) => {
             let wine = kind == "wine"; let runtime = kind == "runtime" && path.components().any(|part| part.as_os_str().to_string_lossy().starts_with("Ubuntu-"));
             if kind == "umu"
@@ -570,25 +570,25 @@ pub fn build(application: &gtk::Application)
                 if runtime { game.settings.runtime_directory = defaults.borrow().runtime_directory.clone(); }
               }
             }
-            view.refresh(&games.borrow()); logs.buffer().insert(&mut logs.buffer().end_iter(), &format!("安装目录：{}\n", path.display()));
+            view.refresh(&games.borrow()); logs.buffer().insert(&mut logs.buffer().end_iter(), &crate::tr!("Installation directory: {directory}\n", directory = path.display()));
           }
           Ok(TaskEvent::Progress { label, current, total }) => {
             task_panel.determinate.set(total.is_some_and(|size| size > 0));
             progress.set_visible(true);
-            if let Some(total) = total.filter(|n| *n > 0) { let fraction = (current as f64 / total as f64).clamp(0.0, 1.0); let text = format!("{label} · {:.1} / {:.1} MiB", current as f64 / 1048576.0, total as f64 / 1048576.0); for bar in [&progress, &components.progress] { bar.set_fraction(fraction); bar.set_text(Some(&text)); } }
-            else { for bar in [&progress, &components.progress] { bar.pulse(); bar.set_text(Some(&format!("{label} · {current}"))); } }
+            if let Some(total) = total.filter(|n| *n > 0) { let fraction = (current as f64 / total as f64).clamp(0.0, 1.0); let text = crate::tr!("{label} · {current} / {total} MiB", label = label, current = format!("{:.1}", current as f64 / 1048576.0), total = format!("{:.1}", total as f64 / 1048576.0)); for bar in [&progress, &components.progress] { bar.set_fraction(fraction); bar.set_text(Some(&text)); } }
+            else { for bar in [&progress, &components.progress] { bar.pulse(); bar.set_text(Some(&crate::tr!("{label} · {current}", label = label, current = current))); } }
           }
-          Ok(TaskEvent::Finished(result)) => { components.progress.set_text(Some(if result.is_ok() { "操作完成" } else { "操作未完成" })); if persistence_task && let Err(error) = &result
+          Ok(TaskEvent::Finished(result)) => { components.progress.set_text(Some(&if result.is_ok() { crate::tr!("Operation completed") } else { crate::tr!("Operation not completed") })); if persistence_task && let Err(error) = &result
             {
               save_failed = true;
-              storage_warning.set_text(&format!("自动保存不可用：{error}。本次修改尚未保存，请处理配置文件后重新启动。"));
+              storage_warning.set_text(&crate::tr!("Autosave unavailable: {error}. Changes have not been saved. Fix the configuration file and restart.", error = error));
               storage_warning.set_visible(true);
               if quitting.replace(false)
               {
                 main_window.set_sensitive(true); for dialog in &dialogs { dialog.set_sensitive(true); } main_window.present();
               }
             } let success = result.is_ok(); let message = result.unwrap_or_else(|error| error); status.set_text(&message); task_panel.finished(success); status.set_tooltip_text(Some(&message)); logs.buffer().insert(&mut logs.buffer().end_iter(), &format!("{message}\n")); finished = true; break; }
-          Err(std::sync::mpsc::TryRecvError::Disconnected) => { status.set_text("后台任务已断开"); task_panel.finished(false); finished = true; break; }
+          Err(std::sync::mpsc::TryRecvError::Disconnected) => { status.set_text(&crate::tr!("Background task disconnected")); task_panel.finished(false); finished = true; break; }
           Err(std::sync::mpsc::TryRecvError::Empty) => break,
         }
       }
@@ -628,10 +628,10 @@ pub fn build(application: &gtk::Application)
           if let Ok(store) = &store
           {
             *active.borrow_mut() = Some(game::persistence::save(store.clone(), data, fingerprint));
-            persistence_task = true; status.set_text("正在保存游戏库与设置…");
+            persistence_task = true; status.set_text(&crate::tr!("Saving library and settings…"));
           }
         }
-        Err(error) => { save_failed = true; status.set_text(&format!("配置序列化失败：{error}")); task_panel.finished(false); }
+        Err(error) => { save_failed = true; status.set_text(&crate::tr!("Failed to serialize configuration: {error}", error = error)); task_panel.finished(false); }
         _ => {},
       }
     }

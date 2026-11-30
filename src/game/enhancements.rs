@@ -4,7 +4,7 @@ use crate::{types::{LaunchSpec, LaunchTools}, util};
 fn tool(custom: &str, name: &str) -> Result<PathBuf, String>
 {
   util::executable(if custom.trim().is_empty() { name } else { custom })
-    .map_err(|error| format!("已启用的 {name} 不可用：{error}"))
+    .map_err(|error| crate::tr!("Enabled tool {name} is unavailable: {error}", name = name, error = error))
 }
 
 fn prepend(spec: &mut LaunchSpec, program: PathBuf, mut arguments: Vec<String>)
@@ -17,8 +17,8 @@ fn prepend(spec: &mut LaunchSpec, program: PathBuf, mut arguments: Vec<String>)
 
 fn number(value: &str, label: &str, minimum: u32, maximum: u32) -> Result<String, String>
 {
-  let value = value.trim().parse::<u32>().map_err(|_| format!("{label}须为整数"))?;
-  if !(minimum..=maximum).contains(&value) { return Err(format!("{label}须在 {minimum} 至 {maximum} 之间")); }
+  let value = value.trim().parse::<u32>().map_err(|_| crate::tr!("{label} must be an integer", label = label))?;
+  if !(minimum..=maximum).contains(&value) { return Err(crate::tr!("{label} must be between {minimum} and {maximum}", label = label, minimum = minimum, maximum = maximum)); }
   Ok(value.to_string())
 }
 
@@ -26,8 +26,8 @@ fn resolution(value: &str, width: &str, height: &str) -> Result<Vec<String>, Str
 {
   if value.trim().is_empty() { return Ok(vec![]); }
   let value = value.trim().to_ascii_lowercase();
-  let (w, h) = value.split_once('x').ok_or("分辨率格式须为 宽x高，例如 1920x1080")?;
-  Ok(vec![width.into(), number(w, "分辨率宽度", 1, 16384)?, height.into(), number(h, "分辨率高度", 1, 16384)?])
+  let (w, h) = value.split_once('x').ok_or_else(|| crate::tr!("Resolution must use widthxheight, for example 1920x1080"))?;
+  Ok(vec![width.into(), number(w, &crate::tr!("Resolution width"), 1, 16384)?, height.into(), number(h, &crate::tr!("Resolution height"), 1, 16384)?])
 }
 
 pub fn apply(mut spec: LaunchSpec, options: &LaunchTools) -> Result<LaunchSpec, String>
@@ -41,7 +41,7 @@ pub fn apply(mut spec: LaunchSpec, options: &LaunchTools) -> Result<LaunchSpec, 
   }
   if options.mangohud && !options.mangohud_config.is_empty()
   {
-    if options.mangohud_config.contains('\0') { return Err("MangoHud 配置包含无效字符".into()); }
+    if options.mangohud_config.contains('\0') { return Err(crate::tr!("MangoHud configuration contains invalid characters")); }
     spec.environment.insert("MANGOHUD_CONFIG".into(), options.mangohud_config.clone());
   }
   // GameMode wraps the game/Wine command, inside Gamescope when enabled.
@@ -55,22 +55,22 @@ pub fn apply(mut spec: LaunchSpec, options: &LaunchTools) -> Result<LaunchSpec, 
     let program = tool(&options.gamescope_program, "gamescope")?;
     let mut flags = util::arguments(&options.gamescope_flags)?;
     if flags.iter().any(|arg| arg == "--")
-    { return Err("Gamescope 附加参数不能包含命令分隔符 --".into()); }
+    { return Err(crate::tr!("Additional Gamescope arguments cannot contain the -- command separator")); }
     flags.extend(resolution(&options.game_resolution, "-w", "-h")?);
     flags.extend(resolution(&options.output_resolution, "-W", "-H")?);
     match options.window_mode.as_str()
     {
       "" => {},
       "-f" | "-b" => flags.push(options.window_mode.clone()),
-      _ => return Err("Gamescope 窗口模式无效".into()),
+      _ => return Err(crate::tr!("Invalid Gamescope window mode")),
     }
     if !options.fps.trim().is_empty()
     {
-      flags.extend(["-r".into(), number(&options.fps, "帧率上限", 0, 1000)?]);
+      flags.extend(["-r".into(), number(&options.fps, &crate::tr!("Frame limit"), 0, 1000)?]);
     }
     if !options.fsr_sharpness.trim().is_empty()
     {
-      flags.extend(["-F".into(), "fsr".into(), "--fsr-sharpness".into(), number(&options.fsr_sharpness, "FSR 锐度", 0, 20)?]);
+      flags.extend(["-F".into(), "fsr".into(), "--fsr-sharpness".into(), number(&options.fsr_sharpness, &crate::tr!("FSR sharpness"), 0, 20)?]);
     }
     if options.hdr
     {
@@ -82,9 +82,9 @@ pub fn apply(mut spec: LaunchSpec, options: &LaunchTools) -> Result<LaunchSpec, 
     {
       let app = tool(&options.mangoapp_program, "mangoapp")?;
       // Gamescope spawns mangoapp by name. Prepend its directory only for this child.
-      let parent = app.parent().ok_or("mangoapp 程序缺少父目录")?;
+      let parent = app.parent().ok_or_else(|| crate::tr!("The mangoapp executable has no parent directory"))?;
       if app.file_name().and_then(|s| s.to_str()) != Some("mangoapp")
-      { return Err("自定义 MangoApp 程序的文件名须为 mangoapp".into()); }
+      { return Err(crate::tr!("The custom MangoApp executable must be named mangoapp")); }
       let inherited = spec.environment.get("PATH").cloned().or_else(|| std::env::var("PATH").ok()).unwrap_or_default();
       let paths = std::iter::once(parent.to_path_buf()).chain(std::env::split_paths(&inherited));
       spec.environment.insert("PATH".into(), std::env::join_paths(paths).map_err(|e| e.to_string())?.to_string_lossy().into_owned());

@@ -20,31 +20,31 @@ fn parse(text: &str) -> Result<BTreeMap<String, Value>, String>
         {
           if c == '"' { closed = true; break; }
           if c == '\\' {
-            let next = chars.next().ok_or("VDF 转义不完整")?;
+            let next = chars.next().ok_or_else(|| crate::tr!("Incomplete VDF escape sequence"))?;
             if !matches!(next, '\\' | '"') { value.push('\\'); } value.push(next);
           } else { value.push(c); }
         }
-        if !closed { return Err("VDF 引号不完整".into()); } tokens.push(value);
+        if !closed { return Err(crate::tr!("Unterminated VDF quote")); } tokens.push(value);
       }
-      _ => return Err("Steam 清单包含不支持的未加引号内容".into()),
+      _ => return Err(crate::tr!("Steam manifest contains unsupported unquoted content")),
     }
-    if tokens.len() > 1_000_000 { return Err("VDF 条目过多".into()); }
+    if tokens.len() > 1_000_000 { return Err(crate::tr!("Too many VDF entries")); }
   }
   fn object(tokens: &[String], pos: &mut usize, depth: usize) -> Result<BTreeMap<String, Value>, String>
   {
-    if depth > 32 { return Err("VDF 嵌套过深".into()); }
+    if depth > 32 { return Err(crate::tr!("VDF nesting exceeds the depth limit")); }
     let mut values = BTreeMap::new();
     while let Some(key) = tokens.get(*pos)
     {
       *pos += 1;
-      if key == "}" { return if depth > 0 { Ok(values) } else { Err("VDF 多余闭括号".into()) }; }
-      if key == "{" { return Err("VDF 缺少键".into()); }
-      let value = tokens.get(*pos).ok_or("VDF 缺少值")?; *pos += 1;
+      if key == "}" { return if depth > 0 { Ok(values) } else { Err(crate::tr!("Unexpected closing brace in VDF")) }; }
+      if key == "{" { return Err(crate::tr!("Missing VDF key")); }
+      let value = tokens.get(*pos).ok_or_else(|| crate::tr!("Missing VDF value"))?; *pos += 1;
       let value = if value == "{" { Value::Object(object(tokens, pos, depth + 1)?) }
-        else if value == "}" { return Err("VDF 缺少值".into()); } else { Value::Text(value.clone()) };
-      if values.insert(key.to_ascii_lowercase(), value).is_some() { return Err("VDF 重复键".into()); }
+        else if value == "}" { return Err(crate::tr!("Missing VDF value")); } else { Value::Text(value.clone()) };
+      if values.insert(key.to_ascii_lowercase(), value).is_some() { return Err(crate::tr!("Duplicate VDF key")); }
     }
-    if depth != 0 { return Err("VDF 缺少闭括号".into()); } Ok(values)
+    if depth != 0 { return Err(crate::tr!("Missing closing brace in VDF")); } Ok(values)
   }
   object(&tokens, &mut 0, 0)
 }
@@ -53,7 +53,7 @@ fn read(path: &Path) -> Result<String, String>
 {
   let file = fs::File::open(path).map_err(|e| e.to_string())?;
   let mut text = String::new(); file.take(32 * 1024 * 1024 + 1).read_to_string(&mut text).map_err(|e| e.to_string())?;
-  if text.len() > 32 * 1024 * 1024 { return Err("Steam 配置超过 32 MiB".into()); } Ok(text)
+  if text.len() > 32 * 1024 * 1024 { return Err(crate::tr!("Steam configuration exceeds 32 MiB")); } Ok(text)
 }
 
 fn nested<'a>(object: &'a BTreeMap<String, Value>, path: &[&str]) -> Option<&'a BTreeMap<String, Value>>
@@ -98,7 +98,7 @@ fn metadata(roots: &[PathBuf], context: &TaskContext) -> (BTreeMap<String, u64>,
           }
         }
       }
-      Err(error) => context.log(format!("Steam 本地游玩时长跳过：{error}\n")),
+      Err(error) => context.log(crate::tr!("Skipping local Steam playtime: {error}\n", error = error)),
     }
   }
   (times, grids)
@@ -158,10 +158,10 @@ pub fn import(roots: Vec<PathBuf>, context: &TaskContext) -> Result<Vec<LibraryG
       match read(&config).and_then(|text| super::discovery::library_paths(&text))
       {
         Ok(paths) => for path in paths { if let Ok(path) = path.canonicalize() { libraries.insert(path); } },
-        Err(error) => context.log(format!("Steam 库配置跳过：{error}\n")),
+        Err(error) => context.log(crate::tr!("Skipping Steam library configuration: {error}\n", error = error)),
       }
     }
-    if libraries.len() > 512 { return Err("Steam 库数量超过 512".into()); }
+    if libraries.len() > 512 { return Err(crate::tr!("Steam library count exceeds 512")); }
   }
   let (playtimes, grids) = metadata(&steam_roots.into_iter().collect::<Vec<_>>(), context);
   context.check()?;
@@ -173,21 +173,21 @@ pub fn import(roots: Vec<PathBuf>, context: &TaskContext) -> Result<Vec<LibraryG
     let entries = match fs::read_dir(&apps) { Ok(entries) => entries, Err(_) => continue };
     for (index, entry) in entries.enumerate()
     {
-      context.check()?; if index >= 20_000 { return Err("Steam 库目录条目超过限制".into()); }
+      context.check()?; if index >= 20_000 { return Err(crate::tr!("Steam library directory exceeds the entry limit")); }
       let entry = entry.map_err(|e| e.to_string())?; let name = entry.file_name(); let name = name.to_string_lossy();
       let Some(id) = name.strip_prefix("appmanifest_").and_then(|s| s.strip_suffix(".acf")) else { continue; };
       if id.parse::<u32>().ok().filter(|id| *id > 0).is_none() { continue; }
       let result = (|| -> Result<Option<LibraryGame>, String> {
         let data = parse(&read(&entry.path())?)?;
-        let Some(Value::Object(app)) = data.get("appstate") else { return Err("缺少 AppState".into()); };
+        let Some(Value::Object(app)) = data.get("appstate") else { return Err(crate::tr!("Missing AppState")); };
         let text = |key: &str| match app.get(key) { Some(Value::Text(value)) => value.as_str(), _ => "" };
-        if text("appid") != id { return Err("App ID 与文件名不符".into()); }
+        if text("appid") != id { return Err(crate::tr!("App ID does not match the filename")); }
         let flags = text("stateflags").parse::<u32>().unwrap_or(0);
         if flags & 4 == 0 { return Ok(None); }
         let folder = Path::new(text("installdir"));
-        if folder.components().count() != 1 || !matches!(folder.components().next(), Some(Component::Normal(_))) { return Err("安装目录无效".into()); }
+        if folder.components().count() != 1 || !matches!(folder.components().next(), Some(Component::Normal(_))) { return Err(crate::tr!("Invalid installation directory")); }
         if !apps.join("common").join(folder).is_dir() { return Ok(None); }
-        let title = text("name").trim(); if title.is_empty() { return Err("游戏名称为空".into()); }
+        let title = text("name").trim(); if title.is_empty() { return Err(crate::tr!("Game name is empty")); }
         Ok(Some(LibraryGame { name: title.into(), error: None, settings: GameSettings {
           source: "steam".into(), runner: "linux".into(), executable: "steam".into(), arguments: format!("-applaunch {id}"), steam_app_id: id.into(),
           icon_path: artwork(id, &caches, &grids, false, context), banner_path: artwork(id, &caches, &grids, true, context),
@@ -197,7 +197,7 @@ pub fn import(roots: Vec<PathBuf>, context: &TaskContext) -> Result<Vec<LibraryG
       match result
       {
         Ok(Some(game)) if seen.insert(id.to_owned()) => games.push(game),
-        Err(error) => context.log(format!("Steam 清单 {name} 跳过：{error}\n")),
+        Err(error) => context.log(crate::tr!("Skipping Steam manifest {name}: {error}\n", name = name, error = error)),
         _ => {},
       }
     }

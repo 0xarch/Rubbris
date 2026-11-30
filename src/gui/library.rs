@@ -34,10 +34,10 @@ impl ViewStatus
 {
   fn update(&self, shown: u32, total: u32)
   {
-    self.count.set_text(&format!("{shown} / {total} 个游戏"));
+    self.count.set_text(&crate::tr!("{shown} / {total} games", shown = shown, total = total));
     self.display.set_visible_child_name(if shown == 0 { "empty" } else { "games" });
-    self.title.set_text(if total == 0 { "你的游戏库为空" } else { "没有找到游戏" });
-    self.hint.set_text(if total == 0 { "读取 Lutris 游戏库，或点击左上角添加游戏" } else { "试试其他关键词，或切换左侧分类" });
+    self.title.set_text(&if total == 0 { crate::tr!("Your library is empty") } else { crate::tr!("No games found") });
+    self.hint.set_text(&if total == 0 { crate::tr!("Import your Lutris library or add a game using the button at the top left") } else { crate::tr!("Try different keywords or select another category in the sidebar") });
   }
 }
 
@@ -120,9 +120,9 @@ fn factory(grid: bool, selection: gtk::SingleSelection, context_action: ContextA
       let model = gtk::gio::Menu::new();
       let menu = gtk::PopoverMenu::from_model(Some(&model));
       let actions = gtk::gio::SimpleActionGroup::new(); host.insert_action_group("game", Some(&actions));
-      for (id, label) in [("details", "查看游戏详情"), ("favorite", if object.borrow::<Row>().favorite { "取消收藏" } else { "收藏" }), ("categories", "添加至分类")]
+      for (id, label) in [("details", crate::tr!("View game details")), ("favorite", if object.borrow::<Row>().favorite { crate::tr!("Remove from favorites") } else { crate::tr!("Favorites") }), ("categories", crate::tr!("Add to categories"))]
       {
-        model.append(Some(label), Some(&format!("game.{id}")));
+        model.append(Some(&label), Some(&format!("game.{id}")));
         let command = gtk::gio::SimpleAction::new(id, None); let callback = context_action.clone(); let closing = menu.downgrade();
         command.connect_activate(move |_, _| {
           if let Some(menu) = closing.upgrade() { menu.popdown(); }
@@ -161,8 +161,8 @@ fn factory(grid: bool, selection: gtk::SingleSelection, context_action: ContextA
     if full { card.add_css_class("full-icon-card"); } else { card.remove_css_class("full-icon-card"); }
     if let Some(texture) = texture { image.set_paintable(Some(&texture)); } else { image.set_icon_name(Some("applications-games-symbolic")); }
     title.set_text(&row.name);
-    let kind = match row.runner.as_str() { "linux" => "原生程序", "wine" => "Wine", "steam" => "Steam", other => other };
-    runner.set_text(&if show_type.get() { format!("{kind}{}", if row.error.is_some() { " · 配置需检查" } else { "" }) } else { "配置需检查".into() });
+    let kind = match row.runner.as_str() { "linux" => crate::tr!("Native application"), "wine" => crate::tr!("Wine"), "steam" => crate::tr!("Steam"), other => other.into() };
+    runner.set_text(&if show_type.get() { if row.error.is_some() { crate::tr!("{kind} · Check configuration", kind = kind) } else { kind } } else { crate::tr!("Check configuration") });
     runner.set_visible(show_type.get() || row.error.is_some());
     card.set_tooltip_text(Some(&row.error.clone().unwrap_or_else(|| row.name.clone())));
   });
@@ -196,19 +196,19 @@ impl LibraryView
     let empty = gtk::Box::new(gtk::Orientation::Vertical, 16);
     empty.set_halign(gtk::Align::Center); empty.set_valign(gtk::Align::Center);
     let image = gtk::Image::from_icon_name("applications-games-symbolic"); image.set_pixel_size(72); image.add_css_class("dim-label");
-    let empty_title = gtk::Label::new(Some("你的游戏库为空")); empty_title.add_css_class("empty-title");
-    let empty_hint = gtk::Label::new(Some("读取 Lutris 游戏库，或点击左上角添加游戏")); empty_hint.add_css_class("dim-label"); empty_hint.set_wrap(true);
+    let empty_title = gtk::Label::new(Some(&crate::tr!("Your library is empty"))); empty_title.add_css_class("empty-title");
+    let empty_hint = gtk::Label::new(Some(&crate::tr!("Import your Lutris library or add a game using the button at the top left"))); empty_hint.add_css_class("dim-label"); empty_hint.set_wrap(true);
     empty.append(&image); empty.append(&empty_title); empty.append(&empty_hint);
     let display = gtk::Stack::new(); display.set_vexpand(true);
     display.add_named(&views, Some("games")); display.add_named(&empty, Some("empty")); display.set_visible_child_name("empty");
     let sidebar = gtk::Box::new(gtk::Orientation::Vertical, 0); sidebar.set_size_request(190, -1); sidebar.add_css_class("library-sidebar");
-    let heading = gtk::Label::new(Some("游戏库")); heading.set_xalign(0.0); heading.add_css_class("section-heading"); sidebar.append(&heading);
-    let categories = gtk::ListBox::new(); categories.set_tooltip_text(Some("游戏库筛选")); categories.add_css_class("navigation-sidebar"); categories.set_activate_on_single_click(true);
-    for (icon, label) in [("view-grid-symbolic", "全部游戏"), ("computer-symbolic", "原生游戏"), ("application-x-executable-symbolic", "Wine 游戏"), ("steam-symbolic", "Steam 游戏"), ("starred-symbolic", "收藏")]
+    let heading = gtk::Label::new(Some(&crate::tr!("Library"))); heading.set_xalign(0.0); heading.add_css_class("section-heading"); sidebar.append(&heading);
+    let categories = gtk::ListBox::new(); categories.set_tooltip_text(Some(&crate::tr!("Library filters"))); categories.add_css_class("navigation-sidebar"); categories.set_activate_on_single_click(true);
+    for (icon, label) in [("view-grid-symbolic", crate::tr!("All games")), ("computer-symbolic", crate::tr!("Native games")), ("application-x-executable-symbolic", crate::tr!("Wine games")), ("steam-symbolic", crate::tr!("Steam games")), ("starred-symbolic", crate::tr!("Favorites"))]
     {
       let content = gtk::Box::new(gtk::Orientation::Horizontal, 8);
       content.append(&gtk::Image::from_icon_name(icon));
-      let title = gtk::Label::builder().label(label).xalign(0.0).hexpand(true).build(); content.append(&title);
+      let title = gtk::Label::builder().label(&label).xalign(0.0).hexpand(true).build(); content.append(&title);
       let row = gtk::ListBoxRow::new(); row.set_child(Some(&content)); row.set_focus_on_click(false); categories.append(&row);
     }
     categories.select_row(categories.row_at_index(0).as_ref()); sidebar.append(&categories);
@@ -226,19 +226,19 @@ impl LibraryView
     let components = gtk::Button::new(); components.add_css_class("flat");
     let preferences = gtk::Button::new(); preferences.add_css_class("flat"); footer.append(&components); footer.append(&preferences);
 
-    for (button, icon, text) in [(&components, "system-software-install-symbolic", "组件与运行时"), (&preferences, "emblem-system-symbolic", "设置")]
+    for (button, icon, text) in [(&components, "system-software-install-symbolic", crate::tr!("Components and runtimes")), (&preferences, "emblem-system-symbolic", crate::tr!("Settings"))]
     {
       let row = gtk::Box::new(gtk::Orientation::Horizontal, 12); super::margins(&row, 4);
-      row.append(&gtk::Image::from_icon_name(icon)); let label = gtk::Label::new(Some(text)); label.set_hexpand(true); label.set_xalign(0.0); row.append(&label); button.set_child(Some(&row));
+      row.append(&gtk::Image::from_icon_name(icon)); let label = gtk::Label::new(Some(&text)); label.set_hexpand(true); label.set_xalign(0.0); row.append(&label); button.set_child(Some(&row));
     }
     let content = gtk::Box::new(gtk::Orientation::Vertical, 0); content.set_hexpand(true);
     let toolbar = gtk::Box::new(gtk::Orientation::Horizontal, 12); super::margins(&toolbar, 14);
     let header_controls = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    let heading = gtk::Label::new(Some("全部游戏")); heading.add_css_class("library-title"); toolbar.append(&heading);
-    let count = gtk::Label::new(Some("0 个游戏")); count.add_css_class("dim-label"); toolbar.append(&count);
-    let search = gtk::SearchEntry::builder().placeholder_text("搜索游戏").hexpand(true).width_request(100).build(); header_controls.append(&search);
-    let grid_button = gtk::ToggleButton::builder().icon_name("view-grid-symbolic").tooltip_text("网格视图").active(true).build();
-    let list_button = gtk::ToggleButton::builder().icon_name("view-list-symbolic").tooltip_text("列表视图").build(); list_button.set_group(Some(&grid_button));
+    let heading = gtk::Label::new(Some(&crate::tr!("All games"))); heading.add_css_class("library-title"); toolbar.append(&heading);
+    let count = gtk::Label::new(Some(&crate::tr!("0 games"))); count.add_css_class("dim-label"); toolbar.append(&count);
+    let search = gtk::SearchEntry::builder().placeholder_text(crate::tr!("Search games")).hexpand(true).width_request(100).build(); header_controls.append(&search);
+    let grid_button = gtk::ToggleButton::builder().icon_name("view-grid-symbolic").tooltip_text(crate::tr!("Grid view")).active(true).build();
+    let list_button = gtk::ToggleButton::builder().icon_name("view-list-symbolic").tooltip_text(crate::tr!("List view")).build(); list_button.set_group(Some(&grid_button));
     let view_buttons = gtk::Box::new(gtk::Orientation::Horizontal, 0);  view_buttons.add_css_class("linked"); view_buttons.append(&grid_button); view_buttons.append(&list_button); header_controls.append(&view_buttons);
     let stack = views.clone(); grid_button.connect_toggled(move |button| { if button.is_active() { stack.set_visible_child_name("grid"); } });
     list_button.connect_toggled(move |button| { if button.is_active() { views.set_visible_child_name("list"); } });
@@ -252,7 +252,7 @@ impl LibraryView
       active_category.set(index);
       category_state.borrow_mut().runner = match index { 1 => Some("linux".into()), 2 => Some("wine".into()), 3 => Some("steam".into()), _ => None };
       category_state.borrow_mut().favorite = index == 4;
-      heading.set_text(match index { 1 => "原生游戏", 2 => "Wine 游戏", 3 => "Steam 游戏", 4 => "收藏", _ => "全部游戏" });
+      heading.set_text(&match index { 1 => crate::tr!("Native games"), 2 => crate::tr!("Wine games"), 3 => crate::tr!("Steam games"), 4 => crate::tr!("Favorites"), _ => crate::tr!("All games") });
       list.select_row(Some(row));
       category_filter.changed(gtk::FilterChange::Different);
     });
@@ -295,7 +295,7 @@ impl LibraryView
     {
       let row = gtk::ListBoxRow::new(); row.set_widget_name(&format!("category:{name}")); row.set_focus_on_click(false);
       let content = gtk::Box::new(gtk::Orientation::Horizontal, 8); content.append(&gtk::Image::from_icon_name("folder-symbolic"));
-      content.append(&gtk::Label::builder().label(if name.is_empty() { "所有分类" } else { name }).xalign(0.0).build()); row.set_child(Some(&content)); self.custom.append(&row);
+      content.append(&gtk::Label::builder().label(if name.is_empty() { crate::tr!("All categories") } else { name.clone() }).xalign(0.0).build()); row.set_child(Some(&content)); self.custom.append(&row);
       if selected.as_deref().unwrap_or("") == name { self.custom.select_row(Some(&row)); }
     }
   }

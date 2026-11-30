@@ -38,7 +38,7 @@ pub fn environment(options: &ExecutionOptions, env: &mut BTreeMap<String, String
 pub fn command(value: &str) -> Result<(PathBuf, Vec<String>), String>
 {
   let mut args = util::arguments(value)?;
-  if args.is_empty() { return Err("命令不能为空".into()); }
+  if args.is_empty() { return Err(crate::tr!("Command cannot be empty")); }
   let executable = util::executable(&args.remove(0))?;
   Ok((executable, args))
 }
@@ -61,7 +61,7 @@ pub fn wrap(mut spec: LaunchSpec) -> Result<LaunchSpec, String>
   if !options.killswitch.is_empty()
   {
     let path = util::expand_home(&options.killswitch)?;
-    if !path.is_absolute() || !path.exists() { return Err("killswitch 须为已存在的绝对路径".into()); }
+    if !path.is_absolute() || !path.exists() { return Err(crate::tr!("The killswitch must be an existing absolute path")); }
     spec.execution.killswitch = path.to_string_lossy().into_owned();
   }
   if !options.prefix_command.is_empty()
@@ -70,11 +70,11 @@ pub fn wrap(mut spec: LaunchSpec) -> Result<LaunchSpec, String>
   }
   if options.single_cpu
   {
-    let count = if options.limit_cpu_count.is_empty() { 1 } else { options.limit_cpu_count.parse::<usize>().map_err(|_| "CPU 数量须为正整数")? };
-    if count == 0 { return Err("CPU 数量须为正整数".into()); }
+    let count = if options.limit_cpu_count.is_empty() { 1 } else { options.limit_cpu_count.parse::<usize>().map_err(|_| crate::tr!("CPU count must be a positive integer"))? };
+    if count == 0 { return Err(crate::tr!("CPU count must be a positive integer")); }
     // Respect the launcher's actual cpuset rather than assuming CPU 0 is available.
     let status = std::fs::read_to_string("/proc/self/status").map_err(|e| e.to_string())?;
-    let list = status.lines().find_map(|line| line.strip_prefix("Cpus_allowed_list:\t")).ok_or("无法读取可用 CPU")?;
+    let list = status.lines().find_map(|line| line.strip_prefix("Cpus_allowed_list:\t")).ok_or_else(|| crate::tr!("Cannot read available CPUs"))?;
     let mut available = vec![];
     for part in list.split(',')
     {
@@ -83,7 +83,7 @@ pub fn wrap(mut spec: LaunchSpec) -> Result<LaunchSpec, String>
       let end = end.parse::<u32>().map_err(|e| e.to_string())?;
       available.extend(start..=end);
     }
-    if count > available.len() { return Err(format!("CPU 数量超过可用的 {} 个", available.len())); }
+    if count > available.len() { return Err(crate::tr!("CPU count exceeds the {count} available CPUs", count = available.len())); }
     let cpus = available[..count].iter().map(u32::to_string).collect::<Vec<_>>().join(",");
     prepend(&mut spec, util::executable("taskset")?, vec!["-c".into(), cpus]);
   }
@@ -99,7 +99,7 @@ pub fn wrap(mut spec: LaunchSpec) -> Result<LaunchSpec, String>
     args.push(if matches!(name, "gnome-terminal" | "kgx" | "ptyxis") { "--" } else { "-e" }.into());
     // A separate terminal process is required for reliable process-group tracking.
     if matches!(name, "gnome-terminal" | "kgx" | "ptyxis")
-    { return Err("此终端通过后台服务启动，暂不能可靠监控；请选 xterm、foot、kitty 或 konsole --separate".into()); }
+    { return Err(crate::tr!("This terminal launches through a background service and cannot be reliably monitored; use xterm, foot, kitty or konsole --separate")); }
     if name == "konsole" { args.insert(0, "--separate".into()); }
     prepend(&mut spec, terminal, args);
   }
