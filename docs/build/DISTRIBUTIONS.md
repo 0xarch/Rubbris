@@ -1,27 +1,55 @@
 # 发行版构建
 
-支持矩阵为 Arch Linux rolling、Debian 13、Ubuntu 24.04/26.04/26.10、Fedora 44/45，目标为 x86_64。系统开发库至少需要 GTK 4.8、libadwaita 1.4 与 SQLite3，构建需要 GNU gettext 的 msgfmt，Rust 使用 1.97.0，依赖由 Cargo.lock 锁定。
+## 环境与支持矩阵
 
-## 本地构建
+目标架构为 x86_64，发行版矩阵包括 Arch Linux rolling、Debian 13、Ubuntu 24.04/26.04/26.10 和 Fedora 44/45。系统库至少需要 GTK 4.8、libadwaita 1.4 与 SQLite3；构建依赖 C/C++ 工具链、GNU gettext 的 msgfmt 和 glib-compile-resources。CI 使用 Rust 1.97.0，Rust 依赖由 Cargo.lock 锁定。
 
-在目标发行版中以 root 显式执行 `bash scripts/build/install-deps.sh` 安装开发依赖。Arch 的安装脚本执行完整系统更新，避免滚动发行版部分升级。脚本不自动提权，也不安装 Rust；使用 rustup 或发行版工具安装 Rust 1.97.0 或更新版本。
+在目标发行版以 root 显式执行 `bash scripts/build/install-deps.sh` 安装系统开发依赖。Arch 执行完整系统更新以避免部分升级。脚本不自动提权、不安装 Rust；Rust 工具链由 rustup 或发行版提供。
 
-普通用户执行 `cargo release` 构建 release，调试构建执行 `bash scripts/build/build.sh debug`。脚本检查系统库最低版本并执行 `cargo build --locked`，不启动 GUI、不安装应用。输出位于 Cargo 的 target/release/rubbris；设置 CARGO_TARGET_DIR 时使用该目录。运行时需要对应发行版的 GTK4、libadwaita、SQLite3 和解压相关动态库，图形会话、托盘宿主与 Wine/Steam 等工具依功能选择配置。
+## 构建命令
 
-## GitHub Actions
+Cargo 别名位于 `.cargo/config.toml`，调用无外部依赖的 xtask workspace 成员。默认 workspace 成员为 Rubbris，普通 cargo build/run 构建和运行应用。
 
-`.github/workflows/build.yml` 在 push、pull_request 和手动调度时执行容器矩阵构建。最小容器先安装 Git 与 CA 证书，然后调用依赖脚本，通过 rustup 安装固定 Rust 版本并运行 release 构建脚本。每个发行版分别上传原生安装包、rubbris 二进制、SHA256SUMS 与 ldd 动态库清单；任务失败不阻止其他发行版完成。手动调度的 distribution 选项可选择 all 执行完整矩阵，或选择 fedora-45 单独构建 Fedora 45。
+| 命令 | 行为 |
+| --- | --- |
+| cargo release | 检查系统库并进行锁定依赖的 release 构建 |
+| bash scripts/build/build.sh debug | 检查系统库并进行 debug 构建 |
+| cargo release-package | 构建并按当前发行版生成原生包与校验文件 |
+| cargo release-arch | 在 Arch 构建并打包 |
+| cargo release-debian | 在 Debian 构建并打包 |
+| cargo release-ubuntu | 在 Ubuntu 构建并打包 |
+| cargo release-fedora | 在 Fedora 构建并打包 |
 
-## 原生安装包
+`cargo build-arch`、`cargo build-debian`、`cargo build-ubuntu` 和 `cargo build-fedora` 分别调用对应 release 打包入口。指定发行版必须与 /etc/os-release 匹配，命令不提供跨发行版交叉打包。
 
-发行版配方分别在 `packaging/arch/PKGBUILD`、`packaging/debian/` 和 `packaging/fedora/rubbris.spec`。桌面文件与图标位于 `packaging/assets/`，`scripts/build/install.sh` 安装到显式指定的 DESTDIR 暂存目录，不直接写入主机 /usr。
+二进制通常位于 target/release/rubbris，Cargo 配置或 CARGO_TARGET_DIR 可改变输出位置。依赖已缓存时可使用 `cargo build --offline --locked`。运行需要对应发行版动态库，Wine、Steam、桌面工具和托盘宿主按功能配置。
 
-依赖安装后，执行 `cargo release-package` 自动选择当前发行版，或使用 `cargo release-arch`、`cargo release-debian`、`cargo release-ubuntu`、`cargo release-fedora`；指定发行版必须与当前系统匹配，不提供跨发行版交叉打包。命令调用 `scripts/build/release.sh` 统一编译、打包并整理校验和及动态库清单。Git checkout 使用 Git 文件清单生成打包源码，发布源码归档使用固定项目目录清单，排除 .git、target、dist 和参考仓库。底层 `bash scripts/build/package.sh` 仅负责打包，按照 /etc/os-release 调用 makepkg、dpkg-buildpackage 或 rpmbuild，产物位于 dist/。Arch 必须使用普通用户，CI 单独创建 builder 用户；Debian/Ubuntu 需要 debhelper 与 dpkg-dev，Fedora 需要 rpm-build，依赖脚本包含这些工具。Rust 由外部 toolchain 提供，脚本不使用发行版可能较旧的 Rust。Arch PKGBUILD 消费包装脚本现场生成的源码包；不是可独立提交 AUR 的发布配方，源码校验和由正式发布流程补全。
+## 原生打包与安装暂存
 
-安装包包含 /usr/bin/rubbris、桌面入口、可缩放图标、/usr/share/locale 下的 zh_CN 翻译目录及 /usr/share/licenses/rubbris/LICENSE。项目与配方使用 GPL-3.0-only 许可证。Debian/RPM 使用构建工具提取动态库依赖，Arch 显式声明 GTK/libadwaita、SQLite、XZ/Zstd 和 GLib 依赖。这些配方不代表已符合 AUR、Debian 或 Fedora 官方仓库准入规则。
+`release.sh` 统一构建、调用 package.sh、收集二进制、SHA256SUMS 与动态库清单。原生配方及工具如下：
 
-产物不是静态通用 Linux 二进制，不声明跨发行版兼容。CI 不运行 GUI，不安装真实游戏；实际桌面功能由人工验证。发行版镜像标签不可用或上游依赖下载失败会使相应矩阵失败，应以 Actions 运行结果确认实际支持状态。
+| 发行版 | 配方 | 打包工具 |
+| --- | --- | --- |
+| Arch | packaging/arch/PKGBUILD | makepkg |
+| Debian、Ubuntu | packaging/debian/ | dpkg-buildpackage、debhelper |
+| Fedora | packaging/fedora/rubbris.spec | rpmbuild |
 
-在产物目录内运行 `sha256sum -c SHA256SUMS` 校验安装包、二进制和动态库清单。
+`bash scripts/build/package.sh` 只负责原生打包。Git checkout 使用 Git 文件清单生成源码包；无 Git 元数据的源码目录使用固定项目目录清单，排除参考仓库、.git、target 和 dist。源码包含 po 翻译目录。原生包输出到 dist/。
 
-Cargo 别名位于 .cargo/config.toml，`cargo build-arch`、`build-debian`、`build-ubuntu` 和 `build-fedora` 是对应 release 打包命令的兼容入口；转调无外部依赖的 xtask workspace 成员，无需安装 cargo-release 等插件。默认 workspace 成员只有 Rubbris，普通 cargo build/run 行为保持应用构建语义。CI 调用 cargo release-package，Arch 的 CI root 用户切换仅在 GITHUB_ACTIONS=true 时启用，本地主机不自动提权或创建用户。
+Arch 以普通用户打包。CI 在 GITHUB_ACTIONS=true 时创建 builder 并切换用户；本地不自动提权或创建账户。Debian/RPM 使用工具提取动态库依赖，Arch 显式声明依赖。
+
+`install.sh` 要求显式 DESTDIR，PREFIX 默认 /usr。它暂存程序、桌面入口、彩色与符号图标、zh_CN 的 MO 翻译和许可证。桌面文件位于 packaging/assets，与应用 ID `io.github._0xarch.Rubbris` 一致；图标名为 rubbris。许可证为 GPL-3.0-only，正文安装至 share/licenses/rubbris/LICENSE。
+
+Arch 配方消费包装脚本生成的源码包，源码校验当前使用 SKIP；提交发行仓库需提供可验证的发布源。项目配方不代表符合 AUR、Debian 或 Fedora 官方仓库准入规则。
+
+## GitHub Actions 与产物
+
+`.github/workflows/build.yml` 对 push、pull_request 和手动调度运行容器矩阵，docs 和 Markdown 变更按工作流规则跳过自动构建。容器先安装 Git 和 CA，再安装开发依赖、固定 Rust 工具链，执行 `cargo release-package`。各矩阵任务独立报告结果，同一引用的后续运行可取消前一次运行。
+
+手动调度的 distribution=all 执行完整矩阵，distribution=fedora-45 单独构建 Fedora 45。每个发行版上传原生安装包、rubbris、SHA256SUMS 和 runtime-libraries.txt。在解压后的产物目录执行：
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+产物动态链接对应发行版系统库，不声明跨发行版兼容。镜像或上游依赖不可用会导致构建失败，实际构建结果以 Actions 为准。CI 不运行 GUI、不安装真实游戏；桌面功能通过人工验证。
