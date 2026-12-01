@@ -6,7 +6,7 @@ cd "$project_root"
 prefix=${PREFIX:-/usr}
 binary=${RUBBRIS_BINARY:-${CARGO_TARGET_DIR:-target}/release/rubbris}
 install -Dm755 "$binary" "$DESTDIR$prefix/bin/rubbris"
-install -Dm644 packaging/assets/io.github.rubbris.Rubbris.desktop "$DESTDIR$prefix/share/applications/io.github.rubbris.Rubbris.desktop"
+install -Dm644 packaging/assets/io.github._0xarch.Rubbris.desktop "$DESTDIR$prefix/share/applications/io.github._0xarch.Rubbris.desktop"
 install -Dm644 packaging/assets/rubbris.svg "$DESTDIR$prefix/share/icons/hicolor/scalable/apps/rubbris.svg"
 install -Dm644 packaging/assets/rubbris-symbolic.svg "$DESTDIR$prefix/share/icons/hicolor/symbolic/apps/rubbris-symbolic.svg"
 install -Dm644 LICENSE "$DESTDIR$prefix/share/licenses/rubbris/LICENSE"

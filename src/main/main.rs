@@ -21,7 +21,7 @@ fn main()
     Err(error) => { eprintln!("Translation initialization failed: {error}"); None },
   };
   let application = gtk::Application::builder()
-    .application_id("io.github.rubbris.Rubbris")
+    .application_id("io.github._0xarch.Rubbris")
     .build();
   application.connect_activate(gui::build);
   application.run();

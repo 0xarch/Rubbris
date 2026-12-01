@@ -267,6 +267,6 @@ Scoped 表示数据归属 Rubbris，解释器自身的写入受托管目录限�
 scripts/build/install-deps.sh 按 /etc/os-release 选择 Arch、Debian/Ubuntu、Fedora 的系统开发依赖，要求显式 root，不自动提权。build.sh 检查 GTK/libadwaita 最低版本，使用 cargo build --locked 构建 release 或 debug。GitHub Actions 在发行版容器矩阵运行相同脚本，以 Rust 1.97.0 构建 x86_64 产物并上传二进制、校验和与动态库清单。Ubuntu 目标为 24.04、26.04、26.10，另包括 Arch rolling、Debian 13 和 Fedora 44。原生打包配方位于 packaging/arch、packaging/debian、packaging/fedora；package.sh 使用发行版工具生成 pkg.tar.zst、deb、rpm，install.sh 在 DESTDIR 暂存程序、桌面入口和图标。构建产物依赖发行版动态库，不是跨发行版静态分发。详细操作见 docs/build/DISTRIBUTIONS.md；支持状态以实际 CI 运行结果为准。
 
 
-应用图标源位于 packaging/assets/rubbris.svg，单色版为 rubbris-symbolic.svg。build.rs 使用 glib-compile-resources 编译内嵌图标，T2 初始化时注册 IconTheme resource path，开发运行无需系统安装图标。窗口和托盘引用 rubbris，界面游戏占位使用 rubbris-symbolic；托盘回退读取同源 32×32 ARGB 数据。安装脚本分别安装到 hicolor/scalable/apps 和 hicolor/symbolic/apps，桌面文件 Icon=rubbris，应用 ID 保持 io.github.rubbris.Rubbris。修改彩色 SVG 时需用 resvg 导出 32×32 PNG 并按 A,R,G,B 顺序更新 rubbris-tray.argb。
+应用图标源位于 packaging/assets/rubbris.svg，单色版为 rubbris-symbolic.svg。build.rs 使用 glib-compile-resources 编译内嵌图标，T2 初始化时注册 IconTheme resource path，开发运行无需系统安装图标。窗口和托盘引用 rubbris，界面游戏占位使用 rubbris-symbolic；托盘回退读取同源 32×32 ARGB 数据。安装脚本分别安装到 hicolor/scalable/apps 和 hicolor/symbolic/apps，桌面文件 Icon=rubbris，应用 ID 保持 io.github._0xarch.Rubbris。修改彩色 SVG 时需用 resvg 导出 32×32 PNG 并按 A,R,G,B 顺序更新 rubbris-tray.argb。
 
 Cargo 发布命令通过 .cargo/config.toml 转调独立 xtask workspace 成员；cargo release 编译应用，cargo release-package 自动选择当前发行版，release-arch/debian/ubuntu/fedora 校验平台后执行 release.sh。统一入口负责构建、原生包、校验和与动态库清单，Actions 复用相同命令。

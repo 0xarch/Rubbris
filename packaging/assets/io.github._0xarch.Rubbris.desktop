@@ -7,5 +7,6 @@ Exec=rubbris
 Icon=rubbris
 Terminal=false
 Categories=Game;
+Keywords=Game;Lutris;Launcher;
 StartupNotify=true
-StartupWMClass=io.github.rubbris.Rubbris
+StartupWMClass=io.github._0xarch.Rubbris
