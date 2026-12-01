@@ -14,9 +14,9 @@ Now supports:
 
 ## Get Rubbris
 
-Rubbris supports packaging for Archlinux, Debian(13), Ubuntu(24.04,26.04,26.10) and Fedora.
+Rubbris supports packaging for Archlinux, Debian(13), Ubuntu(24.04,26.04,26.10) and Fedora(44/45).
 
-Clone this repository, and run `cargo build-arch` (or `-debian` `-ubuntu` `-fedora`) to generate packages.
+Clone this repository, and run `cargo build-arch` (or `-debian` `-ubuntu` `-fedora`) to automatically generate packages.
 
 ## License
 
