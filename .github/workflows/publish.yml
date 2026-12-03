@@ -70,7 +70,11 @@ jobs:
               required = {'rubbris', 'runtime-libraries.txt'} | {'rubbris-plugin-' + manifest.parent.name for manifest in manifests}
               assert required <= checked, required - checked
               packages = list(path.glob('*.deb')) + list(path.glob('*.rpm')) + list(path.glob('*.pkg.tar.zst'))
-              assert len(packages) == 1 and packages[0].name in checked, packages
+              primary = [package for package in packages if '-debug-' not in package.name and '-debuginfo-' not in package.name]
+              assert len(primary) == 1 and all(package.name in checked for package in packages), packages
+              # Artifact ZIP extraction does not retain Unix executable modes.
+              for name in required - {'runtime-libraries.txt'}:
+                  (path / name).chmod(0o755)
               archive = output / f'rubbris-{distribution}-x86_64.tar.gz'
               subprocess.run(['tar', '-czf', str(archive), '-C', str(path), '.'], check=True)
               print(f'{distribution}: {len(checked)} files verified, {archive.stat().st_size} bytes')
