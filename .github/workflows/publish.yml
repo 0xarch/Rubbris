@@ -1,0 +1,82 @@
+name: Publish distribution artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Distribution builds run ID
+        required: true
+        type: string
+      tag:
+        description: Existing draft release tag
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BUILD_RUN: ${{ inputs.run_id }}
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate build and draft release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/runs/$BUILD_RUN" > /tmp/build-run.json
+          gh release view "$RELEASE_TAG" --json isDraft,targetCommitish > /tmp/release.json
+          python3 - <<'PY'
+          import json
+          build = json.load(open('/tmp/build-run.json'))
+          release = json.load(open('/tmp/release.json'))
+          assert build['conclusion'] == 'success', 'Build must succeed'
+          assert build['name'] == 'Distribution builds', 'Unexpected build workflow'
+          assert release['isDraft'], 'Upload requires a draft release'
+          assert release['targetCommitish'] == build['head_sha'], 'Release and build commits must match'
+          PY
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: artifacts
+      - name: Verify packages and create distribution archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, subprocess
+          root = Path('artifacts')
+          expected = {'archlinux', 'debian-13', 'ubuntu-24.04', 'ubuntu-26.04', 'ubuntu-26.10', 'fedora-44', 'fedora-45'}
+          folders = {path.name.removeprefix('rubbris-').removesuffix('-x86_64'): path for path in root.iterdir() if path.is_dir()}
+          assert set(folders) == expected, folders.keys()
+          manifests = list(Path('plugins').glob('*/manifest.json'))
+          assert len(manifests) == 14
+          output = Path('release-assets')
+          output.mkdir()
+          for distribution, path in sorted(folders.items()):
+              checked = set()
+              for line in (path / 'SHA256SUMS').read_text().splitlines():
+                  digest, name = line.split(maxsplit=1)
+                  file = path / name
+                  assert file.resolve().parent == path.resolve(), name
+                  assert hashlib.sha256(file.read_bytes()).hexdigest() == digest, file
+                  checked.add(file.name)
+              required = {'rubbris', 'runtime-libraries.txt'} | {'rubbris-plugin-' + manifest.parent.name for manifest in manifests}
+              assert required <= checked, required - checked
+              packages = list(path.glob('*.deb')) + list(path.glob('*.rpm')) + list(path.glob('*.pkg.tar.zst'))
+              assert len(packages) == 1 and packages[0].name in checked, packages
+              archive = output / f'rubbris-{distribution}-x86_64.tar.gz'
+              subprocess.run(['tar', '-czf', str(archive), '-C', str(path), '.'], check=True)
+              print(f'{distribution}: {len(checked)} files verified, {archive.stat().st_size} bytes')
+          PY
+      - name: Upload verified assets to draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release upload "$RELEASE_TAG" release-assets/*.tar.gz --clobber
