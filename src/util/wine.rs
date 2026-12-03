@@ -80,4 +80,3 @@ pub fn prepare(settings: &GameSettings, environment: &mut BTreeMap<String, Strin
   if let Some(locale) = environment.get("LC_ALL").cloned() { environment.entry("HOST_LC_ALL".into()).or_insert(locale); }
   Ok(program)
 }
-
