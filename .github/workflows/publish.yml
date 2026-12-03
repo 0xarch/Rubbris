@@ -50,7 +50,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
-          import hashlib, subprocess
+          import hashlib, subprocess, re
           root = Path('artifacts')
           expected = {'archlinux', 'debian-13', 'ubuntu-24.04', 'ubuntu-26.04', 'ubuntu-26.10', 'fedora-44', 'fedora-45'}
           folders = {path.name.removeprefix('rubbris-').removesuffix('-x86_64'): path for path in root.iterdir() if path.is_dir()}
@@ -70,7 +70,7 @@ jobs:
               required = {'rubbris', 'runtime-libraries.txt'} | {'rubbris-plugin-' + manifest.parent.name for manifest in manifests}
               assert required <= checked, required - checked
               packages = list(path.glob('*.deb')) + list(path.glob('*.rpm')) + list(path.glob('*.pkg.tar.zst'))
-              primary = [package for package in packages if '-debug-' not in package.name and '-debuginfo-' not in package.name]
+              primary = [package for package in packages if re.match(r'^rubbris[-_][0-9]', package.name)]
               assert len(primary) == 1 and all(package.name in checked for package in packages), packages
               # Artifact ZIP extraction does not retain Unix executable modes.
               for name in required - {'runtime-libraries.txt'}:
