@@ -7,7 +7,16 @@ enum Command
 {
   Enabled(bool),
   Busy(bool),
+  Games(Vec<TrayGame>),
   Shutdown,
+}
+
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct TrayGame
+{
+  pub id:String,
+  pub name:String,
+  pub enabled:bool,
 }
 
 pub struct TrayController
@@ -34,6 +43,8 @@ impl TrayController
     let _ = self.commands.send(Command::Enabled(enabled));
   }
 
+  pub fn set_games(&self,games:Vec<TrayGame>) {let _=self.commands.send(Command::Games(games));}
+
   pub fn set_busy(&self, busy: bool)
   {
     let _ = self.commands.send(Command::Busy(busy));
@@ -53,13 +64,14 @@ fn worker(receiver: Receiver<Command>, context: AppContext)
   let mut handle: Option<ksni::blocking::Handle<TrayItem>> = None;
   let mut enabled = false;
   let mut busy = false;
+  let mut games=vec![];
   let mut previous_error = String::new();
   loop
   {
     if enabled && handle.is_none()
     {
       context.tray_starting();
-      match (TrayItem { context: context.clone(), busy }).spawn()
+      match (TrayItem { context: context.clone(), busy,games:games.clone() }).spawn()
       {
         Ok(started) =>
         {
@@ -93,6 +105,10 @@ fn worker(receiver: Receiver<Command>, context: AppContext)
         busy = value;
         if let Some(handle) = &handle { handle.update(|tray| tray.busy = busy); }
       }
+      Ok(Command::Games(value))=> {
+        games=value;
+        if let Some(handle)=&handle {let current=games.clone();handle.update(move |tray|tray.games=current);}
+      }
       Ok(Command::Shutdown) | Err(mpsc::RecvTimeoutError::Disconnected) =>
       {
         if let Some(handle) = &handle { handle.shutdown().wait(); }
@@ -112,6 +128,7 @@ pub struct TrayItem
 {
   pub context: AppContext,
   pub busy: bool,
+  pub games:Vec<TrayGame>,
 }
 
 impl Tray for TrayItem
@@ -133,7 +150,7 @@ impl Tray for TrayItem
 
   fn tool_tip(&self) -> ksni::ToolTip
   {
-    ksni::ToolTip { title: self.title(), description: crate::tr!("Show the window, stop current tasks or quit Rubbris"), ..Default::default() }
+    ksni::ToolTip { title: "Rubbris".into(), ..Default::default() }
   }
 
   fn activate(&mut self, _x: i32, _y: i32)
@@ -143,24 +160,14 @@ impl Tray for TrayItem
 
   fn menu(&self) -> Vec<ksni::MenuItem<Self>>
   {
-    vec![
-      StandardItem {
-        label: crate::tr!("Show Window"),
-        activate: Box::new(|tray: &mut Self| tray.activate(0, 0)),
-        ..Default::default()
-      }.into(),
-      StandardItem {
-        label: crate::tr!("Stop Current Tasks"), enabled: self.busy,
-        activate: Box::new(|tray: &mut Self| tray.context.send(AppEvent::StopTask)),
-        ..Default::default()
-      }.into(),
-      ksni::MenuItem::Separator,
-      StandardItem {
-        label: crate::tr!("Quit Rubbris"), icon_name: "application-exit".into(),
-        activate: Box::new(|tray: &mut Self| tray.context.send(AppEvent::Quit)),
-        ..Default::default()
-      }.into(),
-    ]
+    let mut items=vec![StandardItem {label:crate::tr!("Show Window"),activate:Box::new(|tray:&mut Self|tray.activate(0,0)),..Default::default()}.into(),ksni::MenuItem::Separator];
+    if self.games.is_empty() {items.push(StandardItem {label:crate::tr!("No Games"),enabled:false,..Default::default()}.into());}
+    for game in &self.games {
+      let id=game.id.clone();
+      items.push(StandardItem {label:game.name.clone(),icon_name:"applications-games".into(),enabled:game.enabled,
+        activate:Box::new(move |tray:&mut Self|tray.context.send(AppEvent::LaunchGame {id:id.clone(),token:ksni::current_xdg_activation_token()})),..Default::default()}.into());
+    }
+    items.extend([ksni::MenuItem::Separator,StandardItem {label:crate::tr!("Stop Current Tasks"),enabled:self.busy,activate:Box::new(|tray:&mut Self|tray.context.send(AppEvent::StopTask)),..Default::default()}.into(),StandardItem {label:crate::tr!("Quit Rubbris"),icon_name:"application-exit".into(),activate:Box::new(|tray:&mut Self|tray.context.send(AppEvent::Quit)),..Default::default()}.into()]);items
   }
 
   fn watcher_online(&self) { self.context.tray_online(); }

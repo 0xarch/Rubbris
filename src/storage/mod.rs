@@ -1,6 +1,5 @@
 pub mod managed;
-pub mod steam;
-pub mod discovery;
+pub use rubbris::discovery;
 pub mod state;
 pub mod components;
 pub mod archive;
@@ -188,6 +187,7 @@ fn settings(config: &Path, runner: &str, config_id: &str, directory: &str, fallb
   };
   Ok(GameSettings
   {
+    game_id: String::new(), provider: None,
     runner: runner.into(), executable: path.to_string_lossy().into_owned(),
     arguments: text(&data, "args"), working_directory: working,
     wine: text(&options, "version"), custom_wine: text(&options, "custom_wine_path"), prefix, arch: text(&data, "arch"), environment: env, notes, tools, execution, wine_options, runtime_directory: String::new(), icon_path: String::new(), banner_path: String::new(), full_icon_card: false, managed_directory: String::new(), source: "lutris".into(), favorite: false, categories: Vec::new(), steam_app_id: String::new(), playtime_seconds: 0,

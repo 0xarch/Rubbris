@@ -1,3 +1,4 @@
+pub mod wine;
 use std::{env, path::{Path, PathBuf}, os::unix::fs::PermissionsExt};
 
 pub fn expand_home(value: &str) -> Result<PathBuf, String>

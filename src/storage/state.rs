@@ -46,15 +46,12 @@ impl Store
     let mut revision = self.revision.lock().map_err(|e| e.to_string())?;
     let Some(bytes) = self.read()? else { *revision = Some(String::new()); return Ok(None); };
     let mut document: Document = serde_json::from_slice(&bytes).map_err(|e| crate::tr!("Configuration is damaged; the original file was preserved: {e}", e = e))?;
-    if document.schema != 1 { return Err(crate::tr!("Unsupported configuration version {schema}; the original file was preserved", schema = document.schema)); }
-    for game in &mut document.data.games
-    {
-      if game.settings.source.is_empty() { game.settings.source = if game.settings.steam_app_id.is_empty() { "unknown" } else { "steam" }.into(); }
-    }
+    if document.schema!=2 { return Err(crate::tr!("Unsupported configuration version {schema}; the original file was preserved", schema = document.schema)); }
     document.data.defaults.source = "rubbris".into();
     *revision = Some(format!("{:x}", Sha256::digest(&bytes)));
     Ok(Some(document.data))
   }
+
 
   pub fn save(&self, data: AppData) -> Result<(), String>
   {
@@ -62,7 +59,7 @@ impl Store
     let expected = revision.as_ref().ok_or_else(|| crate::tr!("Configuration was not successfully loaded; refusing to overwrite"))?;
     let current = self.read()?.map(|bytes| format!("{:x}", Sha256::digest(bytes))).unwrap_or_default();
     if &current != expected { return Err(crate::tr!("Configuration was modified externally; restart to reload before saving. The original file was preserved")); }
-    let bytes = serde_json::to_vec_pretty(&Document { schema: 1, data }).map_err(|e| e.to_string())?;
+    let bytes = serde_json::to_vec_pretty(&Document { schema: 2, data }).map_err(|e| e.to_string())?;
     if bytes.len() > 32 * 1024 * 1024 { return Err(crate::tr!("Configuration exceeds 32 MiB and was not saved")); }
     let parent = self.path.parent().ok_or_else(|| crate::tr!("Configuration path has no parent directory"))?;
     fs::create_dir_all(parent).map_err(|e| e.to_string())?;

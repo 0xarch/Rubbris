@@ -25,5 +25,9 @@ bash scripts/build/build.sh release
 bash scripts/build/package.sh
 mkdir -p dist
 cp "$CARGO_TARGET_DIR/release/rubbris" dist/rubbris
+for manifest in plugins/*/manifest.json; do
+  plugin_name=$(basename -- "$(dirname -- "$manifest")")
+  cp "$CARGO_TARGET_DIR/release/rubbris-plugin-$plugin_name" "dist/rubbris-plugin-$plugin_name"
+done
 ldd dist/rubbris > dist/runtime-libraries.txt
 (cd dist && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)

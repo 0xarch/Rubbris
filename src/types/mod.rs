@@ -14,6 +14,8 @@ pub struct LaunchSpec
 #[serde(default)]
 pub struct GameSettings
 {
+  pub game_id: String,
+  pub provider: Option<crate::plugin_api::ProviderGame>,
   pub managed_directory: String,
   pub source: String,
   pub favorite: bool,
@@ -111,6 +113,7 @@ pub fn supports_runner(runner: &str) -> bool
 pub enum AppEvent
 {
   ShowWindow(Option<String>),
+  LaunchGame {id:String,token:Option<String>},
   StopTask,
   Quit,
   TrayChanged(String),
@@ -127,6 +130,8 @@ pub struct AppData
   pub config: String,
   pub runners: String,
   pub steam_root: String,
+  pub plugin_settings: BTreeMap<String, serde_json::Value>,
+  pub plugin_enabled: BTreeMap<String, bool>,
   pub component_root: String,
   pub close_to_tray: bool,
   pub double_click_launch: bool,

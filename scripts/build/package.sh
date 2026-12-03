@@ -3,7 +3,7 @@ set -euo pipefail
 project_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 cd "$project_root"
 source /etc/os-release
-package_version=0.17.0
+package_version=0.18.0
 output="$project_root/dist"
 mkdir -p "$output"
 package_work=$(mktemp -d)
@@ -20,7 +20,7 @@ if [[ $git_root == "$project_root" ]]; then
 else
   [[ -f Cargo.toml && -f Cargo.lock && -f src/main/main.rs ]] || { echo 'Incomplete Rubbris source directory.' >&2; exit 1; }
   source_entries=()
-  for entry in Cargo.toml Cargo.lock build.rs LICENSE README.md CHANGELOG.md STRUCTURES.md .cargo .github src xtask scripts packaging docs po; do
+  for entry in Cargo.toml Cargo.lock build.rs LICENSE README.md CHANGELOG.md STRUCTURES.md .cargo .github src xtask scripts packaging docs po plugins; do
     if [[ -e $entry ]]; then source_entries+=("$entry"); fi
   done
   tar --exclude='.git' --exclude='target' --exclude='dist' --exclude='lutris' --exclude='nautilus' \

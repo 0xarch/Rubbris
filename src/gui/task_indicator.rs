@@ -18,6 +18,8 @@ impl Indicator
     if !success { self.unread_failure = true; }
   }
 
+  pub fn cancel(&mut self) {self.completed=None;}
+
   pub fn acknowledge(&mut self) { self.unread_failure = false; }
 
   pub fn appearance(&self, busy: bool, now: Instant) -> (Symbol, bool, bool)

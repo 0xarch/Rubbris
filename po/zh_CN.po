@@ -14,7 +14,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/gui/tasks.rs:143
+#: src/gui/tasks.rs:172
+msgid ""
+"\n"
+"[Canceled] {status}\n"
+msgstr "\n[已取消] {status}\n"
+
+#: src/gui/tasks.rs:164
 msgid ""
 "\n"
 "[{result}] {status}\n"
@@ -22,7 +28,7 @@ msgstr ""
 "\n"
 "[{result}] {status}\n"
 
-#: src/gui/tasks.rs:130
+#: src/gui/tasks.rs:151
 msgid ""
 "\n"
 "── Task {number} · {time} ──\n"
@@ -32,45 +38,291 @@ msgstr ""
 "── 任务 {number} · {time} ──\n"
 "{status}\n"
 
-#: src/gui/library.rs:238
+#: plugins/sega/manifest.json
+msgid "-1 for no joystick; Linux event device index"
+msgstr "-1 为无手柄；填写 Linux event 设备序号"
+
+#: plugins/commodore/manifest.json plugins/mednafen/manifest.json
+msgid "0"
+msgstr "0"
+
+#: src/gui/library.rs:282
 msgid "0 games"
 msgstr "0 个游戏"
 
-#: src/gui/running.rs:33
-msgid ""
-"A game is running. Global desktop settings cannot be changed concurrently"
-msgstr "已有游戏运行，不能修改全局桌面配置"
+#: src/gui/execution_options.rs:57
+msgid "0 uses the default"
+msgstr "0 表示使用默认值"
+
+#: plugins/commodore/manifest.json
+msgid "100"
+msgstr "100"
+
+#: plugins/commodore/manifest.json
+msgid "1024"
+msgstr "1024"
+
+#: plugins/intellivision/manifest.json
+msgid "1024 x 768"
+msgstr "1024 x 768"
+
+#: plugins/commodore/manifest.json
+msgid "1048576"
+msgstr "1048576"
+
+#: plugins/commodore/manifest.json
+msgid "131072"
+msgstr "131072"
+
+#: plugins/intellivision/manifest.json
+msgid "1600 x 1200"
+msgstr "1600 x 1200"
+
+#: plugins/commodore/manifest.json
+msgid "16384"
+msgstr "16384"
+
+#: plugins/intellivision/manifest.json
+msgid "1680 x 1050"
+msgstr "1680 x 1050"
+
+#: plugins/commodore/manifest.json
+msgid "200"
+msgstr "200"
+
+#: plugins/commodore/manifest.json
+msgid "2048"
+msgstr "2048"
+
+#: plugins/retroarch/manifest.json
+msgid "2048 Game Clone"
+msgstr "2048 Game Clone"
+
+#: plugins/commodore/manifest.json
+msgid "25"
+msgstr "25"
+
+#: plugins/commodore/manifest.json
+msgid "262144"
+msgstr "262144"
+
+#: plugins/mednafen/manifest.json
+msgid "2xsai"
+msgstr "2xsai"
+
+#: plugins/intellivision/manifest.json
+msgid "320 x 200"
+msgstr "320 x 200"
+
+#: plugins/commodore/manifest.json
+msgid "32768"
+msgstr "32768"
+
+#: plugins/commodore/manifest.json
+msgid "393216"
+msgstr "393216"
+
+#: plugins/retroarch/manifest.json
+msgid "3D Engine"
+msgstr "3D Engine"
+
+#: plugins/retroarch/manifest.json
+msgid "3DO"
+msgstr "3DO"
+
+#: plugins/retroarch/manifest.json
+msgid "3DS"
+msgstr "3DS"
+
+#: plugins/commodore/manifest.json
+msgid "400"
+msgstr "400"
+
+#: plugins/commodore/manifest.json
+msgid "4096"
+msgstr "4096"
+
+#: plugins/sega/manifest.json
+msgid "4:3"
+msgstr "4:3"
+
+#: plugins/commodore/manifest.json
+msgid "50"
+msgstr "50"
+
+#: plugins/commodore/manifest.json
+msgid "524288"
+msgstr "524288"
+
+#: plugins/xbox/manifest.json
+msgid "64-bit Wine prefix"
+msgstr "64 位 Wine prefix"
+
+#: plugins/intellivision/manifest.json
+msgid "640 x 480"
+msgstr "640 x 480"
+
+#: plugins/commodore/manifest.json
+msgid "65536"
+msgstr "65536"
+
+#: plugins/commodore/manifest.json
+msgid "68000"
+msgstr "68000"
+
+#: plugins/commodore/manifest.json
+msgid "68010"
+msgstr "68010"
+
+#: plugins/commodore/manifest.json
+msgid "68020"
+msgstr "68020"
+
+#: plugins/commodore/manifest.json
+msgid "68030"
+msgstr "68030"
+
+#: plugins/commodore/manifest.json
+msgid "68040"
+msgstr "68040"
+
+#: plugins/commodore/manifest.json
+msgid "68040-NOMMU"
+msgstr "68040-NOMMU"
+
+#: plugins/commodore/manifest.json
+msgid "68060"
+msgstr "68060"
+
+#: plugins/commodore/manifest.json
+msgid "68060-NOMMU"
+msgstr "68060-NOMMU"
+
+#: plugins/commodore/manifest.json
+msgid "68EC020"
+msgstr "68EC020"
+
+#: plugins/commodore/manifest.json
+msgid "68EC030"
+msgstr "68EC030"
+
+#: plugins/commodore/manifest.json
+msgid "68EC040"
+msgstr "68EC040"
+
+#: plugins/commodore/manifest.json
+msgid "68EC060"
+msgstr "68EC060"
+
+#: plugins/commodore/manifest.json
+msgid "68LC040"
+msgstr "68LC040"
+
+#: plugins/commodore/manifest.json
+msgid "68LC060"
+msgstr "68LC060"
+
+#: plugins/commodore/manifest.json
+msgid "75"
+msgstr "75"
+
+#: plugins/commodore/manifest.json
+msgid "786432"
+msgstr "786432"
+
+#: plugins/commodore/manifest.json
+msgid "800"
+msgstr "800"
+
+#: plugins/intellivision/manifest.json
+msgid "800 x 400"
+msgstr "800 x 400"
+
+#: plugins/intellivision/manifest.json
+msgid "800 x 600"
+msgstr "800 x 600"
+
+#: plugins/commodore/manifest.json
+msgid "8192"
+msgstr "8192"
 
 #: src/gui/running.rs:35
+msgid "A game is running. Global desktop settings cannot be changed concurrently"
+msgstr "已有游戏运行，不能修改全局桌面配置"
+
+#: src/gui/running.rs:38
 msgid "A game is using this Wine prefix. Stop that task first"
 msgstr "同一 Wine prefix 已有游戏运行，请先停止该任务"
 
-#: src/gui/wine_options.rs:75
+#: src/gui/wine_options.rs:74
 msgid "A separate prefix is recommended for Proton."
 msgstr "Proton 建议使用独立 prefix。"
 
-#: src/gui/config.rs:77
+#: plugins/commodore/manifest.json
+msgid "A1000"
+msgstr "A1000"
+
+#: plugins/commodore/manifest.json
+msgid "A1200"
+msgstr "A1200"
+
+#: plugins/commodore/manifest.json
+msgid "A3000"
+msgstr "A3000"
+
+#: plugins/commodore/manifest.json
+msgid "A4000"
+msgstr "A4000"
+
+#: plugins/commodore/manifest.json
+msgid "A500"
+msgstr "A500"
+
+#: plugins/commodore/manifest.json
+msgid "A500+"
+msgstr "A500+"
+
+#: plugins/commodore/manifest.json
+msgid "A600"
+msgstr "A600"
+
+#: plugins/nintendo/manifest.json
+msgid "ALSA"
+msgstr "ALSA"
+
+#: src/gui/mod.rs:112 src/gui/mod.rs:115
+msgid "About Rubbris"
+msgstr "关于 Rubbris"
+
+#: src/gui/config.rs:96
 msgid "Absolute Wine executable path or command in PATH"
 msgstr "Wine 程序绝对路径或 PATH 命令名"
 
-#: src/gui/config.rs:78
+#: src/gui/config.rs:97
 msgid "Absolute Wine prefix path"
 msgstr "Wine prefix 绝对路径"
 
-#: src/gui/add_game.rs:27
+#: src/gui/mod.rs:108 src/gui/mod.rs:168 src/gui/mod.rs:438
+msgid "Add Game"
+msgstr "添加游戏"
+
+#: src/gui/add_game.rs:28
 msgid "Add Method"
 msgstr "添加方式"
 
-#: src/gui/add_game.rs:41
+#: src/gui/add_game.rs:42
 msgid "Add a Local Game"
 msgstr "添加本地游戏"
+
+#: src/gui/add_game.rs:47 src/gui/mod.rs:328
+msgid "Add a console game"
+msgstr "添加主机游戏"
 
 #: src/gui/categories.rs:75
 msgid "Add category"
 msgstr "添加分类"
 
-#: src/gui/add_game.rs:23 src/gui/add_game.rs:34 src/gui/add_game.rs:37
-#: src/gui/mod.rs:286 src/gui/mod.rs:87
+#: src/gui/add_game.rs:24 src/gui/add_game.rs:35 src/gui/add_game.rs:38
 msgid "Add game"
 msgstr "添加游戏"
 
@@ -78,46 +330,93 @@ msgstr "添加游戏"
 msgid "Add new category"
 msgstr "添加新分类"
 
-#: src/gui/categories.rs:88 src/gui/library.rs:123
+#: src/gui/library.rs:87
+msgid "Add to Categories…"
+msgstr "添加至分类…"
+
+#: src/gui/library.rs:87
+msgid "Add to Favorites"
+msgstr "添加至收藏"
+
+#: src/gui/categories.rs:88
 msgid "Add to categories"
 msgstr "添加至分类"
 
 #: src/gui/enhancements.rs:46
-msgid ""
-"Additional Gamescope arguments (quotes supported; omit the -- separator)"
+msgid "Additional Gamescope arguments (quotes supported; omit the -- separator)"
 msgstr "Gamescope 附加参数（支持引号，不含 -- 分隔符）"
 
 #: src/game/enhancements.rs:58
 msgid "Additional Gamescope arguments cannot contain the -- command separator"
 msgstr "Gamescope 附加参数不能包含命令分隔符 --"
 
+#: plugins/arcade/manifest.json plugins/pico8/manifest.json
 #: src/gui/enhancements.rs:58
 msgid "Additional arguments"
 msgstr "附加参数"
+
+#: plugins/mednafen/manifest.json
+msgid "Additional configuration file"
+msgstr "附加配置文件"
+
+#: plugins/sega/manifest.json plugins/sony/manifest.json
+#: plugins/xbox/manifest.json
+msgid "Additional emulator arguments"
+msgstr "模拟器附加参数"
+
+#: plugins/commodore/manifest.json
+msgid "Additional floppies (one absolute path per line)"
+msgstr "附加软盘（每行一个绝对路径）"
 
 #: src/gui/execution_options.rs:32
 msgid "Additional library directories"
 msgstr "附加动态库目录"
 
-#: src/gui/library.rs:298
+#: src/gui/config.rs:127
+msgid "Advanced"
+msgstr "高级"
+
+#: plugins/retroarch/manifest.json
+msgid "Advanced Test Core"
+msgstr "Advanced Test Core"
+
+#: src/gui/library.rs:355
 msgid "All categories"
 msgstr "所有分类"
 
-#: src/gui/library.rs:207 src/gui/library.rs:237 src/gui/library.rs:255
+#: src/gui/library.rs:248 src/gui/library.rs:281 src/gui/library.rs:299
 msgid "All games"
 msgstr "全部游戏"
 
-#: src/gui/wine_options.rs:79
-msgid ""
-"Allow Proton to convert an existing Wine prefix (a separate prefix is "
-"recommended)"
+#: src/gui/wine_options.rs:78
+msgid "Allow Proton to convert an existing Wine prefix (a separate prefix is recommended)"
 msgstr "允许 Proton 转换已有普通 Wine prefix（建议使用独立 prefix）"
 
-#: src/gui/wine_options.rs:79
+#: src/gui/wine_options.rs:78
 msgid "Allow conversion of an existing Wine prefix"
 msgstr "允许转换已有 Wine prefix"
 
-#: src/gui/wine_options.rs:89
+#: plugins/xbox/manifest.json
+msgid "Allow converting an existing Wine prefix"
+msgstr "允许转换已有 Wine prefix"
+
+#: plugins/retroarch/manifest.json
+msgid "Amiga"
+msgstr "Amiga"
+
+#: plugins/commodore/manifest.json
+msgid "Amiga / CD32 / CDTV games"
+msgstr "Amiga / CD32 / CDTV 游戏"
+
+#: plugins/commodore/manifest.json
+msgid "Amiga model"
+msgstr "Amiga 机型"
+
+#: src/gui/mod.rs:235
+msgid "Another task is using these resources; wait for it to finish"
+msgstr "其他任务正在使用这些资源，请等待其完成"
+
+#: src/gui/wine_options.rs:88
 msgid "Anti-Cheat Runtimes"
 msgstr "反作弊运行时"
 
@@ -129,9 +428,21 @@ msgstr "AntiMicroX 配置文件不存在"
 msgid "AntiMicroX configuration path"
 msgstr "AntiMicroX 配置路径"
 
-#: src/storage/steam.rs:184
+#: plugins/steam/library.rs:184
 msgid "App ID does not match the filename"
 msgstr "App ID 与文件名不符"
+
+#: plugins/nintendo/manifest.json
+msgid "Application ID"
+msgstr "应用 ID"
+
+#: plugins/retroarch/manifest.json
+msgid "Arcade (various)"
+msgstr "Arcade (various)"
+
+#: plugins/arcade/manifest.json
+msgid "Arcade games"
+msgstr "街机游戏"
 
 #: src/storage/components.rs:75
 msgid "Archive contains an unresolvable link: {path}"
@@ -141,6 +452,11 @@ msgstr "归档存在无法解析的链接：{path}"
 msgid "Archive contains unsupported special files"
 msgstr "归档包含不支持的特殊文件"
 
+#: src/plugin/resources.rs:272
+msgid "Archive conversion timed out"
+msgstr "归档转换超时"
+
+#: src/plugin/resources.rs:235 src/plugin/resources.rs:271
 #: src/storage/archive.rs:43
 msgid "Archive exceeds extraction limits"
 msgstr "归档超过解压限制"
@@ -165,35 +481,262 @@ msgstr "归档大小溢出"
 msgid "Archive symbolic link escapes the destination"
 msgstr "归档符号链接越界"
 
-#: src/gui/mod.rs:584
-msgid ""
-"Autosave unavailable: {error}. Changes have not been saved. Fix the "
-"configuration file and restart."
+#: plugins/nintendo/manifest.json
+msgid "Archived Lutris build; upstream development has ended."
+msgstr "Lutris 存档构建；上游开发已停止。"
+
+#: plugins/odyssey/manifest.json
+msgid "Arrow keys and Right Shift"
+msgstr "方向键与右 Shift"
+
+#: plugins/mednafen/manifest.json plugins/sega/manifest.json
+msgid "Aspect ratio"
+msgstr "画面比例"
+
+#: plugins/atari/manifest.json
+msgid "Atari"
+msgstr "Atari"
+
+#: plugins/retroarch/manifest.json
+msgid "Atari 2600"
+msgstr "Atari 2600"
+
+#: plugins/atari/manifest.json
+msgid "Atari 2600 games"
+msgstr "Atari 2600 游戏"
+
+#: plugins/atari/manifest.json
+msgid "Atari 320 XE (Compy Shop)"
+msgstr "Atari 320 XE（Compy Shop）"
+
+#: plugins/atari/manifest.json
+msgid "Atari 320 XE (Rambo)"
+msgstr "Atari 320 XE（Rambo）"
+
+#: plugins/atari/manifest.json plugins/retroarch/manifest.json
+msgid "Atari 5200"
+msgstr "Atari 5200"
+
+#: plugins/atari/manifest.json
+msgid "Atari 5200 OS ROM"
+msgstr "Atari 5200 系统 ROM"
+
+#: plugins/retroarch/manifest.json
+msgid "Atari 7800"
+msgstr "Atari 7800"
+
+#: plugins/atari/manifest.json
+msgid "Atari 7800 games"
+msgstr "Atari 7800 游戏"
+
+#: plugins/atari/manifest.json
+msgid "Atari 8-bit / 5200 games"
+msgstr "Atari 8 位 / 5200 游戏"
+
+#: plugins/atari/manifest.json
+msgid "Atari 800"
+msgstr "Atari 800"
+
+#: plugins/atari/manifest.json
+msgid "Atari 800 XL"
+msgstr "Atari 800 XL"
+
+#: plugins/atari/manifest.json
+msgid "Atari Jaguar games"
+msgstr "Atari Jaguar 游戏"
+
+#: plugins/atari/manifest.json plugins/mednafen/manifest.json
+msgid "Atari Lynx games"
+msgstr "Atari Lynx 游戏"
+
+#: plugins/atari/manifest.json
+msgid "Atari ST games"
+msgstr "Atari ST 游戏"
+
+#: plugins/retroarch/manifest.json
+msgid "Atari ST/STE/TT/Falcon"
+msgstr "Atari ST/STE/TT/Falcon"
+
+#: plugins/atari/manifest.json
+msgid "Atari800"
+msgstr "Atari800"
+
+#: plugins/sega/manifest.json
+msgid "Audio"
+msgstr "音频"
+
+#: plugins/sega/manifest.json
+msgid "Audio and video"
+msgstr "音频与视频"
+
+#: plugins/arcade/manifest.json
+msgid "Auto"
+msgstr "自动"
+
+#: plugins/arcade/manifest.json
+msgid "Autoboot command"
+msgstr "自动启动命令"
+
+#: plugins/arcade/manifest.json
+msgid "Autoboot delay in seconds"
+msgstr "自动启动延时（秒）"
+
+#: plugins/arcade/main.rs:57
+msgid "Autoboot delay must be between 0 and 120 seconds"
+msgstr "自动启动延时必须在 0 至 120 秒之间"
+
+#: src/gui/mod.rs:760
+msgid "Autosave unavailable: {error}. Changes have not been saved. Fix the configuration file and restart."
 msgstr "自动保存不可用：{error}。请处理配置文件后重新启动。"
 
-#: src/gui/add_game.rs:30
+#: plugins/nintendo/manifest.json
+msgid "Azahar"
+msgstr "Azahar"
+
+#: plugins/atari/manifest.json
+msgid "BASIC ROM"
+msgstr "BASIC ROM"
+
+#: plugins/arcade/manifest.json
+msgid "BGFX"
+msgstr "BGFX"
+
+#: plugins/odyssey/manifest.json
+msgid "BIOS"
+msgstr "BIOS"
+
+#: plugins/retroarch/manifest.json
+msgid "BIOS and firmware directory"
+msgstr "BIOS 与固件目录"
+
+#: plugins/atari/manifest.json plugins/intellivision/manifest.json
+#: plugins/mednafen/manifest.json plugins/odyssey/manifest.json
+msgid "BIOS directory"
+msgstr "BIOS 目录"
+
+#: plugins/atari/main.rs:90
+msgid "BIOS directory contains too many files"
+msgstr "BIOS 目录中文件过多"
+
+#: plugins/retroarch/manifest.json
+msgid "BK-0010/BK-0011(M)"
+msgstr "BK-0010/BK-0011(M)"
+
+#: plugins/commodore/manifest.json
+msgid "BSD socket library"
+msgstr "BSD 套接字库"
+
+#: src/gui/mod.rs:168 src/gui/preferences.rs:43 src/gui/widgets.rs:200
+msgid "Back"
+msgstr "返回"
+
+#: src/gui/add_game.rs:31
 msgid "Back to add methods"
 msgstr "返回添加方式"
 
-#: src/gui/details.rs:30
+#: src/gui/details.rs:35
 msgid "Back to library"
 msgstr "返回游戏库"
 
-#: src/gui/mod.rs:591
+#: src/gui/mod.rs:767
 msgid "Background task disconnected"
 msgstr "后台任务已断开"
 
-#: src/task/mod.rs:34
+#: src/task/mod.rs:36
 msgid "Background task terminated unexpectedly"
 msgstr "后台任务异常终止"
+
+#: plugins/mednafen/manifest.json
+msgid "Bandai WonderSwan games"
+msgstr "Bandai WonderSwan 游戏"
 
 #: src/gui/appearance.rs:25
 msgid "Banner"
 msgstr "Banner"
 
-#: src/gui/wine_options.rs:91
+#: plugins/retroarch/manifest.json
+msgid "Base configuration file"
+msgstr "基础配置文件"
+
+#: src/gui/wine_options.rs:90
 msgid "BattlEye"
 msgstr "BattlEye"
+
+#: plugins/commodore/manifest.json
+msgid "Boot disk"
+msgstr "启动盘"
+
+#: plugins/sony/manifest.json
+msgid "Bundled"
+msgstr "随附版本"
+
+#: plugins/retroarch/manifest.json
+msgid "C128"
+msgstr "C128"
+
+#: plugins/retroarch/manifest.json
+msgid "C64"
+msgstr "C64"
+
+#: plugins/retroarch/manifest.json
+msgid "C64 SuperCPU"
+msgstr "C64 SuperCPU"
+
+#: plugins/retroarch/manifest.json
+msgid "CBM-5x0"
+msgstr "CBM-5x0"
+
+#: plugins/retroarch/manifest.json
+msgid "CBM-II"
+msgstr "CBM-II"
+
+#: plugins/arcade/manifest.json
+msgid "CD-ROM"
+msgstr "光盘"
+
+#: plugins/arcade/manifest.json
+msgid "CD-ROM 1"
+msgstr "光盘 1"
+
+#: plugins/arcade/manifest.json
+msgid "CD-ROM 2"
+msgstr "光盘 2"
+
+#: plugins/commodore/manifest.json
+msgid "CD-ROM image"
+msgstr "光盘镜像"
+
+#: plugins/commodore/manifest.json
+msgid "CD32"
+msgstr "CD32"
+
+#: plugins/commodore/manifest.json
+msgid "CDTV"
+msgstr "CDTV"
+
+#: plugins/retroarch/manifest.json
+msgid "CHIP-8"
+msgstr "CHIP-8"
+
+#: plugins/retroarch/manifest.json
+msgid "CP System I"
+msgstr "CP System I"
+
+#: plugins/retroarch/manifest.json
+msgid "CP System II"
+msgstr "CP System II"
+
+#: plugins/retroarch/manifest.json
+msgid "CP System III"
+msgstr "CP System III"
+
+#: plugins/retroarch/manifest.json
+msgid "CPC"
+msgstr "CPC"
+
+#: plugins/commodore/manifest.json
+msgid "CPU"
+msgstr "CPU"
 
 #: src/gui/execution_options.rs:28
 msgid "CPU and Runtime"
@@ -211,10 +754,23 @@ msgstr "CPU 数量超过可用的 {count} 个"
 msgid "CPU count must be a positive integer"
 msgstr "CPU 数量须为正整数"
 
-#: src/gui/appearance.rs:29 src/gui/mod.rs:314 src/gui/mod.rs:335
-#: src/gui/mod.rs:51
+#: plugins/arcade/manifest.json
+msgid "CRT effect"
+msgstr "CRT 效果"
+
+#: plugins/arcade/manifest.json
+msgid "CRT shader directory"
+msgstr "CRT 着色器目录"
+
+#: src/gui/appearance.rs:29 src/gui/mod.rs:466 src/gui/mod.rs:487
+#: src/gui/mod.rs:54 src/gui/mod.rs:69 src/gui/plugin_ui.rs:10
+#: src/gui/plugin_ui.rs:116
 msgid "Cancel"
 msgstr "取消"
+
+#: src/gui/plugin_resources.rs:64
+msgid "Cancel Operation"
+msgstr "取消操作"
 
 #: src/process/mod.rs:49
 msgid "Cancelled"
@@ -224,7 +780,7 @@ msgstr "已取消"
 msgid "Cannot allocate an SQLite connection"
 msgstr "无法分配 SQLite 连接"
 
-#: src/storage/discovery.rs:14 src/util/mod.rs:7
+#: src/storage/discovery.rs:14 src/util/mod.rs:8
 msgid "Cannot determine HOME"
 msgstr "无法取得 HOME"
 
@@ -244,30 +800,109 @@ msgstr "无法解析显示器布局"
 msgid "Cannot read available CPUs"
 msgstr "无法读取可用 CPU"
 
-#: src/gui/categories.rs:71 src/gui/categories.rs:89 src/gui/config.rs:67
+#: plugins/arcade/manifest.json
+msgid "Cartridge"
+msgstr "卡带"
+
+#: plugins/arcade/manifest.json
+msgid "Cartridge 1"
+msgstr "卡带 1"
+
+#: plugins/arcade/manifest.json
+msgid "Cartridge 2"
+msgstr "卡带 2"
+
+#: plugins/arcade/manifest.json
+msgid "Cartridge 3"
+msgstr "卡带 3"
+
+#: plugins/arcade/manifest.json
+msgid "Cartridge 4"
+msgstr "卡带 4"
+
+#: plugins/classic/mod.rs:19
+msgid "Cartridge exceeds 32 MiB"
+msgstr "卡带超过 32 MiB"
+
+#: plugins/pico8/manifest.json
+msgid "Cartridge file, HTTPS URL or BBS ID"
+msgstr "卡带文件、HTTPS URL 或 BBS 编号"
+
+#: plugins/arcade/manifest.json
+msgid "Cassette (tape)"
+msgstr "磁带（磁带）"
+
+#: plugins/arcade/manifest.json
+msgid "Cassette 1 (tape)"
+msgstr "磁带 1（磁带）"
+
+#: plugins/arcade/manifest.json
+msgid "Cassette 2 (tape)"
+msgstr "磁带 2（磁带）"
+
+#: src/gui/categories.rs:71 src/gui/categories.rs:89 src/gui/config.rs:86
 msgid "Categories"
 msgstr "分类"
 
-#: src/gui/library.rs:165
+#: plugins/retroarch/manifest.json
+msgid "Cave Story Game Engine"
+msgstr "Cave Story Game Engine"
+
+#: plugins/nintendo/manifest.json
+msgid "Cemu"
+msgstr "Cemu"
+
+#: plugins/retroarch/manifest.json
+msgid "ChaiLove"
+msgstr "ChaiLove"
+
+#: src/gui/preferences.rs:122
+msgid "Changes take effect after restart"
+msgstr "更改在重启后生效"
+
+#: src/gui/library.rs:196
 msgid "Check configuration"
 msgstr "配置需检查"
 
-#: src/gui/add_game.rs:57
+#: src/gui/add_game.rs:60
 msgid "Choose Compatibility Tool"
 msgstr "选择兼容工具"
 
-#: src/gui/add_game.rs:64
+#: src/gui/plugin_ui.rs:81
+msgid "Choose Core"
+msgstr "选择核心"
+
+#: src/gui/plugin_ui.rs:55
+msgid "Choose a downloadable core or enter a custom library path"
+msgstr "选择可下载的核心，或输入自定义库路径"
+
+#: src/gui/plugin_ui.rs:53
+msgid "Choose core"
+msgstr "选择核心"
+
+#: src/gui/add_game.rs:67
 msgid "Choose the Script Compatibility Tool"
 msgstr "选择脚本使用的兼容工具"
 
-#: src/gui/mod.rs:133
+#: plugins/retroarch/manifest.json
+msgid "Classic Tomb Raider engine"
+msgstr "Classic Tomb Raider engine"
+
+#: src/gui/mod.rs:179
 msgid "Clear displayed logs"
 msgstr "清空显示的日志"
 
-#: src/gui/preferences.rs:35
-msgid ""
-"Closing the main window quits the application when the tray is unavailable."
+#: src/gui/mod.rs:168
+msgid "Close Window"
+msgstr "关闭窗口"
+
+#: src/gui/preferences.rs:55
+msgid "Closing the main window quits the application when the tray is unavailable."
 msgstr "托盘不可用时，关闭主窗口会退出应用。"
+
+#: plugins/retroarch/manifest.json
+msgid "ColecoVision"
+msgstr "ColecoVision"
 
 #: src/game/execution.rs:41
 msgid "Command cannot be empty"
@@ -282,59 +917,113 @@ msgid "Commands and Scripts"
 msgstr "命令与脚本"
 
 #: src/gui/execution_options.rs:20
-msgid ""
-"Commands support quotes and do not implicitly invoke a shell. Specify /bin/"
-"sh -c for shell syntax. X11 desktop options do not apply to Wayland."
-msgstr ""
-"命令支持引号。需 shell 语法时显式指定 /bin/sh -c。X11 桌面选项不适用于 "
-"Wayland。"
+msgid "Commands support quotes and do not implicitly invoke a shell. Specify /bin/sh -c for shell syntax. X11 desktop options do not apply to Wayland."
+msgstr "命令支持引号。需 shell 语法时显式指定 /bin/sh -c。X11 桌面选项不适用于 Wayland。"
 
-#: src/gui/wine_options.rs:82
+#: plugins/commodore/manifest.json
+msgid "Commodore / Amiga"
+msgstr "Commodore / Amiga"
+
+#: plugins/commodore/manifest.json
+msgid "Commodore 128"
+msgstr "Commodore 128"
+
+#: plugins/commodore/manifest.json
+msgid "Commodore 64"
+msgstr "Commodore 64"
+
+#: plugins/retroarch/manifest.json
+msgid "Commodore Amiga"
+msgstr "Commodore Amiga"
+
+#: plugins/commodore/manifest.json
+msgid "Commodore CBM II"
+msgstr "Commodore CBM II"
+
+#: plugins/commodore/manifest.json
+msgid "Commodore PET"
+msgstr "Commodore PET"
+
+#: plugins/commodore/manifest.json
+msgid "Commodore Plus/4"
+msgstr "Commodore Plus/4"
+
+#: plugins/commodore/manifest.json
+msgid "Commodore VIC20"
+msgstr "Commodore VIC20"
+
+#: plugins/commodore/manifest.json
+msgid "Commodore games"
+msgstr "Commodore 游戏"
+
+#: src/gui/wine_options.rs:81
 msgid "Compatibility and Display"
 msgstr "兼容与显示"
 
-#: src/gui/add_game.rs:37 src/gui/add_game.rs:57 src/gui/add_game.rs:64
-#: src/gui/wine_options.rs:57 src/gui/wine_options.rs:67
+#: plugins/xbox/manifest.json
+msgid "Compatibility mode"
+msgstr "兼容模式"
+
+#: src/gui/add_game.rs:38 src/gui/add_game.rs:60 src/gui/add_game.rs:67
+#: src/gui/wine_options.rs:57 src/gui/wine_options.rs:66
 msgid "Compatibility tools"
 msgstr "兼容工具"
 
-#: src/gui/components.rs:31
-msgid ""
-"Compatibility tools apply to the game selected when installation starts. "
-"Deploy DLL packages to the prefix separately."
+#: src/gui/components.rs:34
+msgid "Compatibility tools apply to the game selected when installation starts. Deploy DLL packages to the prefix separately."
 msgstr "兼容工具应用到开始安装时选中的游戏。DLL 包需要另行部署到 prefix。"
 
-#: src/gui/mod.rs:515
+#: src/gui/mod.rs:665
 msgid "Complete installation · Select executable"
 msgstr "完成游戏安装 · 选择启动程序"
 
-#: src/gui/tasks.rs:143
+#: src/gui/tasks.rs:164
 msgid "Completed"
 msgstr "完成"
+
+#: src/gui/components.rs:30
+msgid "Component Source"
+msgstr "组件来源"
 
 #: src/net/mod.rs:36
 msgid "Component catalog exceeds 8 MiB"
 msgstr "组件目录超过 8 MiB"
 
-#: src/gui/components.rs:27
-msgid "Component source"
-msgstr "组件源"
+#: src/gui/components.rs:25 src/gui/components.rs:37
+msgid "Components"
+msgstr "组件"
 
-#: src/gui/components.rs:20 src/gui/library.rs:229
+#: src/gui/components.rs:21 src/gui/components.rs:23
+msgid "Components and Runtimes"
+msgstr "组件与运行时"
+
+#: src/gui/library.rs:273
 msgid "Components and runtimes"
 msgstr "组件与运行时"
 
-#: src/gui/mod.rs:365
+#: plugins/nintendo/main.rs:77 plugins/nintendo/manifest.json
+msgid "Compressed ROM"
+msgstr "压缩 ROM"
+
+#: src/gui/mod.rs:517
 msgid "Configuration applied; waiting for autosave"
 msgstr "配置已应用，等待自动保存"
 
-#: src/gui/preferences.rs:46
+#: src/gui/preferences.rs:66
 msgid "Configuration directory"
 msgstr "配置目录"
 
-#: src/storage/state.rs:66
+#: src/plugin_sdk/mod.rs:94
+msgid "Configuration directory must be an absolute path"
+msgstr "配置目录必须为绝对路径"
+
+#: src/storage/state.rs:63
 msgid "Configuration exceeds 32 MiB and was not saved"
 msgstr "配置超过 32 MiB，未保存"
+
+#: plugins/sony/manifest.json
+msgid "Configuration file"
+msgstr "配置文件"
 
 #: src/storage/state.rs:40
 msgid "Configuration file exceeds 32 MiB"
@@ -344,53 +1033,94 @@ msgstr "配置文件超过 32 MiB"
 msgid "Configuration is damaged; the original file was preserved: {e}"
 msgstr "配置损坏，原文件保留：{e}"
 
-#: src/storage/state.rs:67
+#: src/storage/state.rs:64
 msgid "Configuration path has no parent directory"
 msgstr "配置路径缺少父目录"
 
-#: src/storage/mod.rs:32
+#: src/storage/mod.rs:31
 msgid "Configuration section {key} must be a mapping"
 msgstr "配置段 {key} 须为映射"
 
-#: src/storage/state.rs:64
-msgid ""
-"Configuration was modified externally; restart to reload before saving. The "
-"original file was preserved"
+#: src/storage/state.rs:61
+msgid "Configuration was modified externally; restart to reload before saving. The original file was preserved"
 msgstr "配置被外部修改，请重启加载后再保存；原文件保留"
 
-#: src/storage/state.rs:62
+#: src/storage/state.rs:59
 msgid "Configuration was not successfully loaded; refusing to overwrite"
 msgstr "配置未成功读取，拒绝覆盖"
 
-#: src/gui/add_game.rs:41
+#: src/gui/add_game.rs:42
 msgid "Configure an installed native or Wine game"
 msgstr "配置已安装的原生或 Wine 游戏"
+
+#: src/gui/mod.rs:254
+msgid "Configure this Windows emulator from the game settings with Wine or Proton selected"
+msgstr "请在游戏设置中选择 Wine 或 Proton，配置此 Windows 模拟器"
 
 #: src/gui/categories.rs:58
 msgid "Confirm rename"
 msgstr "确认改名"
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:168
+msgid "Context Menu"
+msgstr "上下文菜单"
+
+#: src/gui/plugin_ui.rs:10
+msgid "Continue"
+msgstr "继续"
+
+#: src/gui/mod.rs:535
 msgid "Control Panel"
 msgstr "控制面板"
 
-#: src/gui/wine_options.rs:79
-msgid ""
-"Conversion may modify the prefix. Switching versions does not undo those "
-"changes."
+#: plugins/odyssey/manifest.json
+msgid "Controller 1"
+msgstr "控制器 1"
+
+#: plugins/odyssey/manifest.json
+msgid "Controller 2"
+msgstr "控制器 2"
+
+#: plugins/mednafen/manifest.json
+msgid "Controller configuration file"
+msgstr "控制器配置文件"
+
+#: src/gui/wine_options.rs:78
+msgid "Conversion may modify the prefix. Switching versions does not undo those changes."
 msgstr "转换可能修改 prefix 内容，不能靠切回版本撤销。"
 
-#: src/gui/mod.rs:132
+#: src/gui/mod.rs:178
 msgid "Copy all logs"
 msgstr "复制全部日志"
 
-#: src/gui/config.rs:72
+#: plugins/atari/main.rs:94
+msgid "Could not calculate BIOS checksum"
+msgstr "无法计算 BIOS 校验值"
+
+#: src/gui/config.rs:91
 msgid "Create a Rubbris game data directory"
 msgstr "创建 Rubbris 游戏数据目录"
 
-#: src/gui/mod.rs:301
+#: src/gui/mod.rs:453
 msgid "Creating game data directory…"
 msgstr "正在创建游戏数据目录…"
+
+#: plugins/retroarch/manifest.json
+msgid "Cruzes"
+msgstr "Cruzes"
+
+#: plugins/sony/manifest.json
+msgid "Custom"
+msgstr "自定义"
+
+#: plugins/arcade/manifest.json plugins/mednafen/manifest.json
+#: plugins/nintendo/manifest.json plugins/retroarch/manifest.json
+msgid "Custom Configuration Directory"
+msgstr "自定义配置目录"
+
+#: plugins/sony/manifest.json
+msgid "Custom SDL emulator executable"
+msgstr "自定义 SDL 模拟器程序"
 
 #: src/gui/enhancements.rs:51
 msgid "Custom gamemoderun executable (blank to search PATH)"
@@ -401,76 +1131,102 @@ msgid "Custom gamescope executable (blank to search PATH)"
 msgstr "自定义 gamescope 程序（留空查找 PATH）"
 
 #: src/gui/enhancements.rs:49
-msgid ""
-"Custom mangoapp executable (blank to search PATH; filename must be mangoapp)"
+msgid "Custom mangoapp executable (blank to search PATH; filename must be mangoapp)"
 msgstr "自定义 mangoapp 程序（留空查找 PATH，文件名须为 mangoapp）"
 
 #: src/gui/enhancements.rs:48
 msgid "Custom mangohud executable (blank to search PATH)"
 msgstr "自定义 mangohud 程序（留空查找 PATH）"
 
-#: src/gui/wine_options.rs:88
+#: plugins/nintendo/manifest.json
+msgid "Custom mlc directory"
+msgstr "自定义 mlc 目录"
+
+#: plugins/nintendo/manifest.json
+msgid "Custom user directory"
+msgstr "自定义用户目录"
+
+#: plugins/arcade/manifest.json
+msgid "Cylinder"
+msgstr "柱面"
+
+#: src/gui/wine_options.rs:87
 msgid "DLL overrides"
 msgstr "DLL 覆盖规则"
 
-#: src/gui/components.rs:24
-msgid "DXVK"
-msgstr "DXVK"
+#: plugins/retroarch/manifest.json
+msgid "DOOM Game Engine"
+msgstr "DOOM Game Engine"
 
-#: src/gui/preferences.rs:45
+#: plugins/retroarch/manifest.json
+msgid "DOS"
+msgstr "DOS"
+
+#: plugins/retroarch/manifest.json
+msgid "DS"
+msgstr "DS"
+
+#: plugins/xbox/manifest.json
+msgid "DVD image file"
+msgstr "DVD 镜像文件"
+
+#: src/gui/preferences.rs:65
 msgid "Database"
 msgstr "数据库"
 
-#: src/gui/mod.rs:418
+#: src/gui/mod.rs:571
 msgid "Database and configuration directories must use absolute paths"
 msgstr "数据库与配置目录须为绝对路径"
 
-#: src/gui/wine_options.rs:73
+#: src/gui/wine_options.rs:72
 msgid "Default (initialize, then launch)"
 msgstr "默认（初始化后启动）"
+
+#: src/gui/config.rs:93
+msgid "Delete Data and Record…"
+msgstr "删除数据和记录…"
+
+#: src/gui/config.rs:88
+msgid "Delete Record…"
+msgstr "删除记录…"
 
 #: src/gui/categories.rs:43
 msgid "Delete category"
 msgstr "删除分类"
 
-#: src/gui/config.rs:74
-msgid "Delete data and record"
-msgstr "删除数据和记录"
-
-#: src/gui/mod.rs:313
+#: src/gui/mod.rs:465
 msgid "Delete data and record?"
 msgstr "删除数据和记录？"
 
-#: src/gui/config.rs:69
-msgid "Delete record"
-msgstr "删除记录"
+#: src/gui/preferences.rs:128
+msgid "Dependency Unavailable"
+msgstr "依赖不可用"
 
 #: src/process/desktop.rs:44
-msgid ""
-"Desktop display, keyboard and compositor operations require X11; use "
-"Gamescope resolution and window options on Wayland"
-msgstr ""
-"桌面显示/键盘/合成器操作仅支持 X11；Wayland 请使用 Gamescope 分辨率和窗口选项"
+msgid "Desktop display, keyboard and compositor operations require X11; use Gamescope resolution and window options on Wayland"
+msgstr "桌面显示/键盘/合成器操作仅支持 X11；Wayland 请使用 Gamescope 分辨率和窗口选项"
 
 #: src/gui/execution_options.rs:41
 msgid "Desktop resolution (off / widthxheight)"
 msgstr "桌面分辨率（off / 宽x高）"
 
 #: src/storage/components.rs:31
-msgid ""
-"Destination exists and does not belong to this component installation; it "
-"was not overwritten"
+msgid "Destination exists and does not belong to this component installation; it was not overwritten"
 msgstr "目标目录已存在且不属于此组件安装，未覆盖"
 
-#: src/gui/config.rs:60
+#: src/gui/config.rs:75
 msgid "Details banner (optional)"
 msgstr "详情页 Banner（可选）"
 
-#: src/gui/preferences.rs:42
+#: plugins/retroarch/manifest.json
+msgid "Dinothawr Game Engine"
+msgstr "Dinothawr Game Engine"
+
+#: src/gui/preferences.rs:62
 msgid "Directory containing games and runners"
 msgstr "包含 games 与 runners 的目录"
 
-#: src/gui/preferences.rs:42
+#: src/gui/preferences.rs:62
 msgid "Directory containing the wine subdirectory (optional)"
 msgstr "包含 wine 子目录的目录（可选）"
 
@@ -478,33 +1234,65 @@ msgstr "包含 wine 子目录的目录（可选）"
 msgid "Directory is not a child of the Rubbris game data root"
 msgstr "目录不属于 Rubbris 游戏数据根目录"
 
+#: plugins/commodore/manifest.json
+msgid "Disable CPU governor warning"
+msgstr "禁用 CPU 调速器警告"
+
+#: plugins/commodore/manifest.json
+msgid "Disable emulator GameMode"
+msgstr "禁用模拟器 GameMode"
+
 #: src/gui/execution_options.rs:30
 msgid "Disable library runtime"
 msgstr "禁用库运行时"
 
-#: src/gui/wine_options.rs:37
+#: plugins/odyssey/manifest.json src/gui/wine_options.rs:37
 msgid "Disabled"
 msgstr "禁用"
 
-#: src/gui/config.rs:99
-msgid "Display and performance"
-msgstr "显示与性能"
+#: plugins/sega/manifest.json
+msgid "Disc image file"
+msgstr "光盘镜像文件"
 
-#: src/gui/preferences.rs:34
-msgid "Double-click a game"
+#: plugins/atari/manifest.json
+msgid "Display borders"
+msgstr "显示边框"
+
+#: plugins/atari/manifest.json
+msgid "Display status bar"
+msgstr "显示状态栏"
+
+#: plugins/nintendo/manifest.json
+msgid "Dolphin"
+msgstr "Dolphin"
+
+#: plugins/retroarch/manifest.json
+msgid "Doom 3 Game Engine"
+msgstr "Doom 3 Game Engine"
+
+#: plugins/retroarch/manifest.json
+msgid "Doom 3 XP Game Engine"
+msgstr "Doom 3 XP Game Engine"
+
+#: plugins/atari/manifest.json plugins/commodore/manifest.json
+msgid "Double window size"
+msgstr "双倍窗口尺寸"
+
+#: src/gui/preferences.rs:54
+msgid "Double-Click a Game"
 msgstr "双击游戏"
+
+#: src/gui/plugin_resources.rs:60
+msgid "Download Source"
+msgstr "下载来源"
 
 #: src/net/mod.rs:11
 msgid "Download URL must use HTTPS (HTTP is allowed for loopback tests)"
 msgstr "下载地址须为 HTTPS（本地回环测试可用 HTTP）"
 
-#: src/gui/components.rs:31 src/gui/components.rs:33
+#: src/gui/components.rs:35 src/gui/plugin_resources.rs:65
 msgid "Download and Install"
 msgstr "下载与安装"
-
-#: src/gui/components.rs:33
-msgid "Download and install into the selected directory"
-msgstr "下载并安装到指定目录"
 
 #: src/net/mod.rs:85
 msgid "Download complete"
@@ -514,7 +1302,7 @@ msgstr "下载完成"
 msgid "Download did not complete"
 msgstr "下载未完成"
 
-#: src/net/mod.rs:72
+#: src/net/mod.rs:72 src/plugin/resources.rs:139
 msgid "Download exceeds the 8 GiB limit"
 msgstr "下载超过 8 GiB 限制"
 
@@ -526,7 +1314,11 @@ msgstr "下载失败，重新尝试（{attempt}/3）：{error}\n"
 msgid "Download size mismatch"
 msgstr "下载长度不符"
 
-#: src/gui/mod.rs:445
+#: src/gui/config.rs:81
+msgid "Download tools or configure this game’s emulator profile"
+msgstr "下载工具或配置此游戏的模拟器环境"
+
+#: src/gui/mod.rs:591
 msgid "Downloading and installing component…"
 msgstr "正在下载并安装组件…"
 
@@ -534,11 +1326,19 @@ msgstr "正在下载并安装组件…"
 msgid "Downloading component"
 msgstr "下载组件"
 
-#: src/storage/steam.rs:45
+#: plugins/sony/manifest.json
+msgid "DuckStation"
+msgstr "DuckStation"
+
+#: src/plugin_api/mod.rs:161
+msgid "Duplicate Content-Length"
+msgstr "重复的 Content-Length"
+
+#: plugins/steam/library.rs:45
 msgid "Duplicate VDF key"
 msgstr "VDF 重复键"
 
-#: src/gui/wine_options.rs:91
+#: src/gui/wine_options.rs:90
 msgid "EAC"
 msgstr "EAC"
 
@@ -550,13 +1350,71 @@ msgstr "files 条目须为映射"
 msgid "Each step must contain exactly one command"
 msgstr "每个步骤只能包含一个指令"
 
-#: src/gui/components.rs:29
+#: src/gui/components.rs:32
 msgid "Each version has its own directory. Existing directories are preserved."
 msgstr "每个版本独立存放，已有目录不会覆盖。"
 
 #: src/game/script.rs:51
 msgid "Empty step"
 msgstr "空步骤"
+
+#: plugins/commodore/manifest.json
+msgid "Emulate disk drive sound"
+msgstr "模拟磁盘驱动器声音"
+
+#: src/gui/config.rs:116
+msgid "Emulator Overrides"
+msgstr "模拟器覆盖选项"
+
+#: plugins/nintendo/main.rs:31
+msgid "Emulator configuration destination is not a regular file"
+msgstr "模拟器配置目标不是普通文件"
+
+#: src/plugin_sdk/mod.rs:112 src/plugin_sdk/mod.rs:99
+msgid "Emulator data path contains a symlink or non-directory"
+msgstr "模拟器数据路径包含符号链接或非目录项"
+
+#: plugins/arcade/manifest.json plugins/atari/manifest.json
+#: plugins/commodore/manifest.json plugins/intellivision/manifest.json
+#: plugins/mednafen/manifest.json plugins/msx/manifest.json
+#: plugins/nintendo/manifest.json plugins/odyssey/manifest.json
+#: plugins/pico8/manifest.json plugins/retroarch/manifest.json
+#: plugins/sega/manifest.json plugins/sony/manifest.json
+#: plugins/xbox/manifest.json
+msgid "Emulator executable"
+msgstr "模拟器程序"
+
+#: plugins/nintendo/main.rs:21
+msgid "Emulator keys directory is unsafe"
+msgstr "模拟器密钥目录不安全"
+
+#: src/gui/plugin_resources.rs:59
+msgid "Emulator or Core"
+msgstr "模拟器或核心"
+
+#: src/plugin/resources.rs:199
+msgid "Emulator package conflicts with reserved resource files"
+msgstr "模拟器安装包与保留的资源文件冲突"
+
+#: plugins/retroarch/main.rs:23 plugins/retroarch/main.rs:24
+msgid "Emulator path contains invalid text"
+msgstr "模拟器路径包含无效文本"
+
+#: plugins/sony/manifest.json
+msgid "Emulator selection"
+msgstr "模拟器选择"
+
+#: src/gui/components.rs:38
+msgid "Emulators"
+msgstr "模拟器"
+
+#: src/gui/preferences.rs:134
+msgid "Emulators and Cores"
+msgstr "模拟器与核心"
+
+#: src/gui/config.rs:79 src/gui/config.rs:81
+msgid "Emulators and cores"
+msgstr "模拟器与核心"
 
 #: src/gui/enhancements.rs:61
 msgid "Enable GameMode"
@@ -570,10 +1428,6 @@ msgstr "启用 Gamescope"
 msgid "Enable only this display (off / primary / display name)"
 msgstr "仅启用指定显示器（off / primary / 显示器名称）"
 
-#: src/gui/preferences.rs:37
-msgid "Enable the tray and hide the window when closed"
-msgstr "启用托盘并在关闭窗口时隐藏"
-
 #: src/gui/wine_options.rs:37
 msgid "Enabled"
 msgstr "启用"
@@ -582,54 +1436,77 @@ msgstr "启用"
 msgid "Enabled tool {name} is unavailable: {error}"
 msgstr "已启用的 {name} 不可用：{error}"
 
-#: src/gui/config.rs:245
+#: plugins/sega/manifest.json
+msgid "English"
+msgstr "英语"
+
+#: src/gui/config.rs:343
 msgid "Enter a game name"
 msgstr "请填写游戏名称"
 
-#: src/gui/mod.rs:444
+#: plugins/sony/main.rs:17
+msgid "Enter a valid installed Vita application title ID"
+msgstr "请输入有效的已安装 Vita 应用标题标识"
+
+#: src/gui/mod.rs:590
 msgid "Enter an absolute path for the component installation root"
 msgstr "请填写组件安装根目录绝对路径"
 
-#: src/game/mod.rs:123
+#: src/game/mod.rs:110
 msgid "Enter one KEY=VALUE environment variable per line"
 msgstr "环境变量请每行填写 KEY=VALUE"
 
-#: src/gui/add_game.rs:81
+#: src/gui/add_game.rs:84
 msgid "Enter the game name, installer and Wine executable"
 msgstr "请填写游戏名称、安装程序和 Wine"
 
-#: src/gui/config.rs:95 src/gui/config.rs:99
-msgid "Environment variables"
+#: src/gui/config.rs:123 src/gui/preferences.rs:237
+msgid "Environment Variables"
 msgstr "环境变量"
 
-#: src/storage/mod.rs:48
-msgid ""
-"Environment variables and DLL overrides must be strings, numbers or booleans"
+#: src/storage/mod.rs:47
+msgid "Environment variables and DLL overrides must be strings, numbers or booleans"
 msgstr "环境变量或 DLL override 须为字符串、数字或布尔值"
 
-#: src/gui/wine_options.rs:85
+#: src/gui/wine_options.rs:84
 msgid "Esync"
 msgstr "Esync"
+
+#: plugins/sega/manifest.json
+msgid "Europe"
+msgstr "欧洲"
+
+#: plugins/arcade/manifest.json
+msgid "Example: -sl1 disk2"
+msgstr "例如：-sl1 disk2"
 
 #: src/gui/execution_options.rs:38
 msgid "Excluded process names (space-separated)"
 msgstr "排除监控的进程名（空格分隔）"
 
-#: src/gui/config.rs:62
+#: src/gui/config.rs:77
 msgid "Executable"
 msgstr "可执行文件"
 
-#: src/util/mod.rs:18
+#: src/util/mod.rs:19
 msgid "Executable must be an absolute path or a command in PATH"
 msgstr "可执行文件须使用绝对路径或 PATH 中的命令名"
 
-#: src/util/mod.rs:21
+#: src/util/mod.rs:22
 msgid "Executable not found or not executable: {value}"
 msgstr "找不到可执行程序或没有执行权限：{value}"
 
-#: src/game/wine.rs:9
+#: plugins/nintendo/manifest.json
+msgid "Exit Dolphin with the game"
+msgstr "游戏结束时退出 Dolphin"
+
+#: src/util/wine.rs:9
 msgid "Explicitly specify a Wine prefix"
 msgstr "请显式指定 Wine prefix"
+
+#: plugins/commodore/manifest.json
+msgid "Extended Kickstart ROM"
+msgstr "扩展 Kickstart ROM"
 
 #: src/game/script.rs:174 src/game/script.rs:182 src/game/script.rs:196
 msgid "Extracted link escapes the managed directory"
@@ -647,13 +1524,21 @@ msgstr "解压组件"
 msgid "Extraction destination already exists: {path}"
 msgstr "解压目标已存在：{path}"
 
+#: plugins/retroarch/manifest.json
+msgid "FFmpeg"
+msgstr "FFmpeg"
+
+#: plugins/commodore/manifest.json
+msgid "FS-UAE"
+msgstr "FS-UAE"
+
 #: src/game/enhancements.rs:73 src/gui/enhancements.rs:58
 msgid "FSR sharpness"
 msgstr "FSR 锐度"
 
-#: src/gui/tasks.rs:143
-msgid "Failed or canceled"
-msgstr "失败或取消"
+#: src/gui/tasks.rs:164
+msgid "Failed"
+msgstr "失败"
 
 #: src/storage/components.rs:60
 msgid "Failed to finalize installation: {error}"
@@ -675,39 +1560,39 @@ msgstr "读取 {path} 失败：{error}"
 msgid "Failed to restore desktop settings: {error}"
 msgstr "恢复桌面设置失败：{error}"
 
-#: src/gui/mod.rs:634
+#: src/gui/mod.rs:810
 msgid "Failed to serialize configuration: {error}"
 msgstr "配置序列化失败：{error}"
 
-#: src/gui/config.rs:66
+#: src/plugin/resources.rs:274
+msgid "Failed to unpack emulator package: {status}"
+msgstr "无法解包模拟器安装包：{status}"
+
+#: plugins/commodore/manifest.json
+msgid "Fast memory (KiB)"
+msgstr "快速内存（KiB）"
+
+#: src/gui/config.rs:85
 msgid "Favorite game"
 msgstr "收藏游戏"
 
-#: src/gui/library.rs:123 src/gui/library.rs:207 src/gui/library.rs:255
+#: src/gui/library.rs:248 src/gui/library.rs:299
 msgid "Favorites"
 msgstr "收藏"
 
-#: src/gui/config.rs:65
-msgid "Favorites and categories"
+#: src/gui/config.rs:84
+msgid "Favorites and Categories"
 msgstr "收藏与分类"
 
-#: src/gui/mod.rs:443
+#: src/gui/components.rs:29 src/gui/plugin_resources.rs:58
+msgid "Fetch Available Versions"
+msgstr "获取可用版本"
+
+#: src/gui/mod.rs:589
 msgid "Fetch and select a component version first"
 msgstr "请先获取并选择组件版本"
 
-#: src/gui/components.rs:26
-msgid "Fetch available versions"
-msgstr "获取可用版本"
-
-#: src/gui/components.rs:22
-msgid "Fetch available versions from official release sources."
-msgstr "从官方发布源获取可用版本。"
-
-#: src/gui/mod.rs:436
-msgid "Fetching component catalog"
-msgstr "正在获取组件目录"
-
-#: src/gui/mod.rs:436
+#: src/gui/mod.rs:582
 msgid "Fetching component catalog…"
 msgstr "正在获取组件目录…"
 
@@ -715,15 +1600,55 @@ msgstr "正在获取组件目录…"
 msgid "Fill the card with the game image and display the name over it."
 msgstr "全图标模式将图标铺满卡片，并在前景显示名称。"
 
+#: plugins/retroarch/manifest.json
+msgid "Flashback Game Engine"
+msgstr "Flashback Game Engine"
+
+#: plugins/atari/manifest.json
+msgid "Floppy Disk A"
+msgstr "软盘 A"
+
+#: plugins/atari/manifest.json
+msgid "Floppy Disk B"
+msgstr "软盘 B"
+
+#: plugins/arcade/manifest.json
+msgid "Floppy disk"
+msgstr "软盘"
+
+#: plugins/arcade/manifest.json
+msgid "Floppy drive 1"
+msgstr "软盘驱动器 1"
+
+#: plugins/arcade/manifest.json
+msgid "Floppy drive 2"
+msgstr "软盘驱动器 2"
+
+#: plugins/arcade/manifest.json
+msgid "Floppy drive 3"
+msgstr "软盘驱动器 3"
+
+#: plugins/arcade/manifest.json
+msgid "Floppy drive 4"
+msgstr "软盘驱动器 4"
+
+#: plugins/commodore/manifest.json
+msgid "Floppy drive speed"
+msgstr "软盘驱动器速度"
+
+#: plugins/commodore/manifest.json
+msgid "Floppy drive volume"
+msgstr "软盘驱动器音量"
+
+#: src/gui/plugin_resources.rs:80
+msgid "For existing installations or licensed software"
+msgstr "适用于现有安装或商业软件"
+
 #: src/gui/enhancements.rs:60
 msgid "Force mouse grab"
 msgstr "强制捕获鼠标"
 
-#: src/gui/wine_options.rs:114
-msgid "Found {count} entries. Select a version to apply it to this game."
-msgstr "发现 {count} 个入口；选择版本后应用到当前游戏。"
-
-#: src/game/mod.rs:136
+#: src/game/mod.rs:123
 msgid "Found {count} local Wine, Proton or UMU launchers"
 msgstr "发现 {count} 个本机 Wine、Proton 或 UMU 入口"
 
@@ -731,15 +1656,40 @@ msgstr "发现 {count} 个本机 Wine、Proton 或 UMU 入口"
 msgid "Frame limit"
 msgstr "帧率上限"
 
-#: src/gui/wine_options.rs:85
+#: plugins/retroarch/manifest.json
+msgid "FreeChaF"
+msgstr "FreeChaF"
+
+#: plugins/sega/manifest.json
+msgid "French"
+msgstr "法语"
+
+#: src/gui/wine_options.rs:84
 msgid "Fsync"
 msgstr "Fsync"
+
+#: plugins/sony/manifest.json
+msgid "Full boot"
+msgstr "完整启动"
 
 #: src/gui/appearance.rs:27
 msgid "Full-image cards"
 msgstr "全图标模式"
 
-#: src/gui/components.rs:24
+#: plugins/arcade/manifest.json plugins/atari/manifest.json
+#: plugins/commodore/manifest.json plugins/intellivision/manifest.json
+#: plugins/mednafen/manifest.json plugins/nintendo/manifest.json
+#: plugins/odyssey/manifest.json plugins/pico8/manifest.json
+#: plugins/retroarch/manifest.json plugins/sega/manifest.json
+#: plugins/sony/manifest.json plugins/xbox/manifest.json
+msgid "Fullscreen"
+msgstr "全屏"
+
+#: plugins/atari/manifest.json plugins/mednafen/manifest.json
+msgid "Fullscreen resolution"
+msgstr "全屏分辨率"
+
+#: src/gui/components.rs:27
 msgid "GE-Proton"
 msgstr "GE-Proton"
 
@@ -747,73 +1697,111 @@ msgstr "GE-Proton"
 msgid "GPU (Mesa DRI_PRIME value or nvidia)"
 msgstr "GPU（Mesa DRI_PRIME 值或 nvidia）"
 
-#: src/gui/details.rs:44
+#: src/gui/details.rs:50
 msgid "Game Activity"
 msgstr "游戏动态"
 
-#: src/gui/details.rs:59
+#: plugins/retroarch/manifest.json
+msgid "Game Boy Advance"
+msgstr "Game Boy Advance"
+
+#: plugins/retroarch/manifest.json
+msgid "Game Boy/Game Boy Color"
+msgstr "Game Boy/Game Boy Color"
+
+#: plugins/retroarch/manifest.json
+msgid "Game Boy/Game Boy Color/Game Boy Advance"
+msgstr "Game Boy/Game Boy Color/Game Boy Advance"
+
+#: src/gui/config.rs:127
+msgid "Game Information"
+msgstr "游戏信息"
+
+#: src/gui/config.rs:142
+msgid "Game Properties"
+msgstr "游戏属性"
+
+#: src/gui/config.rs:64 src/gui/config.rs:68 src/gui/details.rs:65
 msgid "Game Settings"
 msgstr "游戏设置"
 
-#: src/gui/appearance.rs:19 src/gui/details.rs:61
+#: src/gui/appearance.rs:19 src/gui/details.rs:67
 msgid "Game appearance"
 msgstr "游戏外观"
+
+#: src/plugin/mod.rs:391
+msgid "Game belongs to another provider"
+msgstr "游戏属于其他提供者"
 
 #: src/gui/appearance.rs:26
 msgid "Game cards"
 msgstr "游戏卡片"
 
-#: src/gui/config.rs:48 src/gui/mod.rs:294
+#: src/gui/mod.rs:446
 msgid "Game configuration"
 msgstr "游戏配置"
 
-#: src/gui/config.rs:73
+#: src/gui/config.rs:92
 msgid "Game data directory"
 msgstr "游戏数据目录"
 
 #: src/game/managed.rs:8
-msgid ""
-"Game data directory created; place game files in the files directory and "
-"select an executable"
+msgid "Game data directory created; place game files in the files directory and select an executable"
 msgstr "游戏数据目录已创建，可将游戏文件放入 files 目录后选择可执行程序"
 
 #: src/game/managed.rs:17
 msgid "Game data moved to Trash and the library record removed"
 msgstr "游戏数据已移至回收站，游戏记录已移除"
 
-#: src/game/mod.rs:91
+#: plugins/nintendo/manifest.json
+msgid "Game directory"
+msgstr "游戏目录"
+
+#: plugins/retroarch/manifest.json
+msgid "Game engine"
+msgstr "Game engine"
+
+#: src/game/mod.rs:78
 msgid "Game executable must be a valid absolute file path"
 msgstr "游戏程序须为有效的文件绝对路径"
+
+#: plugins/xbox/manifest.json
+msgid "Game file (.xex or .iso)"
+msgstr "游戏文件（.xex 或 .iso）"
+
+#: plugins/sony/manifest.json
+msgid "Game folder"
+msgstr "游戏目录"
 
 #: src/gui/appearance.rs:24
 msgid "Game icon"
 msgstr "游戏图标"
 
-#: src/gui/config.rs:60
+#: src/gui/config.rs:75
 msgid "Game icon (optional)"
 msgstr "游戏图标（可选）"
 
-#: src/gui/config.rs:97 src/gui/details.rs:44
+#: plugins/sony/manifest.json
+msgid "Game image or executable"
+msgstr "游戏镜像或程序"
+
+#: src/gui/details.rs:50
 msgid "Game information"
 msgstr "游戏信息"
 
-#: src/gui/running.rs:46
+#: src/gui/running.rs:49
 msgid "Game is running"
 msgstr "游戏正在运行"
 
-#: src/gui/add_game.rs:53 src/gui/config.rs:55
+#: src/gui/add_game.rs:56 src/gui/config.rs:70
 msgid "Game name"
 msgstr "游戏名称"
 
-#: src/storage/steam.rs:190
+#: plugins/steam/library.rs:190
 msgid "Game name is empty"
 msgstr "游戏名称为空"
 
-#: src/gui/config.rs:114
-msgid "Game properties"
-msgstr "游戏属性"
-
-#: src/gui/mod.rs:348
+#: src/gui/mod.rs:500
 msgid "Game removed from library; waiting for autosave"
 msgstr "游戏已从游戏库移除，等待自动保存"
 
@@ -824,6 +1812,14 @@ msgstr "游戏分辨率"
 #: src/gui/enhancements.rs:36
 msgid "Game resolution (optional, e.g. 1280x720)"
 msgstr "游戏分辨率（可选，例如 1280x720）"
+
+#: plugins/retroarch/manifest.json
+msgid "GameCube / Wii"
+msgstr "GameCube / Wii"
+
+#: plugins/nintendo/manifest.json
+msgid "GameCube / Wii (Dolphin)"
+msgstr "GameCube / Wii（Dolphin）"
 
 #: src/gui/enhancements.rs:63
 msgid "GameMode"
@@ -836,6 +1832,30 @@ msgstr "GameMode（需系统已安装 gamemoderun 与服务）"
 #: src/gui/enhancements.rs:61
 msgid "GameMode requires its system service."
 msgstr "GameMode 需要系统服务支持。"
+
+#: plugins/sega/manifest.json
+msgid "Gamepad 1 device ID"
+msgstr "手柄 1 设备序号"
+
+#: plugins/sega/manifest.json
+msgid "Gamepad 2 device ID"
+msgstr "手柄 2 设备序号"
+
+#: plugins/sega/manifest.json
+msgid "Gamepad 3 device ID"
+msgstr "手柄 3 设备序号"
+
+#: plugins/sega/manifest.json
+msgid "Gamepad 4 device ID"
+msgstr "手柄 4 设备序号"
+
+#: plugins/sega/main.rs:40
+msgid "Gamepad device ID must be -1 or an integer from 0 to 255"
+msgstr "手柄设备序号必须为 -1 或 0 至 255 之间的整数"
+
+#: src/gui/plugin_resources.rs:70
+msgid "Games with an empty emulator path use the selected installation. A game-specific path overrides it."
+msgstr "模拟器路径留空的游戏使用选中的安装；游戏专用路径优先。"
 
 #: src/gui/enhancements.rs:55 src/gui/enhancements.rs:63
 msgid "Gamescope"
@@ -873,11 +1893,27 @@ msgstr "Gamescope 窗口模式：全屏"
 msgid "Gamescope window mode: Windowed"
 msgstr "Gamescope 窗口模式：窗口"
 
-#: src/gui/preferences.rs:39
+#: src/gui/mod.rs:167 src/gui/preferences.rs:59
 msgid "General"
 msgstr "常规"
 
-#: src/gui/library.rs:240
+#: plugins/sega/manifest.json
+msgid "German"
+msgstr "德语"
+
+#: plugins/commodore/manifest.json
+msgid "Graphics RAM (KiB)"
+msgstr "显存（KiB）"
+
+#: plugins/commodore/manifest.json
+msgid "Graphics card"
+msgstr "显卡"
+
+#: plugins/commodore/manifest.json
+msgid "Graphics renderer"
+msgstr "图形渲染器"
+
+#: src/gui/library.rs:284
 msgid "Grid view"
 msgstr "网格视图"
 
@@ -885,42 +1921,80 @@ msgstr "网格视图"
 msgid "HDR output"
 msgstr "HDR 输出"
 
+#: plugins/retroarch/manifest.json
+msgid "Handheld Electronic"
+msgstr "Handheld Electronic"
+
+#: plugins/arcade/manifest.json
+msgid "Hard Disk"
+msgstr "硬盘"
+
+#: plugins/arcade/manifest.json
+msgid "Hard Disk 1"
+msgstr "硬盘 1"
+
+#: plugins/arcade/manifest.json
+msgid "Hard Disk 2"
+msgstr "硬盘 2"
+
 #: src/storage/archive.rs:101
 msgid "Hard link escapes the destination"
 msgstr "硬链接越界"
+
+#: plugins/atari/manifest.json
+msgid "Hatari"
+msgstr "Hatari"
+
+#: plugins/nintendo/manifest.json
+msgid "Hide on-screen display"
+msgstr "隐藏屏幕显示信息"
+
+#: src/plugin/mod.rs:168
+msgid "Host callback not available during initialization"
+msgstr "初始化期间不可调用宿主接口"
+
+#: plugins/nintendo/manifest.json
+msgid "ISO file"
+msgstr "ISO 文件"
 
 #: src/gui/appearance.rs:22
 msgid "Images"
 msgstr "图片"
 
-#: src/gui/preferences.rs:48 src/gui/preferences.rs:53
+#: src/gui/plugin_resources.rs:82 src/gui/preferences.rs:188
+#: src/gui/preferences.rs:68
 msgid "Import"
 msgstr "导入"
 
-#: src/gui/add_game.rs:41
+#: src/gui/plugin_resources.rs:82
+msgid "Import Local Package"
+msgstr "导入本地安装包"
+
+#: src/gui/add_game.rs:42
 msgid "Import a Game Library"
 msgstr "导入游戏库"
 
-#: src/gui/preferences.rs:48 src/gui/preferences.rs:53
+#: src/gui/preferences.rs:189 src/gui/preferences.rs:68
 msgid "Import games"
 msgstr "导入游戏"
 
-#: src/gui/preferences.rs:41
-msgid ""
-"Import installed games, preserve local changes, and fill in missing images "
-"and playtime."
+#: src/gui/preferences.rs:61
+msgid "Import installed games, preserve local changes, and fill in missing images and playtime."
 msgstr "导入已安装游戏，保留本地修改并补全空图片与时长。"
 
-#: src/gui/library.rs:200 src/gui/library.rs:40
-msgid ""
-"Import your Lutris library or add a game using the button at the top left"
+#: src/gui/library.rs:240 src/gui/library.rs:48
+msgid "Import your Lutris library or add a game using the button at the top left"
 msgstr "读取 Lutris 游戏库，或点击左上角添加游戏"
 
-#: src/storage/discovery.rs:45 src/storage/steam.rs:23
+#: src/plugin/mod.rs:328
+msgid "Imported {count} games"
+msgstr "已导入 {count} 个游戏"
+
+#: plugins/steam/library.rs:23 src/storage/discovery.rs:45
 msgid "Incomplete VDF escape sequence"
 msgstr "VDF 转义不完整"
 
-#: src/util/mod.rs:31
+#: src/util/mod.rs:32
 msgid "Incomplete quote or escape sequence in arguments"
 msgstr "参数的引号或转义不完整"
 
@@ -932,29 +2006,41 @@ msgstr "继承 / 默认"
 msgid "Inhibit screen saver while running"
 msgstr "游戏运行时抑制屏保"
 
-#: src/gui/mod.rs:75
+#: src/gui/mod.rs:93
 msgid "Initialize libadwaita"
 msgstr "初始化 libadwaita"
 
-#: src/gui/add_game.rs:63
+#: plugins/atari/main.rs:21 src/plugin_sdk/mod.rs:28
+msgid "Initialize the plugin before calling methods"
+msgstr "调用接口前请初始化插件"
+
+#: src/gui/components.rs:35 src/gui/plugin_resources.rs:66
+msgid "Install Selected Version"
+msgstr "安装所选版本"
+
+#: src/gui/add_game.rs:66
 msgid "Install Using Script"
 msgstr "使用脚本安装"
 
-#: src/gui/add_game.rs:37 src/gui/add_game.rs:45
+#: src/gui/add_game.rs:38 src/gui/add_game.rs:48
 msgid "Install a Wine Game"
 msgstr "安装 Wine 游戏"
 
-#: src/gui/add_game.rs:52
+#: src/plugin/resources.rs:263
+msgid "Install bsdtar (libarchive) to unpack this emulator package: {error}"
+msgstr "请安装 bsdtar（libarchive）以解包此模拟器安装包：{error}"
+
+#: src/gui/add_game.rs:55
 msgid "Install from a Windows Installer"
 msgstr "从 Windows 安装程序安装"
 
-#: src/gui/components.rs:33
-msgid "Install selected version"
-msgstr "安装所选版本"
-
-#: src/gui/add_game.rs:55
+#: src/gui/add_game.rs:58
 msgid "Install with the selected compatibility tool"
 msgstr "使用所选兼容工具安装"
+
+#: src/gui/components.rs:32
+msgid "Installation Location"
+msgstr "安装位置"
 
 #: src/game/managed.rs:30
 msgid ""
@@ -968,25 +2054,19 @@ msgstr ""
 msgid "Installation destination is a symbolic link; refusing to overwrite"
 msgstr "安装位置是符号链接，拒绝覆盖"
 
-#: src/gui/mod.rs:573
+#: src/gui/mod.rs:746
 msgid "Installation directory: {directory}\n"
 msgstr "安装目录：{directory}\n"
 
-#: src/gui/components.rs:29
-msgid "Installation location"
-msgstr "安装位置"
-
 #: src/storage/components.rs:33
-msgid ""
-"Installation record does not match the selected component; the directory was "
-"not overwritten"
+msgid "Installation record does not match the selected component; the directory was not overwritten"
 msgstr "此目录的安装记录与所选组件不符，未覆盖"
 
 #: src/storage/components.rs:14
 msgid "Installation root must be an absolute path"
 msgstr "安装根目录须为绝对路径"
 
-#: src/gui/add_game.rs:62
+#: src/gui/add_game.rs:65
 msgid "Installation script"
 msgstr "安装脚本"
 
@@ -998,32 +2078,67 @@ msgstr "安装脚本超过 8 MiB"
 msgid "Installation steps must be single-command mappings"
 msgstr "安装步骤须为单指令映射"
 
-#: src/gui/wine_options.rs:90
+#: src/gui/plugin_resources.rs:182
+msgid "Installation unavailable"
+msgstr "安装不可用"
+
+#: src/gui/wine_options.rs:89
 msgid "Installed BattlEye runtime directory (optional)"
 msgstr "已安装的 BattlEye 运行时目录（可选）"
 
-#: src/gui/wine_options.rs:90
+#: src/gui/wine_options.rs:89
 msgid "Installed EAC runtime directory (optional)"
 msgstr "已安装的 EAC 运行时目录（可选）"
+
+#: src/gui/plugin_resources.rs:74
+msgid "Installed Version"
+msgstr "已安装版本"
+
+#: plugins/sony/manifest.json
+msgid "Installed application title ID"
+msgstr "已安装应用的标题标识"
 
 #: src/runtime/mod.rs:99
 msgid "Installed {name} {version}: {destination}"
 msgstr "已安装 {name} {version}：{destination}"
 
-#: src/gui/add_game.rs:54
+#: src/gui/add_game.rs:57
 msgid "Installer"
 msgstr "安装程序"
 
 #: src/game/managed.rs:40
-msgid ""
-"Installer finished; select the game executable to finish adding the game"
+msgid "Installer finished; select the game executable to finish adding the game"
 msgstr "安装程序已结束，请选择游戏可执行程序完成添加"
 
-#: src/gui/mod.rs:278
+#: src/gui/mod.rs:430
 msgid "Installing from Lutris script…"
 msgstr "正在安装 Lutris 脚本…"
 
-#: src/game/wine.rs:34
+#: plugins/nintendo/manifest.json
+msgid "Intel legacy graphics mode"
+msgstr "Intel 传统图形模式"
+
+#: plugins/intellivision/manifest.json plugins/retroarch/manifest.json
+msgid "Intellivision"
+msgstr "Intellivision"
+
+#: plugins/intellivision/manifest.json
+msgid "Intellivision games"
+msgstr "Intellivision 游戏"
+
+#: plugins/sega/manifest.json
+msgid "Internal resolution scale (premium)"
+msgstr "内部渲染倍率（高级版）"
+
+#: plugins/atari/main.rs:82
+msgid "Invalid Atari machine"
+msgstr "无效的 Atari 机型"
+
+#: plugins/atari/main.rs:40 plugins/atari/main.rs:44
+msgid "Invalid Atari option: {key}"
+msgstr "无效的 Atari 选项：{key}"
+
+#: src/util/wine.rs:34
 msgid "Invalid DLL overrides format"
 msgstr "DLL overrides 格式无效"
 
@@ -1031,25 +2146,91 @@ msgstr "DLL overrides 格式无效"
 msgid "Invalid Gamescope window mode"
 msgstr "Gamescope 窗口模式无效"
 
-#: src/runtime/mod.rs:69
+#: src/plugin_sdk/catalog.rs:59 src/runtime/mod.rs:69
 msgid "Invalid GitHub release catalog format"
 msgstr "GitHub 发布目录格式错误"
+
+#: src/plugin_api/mod.rs:168
+msgid "Invalid JSON-RPC message"
+msgstr "无效的 JSON-RPC 消息"
+
+#: plugins/retroarch/main.rs:35
+msgid "Invalid Libretro core identifier"
+msgstr "Libretro 核心标识无效"
+
+#: src/plugin_sdk/catalog.rs:45
+msgid "Invalid Lutris runner catalog"
+msgstr "无效的 Lutris 运行器目录"
 
 #: src/runtime/mod.rs:47
 msgid "Invalid Lutris runtime catalog format"
 msgstr "Lutris 运行时目录格式错误"
 
-#: src/game/wine.rs:74
+#: plugins/arcade/main.rs:45 plugins/arcade/main.rs:46
+msgid "Invalid MAME ROM name"
+msgstr "MAME ROM 名称无效"
+
+#: plugins/arcade/main.rs:48
+msgid "Invalid MAME machine identifier"
+msgstr "MAME 机型标识无效"
+
+#: plugins/arcade/main.rs:29
+msgid "Invalid MAME menu key"
+msgstr "MAME 菜单键无效"
+
+#: plugins/arcade/main.rs:26
+msgid "Invalid MAME video backend"
+msgstr "MAME 视频后端无效"
+
+#: plugins/mednafen/main.rs:21
+msgid "Invalid Mednafen video scaler"
+msgstr "Mednafen 视频缩放器无效"
+
+#: plugins/nintendo/main.rs:91
+msgid "Invalid Nintendo platform"
+msgstr "任天堂平台选项无效"
+
+#: src/util/wine.rs:74
 msgid "Invalid Proton verb"
 msgstr "Proton verb 无效"
 
-#: src/game/mod.rs:16
+#: src/plugin_api/mod.rs:165
+msgid "Invalid RPC frame length"
+msgstr "无效的 RPC 消息长度"
+
+#: src/plugin_api/mod.rs:155 src/plugin_api/mod.rs:158
+msgid "Invalid RPC header"
+msgstr "无效的 RPC 消息头"
+
+#: plugins/nintendo/main.rs:42 plugins/nintendo/main.rs:51
+#: plugins/nintendo/main.rs:54 plugins/nintendo/main.rs:55
+#: plugins/nintendo/main.rs:61
+msgid "Invalid SNES configuration file"
+msgstr "SNES 配置文件无效"
+
+#: plugins/nintendo/main.rs:102
+msgid "Invalid SNES sound driver"
+msgstr "SNES 音频驱动无效"
+
+#: plugins/sega/main.rs:6
+msgid "Invalid Sega option: {key}"
+msgstr "世嘉选项无效：{key}"
+
+#: plugins/sony/main.rs:35
+msgid "Invalid ShadPS4 emulator selection"
+msgstr "ShadPS4 模拟器选择无效"
+
+#: plugins/steam/main.rs:103
 msgid "Invalid Steam App ID"
 msgstr "Steam App ID 无效"
 
 #: src/runtime/mod.rs:20
 msgid "Invalid Wine version name"
 msgstr "Wine 版本名称无效"
+
+#: src/plugin/mod.rs:154
+msgid "Invalid action ID"
+msgstr "无效的操作标识"
 
 #: src/game/script.rs:108
 msgid "Invalid archive name"
@@ -1058,6 +2239,10 @@ msgstr "归档名称无效"
 #: src/storage/archive.rs:14
 msgid "Invalid archive path: {path}"
 msgstr "归档路径无效：{path}"
+
+#: plugins/mednafen/main.rs:19
+msgid "Invalid aspect ratio mode"
+msgstr "宽高比模式无效"
 
 #: src/storage/components.rs:18
 msgid "Invalid component name or version"
@@ -1071,19 +2256,54 @@ msgstr "配置路径编码无效"
 msgid "Invalid destination path encoding"
 msgstr "目标路径编码无效"
 
-#: src/storage/mod.rs:59
+#: src/plugin_sdk/mod.rs:111 src/plugin_sdk/mod.rs:97
+msgid "Invalid emulator data path"
+msgstr "无效的模拟器数据路径"
+
+#: plugins/sony/main.rs:29
+msgid "Invalid emulator executable directory"
+msgstr "模拟器程序目录无效"
+
+#: plugins/classic/mod.rs:35 plugins/classic/mod.rs:45
+#: plugins/classic/mod.rs:57 plugins/classic/mod.rs:6
+msgid "Invalid emulator machine"
+msgstr "无效的模拟器机型"
+
+#: plugins/classic/mod.rs:60 src/plugin_sdk/mod.rs:47 src/plugin_sdk/mod.rs:51
+msgid "Invalid emulator option: {key}"
+msgstr "无效的模拟器选项：{key}"
+
+#: src/plugin/resources.rs:126 src/plugin/resources.rs:183
+#: src/plugin/resources.rs:200
+msgid "Invalid emulator package path"
+msgstr "无效的模拟器安装包路径"
+
+#: plugins/classic/mod.rs:27 plugins/classic/mod.rs:72
+#: plugins/classic/mod.rs:73
+msgid "Invalid emulator resolution"
+msgstr "无效的模拟器分辨率"
+
+#: src/storage/mod.rs:58
 msgid "Invalid environment variable name"
 msgstr "环境变量名称无效"
 
-#: src/game/mod.rs:124
+#: src/game/mod.rs:111
 msgid "Invalid environment variable name or value"
 msgstr "环境变量名称或值无效"
 
-#: src/game/mod.rs:85
+#: src/game/mod.rs:72
 msgid "Invalid environment variable: {key}"
 msgstr "环境变量无效：{key}"
 
-#: src/storage/steam.rs:188
+#: src/plugin/mod.rs:321
+msgid "Invalid game provider identity"
+msgstr "无效的游戏提供者标识"
+
+#: plugins/classic/mod.rs:49
+msgid "Invalid graphics renderer"
+msgstr "无效的图形渲染器"
+
+#: plugins/steam/library.rs:188
 msgid "Invalid installation directory"
 msgstr "安装目录无效"
 
@@ -1091,15 +2311,72 @@ msgstr "安装目录无效"
 msgid "Invalid installer filename"
 msgstr "安装文件名称无效"
 
+#: plugins/atari/main.rs:112 plugins/classic/mod.rs:40
+msgid "Invalid joystick mode"
+msgstr "无效的手柄模式"
+
 #: src/storage/managed.rs:33
 msgid "Invalid managed directory marker"
 msgstr "托管目录标识无效"
 
-#: src/game/script.rs:67
+#: src/plugin/mod.rs:108
+msgid "Invalid plugin ID"
+msgstr "无效的插件标识"
+
+#: src/plugin/mod.rs:130 src/plugin/mod.rs:281
+msgid "Invalid plugin dependency"
+msgstr "无效的插件依赖"
+
+#: src/plugin/mod.rs:143 src/plugin/mod.rs:146 src/plugin/mod.rs:148
+#: src/plugin/mod.rs:149
+msgid "Invalid plugin field"
+msgstr "无效的插件字段"
+
+#: plugins/arcade/main.rs:70 plugins/atari/main.rs:59
+#: plugins/mednafen/main.rs:42 plugins/nintendo/main.rs:70
+#: plugins/retroarch/main.rs:76 src/gui/config.rs:350 src/plugin/mod.rs:39
+#: src/plugin_sdk/mod.rs:31
+msgid "Invalid plugin game data"
+msgstr "插件游戏数据无效"
+
+#: src/plugin/mod.rs:137
+msgid "Invalid plugin game type"
+msgstr "无效的插件游戏类型"
+
+#: src/plugin/mod.rs:325
+msgid "Invalid plugin pagination"
+msgstr "无效的插件分页"
+
+#: src/plugin/mod.rs:114
+msgid "Invalid plugin path"
+msgstr "无效的插件路径"
+
+#: src/plugin/mod.rs:123
+msgid "Invalid plugin resource"
+msgstr "无效的插件资源"
+
+#: src/plugin/mod.rs:134 src/plugin/mod.rs:282
+msgid "Invalid plugin service"
+msgstr "无效的插件服务"
+
+#: src/plugin/mod.rs:126
+msgid "Invalid plugin version"
+msgstr "无效的插件版本"
+
+#: plugins/sega/main.rs:10 plugins/sony/main.rs:5 plugins/xbox/main.rs:5
+msgid "Invalid quoted emulator arguments"
+msgstr "模拟器附加参数的引号格式无效"
+
+#: src/game/script.rs:67 src/plugin/resources.rs:27
 msgid "Invalid resource identifier"
 msgstr "资源标识无效"
 
-#: src/storage/mod.rs:109
+#: src/plugin/resources.rs:109 src/plugin/resources.rs:54
+#: src/plugin/resources.rs:58 src/plugin/resources.rs:97
+msgid "Invalid resource installation record"
+msgstr "无效的资源安装记录"
+
+#: src/storage/mod.rs:108
 msgid "Invalid runner or configpath"
 msgstr "runner 或 configpath 无效"
 
@@ -1107,23 +2384,91 @@ msgstr "runner 或 configpath 无效"
 msgid "Invalid step"
 msgstr "无效步骤"
 
-#: src/storage/mod.rs:89
+#: src/storage/mod.rs:88
 msgid "Invalid system.gamescope_window_mode"
 msgstr "system.gamescope_window_mode 无效"
 
-#: src/gui/config.rs:70
+#: plugins/sega/manifest.json
+msgid "Italian"
+msgstr "意大利语"
+
+#: plugins/retroarch/manifest.json
+msgid "J2ME"
+msgstr "J2ME"
+
+#: plugins/commodore/manifest.json
+msgid "JIT compiler"
+msgstr "JIT 编译器"
+
+#: plugins/retroarch/manifest.json
+msgid "Jaguar"
+msgstr "Jaguar"
+
+#: plugins/sega/manifest.json
+msgid "Japan"
+msgstr "日本"
+
+#: plugins/sega/manifest.json
+msgid "Japanese"
+msgstr "日语"
+
+#: plugins/retroarch/manifest.json
+msgid "Java ME"
+msgstr "Java ME"
+
+#: plugins/odyssey/manifest.json
+msgid "Jopac"
+msgstr "Jopac"
+
+#: plugins/atari/manifest.json plugins/odyssey/manifest.json
+msgid "Joystick"
+msgstr "手柄"
+
+#: plugins/atari/manifest.json
+msgid "Joystick 0"
+msgstr "手柄 0"
+
+#: plugins/atari/manifest.json
+msgid "Joystick 1"
+msgstr "手柄 1"
+
+#: src/gui/config.rs:89
 msgid "Keep game files and platform installation records"
 msgstr "保留游戏文件和平台安装记录"
+
+#: plugins/atari/manifest.json
+msgid "Keyboard"
+msgstr "键盘"
+
+#: src/gui/mod.rs:113 src/gui/mod.rs:115 src/gui/mod.rs:167
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+#: plugins/commodore/manifest.json
+msgid "Kickstart ROM"
+msgstr "Kickstart ROM"
 
 #: src/gui/execution_options.rs:33
 msgid "Language, Audio and Input"
 msgstr "语言、音频与输入"
 
-#: src/gui/wine_options.rs:85
+#: src/gui/wine_options.rs:84
 msgid "Large address awareness"
 msgstr "大地址感知"
 
-#: src/gui/config.rs:63
+#: src/gui/preferences.rs:53
+msgid "Launch Game"
+msgstr "启动游戏"
+
+#: src/gui/wine_options.rs:66
+msgid "Launch Mode"
+msgstr "启动模式"
+
+#: src/gui/preferences.rs:162
+msgid "Launch Settings · {name}"
+msgstr "启动设置 · {name}"
+
+#: src/gui/config.rs:77
 msgid "Launch arguments"
 msgstr "启动参数"
 
@@ -1131,80 +2476,1160 @@ msgstr "启动参数"
 msgid "Launch failed: {error}"
 msgstr "启动失败：{error}"
 
-#: src/gui/preferences.rs:33
-msgid "Launch game directly"
-msgstr "直接启动游戏"
+#: src/plugin/mod.rs:361
+msgid "Launch request sent to {name}"
+msgstr "已向 {name} 发送启动请求"
 
-#: src/gui/wine_options.rs:67
-msgid "Launch mode"
-msgstr "启动模式"
+#: src/storage/mod.rs:180
+msgid "Launch uses existing prefix components without automatically installing DXVK/VKD3D DLLs or changing the registry; UMU/Proton requires its corresponding mode and runtime configuration."
+msgstr "启动使用 prefix 已有组件，不自动部署 DXVK/VKD3D DLL 或修改注册表；UMU/Proton 需要配置对应模式和运行时。"
 
-#: src/gui/config.rs:98
-msgid "Launch options"
-msgstr "启动选项"
+#: plugins/sony/manifest.json
+msgid "Launcher default"
+msgstr "启动器默认"
 
-#: src/game/mod.rs:26
-msgid "Launch request sent to Steam for app {id}"
-msgstr "已向 Steam 发送 App {id} 启动请求"
-
-#: src/storage/mod.rs:181
-msgid ""
-"Launch uses existing prefix components without automatically installing DXVK/"
-"VKD3D DLLs or changing the registry; UMU/Proton requires its corresponding "
-"mode and runtime configuration."
-msgstr ""
-"启动使用 prefix 已有组件，不自动部署 DXVK/VKD3D DLL 或修改注册表；UMU/Proton "
-"需要配置对应模式和运行时。"
-
-#: src/game/mod.rs:30
+#: src/game/mod.rs:17
 msgid "Launching: {program} {arguments}\n"
 msgstr "启动：{program} {arguments}\n"
 
-#: src/gui/preferences.rs:51
-msgid ""
-"Leave blank to detect automatically, or specify a Steam root directory "
-"containing steamapps"
+#: plugins/steam/manifest.json
+msgid "Leave blank to detect automatically, or specify a Steam root directory containing steamapps"
 msgstr "留空自动查找，或指定包含 steamapps 的 Steam 根目录"
 
 #: src/gui/enhancements.rs:62
 msgid "Leave blank to search PATH. Applies only to this game."
 msgstr "留空时从 PATH 查找；仅影响当前游戏。"
 
-#: src/gui/config.rs:59
+#: plugins/arcade/manifest.json plugins/mednafen/manifest.json
+#: plugins/nintendo/manifest.json plugins/retroarch/manifest.json
+msgid "Leave blank to use the emulator’s normal configuration"
+msgstr "留空以使用模拟器的常规配置"
+
+#: src/gui/config.rs:74
 msgid "Leave blank to use the executable's directory"
 msgstr "留空使用可执行文件所在目录"
 
-#: src/gui/wine_options.rs:71
+#: plugins/arcade/manifest.json plugins/atari/manifest.json
+#: plugins/commodore/manifest.json plugins/intellivision/manifest.json
+#: plugins/mednafen/manifest.json plugins/msx/manifest.json
+#: plugins/nintendo/manifest.json plugins/odyssey/manifest.json
+#: plugins/pico8/manifest.json plugins/retroarch/manifest.json
+#: plugins/sega/manifest.json plugins/sony/manifest.json
+#: plugins/xbox/manifest.json
+msgid "Leave blank to use the selected installation or search PATH"
+msgstr "留空以使用选中的安装或搜索 PATH"
+
+#: src/gui/wine_options.rs:70
 msgid "Leave blank to use umu-default"
 msgstr "留空使用 umu-default"
 
-#: src/gui/wine_options.rs:70
+#: src/gui/wine_options.rs:69
 msgid "Leave blank to use umu-run from PATH"
 msgstr "留空使用 PATH 中的 umu-run"
 
-#: src/gui/library.rs:205 src/gui/preferences.rs:32 src/gui/preferences.rs:54
+#: src/gui/library.rs:246 src/gui/preferences.rs:52 src/gui/preferences.rs:70
 msgid "Library"
 msgstr "游戏库"
 
-#: src/game/persistence.rs:9
+#: src/gui/config.rs:87
+msgid "Library Management"
+msgstr "游戏库管理"
+
+#: src/gui/config.rs:105 src/gui/preferences.rs:229
+msgid "Library Runtime"
+msgstr "库运行时"
+
+#: src/game/persistence.rs:11
 msgid "Library and settings loaded"
 msgstr "游戏库与设置已加载"
 
-#: src/game/persistence.rs:19
+#: src/game/persistence.rs:21
 msgid "Library and settings saved"
 msgstr "游戏库与设置已保存"
 
-#: src/gui/library.rs:206
+#: src/gui/library.rs:247
 msgid "Library filters"
 msgstr "游戏库筛选"
 
-#: src/gui/config.rs:68
-msgid "Library management"
-msgstr "游戏库管理"
+#: plugins/retroarch/main.rs:34
+msgid "Libretro core"
+msgstr "Libretro 核心"
 
-#: src/gui/config.rs:86
-msgid "Library runtime"
-msgstr "库运行时"
+#: plugins/retroarch/manifest.json
+msgid "Libretro core directory"
+msgstr "Libretro 核心目录"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro core for RetroArch. Required BIOS files are selected separately."
+msgstr "RetroArch 的 Libretro 核心；所需 BIOS 文件另行选择。"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro core library"
+msgstr "Libretro 核心库"
+
+#: plugins/atari/manifest.json
+msgid "Libretro core override"
+msgstr "指定 Libretro 核心"
+
+#: plugins/retroarch/main.rs:43
+msgid "Libretro core was not found; choose its library or core directory"
+msgstr "找不到 Libretro 核心，请选择核心库或核心目录"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro games"
+msgstr "Libretro 游戏"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · 2048"
+msgstr "Libretro · 2048"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · 3dengine"
+msgstr "Libretro · 3dengine"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · 81"
+msgstr "Libretro · 81"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · DoubleCherryGB"
+msgstr "Libretro · DoubleCherryGB"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · a5200"
+msgstr "Libretro · a5200"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · amiarcadia"
+msgstr "Libretro · amiarcadia"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · amiberry"
+msgstr "Libretro · amiberry"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · anarch"
+msgstr "Libretro · anarch"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · applewin"
+msgstr "Libretro · applewin"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ardens"
+msgstr "Libretro · ardens"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · arduous"
+msgstr "Libretro · arduous"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · atari800"
+msgstr "Libretro · atari800"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · azahar"
+msgstr "Libretro · azahar"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · b2"
+msgstr "Libretro · b2"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bbkemu"
+msgstr "Libretro · bbkemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bennugd"
+msgstr "Libretro · bennugd"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bk"
+msgstr "Libretro · bk"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · blastem"
+msgstr "Libretro · blastem"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bluemsx"
+msgstr "Libretro · bluemsx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · boom3"
+msgstr "Libretro · boom3"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · boom3_xp"
+msgstr "Libretro · boom3_xp"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes"
+msgstr "Libretro · bsnes"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes-jg"
+msgstr "Libretro · bsnes-jg"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes2014_accuracy"
+msgstr "Libretro · bsnes2014_accuracy"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes2014_balanced"
+msgstr "Libretro · bsnes2014_balanced"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes2014_performance"
+msgstr "Libretro · bsnes2014_performance"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_cplusplus98"
+msgstr "Libretro · bsnes_cplusplus98"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_hd_beta"
+msgstr "Libretro · bsnes_hd_beta"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_mercury_accuracy"
+msgstr "Libretro · bsnes_mercury_accuracy"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_mercury_balanced"
+msgstr "Libretro · bsnes_mercury_balanced"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_mercury_performance"
+msgstr "Libretro · bsnes_mercury_performance"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · cannonball"
+msgstr "Libretro · cannonball"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · cap32"
+msgstr "Libretro · cap32"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · cdi2015"
+msgstr "Libretro · cdi2015"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · cemu"
+msgstr "Libretro · cemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · chailove"
+msgstr "Libretro · chailove"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · citra"
+msgstr "Libretro · citra"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · citra2018"
+msgstr "Libretro · citra2018"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · clownmdemu"
+msgstr "Libretro · clownmdemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · coolbaremu"
+msgstr "Libretro · coolbaremu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · craft"
+msgstr "Libretro · craft"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · crocods"
+msgstr "Libretro · crocods"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · desmume"
+msgstr "Libretro · desmume"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · desmume2015"
+msgstr "Libretro · desmume2015"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dice"
+msgstr "Libretro · dice"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dingooemu"
+msgstr "Libretro · dingooemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dinothawr"
+msgstr "Libretro · dinothawr"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dirksimple"
+msgstr "Libretro · dirksimple"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dolphin"
+msgstr "Libretro · dolphin"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dosbox"
+msgstr "Libretro · dosbox"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dosbox_core"
+msgstr "Libretro · dosbox_core"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dosbox_pure"
+msgstr "Libretro · dosbox_pure"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dosbox_svn"
+msgstr "Libretro · dosbox_svn"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · doukutsu_rs"
+msgstr "Libretro · doukutsu_rs"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · easyrpg"
+msgstr "Libretro · easyrpg"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ecwolf"
+msgstr "Libretro · ecwolf"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · eduke32"
+msgstr "Libretro · eduke32"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · emuscv"
+msgstr "Libretro · emuscv"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ep128emu_core"
+msgstr "Libretro · ep128emu_core"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha"
+msgstr "Libretro · fbalpha"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012"
+msgstr "Libretro · fbalpha2012"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012_cps1"
+msgstr "Libretro · fbalpha2012_cps1"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012_cps2"
+msgstr "Libretro · fbalpha2012_cps2"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012_cps3"
+msgstr "Libretro · fbalpha2012_cps3"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012_neogeo"
+msgstr "Libretro · fbalpha2012_neogeo"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbneo"
+msgstr "Libretro · fbneo"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fceumm"
+msgstr "Libretro · fceumm"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fixgb"
+msgstr "Libretro · fixgb"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fixnes"
+msgstr "Libretro · fixnes"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · flashem"
+msgstr "Libretro · flashem"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · flycast"
+msgstr "Libretro · flycast"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fmsx"
+msgstr "Libretro · fmsx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · freechaf"
+msgstr "Libretro · freechaf"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · freeintv"
+msgstr "Libretro · freeintv"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · frodo"
+msgstr "Libretro · frodo"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fsuae"
+msgstr "Libretro · fsuae"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fuse"
+msgstr "Libretro · fuse"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · galaksija"
+msgstr "Libretro · galaksija"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gam4980"
+msgstr "Libretro · gam4980"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gambatte"
+msgstr "Libretro · gambatte"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gametank"
+msgstr "Libretro · gametank"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gearboy"
+msgstr "Libretro · gearboy"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gearcoleco"
+msgstr "Libretro · gearcoleco"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · geargrafx"
+msgstr "Libretro · geargrafx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gearlynx"
+msgstr "Libretro · gearlynx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gearsystem"
+msgstr "Libretro · gearsystem"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · geartowns"
+msgstr "Libretro · geartowns"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · genesis_plus_gx"
+msgstr "Libretro · genesis_plus_gx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · genesis_plus_gx_wide"
+msgstr "Libretro · genesis_plus_gx_wide"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · geolith"
+msgstr "Libretro · geolith"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gme"
+msgstr "Libretro · gme"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gong"
+msgstr "Libretro · gong"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gpsp"
+msgstr "Libretro · gpsp"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gw"
+msgstr "Libretro · gw"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · handy"
+msgstr "Libretro · handy"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hatari"
+msgstr "Libretro · hatari"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hatari2014"
+msgstr "Libretro · hatari2014"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hatarib"
+msgstr "Libretro · hatarib"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hbmame"
+msgstr "Libretro · hbmame"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · holani"
+msgstr "Libretro · holani"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hyperscanemu"
+msgstr "Libretro · hyperscanemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hypseushw"
+msgstr "Libretro · hypseushw"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · irogb"
+msgstr "Libretro · irogb"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · jaxe"
+msgstr "Libretro · jaxe"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · jollycv"
+msgstr "Libretro · jollycv"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · jumpnbump"
+msgstr "Libretro · jumpnbump"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · kronos"
+msgstr "Libretro · kronos"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · linuxloader"
+msgstr "Libretro · linuxloader"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · lowresnx"
+msgstr "Libretro · lowresnx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · lutro"
+msgstr "Libretro · lutro"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · m2000"
+msgstr "Libretro · m2000"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame"
+msgstr "Libretro · mame"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2000"
+msgstr "Libretro · mame2000"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2003"
+msgstr "Libretro · mame2003"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2003_midway"
+msgstr "Libretro · mame2003_midway"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2003_plus"
+msgstr "Libretro · mame2003_plus"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2010"
+msgstr "Libretro · mame2010"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2015"
+msgstr "Libretro · mame2015"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2016"
+msgstr "Libretro · mame2016"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mcsoftserve"
+msgstr "Libretro · mcsoftserve"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_gba"
+msgstr "Libretro · mednafen_gba"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_lynx"
+msgstr "Libretro · mednafen_lynx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_ngp"
+msgstr "Libretro · mednafen_ngp"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_pce"
+msgstr "Libretro · mednafen_pce"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_pce_fast"
+msgstr "Libretro · mednafen_pce_fast"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_pcfx"
+msgstr "Libretro · mednafen_pcfx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_psx"
+msgstr "Libretro · mednafen_psx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_psx_hw"
+msgstr "Libretro · mednafen_psx_hw"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_saturn"
+msgstr "Libretro · mednafen_saturn"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_snes"
+msgstr "Libretro · mednafen_snes"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_supafaust"
+msgstr "Libretro · mednafen_supafaust"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_supergrafx"
+msgstr "Libretro · mednafen_supergrafx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_vb"
+msgstr "Libretro · mednafen_vb"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_wswan"
+msgstr "Libretro · mednafen_wswan"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · melonds"
+msgstr "Libretro · melonds"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · melondsds"
+msgstr "Libretro · melondsds"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mesen"
+msgstr "Libretro · mesen"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mesen-s"
+msgstr "Libretro · mesen-s"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mesen2"
+msgstr "Libretro · mesen2"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · meteor"
+msgstr "Libretro · meteor"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mgba"
+msgstr "Libretro · mgba"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · minivmac"
+msgstr "Libretro · minivmac"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mojozork"
+msgstr "Libretro · mojozork"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mrboom"
+msgstr "Libretro · mrboom"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mu"
+msgstr "Libretro · mu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mupen64plus_next"
+msgstr "Libretro · mupen64plus_next"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · n64emu"
+msgstr "Libretro · n64emu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · native32emu"
+msgstr "Libretro · native32emu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nekop2"
+msgstr "Libretro · nekop2"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · neocd"
+msgstr "Libretro · neocd"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nestopia"
+msgstr "Libretro · nestopia"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nicaiemu"
+msgstr "Libretro · nicaiemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · noods"
+msgstr "Libretro · noods"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · np2kai"
+msgstr "Libretro · np2kai"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nside_sfc_balanced"
+msgstr "Libretro · nside_sfc_balanced"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nuance"
+msgstr "Libretro · nuance"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · numero"
+msgstr "Libretro · numero"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nxengine"
+msgstr "Libretro · nxengine"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · o2em"
+msgstr "Libretro · o2em"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · oberon"
+msgstr "Libretro · oberon"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · odin"
+msgstr "Libretro · odin"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · omicron"
+msgstr "Libretro · omicron"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · openlara"
+msgstr "Libretro · openlara"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · openmsx"
+msgstr "Libretro · openmsx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · opera"
+msgstr "Libretro · opera"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · panda3ds"
+msgstr "Libretro · panda3ds"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · parallel_dc"
+msgstr "Libretro · parallel_dc"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · parallel_n64"
+msgstr "Libretro · parallel_n64"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pcee2"
+msgstr "Libretro · pcee2"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pcem"
+msgstr "Libretro · pcem"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pcsx2"
+msgstr "Libretro · pcsx2"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pcsx_rearmed"
+msgstr "Libretro · pcsx_rearmed"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pd777"
+msgstr "Libretro · pd777"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · picodrive"
+msgstr "Libretro · picodrive"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · piece"
+msgstr "Libretro · piece"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · play"
+msgstr "Libretro · play"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · playdiaemu"
+msgstr "Libretro · playdiaemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pocketcdg"
+msgstr "Libretro · pocketcdg"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pokemini"
+msgstr "Libretro · pokemini"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pokket"
+msgstr "Libretro · pokket"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pokketstation"
+msgstr "Libretro · pokketstation"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · potator"
+msgstr "Libretro · potator"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ppsspp"
+msgstr "Libretro · ppsspp"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · prboom"
+msgstr "Libretro · prboom"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · prosystem"
+msgstr "Libretro · prosystem"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · puae"
+msgstr "Libretro · puae"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · puae2021"
+msgstr "Libretro · puae2021"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · px68k"
+msgstr "Libretro · px68k"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · qemu"
+msgstr "Libretro · qemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · quasi88"
+msgstr "Libretro · quasi88"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · quicknes"
+msgstr "Libretro · quicknes"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · race"
+msgstr "Libretro · race"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · radio"
+msgstr "Libretro · radio"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · reminiscence"
+msgstr "Libretro · reminiscence"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · remotejoy"
+msgstr "Libretro · remotejoy"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · retro8"
+msgstr "Libretro · retro8"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · romcleaner"
+msgstr "Libretro · romcleaner"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · rpcs3"
+msgstr "Libretro · rpcs3"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · rust_dos"
+msgstr "Libretro · rust_dos"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · rustynes"
+msgstr "Libretro · rustynes"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · same_cdi"
+msgstr "Libretro · same_cdi"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · sameboy"
+msgstr "Libretro · sameboy"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · sameduck"
+msgstr "Libretro · sameduck"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · scummvm"
+msgstr "Libretro · scummvm"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · skyemu"
+msgstr "Libretro · skyemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · smsplus"
+msgstr "Libretro · smsplus"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x"
+msgstr "Libretro · snes9x"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x2002"
+msgstr "Libretro · snes9x2002"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x2005"
+msgstr "Libretro · snes9x2005"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x2005_plus"
+msgstr "Libretro · snes9x2005_plus"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x2010"
+msgstr "Libretro · snes9x2010"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · spmp8000emu"
+msgstr "Libretro · spmp8000emu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · squirreljme"
+msgstr "Libretro · squirreljme"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · stella"
+msgstr "Libretro · stella"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · stella2014"
+msgstr "Libretro · stella2014"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · stella2023"
+msgstr "Libretro · stella2023"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · superbroswar"
+msgstr "Libretro · superbroswar"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · supermodel"
+msgstr "Libretro · supermodel"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · swanstation"
+msgstr "Libretro · swanstation"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tamalibretro"
+msgstr "Libretro · tamalibretro"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tgbdual"
+msgstr "Libretro · tgbdual"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · theodore"
+msgstr "Libretro · theodore"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · thepowdertoy"
+msgstr "Libretro · thepowdertoy"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tia"
+msgstr "Libretro · tia"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tic80"
+msgstr "Libretro · tic80"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tyrquake"
+msgstr "Libretro · tyrquake"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · uw8"
+msgstr "Libretro · uw8"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · uzdoom"
+msgstr "Libretro · uzdoom"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · uzem"
+msgstr "Libretro · uzem"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vaporspec"
+msgstr "Libretro · vaporspec"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vba_next"
+msgstr "Libretro · vba_next"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vbam"
+msgstr "Libretro · vbam"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vecx"
+msgstr "Libretro · vecx"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vemulator"
+msgstr "Libretro · vemulator"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_x128"
+msgstr "Libretro · vice_x128"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_x64"
+msgstr "Libretro · vice_x64"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_x64sc"
+msgstr "Libretro · vice_x64sc"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xcbm2"
+msgstr "Libretro · vice_xcbm2"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xcbm5x0"
+msgstr "Libretro · vice_xcbm5x0"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xpet"
+msgstr "Libretro · vice_xpet"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xplus4"
+msgstr "Libretro · vice_xplus4"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xscpu64"
+msgstr "Libretro · vice_xscpu64"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xvic"
+msgstr "Libretro · vice_xvic"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · video_processor"
+msgstr "Libretro · video_processor"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vircon32"
+msgstr "Libretro · vircon32"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · virtualjaguar"
+msgstr "Libretro · virtualjaguar"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · virtualxt"
+msgstr "Libretro · virtualxt"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vita3k"
+msgstr "Libretro · vita3k"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake2"
+msgstr "Libretro · vitaquake2"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake2-rogue"
+msgstr "Libretro · vitaquake2-rogue"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake2-xatrix"
+msgstr "Libretro · vitaquake2-xatrix"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake2-zaero"
+msgstr "Libretro · vitaquake2-zaero"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake3"
+msgstr "Libretro · vitaquake3"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · wasm4"
+msgstr "Libretro · wasm4"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · wqxemu"
+msgstr "Libretro · wqxemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · x1"
+msgstr "Libretro · x1"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · x16emu"
+msgstr "Libretro · x16emu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · xemu"
+msgstr "Libretro · xemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · xenia_edge"
+msgstr "Libretro · xenia_edge"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · xrick"
+msgstr "Libretro · xrick"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · yabasanshiro"
+msgstr "Libretro · yabasanshiro"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · yabause"
+msgstr "Libretro · yabause"
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ymir"
+msgstr "Libretro · ymir"
 
 #: src/gui/execution_options.rs:29
 msgid "Limit CPU count"
@@ -1218,73 +3643,141 @@ msgstr "链接缺少父目录"
 msgid "Link parent directory escapes the destination"
 msgstr "链接父目录越界"
 
-#: src/gui/library.rs:241
+#: src/gui/library.rs:285
 msgid "List view"
 msgstr "列表视图"
 
-#: src/game/mod.rs:67
-msgid ""
-"Loaded {count} installed games; select an entry to load its configuration"
-msgstr "已读取 {count} 个已安装游戏；选择条目可载入配置"
+#: plugins/sony/manifest.json
+msgid "Load configuration file"
+msgstr "载入配置文件"
 
-#: src/service/mod.rs:15
-msgid "Loaded {count} locally installed Steam entries"
-msgstr "已读取 {count} 个本地 Steam 已安装条目"
+#: src/game/mod.rs:54
+msgid "Loaded {count} installed games; select an entry to load its configuration"
+msgstr "已读取 {count} 个已安装游戏；选择条目可载入配置"
 
 #: src/storage/mod.rs:203
 msgid "Loading cancelled"
 msgstr "读取已取消"
 
-#: src/gui/preferences.rs:38
-msgid "Loading tray settings"
-msgstr "正在加载托盘设置"
+#: src/gui/plugin_resources.rs:81
+msgid "Local File"
+msgstr "本地文件"
 
 #: src/gui/execution_options.rs:34
 msgid "Locale (e.g. zh_CN.UTF-8)"
 msgstr "语言环境（例如 zh_CN.UTF-8）"
 
-#: src/gui/running.rs:36
+#: src/gui/running.rs:39
 msgid "Log · {name}"
 msgstr "日志 · {name}"
 
-#: src/gui/preferences.rs:41
+#: plugins/retroarch/manifest.json
+msgid "LowRes NX"
+msgstr "LowRes NX"
+
+#: src/gui/preferences.rs:61
 msgid "Lutris"
 msgstr "Lutris"
 
-#: src/gui/add_game.rs:62
+#: src/gui/add_game.rs:65
 msgid "Lutris JSON or YAML file"
 msgstr "Lutris JSON 或 YAML 文件"
 
-#: src/gui/add_game.rs:61
+#: src/gui/components.rs:27
+msgid "Lutris Runtime"
+msgstr "Lutris 运行时"
+
+#: src/gui/add_game.rs:64
 msgid "Lutris Script Installation"
 msgstr "Lutris 脚本安装"
 
 #: src/runtime/mod.rs:12
-msgid ""
-"Lutris did not specify a Wine version; select one in the Wine executable "
-"field to avoid implicitly switching the prefix"
-msgstr ""
-"Lutris 未显式指定 Wine 版本，请在 Wine 程序栏选择版本，避免隐式切换 prefix"
+msgid "Lutris did not specify a Wine version; select one in the Wine executable field to avoid implicitly switching the prefix"
+msgstr "Lutris 未显式指定 Wine 版本，请在 Wine 程序栏选择版本，避免隐式切换 prefix"
 
 #: src/storage/discovery.rs:129
 msgid "Lutris runners"
 msgstr "Lutris 运行器"
 
-#: src/gui/components.rs:24
-msgid "Lutris runtime"
-msgstr "Lutris 运行时"
+#: plugins/retroarch/manifest.json
+msgid "Lutro"
+msgstr "Lutro"
 
-#: src/gui/mod.rs:89
-msgid "Main menu"
+#: plugins/retroarch/manifest.json
+msgid "Lynx"
+msgstr "Lynx"
+
+#: plugins/arcade/manifest.json
+msgid "MAME"
+msgstr "MAME"
+
+#: plugins/arcade/main.rs:34
+msgid "MAME CRT shader files are missing"
+msgstr "缺少 MAME CRT 着色器文件"
+
+#: plugins/arcade/main.rs:31
+msgid "MAME CRT shaders require the OpenGL backend"
+msgstr "MAME CRT 着色器需要 OpenGL 后端"
+
+#: plugins/arcade/main.rs:40
+msgid "MAME ROM paths cannot contain semicolons"
+msgstr "MAME ROM 路径不能包含分号"
+
+#: plugins/arcade/manifest.json
+msgid "MAME computer and console games"
+msgstr "MAME 计算机与主机游戏"
+
+#: plugins/retroarch/manifest.json
+msgid "MPV"
+msgstr "MPV"
+
+#: plugins/msx/manifest.json plugins/retroarch/manifest.json
+msgid "MSX"
+msgstr "MSX"
+
+#: plugins/msx/manifest.json
+msgid "MSX / MSX2 / turboR games"
+msgstr "MSX / MSX2 / turboR 游戏"
+
+#: plugins/retroarch/manifest.json
+msgid "MSX/SVI/ColecoVision/SG-1000"
+msgstr "MSX/SVI/ColecoVision/SG-1000"
+
+#: plugins/atari/manifest.json plugins/commodore/manifest.json
+msgid "Machine"
+msgstr "机型"
+
+#: plugins/arcade/manifest.json
+msgid "Machine identifier"
+msgstr "机型标识"
+
+#: plugins/retroarch/manifest.json
+msgid "Magnavox Odyssey2 / Phillips Videopac+"
+msgstr "Magnavox Odyssey2 / Phillips Videopac+"
+
+#: src/gui/mod.rs:110
+msgid "Main Menu"
 msgstr "主菜单"
 
-#: src/gui/categories.rs:70 src/gui/mod.rs:90 src/gui/mod.rs:91
+#: plugins/nintendo/manifest.json
+msgid "Maintain aspect ratio (4:3)"
+msgstr "保持宽高比（4:3）"
+
+#: src/gui/mod.rs:114 src/gui/mod.rs:115
+msgid "Manage Categories…"
+msgstr "管理分类…"
+
+#: src/gui/categories.rs:70
 msgid "Manage categories"
 msgstr "管理分类"
 
 #: src/storage/managed.rs:26
 msgid "Managed directory cannot be a symbolic link"
 msgstr "托管目录不能是符号链接"
+
+#: src/plugin/mod.rs:351
+msgid "Managed sessions require host stopping and tracking"
+msgstr "托管会话需要宿主提供停止和跟踪"
 
 #: src/gui/enhancements.rs:63
 msgid "MangoApp"
@@ -1310,7 +3803,7 @@ msgstr "MangoHud 配置（可选，例如 fps,cpu_stats,gpu_stats）"
 msgid "MangoHud configuration contains invalid characters"
 msgstr "MangoHud 配置包含无效字符"
 
-#: src/gui/wine_options.rs:110 src/gui/wine_options.rs:59
+#: src/gui/wine_options.rs:109 src/gui/wine_options.rs:59
 msgid "Manual path / Current configuration"
 msgstr "手动指定路径 / 当前配置"
 
@@ -1318,20 +3811,69 @@ msgstr "手动指定路径 / 当前配置"
 msgid "Manual script"
 msgstr "手动脚本"
 
-#: src/storage/steam.rs:182
+#: plugins/mednafen/manifest.json
+msgid "Mednafen"
+msgstr "Mednafen"
+
+#: plugins/mednafen/main.rs:28
+msgid "Mednafen configuration"
+msgstr "Mednafen 配置"
+
+#: plugins/retroarch/manifest.json
+msgid "Mega Duck"
+msgstr "Mega Duck"
+
+#: plugins/arcade/manifest.json
+msgid "Memory Card"
+msgstr "存储卡"
+
+#: plugins/arcade/manifest.json
+msgid "Menu mode key"
+msgstr "菜单模式键"
+
+#: plugins/xbox/manifest.json
+msgid "Microsoft Xbox 360 · Xenia"
+msgstr "微软 Xbox 360 · Xenia"
+
+#: plugins/xbox/manifest.json
+msgid "Microsoft Xbox · xemu"
+msgstr "微软 Xbox · xemu"
+
+#: plugins/retroarch/manifest.json
+msgid "Minecraft Game Clone"
+msgstr "Minecraft Game Clone"
+
+#: plugins/steam/library.rs:182
 msgid "Missing AppState"
 msgstr "缺少 AppState"
 
-#: src/storage/discovery.rs:68 src/storage/steam.rs:41
+#: plugins/retroarch/main.rs:53 src/plugin/mod.rs:162
+#: src/plugin/resources.rs:37
+msgid "Missing HOME"
+msgstr "未设置 HOME"
+
+#: src/plugin_sdk/mod.rs:85
+msgid "Missing RPC result"
+msgstr "缺少 RPC 返回结果"
+
+#: src/plugin/mod.rs:302
+msgid "Missing URL"
+msgstr "缺少 URL"
+
+#: plugins/steam/library.rs:41 src/storage/discovery.rs:68
 msgid "Missing VDF key"
 msgstr "VDF 缺少键"
 
+#: plugins/steam/library.rs:42 plugins/steam/library.rs:44
 #: src/storage/discovery.rs:69 src/storage/discovery.rs:72
-#: src/storage/steam.rs:42 src/storage/steam.rs:44
 msgid "Missing VDF value"
 msgstr "VDF 缺少值"
 
-#: src/storage/discovery.rs:78 src/storage/steam.rs:47
+#: src/plugin/mod.rs:298
+msgid "Missing cache directory"
+msgstr "缺少缓存目录"
+
+#: plugins/steam/library.rs:47 src/storage/discovery.rs:78
 msgid "Missing closing brace in VDF"
 msgstr "VDF 缺少闭括号"
 
@@ -1339,9 +3881,29 @@ msgstr "VDF 缺少闭括号"
 msgid "Missing custom_wine_path"
 msgstr "缺少 custom_wine_path"
 
+#: src/plugin/mod.rs:178
+msgid "Missing executable directory"
+msgstr "缺少程序目录"
+
+#: src/plugin/mod.rs:320 src/plugin/mod.rs:390
+msgid "Missing game provider"
+msgstr "缺少游戏提供者"
+
+#: src/plugin/resources.rs:152 src/plugin/resources.rs:197
+msgid "Missing installation directory"
+msgstr "缺少安装目录"
+
 #: src/storage/archive.rs:64
 msgid "Missing link target"
 msgstr "缺失链接目标"
+
+#: src/plugin/mod.rs:258
+msgid "Missing plugin dependency: {id}"
+msgstr "缺少插件依赖：{id}"
+
+#: src/plugin/mod.rs:337 src/plugin/mod.rs:367
+msgid "Missing provider"
+msgstr "缺少提供者"
 
 #: src/game/script.rs:75
 msgid "Missing script directory"
@@ -1351,11 +3913,23 @@ msgstr "脚本目录缺失"
 msgid "Monitored process names (space-separated)"
 msgstr "纳入监控的进程名（空格分隔）"
 
-#: src/gui/config.rs:75
+#: plugins/retroarch/manifest.json
+msgid "Moonlight"
+msgstr "Moonlight"
+
+#: src/gui/library.rs:87
+msgid "Move Down"
+msgstr "下移"
+
+#: src/gui/library.rs:87
+msgid "Move Up"
+msgstr "上移"
+
+#: src/gui/config.rs:94
 msgid "Move only data directories created by Rubbris to Trash"
 msgstr "仅将 Rubbris 创建的数据目录移至回收站"
 
-#: src/gui/mod.rs:313
+#: src/gui/mod.rs:465
 msgid ""
 "Move the data directory for “{name}” to Trash and delete its record:\n"
 "{directory}\n"
@@ -1365,101 +3939,312 @@ msgstr ""
 "{directory}\n"
 "目录中包含的游戏文件、prefix 和存档都会一并移动。"
 
-#: src/gui/mod.rs:314
+#: src/gui/mod.rs:466
 msgid "Move to Trash and delete record"
 msgstr "移至回收站并删除记录"
 
-#: src/gui/add_game.rs:54 src/gui/config.rs:61
+#: plugins/retroarch/manifest.json
+msgid "Mr.Boom"
+msgstr "Mr.Boom"
+
+#: plugins/retroarch/manifest.json
+msgid "Multi (various)"
+msgstr "Multi (various)"
+
+#: plugins/nintendo/manifest.json
+msgid "Mupen64Plus"
+msgstr "Mupen64Plus"
+
+#: plugins/retroarch/manifest.json
+msgid "Music"
+msgstr "Music"
+
+#: plugins/mednafen/manifest.json
+msgid "NEC PC Engine TurboGrafx-16 games"
+msgstr "NEC PC Engine TurboGrafx-16 游戏"
+
+#: plugins/mednafen/manifest.json
+msgid "NEC PC-FX games"
+msgstr "NEC PC-FX 游戏"
+
+#: plugins/nintendo/manifest.json
+msgid "NSP / XCI file"
+msgstr "NSP / XCI 文件"
+
+#: plugins/nintendo/manifest.json
+msgid "NSight debugging"
+msgstr "NSight 调试"
+
+#: plugins/sega/manifest.json
+msgid "NTSC"
+msgstr "NTSC"
+
+#: src/gui/add_game.rs:57 src/gui/config.rs:76
 msgid "Name"
 msgstr "名称"
 
-#: src/gui/library.rs:164 src/types/mod.rs:103
+#: src/gui/library.rs:195 src/types/mod.rs:105
 msgid "Native application"
 msgstr "原生程序"
 
-#: src/gui/library_filter.rs:17
+#: src/gui/library_filter.rs:18
 msgid "Native application linux"
 msgstr "原生程序 linux"
 
-#: src/gui/config.rs:86
+#: src/gui/config.rs:105
 msgid "Native applications and Wine can both use a shared-library runtime."
 msgstr "原生程序和 Wine 均可使用共享库运行时。"
 
-#: src/gui/library.rs:207 src/gui/library.rs:255
+#: src/gui/library.rs:248 src/gui/library.rs:299
 msgid "Native games"
 msgstr "原生游戏"
+
+#: plugins/retroarch/manifest.json
+msgid "Neo Geo"
+msgstr "Neo Geo"
+
+#: plugins/retroarch/manifest.json
+msgid "Neo Geo Pocket (Color)"
+msgstr "Neo Geo Pocket (Color)"
 
 #: src/gui/categories.rs:73 src/gui/categories.rs:97
 msgid "New category name"
 msgstr "新分类名称"
 
-#: src/util/mod.rs:15
+#: plugins/nintendo/manifest.json
+msgid "Nintendo"
+msgstr "任天堂"
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo 3DS (Azahar)"
+msgstr "任天堂 3DS（Azahar）"
+
+#: plugins/retroarch/manifest.json
+msgid "Nintendo 64"
+msgstr "Nintendo 64"
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo 64 (Mupen64Plus)"
+msgstr "任天堂 64（Mupen64Plus）"
+
+#: plugins/retroarch/manifest.json
+msgid "Nintendo DS"
+msgstr "Nintendo DS"
+
+#: plugins/retroarch/manifest.json
+msgid "Nintendo Entertainment System"
+msgstr "Nintendo Entertainment System"
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo Game Boy (Color) games"
+msgstr "Nintendo Game Boy (Color) 游戏"
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo Game Boy Advance games"
+msgstr "Nintendo Game Boy Advance 游戏"
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo GameCube"
+msgstr "任天堂 GameCube"
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo NES games"
+msgstr "Nintendo NES 游戏"
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo SNES games"
+msgstr "Nintendo SNES 游戏"
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo Switch (Ryujinx)"
+msgstr "任天堂 Switch（Ryujinx）"
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo Switch (Yuzu)"
+msgstr "任天堂 Switch（Yuzu）"
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo Virtual Boy games"
+msgstr "Nintendo Virtual Boy 游戏"
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo Wii"
+msgstr "任天堂 Wii"
+
+#: plugins/sony/manifest.json
+msgid "No GUI"
+msgstr "无图形界面"
+
+#: src/gui/tray.rs:164
+msgid "No Games"
+msgstr "没有游戏"
+
+#: src/gui/tasks.rs:109 src/gui/tasks.rs:119
+msgid "No Running Tasks"
+msgstr "暂无运行中的任务"
+
+#: src/gui/mod.rs:247
+msgid "No compatible downloads are available; select a local package or visit the project website"
+msgstr "没有可用的兼容下载；请选择本地安装包或访问项目网站"
+
+#: src/util/mod.rs:16
 msgid "No executable specified"
 msgstr "未指定可执行文件"
 
-#: src/gui/library.rs:39
+#: src/gui/library.rs:47
 msgid "No games found"
 msgstr "没有找到游戏"
 
-#: src/gui/config.rs:71
+#: src/gui/config.rs:90
 msgid "No managed directory created"
 msgstr "尚未创建托管目录"
 
-#: src/gui/tasks.rs:106 src/gui/tasks.rs:96
-msgid "No running tasks"
-msgstr "暂无运行中的任务"
+#: plugins/atari/main.rs:104
+msgid "No matching OS BIOS found for the selected Atari machine"
+msgstr "未找到与所选 Atari 机型匹配的系统 BIOS"
 
-#: src/gui/mod.rs:552
+#: src/gui/plugin_resources.rs:166
+msgid "No resource selected"
+msgstr "未选择资源"
+
+#: src/gui/mod.rs:725
 msgid "No upstream checksum"
 msgstr "上游无摘要"
 
-#: src/gui/details.rs:42
+#: plugins/atari/manifest.json plugins/commodore/manifest.json
+#: plugins/sega/manifest.json
+msgid "None"
+msgstr "无"
+
+#: src/gui/plugin_resources.rs:181 src/gui/plugin_resources.rs:72
+msgid "Not Installed"
+msgstr "未安装"
+
+#: src/gui/mod.rs:253
+msgid "Not installed"
+msgstr "未安装"
+
+#: src/gui/details.rs:47
 msgid "Not played yet"
 msgstr "尚未游玩"
 
-#: src/game/mod.rs:29
+#: src/game/mod.rs:16
 msgid "Note: {note}\n"
 msgstr "提示：{note}\n"
 
-#: src/gui/wine_options.rs:88
+#: plugins/steam/manifest.json
+msgid "Numeric Steam App ID"
+msgstr "数字形式的 Steam App ID"
+
+#: plugins/odyssey/manifest.json
+msgid "O2EM"
+msgstr "O2EM"
+
+#: plugins/atari/manifest.json
+msgid "OS-A ROM"
+msgstr "OS-A ROM"
+
+#: plugins/atari/manifest.json
+msgid "OS-B ROM"
+msgstr "OS-B ROM"
+
+#: plugins/nintendo/manifest.json
+msgid "OSS"
+msgstr "OSS"
+
+#: plugins/retroarch/manifest.json
+msgid "Oberon RISC machine"
+msgstr "Oberon RISC machine"
+
+#: plugins/odyssey/manifest.json
+msgid "Odyssey / Videopac"
+msgstr "Odyssey / Videopac"
+
+#: plugins/odyssey/manifest.json
+msgid "Odyssey 2"
+msgstr "Odyssey 2"
+
+#: plugins/odyssey/manifest.json
+msgid "Odyssey 2 / Videopac games"
+msgstr "Odyssey 2 / Videopac 游戏"
+
+#: src/gui/wine_options.rs:87
 msgid "One DLL=load-order per line, e.g. d3d11=n,b."
 msgstr "每行 DLL=加载顺序，例如 d3d11=n,b。"
 
-#: src/gui/config.rs:95
-msgid ""
-"One KEY=VALUE per line. Applies only to this game and its child processes."
+#: src/gui/preferences.rs:237
+msgid "One KEY=VALUE per line"
+msgstr "每行填写一个 KEY=VALUE"
+
+#: src/gui/config.rs:123
+msgid "One KEY=VALUE per line. Applies only to this game and its child processes."
 msgstr "每行 KEY=VALUE。仅应用于该游戏及其子进程。"
 
-#: src/gui/preferences.rs:33
-msgid "Open game details"
-msgstr "进入游戏详情"
+#: src/gui/preferences.rs:53
+msgid "Open Details"
+msgstr "打开详情"
+
+#: src/gui/plugin_resources.rs:71
+msgid "Open Emulator"
+msgstr "打开模拟器"
+
+#: plugins/nintendo/main.rs:112
+msgid "Open Snes9x once to initialize its settings before applying shared display options"
+msgstr "请先打开一次 Snes9x 初始化配置，再应用全局显示选项"
+
+#: src/gui/config.rs:80
+msgid "Open emulator for this game"
+msgstr "打开此游戏的模拟器"
+
+#: plugins/arcade/manifest.json plugins/commodore/manifest.json
+msgid "OpenGL"
+msgstr "OpenGL"
 
 #: src/gui/enhancements.rs:54
 msgid "OpenGL DLSYM support"
 msgstr "OpenGL DLSYM 支持"
 
-#: src/gui/mod.rs:581
+#: src/gui/plugin_resources.rs:157
+msgid "Operation Canceled"
+msgstr "操作已取消"
+
+#: src/gui/plugin_resources.rs:157
+msgid "Operation Completed"
+msgstr "操作已完成"
+
+#: src/gui/components.rs:36 src/gui/plugin_resources.rs:157
+msgid "Operation Failed"
+msgstr "操作失败"
+
+#: src/gui/mod.rs:259
 msgid "Operation completed"
 msgstr "操作完成"
 
-#: src/gui/mod.rs:581
-msgid "Operation not completed"
-msgstr "操作未完成"
+#: plugins/mednafen/manifest.json
+msgid "Optional WIDTHxHEIGHT"
+msgstr "可选：宽x高"
 
-#: src/gui/wine_options.rs:83
+#: src/gui/wine_options.rs:82
 msgid "Optional WINEDEBUG value, e.g. -all, +all or +seh"
 msgstr "可选：-all、+all、+seh 等 WINEDEBUG 值"
 
-#: src/gui/config.rs:85
-msgid ""
-"Optional: a shared-library directory or a directory containing lib / lib64"
+#: plugins/atari/manifest.json
+msgid "Optional override; otherwise detect known BIOS checksums"
+msgstr "可选手动指定，否则按已知校验值识别 BIOS"
+
+#: src/gui/config.rs:104
+msgid "Optional: a shared-library directory or a directory containing lib / lib64"
 msgstr "可选：共享库目录，或包含 lib / lib64 的目录"
 
-#: src/gui/wine_options.rs:71
+#: src/gui/wine_options.rs:70
 msgid "Optional: steam, etc."
 msgstr "可选：steam 等"
 
-#: src/gui/details.rs:44
+#: plugins/sega/manifest.json
+msgid "Osmose"
+msgstr "Osmose"
+
+#: src/gui/details.rs:50
 msgid "Other Content"
 msgstr "其他内容"
 
@@ -1471,31 +4256,221 @@ msgstr "输出分辨率"
 msgid "Output resolution (optional, e.g. 1920x1080)"
 msgstr "输出分辨率（可选，例如 1920x1080）"
 
+#: plugins/retroarch/manifest.json
+msgid "Outrun Game Engine"
+msgstr "Outrun Game Engine"
+
 #: src/gui/enhancements.rs:54
 msgid "Overlay configuration"
 msgstr "叠加层配置"
 
-#: src/game/wine.rs:69
-msgid ""
-"PROTONPATH must be an absolute Proton directory path or the GE-Proton "
-"automatic selector"
+#: src/gui/config.rs:114
+msgid "Override Plugin Launch Settings"
+msgstr "覆盖全局插件启动设置"
+
+#: src/gui/config.rs:113
+msgid "Override Shared Emulator Settings"
+msgstr "覆盖全局模拟器设置"
+
+#: plugins/sega/manifest.json
+msgid "PAL"
+msgstr "PAL"
+
+#: plugins/sega/manifest.json
+msgid "PAL-M (Brazil)"
+msgstr "PAL-M（巴西）"
+
+#: plugins/sega/manifest.json
+msgid "PAL-N (Argentina, Paraguay, Uruguay)"
+msgstr "PAL-N（阿根廷、巴拉圭、乌拉圭）"
+
+#: plugins/retroarch/manifest.json
+msgid "PC"
+msgstr "PC"
+
+#: plugins/retroarch/manifest.json
+msgid "PC Engine SuperGrafx"
+msgstr "PC Engine SuperGrafx"
+
+#: plugins/retroarch/manifest.json
+msgid "PC Engine/PCE-CD"
+msgstr "PC Engine/PCE-CD"
+
+#: plugins/retroarch/manifest.json
+msgid "PC Engine/SuperGrafx/CD"
+msgstr "PC Engine/SuperGrafx/CD"
+
+#: plugins/retroarch/manifest.json
+msgid "PC-8000 / PC-8800 series"
+msgstr "PC-8000 / PC-8800 series"
+
+#: plugins/retroarch/manifest.json
+msgid "PC-98"
+msgstr "PC-98"
+
+#: plugins/retroarch/manifest.json
+msgid "PC-FX"
+msgstr "PC-FX"
+
+#: plugins/sony/manifest.json
+msgid "PCSG00042"
+msgstr "PCSG00042"
+
+#: plugins/sony/manifest.json
+msgid "PCSX2"
+msgstr "PCSX2"
+
+#: plugins/retroarch/manifest.json
+msgid "PET"
+msgstr "PET"
+
+#: plugins/pico8/manifest.json
+msgid "PICO-8"
+msgstr "PICO-8"
+
+#: plugins/pico8/manifest.json
+msgid "PICO-8 games"
+msgstr "PICO-8 游戏"
+
+#: plugins/pico8/manifest.json
+msgid "PICO-8 is commercial software. Import the Linux archive from your purchase, or select an installed executable."
+msgstr "PICO-8 为商业软件。请导入购买后的 Linux 安装包，或选择已安装的程序。"
+
+#: plugins/retroarch/manifest.json
+msgid "PICO8"
+msgstr "PICO8"
+
+#: plugins/retroarch/manifest.json
+msgid "PLUS/4"
+msgstr "PLUS/4"
+
+#: src/util/wine.rs:69
+msgid "PROTONPATH must be an absolute Proton directory path or the GE-Proton automatic selector"
 msgstr "PROTONPATH 须为 Proton 目录绝对路径，或 GE-Proton 自动选择器"
 
-#: src/gui/preferences.rs:42
+#: plugins/retroarch/manifest.json
+msgid "PSP"
+msgstr "PSP"
+
+#: plugins/retroarch/manifest.json
+msgid "Palm OS"
+msgstr "Palm OS"
+
+#: plugins/sony/manifest.json
+msgid "Path to EBOOT.BIN"
+msgstr "EBOOT.BIN 路径"
+
+#: src/gui/preferences.rs:62
 msgid "Path to pga.db"
 msgstr "pga.db 路径"
+
+#: src/gui/config.rs:115
+msgid "Per-Game Overrides"
+msgstr "单游戏覆盖"
 
 #: src/gui/enhancements.rs:61
 msgid "Performance"
 msgstr "性能"
 
-#: src/gui/details.rs:53
+#: plugins/odyssey/manifest.json
+msgid "Philips C52"
+msgstr "Philips C52"
+
+#: plugins/retroarch/manifest.json
+msgid "Physics Toy"
+msgstr "Physics Toy"
+
+#: plugins/nintendo/manifest.json plugins/retroarch/manifest.json
+msgid "Platform"
+msgstr "平台"
+
+#: src/gui/details.rs:59
 msgid "Play"
 msgstr "启动游戏"
 
-#: src/gui/details.rs:41
+#: src/gui/details.rs:46
 msgid "Play Time"
 msgstr "游戏时长"
+
+#: plugins/retroarch/manifest.json
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: src/gui/preferences.rs:175
+msgid "Plugin Settings"
+msgstr "插件设置"
+
+#: src/gui/preferences.rs:127
+msgid "Plugin Unavailable"
+msgstr "插件不可用"
+
+#: src/plugin_io/mod.rs:32 src/plugin_sdk/mod.rs:82
+msgid "Plugin connection closed"
+msgstr "插件连接已关闭"
+
+#: src/plugin/mod.rs:268 src/plugin/mod.rs:284
+msgid "Plugin dependency cycle: {id}"
+msgstr "插件依赖循环：{id}"
+
+#: src/plugin/mod.rs:260
+msgid "Plugin dependency unavailable: {id}"
+msgstr "插件依赖不可用：{id}"
+
+#: src/plugin/mod.rs:261 src/plugin/mod.rs:286
+msgid "Plugin dependency version or service mismatch: {id}"
+msgstr "插件依赖版本或服务不匹配：{id}"
+
+#: src/plugin/mod.rs:312
+msgid "Plugin does not provide imports"
+msgstr "插件不提供导入功能"
+
+#: src/plugin/mod.rs:339
+msgid "Plugin does not provide launch"
+msgstr "插件不提供启动功能"
+
+#: src/plugin/mod.rs:111
+msgid "Plugin entry cannot be a symlink"
+msgstr "插件入口不能是符号链接"
+
+#: src/plugin/mod.rs:113
+msgid "Plugin entry escapes its package"
+msgstr "插件入口超出包目录"
+
+#: src/plugin/mod.rs:109
+msgid "Plugin entry must be a file in its package"
+msgstr "插件入口必须是包内文件"
+
+#: src/plugin/mod.rs:170
+msgid "Plugin handshake differs from package manifest"
+msgstr "插件握手内容与包清单不符"
+
+#: src/plugin/mod.rs:318
+msgid "Plugin import exceeds limit"
+msgstr "插件导入超过限制"
+
+#: src/plugin/mod.rs:343
+msgid "Plugin rejected game configuration"
+msgstr "插件拒绝了游戏配置"
+
+#: src/plugin_io/mod.rs:61
+msgid "Plugin request timed out"
+msgstr "插件请求超时"
+
+#: src/plugin/mod.rs:241 src/plugin/mod.rs:34
+msgid "Plugin unavailable: {id}"
+msgstr "插件不可用：{id}"
+
+#: src/gui/preferences.rs:72
+msgid "Plugins"
+msgstr "插件"
+
+#: plugins/retroarch/manifest.json
+msgid "Pokemon Mini"
+msgstr "Pokemon Mini"
+
+#: plugins/retroarch/manifest.json
+msgid "Pong Game Clone"
+msgstr "Pong Game Clone"
 
 #: src/gui/execution_options.rs:27
 msgid "Post-exit command"
@@ -1509,7 +4484,11 @@ msgstr "启动前命令"
 msgid "Prefer system libraries"
 msgstr "优先使用系统库"
 
-#: src/gui/config.rs:83
+#: src/gui/mod.rs:111 src/gui/mod.rs:115
+msgid "Preferences"
+msgstr "偏好设置"
+
+#: src/gui/config.rs:102
 msgid "Prefix architecture"
 msgstr "Prefix 架构"
 
@@ -1517,9 +4496,13 @@ msgstr "Prefix 架构"
 msgid "Preloaded libraries (LD_PRELOAD)"
 msgstr "预加载库（LD_PRELOAD）"
 
-#: src/gui/mod.rs:445
-msgid "Preparing download"
-msgstr "准备下载"
+#: plugins/commodore/manifest.json
+msgid "Preserve aspect ratio"
+msgstr "保持宽高比"
+
+#: plugins/arcade/manifest.json
+msgid "Print Out"
+msgstr "打印输出"
 
 #: src/gui/execution_options.rs:37
 msgid "Process Management"
@@ -1537,19 +4520,15 @@ msgstr "进程组已退出：{status}"
 msgid "Process group stopped"
 msgstr "已停止进程组"
 
-#: src/gui/wine_options.rs:58
-msgid "Proton (via UMU)"
-msgstr "Proton（通过 UMU）"
-
-#: src/gui/wine_options.rs:86
+#: src/gui/wine_options.rs:85
 msgid "Proton HDR"
 msgstr "Proton HDR"
 
-#: src/game/wine.rs:51
+#: src/util/wine.rs:51
 msgid "Proton Wayland/HDR options require UMU mode"
 msgstr "Proton Wayland/HDR 选项需要 UMU 模式"
 
-#: src/gui/wine_options.rs:75
+#: src/gui/wine_options.rs:74
 msgid "Proton and UMU"
 msgstr "Proton 与 UMU"
 
@@ -1557,23 +4536,31 @@ msgstr "Proton 与 UMU"
 msgid "Proton archive is missing the proton file"
 msgstr "Proton 归档缺少 proton 文件"
 
-#: src/gui/wine_options.rs:69
+#: src/gui/wine_options.rs:68
 msgid "Proton directory or GE-Proton automatic selector"
 msgstr "Proton 目录，或 GE-Proton 自动选择器"
 
-#: src/gui/wine_options.rs:76
+#: plugins/xbox/manifest.json
+msgid "Proton directory or GE-Proton selector"
+msgstr "Proton 目录或 GE-Proton 自动选择器"
+
+#: src/gui/wine_options.rs:75
 msgid "Proton installation directory"
 msgstr "Proton 安装目录"
 
-#: src/gui/wine_options.rs:78
+#: src/gui/wine_options.rs:77
 msgid "Proton launch method"
 msgstr "Proton 启动方式"
 
-#: src/gui/wine_options.rs:86
+#: src/gui/wine_options.rs:85
 msgid "Proton native Wayland"
 msgstr "Proton 原生 Wayland"
 
-#: src/game/wine.rs:21
+#: plugins/xbox/manifest.json
+msgid "Proton via UMU"
+msgstr "通过 UMU 使用 Proton"
+
+#: src/util/wine.rs:21
 msgid "Proton/UMU does not support win32 prefixes"
 msgstr "Proton/UMU 不支持 win32 prefix"
 
@@ -1581,98 +4568,222 @@ msgstr "Proton/UMU 不支持 win32 prefix"
 msgid "Provide a script containing exactly one installation version"
 msgstr "请提供只包含一个安装版本的脚本"
 
-#: src/gui/mod.rs:91 src/gui/tray.rs:159
+#: plugins/arcade/manifest.json
+msgid "Punch Tape 1"
+msgstr "穿孔纸带 1"
+
+#: plugins/arcade/manifest.json
+msgid "Punch Tape 2"
+msgstr "穿孔纸带 2"
+
+#: plugins/retroarch/manifest.json
+msgid "Quake 3 Game Engine"
+msgstr "Quake 3 Game Engine"
+
+#: plugins/retroarch/manifest.json
+msgid "Quake Game Engine"
+msgstr "Quake Game Engine"
+
+#: plugins/retroarch/manifest.json
+msgid "Quake II Game Engine"
+msgstr "Quake II Game Engine"
+
+#: plugins/arcade/manifest.json
+msgid "Quickload"
+msgstr "快速载入"
+
+#: src/gui/mod.rs:168
+msgid "Quit"
+msgstr "退出"
+
+#: src/gui/mod.rs:115 src/gui/tray.rs:170
 msgid "Quit Rubbris"
 msgstr "退出 Rubbris"
 
-#: src/gui/mod.rs:89
+#: src/gui/mod.rs:110
 msgid "Quit Rubbris (Ctrl+Q)"
 msgstr "退出 Rubbris（Ctrl+Q）"
 
-#: src/gui/mod.rs:67
+#: src/gui/mod.rs:85
 msgid "Quitting; waiting for task cleanup…"
 msgstr "正在退出，等待当前任务清理…"
 
-#: src/gui/add_game.rs:41
+#: plugins/sega/manifest.json plugins/sony/manifest.json
+#: plugins/xbox/manifest.json
+msgid "Quotes are supported; no shell expansion"
+msgstr "支持引号，不执行 shell 展开"
+
+#: plugins/arcade/main.rs:14 plugins/mednafen/main.rs:14
+#: plugins/nintendo/main.rs:78 plugins/retroarch/main.rs:30
+msgid "ROM"
+msgstr "ROM"
+
+#: plugins/arcade/manifest.json
+msgid "ROM and BIOS directory"
+msgstr "ROM 与 BIOS 目录"
+
+#: plugins/arcade/manifest.json plugins/atari/manifest.json
+#: plugins/commodore/manifest.json plugins/intellivision/manifest.json
+#: plugins/mednafen/manifest.json plugins/msx/manifest.json
+#: plugins/nintendo/manifest.json plugins/odyssey/manifest.json
+#: plugins/retroarch/manifest.json plugins/sega/manifest.json
+msgid "ROM file"
+msgstr "ROM 文件"
+
+#: plugins/arcade/main.rs:38
+msgid "ROM has no parent directory"
+msgstr "ROM 缺少父目录"
+
+#: plugins/sega/main.rs:19
+msgid "ROM or disc image"
+msgstr "ROM 或光盘镜像"
+
+#: src/plugin_api/mod.rs:175
+msgid "RPC frame exceeds limit; paginate the result"
+msgstr "RPC 消息超过限制，请对结果分页"
+
+#: plugins/sony/manifest.json
+msgid "RPCS3"
+msgstr "RPCS3"
+
+#: plugins/retroarch/manifest.json
+msgid "RPG Maker 2000/2003 Game Engine"
+msgstr "RPG Maker 2000/2003 Game Engine"
+
+#: src/gui/add_game.rs:42
 msgid "Read local Lutris or Steam games"
 msgstr "读取本机 Lutris 或 Steam 游戏"
 
-#: src/gui/preferences.rs:50
-msgid ""
-"Read locally installed games and launch them using the Steam client in PATH. "
-"Steam manages game execution, stopping, and playtime."
-msgstr ""
-"读取本机已安装条目，通过 PATH 中的 Steam 客户端启动。游戏的运行、停止和时长"
-"由 Steam 管理。"
+#: plugins/steam/manifest.json
+msgid "Read locally installed games and launch them using the Steam client in PATH. Steam manages game execution, stopping, and playtime."
+msgstr "读取本机已安装条目，通过 PATH 中的 Steam 客户端启动。游戏的运行、停止和时长由 Steam 管理。"
 
-#: src/gui/preferences.rs:48
+#: src/gui/preferences.rs:68
 msgid "Read the local Lutris library"
 msgstr "读取本地 Lutris 游戏库"
 
-#: src/gui/preferences.rs:53
-msgid "Read the local Steam library"
-msgstr "读取本地 Steam 游戏库"
+#: src/gui/preferences.rs:189
+msgid "Read the local game library"
+msgstr "读取本地游戏库"
 
-#: src/gui/mod.rs:419
+#: src/gui/mod.rs:572
 msgid "Reading Lutris library…"
 msgstr "正在读取 Lutris 游戏库…"
 
-#: src/gui/mod.rs:427
-msgid "Reading local Steam games…"
-msgstr "正在读取本地 Steam 游戏…"
+#: plugins/retroarch/manifest.json
+msgid "Redbook"
+msgstr "Redbook"
+
+#: plugins/sega/manifest.json
+msgid "Redream"
+msgstr "Redream"
 
 #: src/gui/execution_options.rs:34
 msgid "Reduce PulseAudio latency"
 msgstr "降低 PulseAudio 延迟"
 
-#: src/gui/mod.rs:382
+#: plugins/sega/manifest.json
+msgid "Region"
+msgstr "地区"
+
+#: src/gui/mod.rs:535
 msgid "Registry Editor"
 msgstr "注册表编辑器"
 
-#: src/gui/mod.rs:335
+#: plugins/sega/manifest.json
+msgid "Reicast"
+msgstr "Reicast"
+
+#: plugins/sega/main.rs:35
+msgid "Reicast disc image paths cannot contain commas or line breaks"
+msgstr "Reicast 光盘镜像路径不能包含逗号或换行"
+
+#: src/gui/mod.rs:487
 msgid "Remove"
 msgstr "移除"
 
-#: src/gui/library.rs:123
-msgid "Remove from favorites"
+#: src/gui/config.rs:89
+msgid "Remove Game"
+msgstr "移除游戏"
+
+#: src/gui/plugin_ui.rs:114
+msgid "Remove Installed Version?"
+msgstr "删除已安装版本？"
+
+#: src/gui/plugin_resources.rs:77
+msgid "Remove Installed Version…"
+msgstr "删除已安装版本…"
+
+#: src/gui/config.rs:94
+msgid "Remove Managed Game"
+msgstr "移除托管游戏"
+
+#: src/gui/plugin_ui.rs:116
+msgid "Remove Version"
+msgstr "删除版本"
+
+#: src/gui/library.rs:87
+msgid "Remove from Favorites"
 msgstr "取消收藏"
 
-#: src/gui/mod.rs:333
+#: src/gui/mod.rs:485
 msgid "Remove from library?"
 msgstr "从游戏库移除？"
 
-#: src/gui/config.rs:70
-msgid "Remove game"
-msgstr "移除游戏"
+#: src/gui/mod.rs:485
+msgid "Remove the Rubbris record for “{name}”, keeping game files and platform installation records. Import the game again to add it back."
+msgstr "将移除“{name}”的 Rubbris 记录，保留游戏文件和平台安装记录。重新导入可再次添加。"
 
-#: src/gui/config.rs:75
-msgid "Remove managed game"
-msgstr "移除托管游戏"
-
-#: src/gui/mod.rs:333
+#: src/gui/plugin_ui.rs:115
 msgid ""
-"Remove the Rubbris record for “{name}”, keeping game files and platform "
-"installation records. Import the game again to add it back."
-msgstr ""
-"将移除“{name}”的 Rubbris 记录，保留游戏文件和平台安装记录。重新导入可再次添"
-"加。"
+"Remove version “{version}” from:\n"
+"{directory}\n"
+"Only this managed installation is removed. Games and firmware are kept."
+msgstr "删除版本“{version}”：\n{directory}\n仅删除此托管安装，保留游戏与固件。"
 
 #: src/gui/categories.rs:42 src/gui/categories.rs:49
 msgid "Rename category"
 msgstr "重命名分类"
 
-#: src/game/mod.rs:17
-msgid ""
-"Requesting Steam launch for app {id}; Steam manages the game lifecycle.\n"
-msgstr "请求 Steam 启动 App {id}；游戏生命周期由 Steam 管理。\n"
+#: plugins/nintendo/manifest.json
+msgid "Render upside down"
+msgstr "倒置渲染"
 
-#: src/gui/details.rs:48
+#: plugins/arcade/manifest.json
+msgid "Required for computer and console machines"
+msgstr "计算机和主机机型必填"
+
+#: src/plugin/mod.rs:93
+msgid "Required plugin is disabled: {name}"
+msgstr "所需插件已禁用：{name}"
+
+#: src/plugin/mod.rs:92
+msgid "Required plugin is not installed: {id}"
+msgstr "未安装所需插件：{id}"
+
+#: src/plugin/mod.rs:94
+msgid "Required plugin is unavailable: {error}"
+msgstr "所需插件不可用：{error}"
+
+#: src/gui/details.rs:54
 msgid "Reserved content area"
 msgstr "预留内容区域"
+
+#: plugins/intellivision/manifest.json
+msgid "Resolution"
+msgstr "分辨率"
 
 #: src/game/enhancements.rs:30
 msgid "Resolution height"
 msgstr "分辨率高度"
+
+#: plugins/atari/main.rs:76 plugins/atari/main.rs:78
+msgid "Resolution must be desktop or WIDTHxHEIGHT"
+msgstr "分辨率必须为 desktop 或 宽x高"
+
+#: plugins/mednafen/main.rs:25 plugins/mednafen/main.rs:26
+msgid "Resolution must use WIDTHxHEIGHT"
+msgstr "分辨率必须采用宽x高格式"
 
 #: src/game/enhancements.rs:29
 msgid "Resolution must use widthxheight, for example 1920x1080"
@@ -1682,9 +4793,17 @@ msgstr "分辨率格式须为 宽x高，例如 1920x1080"
 msgid "Resolution width"
 msgstr "分辨率宽度"
 
+#: src/plugin/resources.rs:66
+msgid "Resource executable escapes its installation"
+msgstr "资源程序超出安装目录"
+
 #: src/game/script.rs:68
 msgid "Resource is missing a URL"
 msgstr "资源缺少 url"
+
+#: src/gui/plugin_resources.rs:40
+msgid "Resources"
+msgstr "资源"
 
 #: src/gui/execution_options.rs:42
 msgid "Restore desktop display settings on exit"
@@ -1694,11 +4813,23 @@ msgstr "退出后恢复桌面显示设置"
 msgid "Retrieved {count} component versions"
 msgstr "已获取 {count} 个组件版本"
 
-#: src/gui/components.rs:30
-msgid "Root directory"
+#: plugins/retroarch/manifest.json
+msgid "RetroArch"
+msgstr "RetroArch"
+
+#: plugins/retroarch/main.rs:49
+msgid "RetroArch configuration"
+msgstr "RetroArch 配置"
+
+#: plugins/retroarch/manifest.json
+msgid "Rick Dangerous Game Engine"
+msgstr "Rick Dangerous Game Engine"
+
+#: src/gui/components.rs:33
+msgid "Root Directory"
 msgstr "根目录"
 
-#: src/gui/mod.rs:105 src/gui/mod.rs:79
+#: src/gui/mod.rs:129 src/gui/mod.rs:97
 msgid "Rubbris"
 msgstr "Rubbris"
 
@@ -1707,51 +4838,51 @@ msgstr "Rubbris"
 msgid "Rubbris components"
 msgstr "Rubbris 组件"
 
-#: src/gui/add_game.rs:52
-msgid ""
-"Run an .exe or .msi in a separate data directory and Wine prefix. Select the "
-"game executable after installation."
-msgstr ""
-"在独立数据目录与 Wine prefix 中运行 .exe 或 .msi。安装结束后选择实际游戏程"
-"序。"
+#: src/gui/add_game.rs:55
+msgid "Run an .exe or .msi in a separate data directory and Wine prefix. Select the game executable after installation."
+msgstr "在独立数据目录与 Wine prefix 中运行 .exe 或 .msi。安装结束后选择实际游戏程序。"
 
 #: src/gui/enhancements.rs:55
 msgid "Run games in a separate compositor. Requires Gamescope to be installed."
 msgstr "在独立合成器中运行游戏，需系统已安装工具。"
 
+#: src/gui/preferences.rs:55
+msgid "Run in Background"
+msgstr "后台运行"
+
 #: src/gui/execution_options.rs:27
 msgid "Run in a terminal"
 msgstr "在终端中运行"
 
-#: src/gui/preferences.rs:35
-msgid "Run in background"
-msgstr "后台运行"
-
-#: src/gui/add_game.rs:63
+#: src/gui/add_game.rs:66
 msgid "Run installation script"
 msgstr "运行安装脚本"
 
-#: src/gui/add_game.rs:55
+#: src/gui/add_game.rs:58
 msgid "Run installer"
 msgstr "运行安装程序"
 
-#: src/gui/add_game.rs:63
+#: src/gui/plugin_ui.rs:8
+msgid "Run plugin action?"
+msgstr "运行插件操作？"
+
+#: src/gui/add_game.rs:66
 msgid "Run the selected JSON or YAML script"
 msgstr "执行所选 JSON 或 YAML 脚本"
 
-#: src/gui/config.rs:61
+#: src/gui/config.rs:76
 msgid "Runner"
 msgstr "运行方式"
 
-#: src/gui/preferences.rs:47
+#: src/gui/preferences.rs:67
 msgid "Runner directory"
 msgstr "运行器目录"
 
-#: src/gui/mod.rs:270
+#: src/gui/mod.rs:422
 msgid "Running Windows installer…"
 msgstr "正在运行 Windows 安装程序…"
 
-#: src/gui/mod.rs:390
+#: src/gui/mod.rs:543
 msgid "Running Wine tool…"
 msgstr "执行 Wine 工具…"
 
@@ -1763,23 +4894,41 @@ msgstr "执行命令：{program} {arguments}\n"
 msgid "Running installation script"
 msgstr "执行安装脚本"
 
-#: src/gui/config.rs:87
+#: src/gui/mod.rs:277 src/gui/mod.rs:691
+msgid "Running plugin task…"
+msgstr "正在执行插件任务…"
+
+#: plugins/xbox/manifest.json
+msgid "Runs the Windows build through the configured Wine or Proton compatibility tool."
+msgstr "通过配置的 Wine 或 Proton 兼容工具运行 Windows 构建。"
+
+#: src/gui/config.rs:106
 msgid "Runtime directory"
 msgstr "运行时目录"
 
 #: src/runtime/mod.rs:157
-msgid ""
-"Runtime directory contains no shared libraries or supported library "
-"directories (lib, lib64, usr/lib, etc.)"
+msgid "Runtime directory contains no shared libraries or supported library directories (lib, lib64, usr/lib, etc.)"
 msgstr "运行时目录中没有共享库或受支持的库目录（lib、lib64、usr/lib 等）"
 
 #: src/runtime/mod.rs:146
 msgid "Runtime directory must be a valid absolute path"
 msgstr "运行时目录须为有效的绝对路径"
 
-#: src/gui/mod.rs:127
+#: src/gui/mod.rs:173
 msgid "Runtime logs"
 msgstr "运行日志"
+
+#: plugins/nintendo/manifest.json
+msgid "Ryujinx"
+msgstr "Ryujinx"
+
+#: plugins/retroarch/manifest.json
+msgid "SAM coupe"
+msgstr "SAM coupe"
+
+#: plugins/nintendo/manifest.json
+msgid "SDL"
+msgstr "SDL"
 
 #: src/gui/execution_options.rs:35
 msgid "SDL controller mapping or mapping file path"
@@ -1789,11 +4938,19 @@ msgstr "SDL 手柄映射或映射文件路径"
 msgid "SDL fullscreen display index"
 msgstr "SDL 全屏显示器序号"
 
-#: src/gui/mod.rs:552
+#: plugins/arcade/manifest.json
+msgid "SDL2"
+msgstr "SDL2"
+
+#: plugins/retroarch/manifest.json
+msgid "SEGA Visual Memory Unit"
+msgstr "SEGA Visual Memory Unit"
+
+#: src/gui/mod.rs:725
 msgid "SHA-256"
 msgstr "SHA-256"
 
-#: src/net/mod.rs:84
+#: src/net/mod.rs:84 src/plugin/resources.rs:169
 msgid "SHA-256 verification failed; the component was not installed"
 msgstr "SHA-256 校验失败，组件未安装"
 
@@ -1801,25 +4958,39 @@ msgstr "SHA-256 校验失败，组件未安装"
 msgid "SHA-256: {digest}\n"
 msgstr "SHA-256：{digest}\n"
 
+#: plugins/sega/manifest.json
+msgid "SMS, GG or ZIP"
+msgstr "SMS、GG 或 ZIP"
+
+#: plugins/retroarch/manifest.json
+msgid "SNK Neo Geo CD"
+msgstr "SNK Neo Geo CD"
+
+#: plugins/mednafen/manifest.json
+msgid "SNK Neo Geo Pocket (Color) games"
+msgstr "SNK Neo Geo Pocket (Color) 游戏"
+
+#: plugins/retroarch/manifest.json
+msgid "Saturn"
+msgstr "Saturn"
+
 #: src/gui/appearance.rs:29
 msgid "Save"
 msgstr "保存"
 
-#: src/gui/mod.rs:631
+#: src/gui/mod.rs:807
 msgid "Saving library and settings…"
 msgstr "正在保存游戏库与设置…"
 
-#: src/gui/wine_options.rs:66
-msgid ""
-"Scan automatically when opening settings, or refresh manually. Scanning "
-"keeps the selected version."
-msgstr "打开配置时自动扫描；也可手动刷新。扫描不切换当前版本。"
+#: plugins/commodore/manifest.json plugins/odyssey/manifest.json
+msgid "Scanlines"
+msgstr "扫描线"
 
 #: src/storage/discovery.rs:145
 msgid "Scanned directory exceeds 10000 entries"
 msgstr "扫描目录条目超过 10000"
 
-#: src/gui/mod.rs:401
+#: src/gui/mod.rs:554
 msgid "Scanning local Wine and Proton installations…"
 msgstr "正在扫描本机 Wine 与 Proton…"
 
@@ -1859,37 +5030,162 @@ msgstr "脚本路径超出托管目录"
 msgid "Script path traverses a symbolic link"
 msgstr "脚本路径经过符号链接"
 
-#: src/gui/wine_options.rs:64
-msgid ""
-"Search Steam libraries, compatibilitytools.d, Lutris runners, Rubbris "
-"components and PATH without running discovered executables"
-msgstr ""
-"检查 Steam 库、compatibilitytools.d、Lutris runners、Rubbris 组件和 PATH，不"
-"执行发现的程序"
+#: src/gui/mod.rs:168
+msgid "Search"
+msgstr "搜索"
 
-#: src/gui/library.rs:239
+#: src/gui/wine_options.rs:64
+msgid "Search Steam libraries, compatibilitytools.d, Lutris runners, Rubbris components and PATH without running discovered executables"
+msgstr "检查 Steam 库、compatibilitytools.d、Lutris runners、Rubbris 组件和 PATH，不执行发现的程序"
+
+#: src/gui/library.rs:283
 msgid "Search games"
 msgstr "搜索游戏"
 
-#: src/gui/mod.rs:51
+#: plugins/retroarch/manifest.json
+msgid "Sega 8-bit"
+msgstr "Sega 8-bit"
+
+#: plugins/retroarch/manifest.json
+msgid "Sega 8-bit (MS/GG/SG-1000)"
+msgstr "Sega 8-bit (MS/GG/SG-1000)"
+
+#: plugins/retroarch/manifest.json
+msgid "Sega 8/16-bit (Various)"
+msgstr "Sega 8/16-bit (Various)"
+
+#: plugins/retroarch/manifest.json
+msgid "Sega 8/16-bit + 32X (Various)"
+msgstr "Sega 8/16-bit + 32X (Various)"
+
+#: plugins/sega/manifest.json
+msgid "Sega Consoles"
+msgstr "世嘉游戏机"
+
+#: plugins/retroarch/manifest.json
+msgid "Sega Dreamcast"
+msgstr "Sega Dreamcast"
+
+#: plugins/sega/manifest.json
+msgid "Sega Dreamcast · Redream"
+msgstr "世嘉 Dreamcast · Redream"
+
+#: plugins/sega/manifest.json
+msgid "Sega Dreamcast · Reicast"
+msgstr "世嘉 Dreamcast · Reicast"
+
+#: plugins/mednafen/manifest.json
+msgid "Sega Game Gear games"
+msgstr "Sega Game Gear 游戏"
+
+#: plugins/retroarch/manifest.json
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#: plugins/mednafen/manifest.json
+msgid "Sega Genesis/Mega Drive games"
+msgstr "Sega Genesis/Mega Drive 游戏"
+
+#: plugins/retroarch/manifest.json
+msgid "Sega Master System"
+msgstr "Sega Master System"
+
+#: plugins/sega/manifest.json
+msgid "Sega Master System / Game Gear · Osmose"
+msgstr "世嘉 Master System / Game Gear · Osmose"
+
+#: plugins/mednafen/manifest.json
+msgid "Sega Master System games"
+msgstr "Sega Master System 游戏"
+
+#: plugins/mednafen/manifest.json
+msgid "Sega Saturn games"
+msgstr "Sega Saturn 游戏"
+
+#: src/gui/mod.rs:54 src/gui/mod.rs:69
 msgid "Select"
 msgstr "选择"
 
-#: src/gui/add_game.rs:57
+#: src/gui/mod.rs:50
+msgid "Select Directory"
+msgstr "选择目录"
+
+#: src/gui/mod.rs:50
+msgid "Select File"
+msgstr "选择文件"
+
+#: src/gui/plugin_resources.rs:76
+msgid "Select Installed Version"
+msgstr "选择已安装版本"
+
+#: src/gui/add_game.rs:60
 msgid "Select Wine or Proton/UMU"
 msgstr "选择 Wine 或 Proton/UMU"
 
-#: src/service/mod.rs:9
+#: plugins/retroarch/main.rs:33
+msgid "Select a Libretro core"
+msgstr "请选择 Libretro 核心"
+
+#: plugins/arcade/main.rs:43
+msgid "Select a MAME machine identifier"
+msgstr "请选择 MAME 机型标识"
+
+#: plugins/steam/main.rs:49
 msgid "Select a Steam root directory containing steamapps"
 msgstr "请选择包含 steamapps 的 Steam 根目录"
 
-#: src/gui/add_game.rs:27
+#: plugins/sony/main.rs:22
+msgid "Select a Vita3K configuration before enabling configuration loading"
+msgstr "启用载入配置前请选择 Vita3K 配置文件"
+
+#: src/gui/plugin_resources.rs:81
+msgid "Select a local package, executable or core library"
+msgstr "选择本地安装包、程序或核心库"
+
+#: src/gui/add_game.rs:28
 msgid "Select a method to continue"
 msgstr "选择一种方式继续"
 
-#: src/gui/config.rs:243
+#: src/gui/config.rs:341
 msgid "Select a native application or Wine"
 msgstr "请选择原生程序或 Wine"
+
+#: plugins/atari/main.rs:88 plugins/classic/mod.rs:80
+msgid "Select a valid BIOS directory"
+msgstr "请选择有效的 BIOS 目录"
+
+#: plugins/arcade/main.rs:52
+msgid "Select a valid MAME storage device"
+msgstr "请选择有效的 MAME 存储设备"
+
+#: plugins/sony/main.rs:26
+msgid "Select a valid PlayStation 4 game directory"
+msgstr "请选择有效的 PlayStation 4 游戏目录"
+
+#: plugins/nintendo/main.rs:12
+msgid "Select a valid emulator data directory"
+msgstr "请选择有效的模拟器数据目录"
+
+#: plugins/arcade/main.rs:66 plugins/mednafen/main.rs:38
+#: plugins/retroarch/main.rs:72
+msgid "Select a valid emulator directory"
+msgstr "请选择有效的模拟器目录"
+
+#: src/plugin/resources.rs:125
+msgid "Select a valid emulator package"
+msgstr "请选择有效的模拟器安装包"
+
+#: plugins/atari/main.rs:49 src/plugin_sdk/mod.rs:56
+msgid "Select a valid {label} file"
+msgstr "请选择有效的{label}文件"
+
+#: src/gui/mod.rs:248 src/gui/mod.rs:250 src/gui/mod.rs:251
+msgid "Select a version"
+msgstr "选择版本"
+
+#: src/gui/add_game.rs:47
+msgid "Select an emulator and a game ROM or image"
+msgstr "选择模拟器和游戏 ROM 或镜像"
 
 #: src/gui/wine_options.rs:57
 msgid "Select an installed version or enter an executable path."
@@ -1903,19 +5199,15 @@ msgstr "选择 Banner 图片"
 msgid "Select categories"
 msgstr "选择分类"
 
-#: src/gui/components.rs:22
-msgid "Select component"
-msgstr "选择组件"
-
-#: src/gui/mod.rs:44 src/gui/mod.rs:49
+#: src/gui/mod.rs:62 src/gui/mod.rs:67
 msgid "Select directory"
 msgstr "选择目录"
 
-#: src/gui/mod.rs:44 src/gui/mod.rs:49
+#: src/gui/mod.rs:62 src/gui/mod.rs:67
 msgid "Select file"
 msgstr "选择文件"
 
-#: src/gui/config.rs:57
+#: src/gui/config.rs:72
 msgid "Select game executable"
 msgstr "选择游戏可执行文件"
 
@@ -1931,61 +5223,86 @@ msgstr "可选择多个分类"
 msgid "Select the absolute path of an existing .exe or .msi installer"
 msgstr "请选择现有 .exe 或 .msi 安装程序的绝对路径"
 
-#: src/gui/components.rs:30
+#: src/gui/components.rs:33
 msgid "Select the component installation root"
 msgstr "选择组件安装根目录"
 
-#: src/gui/config.rs:246
+#: src/gui/config.rs:344
 msgid "Select the game executable"
 msgstr "请选择游戏可执行文件"
 
-#: src/game/wine.rs:54
+#: src/util/wine.rs:54
 msgid "Select umu mode in Wine options"
 msgstr "请在 Wine 选项中选择 umu 模式"
+
+#: src/gui/plugin_resources.rs:70
+msgid "Selected Installation"
+msgstr "选中的安装"
 
 #: src/process/desktop.rs:67
 msgid "Selected monitor is not connected"
 msgstr "所选显示器不在连接列表中"
 
-#: src/gui/config.rs:65
-msgid ""
-"Separate category names with commas or newlines. A game can belong to "
-"multiple categories."
+#: src/gui/config.rs:84
+msgid "Separate category names with commas or newlines. A game can belong to multiple categories."
 msgstr "分类名称以逗号或换行分隔，一个游戏可属于多个分类。"
 
-#: src/gui/library.rs:229 src/gui/preferences.rs:27
+#: src/gui/library.rs:273 src/gui/preferences.rs:34 src/gui/preferences.rs:37
+#: src/gui/preferences.rs:39
 msgid "Settings"
 msgstr "设置"
 
-#: src/gui/tray.rs:148
+#: src/gui/config.rs:115
+msgid "Shared emulator and launch settings are managed in plugin preferences"
+msgstr "共用的模拟器和启动选项在全局插件设置中管理"
+
+#: src/gui/preferences.rs:131
+msgid "Shared paths are used when a game leaves the corresponding field empty"
+msgstr "游戏对应字段留空时使用公共路径"
+
+#: plugins/arcade/manifest.json plugins/atari/manifest.json
+#: plugins/commodore/manifest.json plugins/intellivision/manifest.json
+#: plugins/mednafen/manifest.json plugins/msx/manifest.json
+#: plugins/nintendo/manifest.json plugins/odyssey/manifest.json
+#: plugins/pico8/manifest.json plugins/retroarch/manifest.json
+#: plugins/sega/manifest.json plugins/sony/manifest.json
+#: plugins/xbox/manifest.json
+msgid "Shared settings for this emulator. Game-specific paths and configuration files are set on each game."
+msgstr "此模拟器的全局设置。游戏专属路径和配置文件在各游戏中设置。"
+
+#: plugins/retroarch/manifest.json
+msgid "Sharp X1"
+msgstr "Sharp X1"
+
+#: plugins/retroarch/manifest.json
+msgid "Sharp X68000"
+msgstr "Sharp X68000"
+
+#: src/gui/preferences.rs:54
+msgid "Show Game Type"
+msgstr "显示游戏类型"
+
+#: src/gui/tray.rs:163
 msgid "Show Window"
 msgstr "显示窗口"
 
-#: src/gui/preferences.rs:34
-msgid "Show game type"
-msgstr "显示游戏类型"
-
-#: src/gui/mod.rs:99
-msgid "Show or hide sidebar"
+#: src/gui/mod.rs:123
+msgid "Show or Hide Sidebar"
 msgstr "显示或隐藏侧栏"
 
 #: src/gui/enhancements.rs:53
 msgid "Show performance overlay"
 msgstr "显示游戏性能叠加层"
 
-#: src/gui/tray.rs:136
-msgid "Show the window, stop current tasks or quit Rubbris"
-msgstr "显示窗口、停止当前任务或退出 Rubbris"
-
-#: src/storage/discovery.rs:100 src/storage/steam.rs:161
+#: plugins/steam/library.rs:161 src/storage/discovery.rs:100
 msgid "Skipping Steam library configuration: {error}\n"
 msgstr "Steam 库配置跳过：{error}\n"
 
-#: src/storage/steam.rs:200
+#: plugins/steam/library.rs:200
 msgid "Skipping Steam manifest {name}: {error}\n"
 msgstr "Steam 清单 {name} 跳过：{error}\n"
 
-#: src/storage/steam.rs:101
+#: plugins/steam/library.rs:101
 msgid "Skipping local Steam playtime: {error}\n"
 msgstr "Steam 本地游玩时长跳过：{error}\n"
 
@@ -1993,27 +5310,99 @@ msgstr "Steam 本地游玩时长跳过：{error}\n"
 msgid "Skipping {path}: {error}\n"
 msgstr "跳过 {path}：{error}\n"
 
-#: src/gui/wine_options.rs:78
+#: plugins/arcade/manifest.json
+msgid "Slot arguments"
+msgstr "插槽参数"
+
+#: plugins/arcade/manifest.json
+msgid "Snapshot"
+msgstr "快照"
+
+#: plugins/arcade/manifest.json
+msgid "Snapshot (dump)"
+msgstr "快照（转储）"
+
+#: plugins/nintendo/manifest.json
+msgid "Snes9x"
+msgstr "Snes9x"
+
+#: plugins/arcade/manifest.json plugins/commodore/manifest.json
+msgid "Software"
+msgstr "软件"
+
+#: plugins/sony/manifest.json
+msgid "Sony Consoles"
+msgstr "索尼游戏机"
+
+#: plugins/retroarch/manifest.json
+msgid "Sony PlayStation 2"
+msgstr "Sony PlayStation 2"
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation 2 · PCSX2"
+msgstr "索尼 PlayStation 2 · PCSX2"
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation 3 · RPCS3"
+msgstr "索尼 PlayStation 3 · RPCS3"
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation 4 · ShadPS4"
+msgstr "索尼 PlayStation 4 · ShadPS4"
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation Vita · Vita3K"
+msgstr "索尼 PlayStation Vita · Vita3K"
+
+#: plugins/mednafen/manifest.json
+msgid "Sony PlayStation games"
+msgstr "Sony PlayStation 游戏"
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation · DuckStation"
+msgstr "索尼 PlayStation · DuckStation"
+
+#: plugins/mednafen/manifest.json
+msgid "Sound device"
+msgstr "声音设备"
+
+#: plugins/nintendo/manifest.json
+msgid "Sound driver"
+msgstr "音频驱动"
+
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:77
 msgid "Source store"
 msgstr "来源商店"
 
-#: src/gui/wine_options.rs:58
+#: plugins/sega/manifest.json
+msgid "Spanish"
+msgstr "西班牙语"
+
+#: plugins/xbox/manifest.json
 msgid "Standard Wine"
 msgstr "标准 Wine"
 
-#: src/gui/add_game.rs:55
+#: src/gui/add_game.rs:58
 msgid "Start Installation"
 msgstr "开始安装"
 
-#: src/gui/running.rs:47
+#: plugins/pico8/manifest.json
+msgid "Start in Splore"
+msgstr "启动 Splore"
+
+#: src/gui/running.rs:50
 msgid "Starting: {name}\n"
 msgstr "启动：{name}\n"
 
-#: src/gui/library.rs:164 src/gui/preferences.rs:50
+#: plugins/steam/manifest.json
 msgid "Steam"
 msgstr "Steam"
 
-#: src/storage/steam.rs:56
+#: plugins/steam/manifest.json
+msgid "Steam App ID"
+msgstr "Steam App ID"
+
+#: plugins/steam/library.rs:56
 msgid "Steam configuration exceeds 32 MiB"
 msgstr "Steam 配置超过 32 MiB"
 
@@ -2021,17 +5410,13 @@ msgstr "Steam 配置超过 32 MiB"
 msgid "Steam custom tools"
 msgstr "Steam 自定义工具"
 
-#: src/gui/preferences.rs:52
+#: plugins/steam/manifest.json
 msgid "Steam directory"
 msgstr "Steam 目录"
 
-#: src/gui/library.rs:207 src/gui/library.rs:255
+#: plugins/steam/manifest.json
 msgid "Steam games"
 msgstr "Steam 游戏"
-
-#: src/game/mod.rs:22
-msgid "Steam launch request failed: {e}"
-msgstr "Steam 启动请求失败：{e}"
 
 #: src/storage/discovery.rs:128
 msgid "Steam library"
@@ -2041,15 +5426,15 @@ msgstr "Steam 游戏库"
 msgid "Steam library configuration exceeds 2 MiB; skipping\n"
 msgstr "Steam 库配置超过 2 MiB，跳过\n"
 
-#: src/storage/discovery.rs:107 src/storage/steam.rs:164
+#: plugins/steam/library.rs:164 src/storage/discovery.rs:107
 msgid "Steam library count exceeds 512"
 msgstr "Steam 库数量超过 512"
 
-#: src/storage/steam.rs:176
+#: plugins/steam/library.rs:176
 msgid "Steam library directory exceeds the entry limit"
 msgstr "Steam 库目录条目超过限制"
 
-#: src/storage/steam.rs:29
+#: plugins/steam/library.rs:29
 msgid "Steam manifest contains unsupported unquoted content"
 msgstr "Steam 清单包含不支持的未加引号内容"
 
@@ -2057,11 +5442,11 @@ msgstr "Steam 清单包含不支持的未加引号内容"
 msgid "Step {number}: {command}\n"
 msgstr "步骤 {number}：{command}\n"
 
-#: src/gui/tray.rs:153
+#: src/gui/tray.rs:170
 msgid "Stop Current Tasks"
 msgstr "停止当前任务"
 
-#: src/gui/details.rs:53
+#: src/gui/details.rs:59
 msgid "Stop Game"
 msgstr "停止游戏"
 
@@ -2069,27 +5454,51 @@ msgstr "停止游戏"
 msgid "Stop game when this file is removed"
 msgstr "删除后停止游戏的文件路径"
 
-#: src/gui/running.rs:44 src/gui/tasks.rs:98
+#: src/gui/mod.rs:311 src/gui/mod.rs:361
+msgid "Stop running tasks before reordering games"
+msgstr "请先停止运行中的任务，再调整游戏顺序"
+
+#: src/gui/running.rs:47 src/gui/tasks.rs:111
 msgid "Stop task"
 msgstr "终止任务"
 
-#: src/gui/mod.rs:483
+#: src/gui/mod.rs:638
 msgid "Stopping current task…"
 msgstr "正在停止当前任务…"
+
+#: plugins/arcade/manifest.json
+msgid "Storage type"
+msgstr "存储设备类型"
+
+#: plugins/sega/manifest.json
+msgid "Stretch"
+msgstr "拉伸"
+
+#: plugins/nintendo/manifest.json
+msgid "Super Nintendo (Snes9x)"
+msgstr "超级任天堂（Snes9x）"
+
+#: plugins/retroarch/manifest.json
+msgid "Super Nintendo Entertainment System"
+msgstr "Super Nintendo Entertainment System"
+
+#: plugins/retroarch/manifest.json
+msgid "Super Nintendo Entertainment System / Game Boy / Game Boy Color"
+msgstr "Super Nintendo Entertainment System / Game Boy / Game Boy Color"
+
+#: plugins/retroarch/manifest.json
+msgid "Supervision"
+msgstr "Supervision"
 
 #: src/storage/archive.rs:30
 msgid "Supported archives: tar, tar.gz, tar.xz and tar.zst"
 msgstr "支持 tar、tar.gz、tar.xz、tar.zst 归档"
 
-#: src/gui/add_game.rs:61
-msgid ""
-"Supports JSON / YAML. Resources, files and prefixes are stored in Rubbris-"
-"managed directories. Unsupported instructions are rejected."
-msgstr ""
-"支持 JSON / YAML；资源、文件与 prefix 存放在 Rubbris 托管目录。未支持指令将拒"
-"绝执行。"
+#: src/gui/add_game.rs:64
+msgid "Supports JSON / YAML. Resources, files and prefixes are stored in Rubbris-managed directories. Unsupported instructions are rejected."
+msgstr "支持 JSON / YAML；资源、文件与 prefix 存放在 Rubbris 托管目录。未支持指令将拒绝执行。"
 
-#: src/gui/config.rs:58
+#: src/gui/config.rs:73
 msgid "Supports quotes; shell expansion is not performed"
 msgstr "支持引号，不执行 shell 展开"
 
@@ -2101,11 +5510,15 @@ msgstr "运行时暂停 KWin 合成器"
 msgid "System Wine"
 msgstr "系统 Wine"
 
-#: src/gui/tray.rs:33 src/gui/tray.rs:87
+#: plugins/sega/manifest.json
+msgid "System language"
+msgstr "系统语言"
+
+#: src/gui/tray.rs:42 src/gui/tray.rs:99
 msgid "System tray disabled"
 msgstr "托盘已禁用"
 
-#: src/gui/tray.rs:105
+#: src/gui/tray.rs:121
 msgid "System tray disconnected"
 msgstr "托盘连接已断开"
 
@@ -2113,45 +5526,78 @@ msgstr "托盘连接已断开"
 msgid "System {program}"
 msgstr "系统 {program}"
 
-#: src/gui/tasks.rs:84
+#: plugins/retroarch/manifest.json
+msgid "TIC-80"
+msgstr "TIC-80"
+
+#: plugins/atari/manifest.json
+msgid "TOS BIOS file"
+msgstr "TOS BIOS 文件"
+
+#: src/gui/tasks.rs:97
 msgid "Task History · Current Session"
 msgstr "任务历史 · 本次会话"
 
-#: src/gui/tasks.rs:91
+#: src/gui/tasks.rs:104
 msgid "Task Log"
 msgstr "任务日志"
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:535
 msgid "Task Manager"
 msgstr "任务管理器"
 
 #: src/context/mod.rs:20 src/net/mod.rs:44 src/net/mod.rs:92
+#: src/plugin_io/mod.rs:59 src/plugin_sdk/mod.rs:87
 msgid "Task cancelled"
 msgstr "任务已取消"
 
-#: src/gui/tasks.rs:159 src/gui/tasks.rs:77 src/gui/tasks.rs:81
+#: src/gui/tasks.rs:185 src/gui/tasks.rs:90 src/gui/tasks.rs:94
 msgid "Tasks"
 msgstr "任务"
 
-#: src/gui/tasks.rs:159
+#: src/gui/tasks.rs:204
+msgid "Tasks in Progress"
+msgstr "任务进行中"
+
+#: src/gui/tasks.rs:185
 msgid "Tasks in progress"
 msgstr "任务进行中"
 
-#: src/gui/tasks.rs:178
+#: src/gui/tasks.rs:204
+msgid "Tasks · {percent}%"
+msgstr "任务 · {percent}%"
+
+#: src/gui/tasks.rs:204
 msgid "Tasks · {status}"
 msgstr "任务 · {status}"
+
+#: plugins/sega/manifest.json
+msgid "Television system"
+msgstr "电视制式"
 
 #: src/gui/execution_options.rs:27
 msgid "Terminal executable and arguments"
 msgstr "终端程序和参数"
 
-#: src/game/wine.rs:65
+#: plugins/retroarch/manifest.json
+msgid "Test for netplay"
+msgstr "Test for netplay"
+
+#: src/util/wine.rs:65
 msgid "The Proton directory is missing the proton launcher"
 msgstr "Proton 目录缺少 proton 启动文件"
 
 #: src/game/enhancements.rs:87
 msgid "The custom MangoApp executable must be named mangoapp"
 msgstr "自定义 MangoApp 程序的文件名须为 mangoapp"
+
+#: src/plugin/resources.rs:253
+msgid "The emulator package contains no supported executable"
+msgstr "模拟器安装包不含受支持的程序"
+
+#: src/plugin/mod.rs:95
+msgid "The enabled plugin does not support this game type: {kind}"
+msgstr "已启用的插件不支持此游戏类型：{kind}"
 
 #: src/game/script.rs:120
 msgid "The execute command is empty"
@@ -2181,7 +5627,7 @@ msgstr "killswitch 须为已存在的绝对路径"
 msgid "The mangoapp executable has no parent directory"
 msgstr "mangoapp 程序缺少父目录"
 
-#: src/game/wine.rs:20
+#: src/util/wine.rs:20
 msgid "The selected architecture does not match the existing prefix"
 msgstr "所选架构与已有 prefix 不符"
 
@@ -2189,95 +5635,127 @@ msgstr "所选架构与已有 prefix 不符"
 msgid "The source file has no name"
 msgstr "源文件无名称"
 
-#: src/runtime/mod.rs:8
-msgid ""
-"This entry uses Proton/UMU; version 0.2.0 supports standard Wine. Select a "
-"compatible Wine executable and prefix manually"
-msgstr ""
-"此条目使用 Proton/UMU；0.2.0 支持标准 Wine，请手动选择兼容的 Wine 与 prefix"
+#: src/gui/plugin_ui.rs:9
+msgid "This action can change or remove local game data. Continue only if you trust this plugin."
+msgstr "此操作可能更改或移除本机游戏数据。请仅在信任此插件时继续。"
 
-#: src/gui/running.rs:29
+#: src/plugin_sdk/configuration.rs:46
+msgid "This emulator uses in-game menus or configuration files; configure it while the game is running"
+msgstr "此模拟器通过游戏内菜单或配置文件设置；请在游戏运行时配置"
+
+#: src/runtime/mod.rs:8
+msgid "This entry uses Proton/UMU; version 0.2.0 supports standard Wine. Select a compatible Wine executable and prefix manually"
+msgstr "此条目使用 Proton/UMU；0.2.0 支持标准 Wine，请手动选择兼容的 Wine 与 prefix"
+
+#: src/gui/running.rs:30
 msgid "This game is already running"
 msgstr "该游戏已经在运行"
 
-#: src/game/wine.rs:59
-msgid ""
-"This prefix may belong to standard Wine. Use a new prefix or explicitly set "
-"allow_prefix_conversion=true to allow Proton conversion"
-msgstr ""
-"此 prefix 可能属于普通 Wine。请使用新 prefix，或显式设置 "
-"allow_prefix_conversion=true 允许 Proton 转换"
+#: src/gui/mod.rs:636
+msgid "This game is no longer in the library"
+msgstr "此游戏已不在游戏库中"
+
+#: src/plugin_sdk/configuration.rs:47
+msgid "This plugin does not provide an emulator configuration window"
+msgstr "此插件不提供模拟器配置窗口"
+
+#: src/util/wine.rs:59
+msgid "This prefix may belong to standard Wine. Use a new prefix or explicitly set allow_prefix_conversion=true to allow Proton conversion"
+msgstr "此 prefix 可能属于普通 Wine。请使用新 prefix，或显式设置 allow_prefix_conversion=true 允许 Proton 转换"
 
 #: src/game/execution.rs:102
-msgid ""
-"This terminal launches through a background service and cannot be reliably "
-"monitored; use xterm, foot, kitty or konsole --separate"
-msgstr ""
-"此终端通过后台服务启动，暂不能可靠监控；请选 xterm、foot、kitty 或 konsole --"
-"separate"
+msgid "This terminal launches through a background service and cannot be reliably monitored; use xterm, foot, kitty or konsole --separate"
+msgstr "此终端通过后台服务启动，暂不能可靠监控；请选 xterm、foot、kitty 或 konsole --separate"
 
-#: src/runtime/mod.rs:109
+#: src/plugin/resources.rs:157 src/runtime/mod.rs:109
 msgid "This version is installed; skipping download\n"
 msgstr "该版本已安装，跳过下载\n"
 
-#: src/storage/discovery.rs:59 src/storage/steam.rs:31
+#: plugins/retroarch/manifest.json
+msgid "Thomson MO/TO"
+msgstr "Thomson MO/TO"
+
+#: plugins/sega/manifest.json
+msgid "Time synchronization"
+msgstr "时间同步"
+
+#: src/plugin/mod.rs:153
+msgid "Too many UI controls"
+msgstr "界面控件过多"
+
+#: plugins/steam/library.rs:31 src/storage/discovery.rs:59
 msgid "Too many VDF entries"
 msgstr "VDF 条目过多"
+
+#: plugins/classic/mod.rs:66
+msgid "Too many disk images"
+msgstr "磁盘镜像过多"
+
+#: src/plugin/mod.rs:115 src/plugin/mod.rs:116 src/plugin/mod.rs:127
+msgid "Too many plugin contributions"
+msgstr "插件扩展项过多"
 
 #: src/gui/enhancements.rs:62
 msgid "Tool executables"
 msgstr "工具程序"
 
-#: src/gui/mod.rs:487 src/gui/mod.rs:500
-msgid "Tray connected"
-msgstr "托盘已连接"
+#: src/gui/preferences.rs:57
+msgid "Tray Icon"
+msgstr "托盘图标"
 
-#: src/gui/mod.rs:487 src/gui/mod.rs:496 src/gui/mod.rs:500
-msgid "Tray disabled; closing the window quits"
-msgstr "托盘已禁用，关闭窗口会退出"
-
-#: src/gui/mod.rs:487 src/gui/mod.rs:500
-msgid "Tray unavailable; closing the window quits"
-msgstr "托盘不可用，关闭窗口会退出"
-
-#: src/gui/library.rs:40
+#: src/gui/library.rs:48
 msgid "Try different keywords or select another category in the sidebar"
 msgstr "试试其他关键词，或切换左侧分类"
 
-#: src/gui/components.rs:24
+#: plugins/retroarch/manifest.json
+msgid "Tyrian Game Engine"
+msgstr "Tyrian Game Engine"
+
+#: src/gui/components.rs:27
 msgid "UMU Launcher"
 msgstr "UMU Launcher"
 
-#: src/gui/wine_options.rs:77
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:76
 msgid "UMU executable"
 msgstr "UMU 程序"
 
-#: src/gui/wine_options.rs:78
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:77
 msgid "UMU game ID"
 msgstr "UMU 游戏标识"
 
 #: src/game/script.rs:136
-msgid ""
-"UMU initializes Proton prefixes on first launch; standalone create_prefix "
-"steps are unsupported"
+msgid "UMU initializes Proton prefixes on first launch; standalone create_prefix steps are unsupported"
 msgstr "Proton prefix 由 UMU 首次运行初始化，不支持独立 create_prefix 步骤"
 
-#: src/game/mod.rs:49
-msgid ""
-"UMU selected for this Proton entry; specify its Proton installation "
-"directory to avoid silently switching to the latest version"
-msgstr ""
-"Proton 条目已选择 UMU；具体版本须填写 Proton 安装目录，禁止静默切换为最新版本"
+#: src/game/mod.rs:36
+msgid "UMU selected for this Proton entry; specify its Proton installation directory to avoid silently switching to the latest version"
+msgstr "Proton 条目已选择 UMU；具体版本须填写 Proton 安装目录，禁止静默切换为最新版本"
 
-#: src/storage/mod.rs:180
+#: plugins/sega/manifest.json
+msgid "USA"
+msgstr "美国"
+
+#: src/storage/mod.rs:179
 msgid "Unapplied system options: {options}"
 msgstr "未应用的 system 选项：{options}"
 
-#: src/storage/discovery.rs:67 src/storage/steam.rs:40
+#: src/plugin/mod.rs:394
+msgid "Undeclared plugin action"
+msgstr "插件操作未声明"
+
+#: src/plugin/mod.rs:132 src/plugin/mod.rs:283
+msgid "Undeclared plugin dependency"
+msgstr "插件依赖未声明"
+
+#: src/plugin_io/mod.rs:87 src/plugin_sdk/mod.rs:88
+msgid "Unexpected RPC response ID"
+msgstr "RPC 响应标识不符"
+
+#: plugins/steam/library.rs:40 src/storage/discovery.rs:67
 msgid "Unexpected closing brace in VDF"
 msgstr "VDF 多余的闭括号"
 
-#: src/game/wine.rs:88
+#: src/game/wine.rs:9
 msgid "Unknown Wine tool"
 msgstr "未知 Wine 工具"
 
@@ -2285,36 +5763,67 @@ msgstr "未知 Wine 工具"
 msgid "Unknown component source"
 msgstr "未知组件源"
 
-#: src/gui/wine_options.rs:82
+#: src/plugin_sdk/catalog.rs:77
+msgid "Unknown plugin resource source"
+msgstr "未知的插件资源来源"
+
+#: plugins/arcade/main.rs:12 plugins/atari/main.rs:62 plugins/atari/main.rs:67
+#: plugins/classic/mod.rs:6 plugins/mednafen/main.rs:12
+#: plugins/mednafen/main.rs:13 plugins/nintendo/main.rs:71
+#: plugins/retroarch/main.rs:13 plugins/sega/main.rs:16 plugins/sega/main.rs:17
+#: plugins/sony/main.rs:11 plugins/sony/main.rs:12 plugins/xbox/main.rs:30
+#: src/plugin/mod.rs:340 src/plugin/mod.rs:35
+#: src/plugin_sdk/configuration.rs:20
+msgid "Unregistered plugin game type"
+msgstr "未注册的插件游戏类型"
+
+#: src/gui/wine_options.rs:81
 msgid "Unspecified options use runner defaults."
 msgstr "未指定的选项使用运行器默认值。"
+
+#: src/plugin/mod.rs:140
+msgid "Unsupported UI action"
+msgstr "不支持此界面操作"
 
 #: src/game/script.rs:55
 msgid "Unsupported command {other}; the script was not executed"
 msgstr "尚不支持指令 {other}，脚本未执行"
 
 #: src/storage/state.rs:49
-msgid ""
-"Unsupported configuration version {schema}; the original file was preserved"
+msgid "Unsupported configuration version {schema}; the original file was preserved"
 msgstr "不支持配置版本 {schema}，原文件保留"
+
+#: src/plugin/resources.rs:185
+msgid "Unsupported emulator package format"
+msgstr "不支持的模拟器安装包格式"
 
 #: src/game/script.rs:108
 msgid "Unsupported extract format: {other}"
 msgstr "extract 不支持格式：{other}"
 
-#: src/game/mod.rs:113
+#: src/plugin/mod.rs:305
+msgid "Unsupported host callback or undeclared capability"
+msgstr "宿主接口不受支持或能力未声明"
+
+#: plugins/atari/main.rs:30 plugins/retroarch/main.rs:18
+#: src/plugin_sdk/mod.rs:12 src/plugin_sdk/mod.rs:37
+msgid "Unsupported plugin method"
+msgstr "不支持的插件方法"
+
+#: plugins/atari/main.rs:18 src/plugin/mod.rs:107 src/plugin_sdk/mod.rs:25
+msgid "Unsupported plugin protocol"
+msgstr "不支持此插件协议"
+
+#: src/game/mod.rs:100
 msgid "Unsupported runner: {other}"
 msgstr "尚未支持 runner：{other}"
 
-#: src/game/mod.rs:75
-msgid ""
-"Unsupported runner: {runner}; select a native application or standard Wine"
+#: src/game/mod.rs:62
+msgid "Unsupported runner: {runner}; select a native application or standard Wine"
 msgstr "不支持 runner：{runner}；请选择原生程序或标准 Wine"
 
-#: src/storage/mod.rs:104
-msgid ""
-"Unsupported runner: {runner}; this entry requires a native application or "
-"standard Wine configuration"
+#: src/storage/mod.rs:103
+msgid "Unsupported runner: {runner}; this entry requires a native application or standard Wine configuration"
 msgstr "不支持 runner：{runner}；此条目需要原生程序或标准 Wine 配置"
 
 #: src/game/script.rs:43
@@ -2325,33 +5834,47 @@ msgstr "不支持脚本运行器：{runner}"
 msgid "Unsupported script variable: {value}"
 msgstr "未支持的脚本变量：{value}"
 
-#: src/storage/discovery.rs:50 src/storage/steam.rs:27
+#: src/plugin/mod.rs:355
+msgid "Unsupported session lifecycle"
+msgstr "不支持此会话生命周期"
+
+#: plugins/steam/library.rs:27 src/storage/discovery.rs:50
 msgid "Unterminated VDF quote"
 msgstr "VDF 引号不完整"
 
 #: src/runtime/mod.rs:114
-msgid ""
-"Upstream provides no SHA-256; downloading over HTTPS and recording the local "
-"digest\n"
+msgid "Upstream provides no SHA-256; downloading over HTTPS and recording the local digest\n"
 msgstr "上游未提供 SHA-256；通过 HTTPS 下载并记录本地摘要\n"
 
 #: src/gui/execution_options.rs:31
 msgid "Use Steam Sniper runtime"
 msgstr "使用 Steam Sniper 运行时"
 
+#: src/gui/plugin_resources.rs:75
+msgid "Use This Version"
+msgstr "使用此版本"
+
 #: src/gui/execution_options.rs:42
 msgid "Use US keyboard layout while running"
 msgstr "运行时切换 US 键盘布局"
 
-#: src/gui/add_game.rs:37 src/gui/add_game.rs:45
+#: src/gui/plugin_resources.rs:80
+msgid "Use a Local Package"
+msgstr "使用本地安装包"
+
+#: src/gui/add_game.rs:38 src/gui/add_game.rs:48
 msgid "Use an Installation Script"
 msgstr "使用安装脚本"
 
-#: src/gui/wine_options.rs:89
+#: src/gui/wine_options.rs:88
 msgid "Use installed runtime directories."
 msgstr "使用已安装的运行时目录。"
 
-#: src/gui/add_game.rs:64
+#: plugins/commodore/manifest.json
+msgid "Use joysticks"
+msgstr "使用手柄"
+
+#: src/gui/add_game.rs:67
 msgid "Used for Wine installation tasks in the script"
 msgstr "用于脚本中的 Wine 安装任务"
 
@@ -2359,71 +5882,143 @@ msgstr "用于脚本中的 Wine 安装任务"
 msgid "Uses MangoApp when combined with Gamescope."
 msgstr "与 Gamescope 同用时采用 MangoApp。"
 
-#: src/storage/discovery.rs:63 src/storage/steam.rs:35
+#: plugins/retroarch/manifest.json
+msgid "Uzebox"
+msgstr "Uzebox"
+
+#: plugins/steam/library.rs:35 src/storage/discovery.rs:63
 msgid "VDF nesting exceeds the depth limit"
 msgstr "VDF 嵌套过深"
 
-#: src/gui/components.rs:24
-msgid "VKD3D-Proton"
-msgstr "VKD3D-Proton"
+#: plugins/retroarch/manifest.json
+msgid "VIC-20"
+msgstr "VIC-20"
 
-#: src/gui/components.rs:28
+#: plugins/commodore/manifest.json
+msgid "VICE"
+msgstr "VICE"
+
+#: plugins/retroarch/manifest.json
+msgid "Vectrex"
+msgstr "Vectrex"
+
+#: plugins/arcade/manifest.json plugins/retroarch/manifest.json
+msgid "Verbose logging"
+msgstr "详细日志"
+
+#: src/gui/components.rs:31 src/gui/plugin_resources.rs:62
 msgid "Version"
 msgstr "版本"
 
-#: src/gui/library.rs:123
-msgid "View game details"
+#: plugins/sega/manifest.json
+msgid "Video"
+msgstr "视频"
+
+#: plugins/arcade/manifest.json
+msgid "Video backend"
+msgstr "视频后端"
+
+#: plugins/mednafen/manifest.json
+msgid "Video scaler"
+msgstr "视频缩放器"
+
+#: plugins/odyssey/manifest.json
+msgid "Videopac+"
+msgstr "Videopac+"
+
+#: src/gui/library.rs:87
+msgid "View Game Details"
 msgstr "查看游戏详情"
 
-#: src/gui/mod.rs:88 src/gui/mod.rs:91 src/gui/running.rs:42
+#: src/gui/mod.rs:109 src/gui/mod.rs:115
+msgid "View Logs"
+msgstr "查看日志"
+
+#: src/gui/tasks.rs:112
+msgid "View Task Log"
+msgstr "查看任务日志"
+
+#: src/gui/tasks.rs:141 src/gui/tasks.rs:92
+msgid "View Tasks"
+msgstr "查看任务"
+
+#: src/gui/running.rs:45
 msgid "View logs"
 msgstr "查看日志"
 
-#: src/gui/tasks.rs:89
+#: src/gui/tasks.rs:102
 msgid "View task history"
 msgstr "查看历史任务记录"
 
-#: src/gui/tasks.rs:99
-msgid "View task log"
-msgstr "查看任务日志"
+#: plugins/retroarch/manifest.json
+msgid "Virtual Boy"
+msgstr "Virtual Boy"
 
-#: src/gui/tasks.rs:79
-msgid "View tasks"
-msgstr "查看任务"
+#: plugins/sony/manifest.json
+msgid "Vita3K"
+msgstr "Vita3K"
 
-#: src/gui/components.rs:34
-msgid "View tasks and history"
-msgstr "查看任务与历史"
+#: plugins/sony/main.rs:21
+msgid "Vita3K configuration"
+msgstr "Vita3K 配置"
+
+#: plugins/odyssey/manifest.json
+msgid "WASD and Space"
+msgstr "WASD 与空格"
+
+#: plugins/arcade/manifest.json
+msgid "Wait for VSync"
+msgstr "等待垂直同步"
 
 #: src/gui/execution_options.rs:26
 msgid "Wait for pre-launch command"
 msgstr "等待启动前命令完成"
 
-#: src/gui/mod.rs:356
+#: src/gui/mod.rs:508
 msgid "Wait for the current task to finish"
 msgstr "请等待当前任务完成"
+
+#: src/gui/mod.rs:631
+msgid "Wait for the resource removal to finish before launching a game"
+msgstr "请等待资源删除完成后再启动游戏"
+
+#: src/gui/plugin_resources.rs:61
+msgid "Website"
+msgstr "网站"
+
+#: plugins/nintendo/manifest.json
+msgid "Wii U (Cemu)"
+msgstr "Wii U（Cemu）"
 
 #: src/gui/enhancements.rs:58
 msgid "Window mode"
 msgstr "窗口模式"
 
-#: src/gui/add_game.rs:53
+#: plugins/pico8/manifest.json
+msgid "Window size"
+msgstr "窗口大小"
+
+#: src/gui/add_game.rs:56
 msgid "Windows installer path"
 msgstr "Windows 安装程序路径"
 
-#: src/gui/config.rs:97 src/gui/library.rs:164
+#: src/gui/config.rs:127 src/gui/library.rs:195
 msgid "Wine"
 msgstr "Wine"
 
-#: src/gui/wine_options.rs:85
+#: src/gui/wine_options.rs:84
 msgid "Wine FSR"
 msgstr "Wine FSR"
 
-#: src/gui/details.rs:55
+#: src/gui/config.rs:101 src/gui/config.rs:99
+msgid "Wine Prefix"
+msgstr "Wine prefix"
+
+#: src/gui/details.rs:61
 msgid "Wine Tools"
 msgstr "Wine 工具"
 
-#: src/game/wine.rs:18
+#: src/util/wine.rs:18
 msgid "Wine architecture must be auto, win32 or win64"
 msgstr "Wine 架构须为 auto、win32 或 win64"
 
@@ -2431,61 +6026,63 @@ msgstr "Wine 架构须为 auto、win32 或 win64"
 msgid "Wine archive is missing bin/wine"
 msgstr "Wine 归档缺少 bin/wine"
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:535
 msgid "Wine configuration"
 msgstr "Wine 配置"
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:535
 msgid "Wine console"
 msgstr "Wine 控制台"
 
-#: src/gui/wine_options.rs:83
+#: src/gui/wine_options.rs:82
 msgid "Wine debug output"
 msgstr "Wine 调试输出"
 
-#: src/gui/wine_options.rs:68
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:67
 msgid "Wine executable"
 msgstr "Wine 程序"
 
-#: src/gui/add_game.rs:53
+#: src/gui/add_game.rs:56
 msgid "Wine executable path or command"
 msgstr "Wine 程序路径或命令名"
 
-#: src/gui/library.rs:207 src/gui/library.rs:255 src/types/mod.rs:103
+#: src/gui/library.rs:248 src/gui/library.rs:299 src/types/mod.rs:105
 msgid "Wine games"
 msgstr "Wine 游戏"
 
-#: src/game/wine.rs:8
+#: src/util/wine.rs:8
 msgid "Wine mode must be wine or umu"
 msgstr "Wine 模式须为 wine 或 umu"
 
-#: src/gui/config.rs:80 src/gui/config.rs:82
-msgid "Wine prefix"
-msgstr "Wine prefix"
-
-#: src/game/wine.rs:11
+#: src/util/wine.rs:11
 msgid "Wine prefix must be an absolute directory path"
 msgstr "Wine prefix 须为目录绝对路径"
 
-#: src/gui/components.rs:24
+#: src/gui/components.rs:27
 msgid "Wine · Lutris"
 msgstr "Wine · Lutris"
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:535
 msgid "Winetricks"
 msgstr "Winetricks"
 
-#: src/game/wine.rs:93
-msgid ""
-"Winetricks with UMU requires a supported external entry point and cannot be "
-"launched automatically"
+#: src/game/wine.rs:14
+msgid "Winetricks with UMU requires a supported external entry point and cannot be launched automatically"
 msgstr "UMU 的 Winetricks 需使用其支持的外部入口，暂不自动调用"
 
-#: src/gui/config.rs:64
+#: plugins/retroarch/manifest.json
+msgid "Wolfenstein 3D Game Engine"
+msgstr "Wolfenstein 3D Game Engine"
+
+#: plugins/retroarch/manifest.json
+msgid "WonderSwan/Color"
+msgstr "WonderSwan/Color"
+
+#: src/gui/config.rs:77
 msgid "Working directory"
 msgstr "工作目录"
 
-#: src/game/mod.rs:100
+#: src/game/mod.rs:87
 msgid "Working directory must be a valid absolute path"
 msgstr "工作目录须为有效的绝对路径"
 
@@ -2497,9 +6094,41 @@ msgstr "未找到 X11 DISPLAY"
 msgid "X11 Desktop"
 msgstr "X11 桌面"
 
-#: src/gui/library.rs:199 src/gui/library.rs:39
+#: plugins/atari/manifest.json
+msgid "XL/XE OS ROM"
+msgstr "XL/XE 系统 ROM"
+
+#: plugins/retroarch/manifest.json
+msgid "Xbox"
+msgstr "Xbox"
+
+#: plugins/xbox/main.rs:23
+msgid "Xbox 360 game"
+msgstr "Xbox 360 游戏"
+
+#: plugins/xbox/manifest.json
+msgid "Xbox Consoles"
+msgstr "Xbox 游戏机"
+
+#: plugins/xbox/main.rs:14
+msgid "Xbox DVD image"
+msgstr "Xbox DVD 镜像"
+
+#: plugins/xbox/manifest.json
+msgid "Xenia Canary (Wine)"
+msgstr "Xenia Canary (Wine)"
+
+#: plugins/xbox/main.rs:22 plugins/xbox/manifest.json
+msgid "Xenia Windows executable"
+msgstr "Xenia Windows 程序"
+
+#: src/gui/library.rs:239 src/gui/library.rs:47
 msgid "Your library is empty"
 msgstr "你的游戏库为空"
+
+#: plugins/nintendo/manifest.json
+msgid "Yuzu"
+msgstr "Yuzu"
 
 #: src/storage/archive.rs:113
 msgid "ZIP exceeds the entry limit"
@@ -2521,43 +6150,247 @@ msgstr "ZIP 大小溢出"
 msgid "ZIP symbolic links are unsupported"
 msgstr "ZIP 符号链接不支持"
 
-#: src/gui/running.rs:67
+#: plugins/retroarch/manifest.json
+msgid "ZX Spectrum (various)"
+msgstr "ZX Spectrum (various)"
+
+#: plugins/retroarch/manifest.json
+msgid "ZX81"
+msgstr "ZX81"
+
+#: plugins/commodore/manifest.json
+msgid "Zorro III RAM (KiB)"
+msgstr "Zorro III 内存（KiB）"
+
+#: src/gui/running.rs:70
 msgid "[{name}] Background task disconnected\n"
 msgstr "[{name}] 后台任务断开\n"
 
-#: src/gui/running.rs:65
+#: src/gui/running.rs:68
 msgid "[{name}] {message}"
 msgstr "[{name}] {message}"
 
-#: src/gui/running.rs:66
+#: src/gui/running.rs:69
 msgid "[{name}] {result}\n"
 msgstr "[{name}] {result}\n"
+
+#: plugins/mednafen/manifest.json
+msgid "aspect"
+msgstr "aspect"
+
+#: plugins/mednafen/manifest.json
+msgid "aspect_int"
+msgstr "aspect_int"
+
+#: plugins/mednafen/manifest.json
+msgid "aspect_mult2"
+msgstr "aspect_mult2"
+
+#: plugins/commodore/manifest.json
+msgid "auto"
+msgstr "自动"
+
+#: plugins/arcade/manifest.json
+msgid "bitbanger"
+msgstr "串行接口"
+
+#: plugins/atari/manifest.json
+msgid "desktop or WIDTHxHEIGHT"
+msgstr "desktop 或 宽x高"
+
+#: plugins/mednafen/manifest.json
+msgid "full"
+msgstr "full"
+
+#: plugins/sony/main.rs:39
+msgid "game image or executable"
+msgstr "游戏镜像或程序"
+
+#: plugins/mednafen/manifest.json
+msgid "hq2x"
+msgstr "hq2x"
+
+#: plugins/mednafen/manifest.json
+msgid "hq3x"
+msgstr "hq3x"
+
+#: plugins/mednafen/manifest.json
+msgid "hq4x"
+msgstr "hq4x"
+
+#: plugins/intellivision/manifest.json
+msgid "jzIntv"
+msgstr "jzIntv"
+
+#: plugins/arcade/manifest.json
+msgid "magtape1"
+msgstr "磁带1"
+
+#: plugins/arcade/manifest.json
+msgid "magtape2"
+msgstr "磁带2"
+
+#: plugins/arcade/manifest.json
+msgid "magtape3"
+msgstr "磁带3"
+
+#: plugins/arcade/manifest.json
+msgid "magtape4"
+msgstr "磁带4"
+
+#: plugins/arcade/manifest.json
+msgid "microtape1"
+msgstr "微型磁带1"
+
+#: plugins/arcade/manifest.json
+msgid "microtape2"
+msgstr "微型磁带2"
+
+#: plugins/arcade/manifest.json
+msgid "midiin"
+msgstr "MIDI 输入"
+
+#: plugins/arcade/manifest.json
+msgid "midiout"
+msgstr "MIDI 输出"
+
+#: plugins/mednafen/manifest.json
+msgid "nn2x"
+msgstr "nn2x"
+
+#: plugins/mednafen/manifest.json
+msgid "nn3x"
+msgstr "nn3x"
+
+#: plugins/mednafen/manifest.json
+msgid "nn4x"
+msgstr "nn4x"
+
+#: plugins/mednafen/manifest.json
+msgid "nny2x"
+msgstr "nny2x"
+
+#: plugins/mednafen/manifest.json
+msgid "nny3x"
+msgstr "nny3x"
+
+#: plugins/mednafen/manifest.json
+msgid "nny4x"
+msgstr "nny4x"
+
+#: plugins/mednafen/manifest.json
+msgid "none"
+msgstr "none"
+
+#: plugins/msx/manifest.json
+msgid "openMSX"
+msgstr "openMSX"
+
+#: plugins/commodore/manifest.json
+msgid "picasso-ii"
+msgstr "picasso-ii"
+
+#: plugins/commodore/manifest.json
+msgid "picasso-ii+"
+msgstr "picasso-ii+"
+
+#: plugins/commodore/manifest.json
+msgid "picasso-iv"
+msgstr "picasso-iv"
+
+#: plugins/commodore/manifest.json
+msgid "picasso-iv-z2"
+msgstr "picasso-iv-z2"
+
+#: plugins/commodore/manifest.json
+msgid "picasso-iv-z3"
+msgstr "picasso-iv-z3"
+
+#: plugins/arcade/manifest.json
+msgid "romimage1"
+msgstr "ROM 镜像1"
+
+#: plugins/arcade/manifest.json
+msgid "romimage2"
+msgstr "ROM 镜像2"
+
+#: plugins/arcade/manifest.json
+msgid "romimage3"
+msgstr "ROM 镜像3"
+
+#: plugins/arcade/manifest.json
+msgid "romimage4"
+msgstr "ROM 镜像4"
+
+#: plugins/arcade/manifest.json
+msgid "romimage5"
+msgstr "ROM 镜像5"
 
 #: src/gui/execution_options.rs:31
 msgid "run-in-sniper executable path"
 msgstr "run-in-sniper 程序路径"
 
-#: src/storage/mod.rs:62
+#: plugins/mednafen/manifest.json
+msgid "scale2x"
+msgstr "scale2x"
+
+#: plugins/mednafen/manifest.json
+msgid "scale3x"
+msgstr "scale3x"
+
+#: plugins/mednafen/manifest.json
+msgid "scale4x"
+msgstr "scale4x"
+
+#: plugins/sony/manifest.json
+msgid "shadPS4"
+msgstr "shadPS4"
+
+#: plugins/mednafen/manifest.json
+msgid "super2xsai"
+msgstr "super2xsai"
+
+#: plugins/mednafen/manifest.json
+msgid "supereagle"
+msgstr "supereagle"
+
+#: src/storage/mod.rs:61
 msgid "system.env must be a mapping"
 msgstr "system.env 须为映射"
 
-#: src/storage/mod.rs:72
+#: src/storage/mod.rs:71
 msgid "system.{key} must be a boolean"
 msgstr "system.{key} 须为布尔值"
+
+#: plugins/commodore/manifest.json
+msgid "uaegfx"
+msgstr "uaegfx"
+
+#: plugins/commodore/manifest.json
+msgid "uaegfx-z2"
+msgstr "uaegfx-z2"
+
+#: plugins/commodore/manifest.json
+msgid "uaegfx-z3"
+msgstr "uaegfx-z3"
+
+#: plugins/xbox/manifest.json
+msgid "xemu"
+msgstr "xemu"
 
 #: src/gui/details_layout.rs:12
 msgid "{hours} hours {minutes} minutes"
 msgstr "{hours} 小时 {minutes} 分钟"
 
-#: src/game/wine.rs:45
+#: src/util/wine.rs:45
 msgid "{key} must point to an installed runtime directory"
 msgstr "{key} 须为已安装运行时目录"
 
-#: src/gui/library.rs:165
+#: src/gui/library.rs:196
 msgid "{kind} · Check configuration"
 msgstr "{kind} · 配置需检查"
 
-#: src/gui/wine_options.rs:112
+#: src/gui/wine_options.rs:111
 msgid "{kind} · {name} · {source}"
 msgstr "{kind} · {name} · {source}"
 
@@ -2569,11 +6402,11 @@ msgstr "{label}须为整数"
 msgid "{label} must be between {minimum} and {maximum}"
 msgstr "{label}须在 {minimum} 至 {maximum} 之间"
 
-#: src/gui/mod.rs:579
+#: src/gui/mod.rs:753
 msgid "{label} · {current}"
 msgstr "{label} · {current}"
 
-#: src/gui/mod.rs:578
+#: src/gui/mod.rs:752
 msgid "{label} · {current} / {total} MiB"
 msgstr "{label} · {current} / {total} MiB"
 
@@ -2581,11 +6414,11 @@ msgstr "{label} · {current} / {total} MiB"
 msgid "{minutes} minutes"
 msgstr "{minutes} 分钟"
 
-#: src/gui/mod.rs:552
+#: src/gui/mod.rs:725
 msgid "{name} {version} · {checksum}"
 msgstr "{name} {version} · {checksum}"
 
-#: src/storage/mod.rs:22
+#: src/storage/mod.rs:21
 msgid "{path}: configuration must be a mapping"
 msgstr "{path}：配置须为映射"
 
@@ -2601,6 +6434,288 @@ msgstr "{program} 已取消或超时"
 msgid "{seconds} seconds"
 msgstr "{seconds} 秒"
 
-#: src/gui/library.rs:37
+#: src/gui/library.rs:45
 msgid "{shown} / {total} games"
 msgstr "{shown} / {total} 个游戏"
+
+#: plugins/sega/manifest.json
+msgid "×1"
+msgstr "×1"
+
+#: plugins/sega/manifest.json
+msgid "×2"
+msgstr "×2"
+
+#: plugins/sega/manifest.json
+msgid "×3"
+msgstr "×3"
+
+#: plugins/sega/manifest.json
+msgid "×4"
+msgstr "×4"
+
+#: plugins/sega/manifest.json
+msgid "×5"
+msgstr "×5"
+
+#: plugins/sega/manifest.json
+msgid "×6"
+msgstr "×6"
+
+#: plugins/sega/manifest.json
+msgid "×7"
+msgstr "×7"
+
+#: plugins/sega/manifest.json
+msgid "×8"
+msgstr "×8"
+
+#: src/gui/execution_options.rs:57
+msgid "−1 uses the default"
+msgstr "−1 表示使用默认值"
+
+#~ msgid "RetroArch executable"
+#~ msgstr "RetroArch 程序"
+
+#~ msgid "Independent configuration directory"
+#~ msgstr "独立配置目录"
+
+#~ msgid "Leave blank to use Rubbris game data"
+#~ msgstr "留空时使用 Rubbris 游戏数据目录"
+
+#~ msgid "Additional arguments cannot override managed MAME directories"
+#~ msgstr "附加参数不能覆盖托管的 MAME 目录"
+
+#~ msgid "Cannot determine emulator data directory"
+#~ msgstr "无法确定模拟器数据目录"
+
+#~ msgid "Display and Performance"
+#~ msgstr "显示与性能"
+
+#~ msgid "Emulator configuration exceeds 4 MiB"
+#~ msgstr "模拟器配置超过 4 MiB"
+
+#~ msgid "Emulator data root must be absolute"
+#~ msgstr "模拟器数据根目录必须为绝对路径"
+
+#~ msgid "Encryption keys"
+#~ msgstr "加密密钥"
+
+#~ msgid "Launch Options"
+#~ msgstr "启动选项"
+
+#~ msgid "Leave blank to use shared settings, the selected installation, or PATH"
+#~ msgstr "留空以使用公共设置、选中的安装或 PATH"
+
+#~ msgid "Shared paths are used when the corresponding game field is empty. Configure controllers and firmware in the emulator."
+#~ msgstr "游戏对应字段留空时使用公共路径。手柄和固件在模拟器中配置。"
+
+#~ msgid "Title keys"
+#~ msgstr "游戏密钥"
+
+#~ msgid "Component source"
+#~ msgstr "组件源"
+
+#~ msgid "DXVK"
+#~ msgstr "DXVK"
+
+#~ msgid "Download and configure tools provided by enabled plugins"
+#~ msgstr "下载并配置已启用插件提供的工具"
+
+#~ msgid "Download and install into the selected directory"
+#~ msgstr "下载并安装到指定目录"
+
+#~ msgid "Fetch available versions from official release sources."
+#~ msgstr "从官方发布源获取可用版本。"
+
+#~ msgid "Fetching component catalog"
+#~ msgstr "正在获取组件目录"
+
+#~ msgid "Found {count} entries. Select a version to apply it to this game."
+#~ msgstr "发现 {count} 个入口；选择版本后应用到当前游戏。"
+
+#~ msgid "Install selected version"
+#~ msgstr "安装所选版本"
+
+#~ msgid "Launch game directly"
+#~ msgstr "直接启动游戏"
+
+#~ msgid "Loading tray settings"
+#~ msgstr "正在加载托盘设置"
+
+#~ msgid "Lutris runtime"
+#~ msgstr "Lutris 运行时"
+
+#~ msgid "Manage emulator downloads"
+#~ msgstr "管理模拟器下载"
+
+#~ msgid "Open game details"
+#~ msgstr "进入游戏详情"
+
+#~ msgid "Operation not completed"
+#~ msgstr "操作未完成"
+
+#~ msgid "Preparing download"
+#~ msgstr "准备下载"
+
+#~ msgid "Proton (via UMU)"
+#~ msgstr "Proton（通过 UMU）"
+
+#~ msgid "Root directory"
+#~ msgstr "根目录"
+
+#~ msgid "Scan automatically when opening settings, or refresh manually. Scanning keeps the selected version."
+#~ msgstr "打开配置时自动扫描；也可手动刷新。扫描不切换当前版本。"
+
+#~ msgid "Select Component"
+#~ msgstr "选择组件"
+
+#~ msgid "Show the window, stop current tasks or quit Rubbris"
+#~ msgstr "显示窗口、停止当前任务或退出 Rubbris"
+
+#~ msgid "Tray connected"
+#~ msgstr "托盘已连接"
+
+#~ msgid "Tray disabled; closing the window quits"
+#~ msgstr "托盘已禁用，关闭窗口会退出"
+
+#~ msgid "Tray unavailable; closing the window quits"
+#~ msgstr "托盘不可用，关闭窗口会退出"
+
+#~ msgid "VKD3D-Proton"
+#~ msgstr "VKD3D-Proton"
+
+#~ msgid "View Tasks and History"
+#~ msgstr "查看任务与历史"
+
+#~ msgid "Delete data and record"
+#~ msgstr "删除数据和记录"
+
+#~ msgid "Delete record"
+#~ msgstr "删除记录"
+
+#~ msgid "Display and performance"
+#~ msgstr "显示与性能"
+
+#~ msgid "Double-click a game"
+#~ msgstr "双击游戏"
+
+#~ msgid "Download an emulator, select a version, or open its settings"
+#~ msgstr "下载模拟器、选择版本或打开设置"
+
+#~ msgid "Download source"
+#~ msgstr "下载来源"
+
+#~ msgid "Emulator or core"
+#~ msgstr "模拟器或核心"
+
+#~ msgid "Enable the tray and hide the window when closed"
+#~ msgstr "启用托盘并在关闭窗口时隐藏"
+
+#~ msgid "Environment variables"
+#~ msgstr "环境变量"
+
+#~ msgid "Failed or canceled"
+#~ msgstr "失败或取消"
+
+#~ msgid "Favorites and categories"
+#~ msgstr "收藏与分类"
+
+#~ msgid "Fetch available versions"
+#~ msgstr "获取可用版本"
+
+#~ msgid "Game properties"
+#~ msgstr "游戏属性"
+
+#~ msgid "Installation location"
+#~ msgstr "安装位置"
+
+#~ msgid "Installed version"
+#~ msgstr "已安装版本"
+
+#~ msgid "Launch mode"
+#~ msgstr "启动模式"
+
+#~ msgid "Launch options"
+#~ msgstr "启动选项"
+
+#~ msgid "Library management"
+#~ msgstr "游戏库管理"
+
+#~ msgid "Library runtime"
+#~ msgstr "库运行时"
+
+#~ msgid "Local file"
+#~ msgstr "本地文件"
+
+#~ msgid "Main menu"
+#~ msgstr "主菜单"
+
+#~ msgid "No running tasks"
+#~ msgstr "暂无运行中的任务"
+
+#~ msgid "Open emulator"
+#~ msgstr "打开模拟器"
+
+#~ msgid "Remove from favorites"
+#~ msgstr "取消收藏"
+
+#~ msgid "Remove game"
+#~ msgstr "移除游戏"
+
+#~ msgid "Remove installed version"
+#~ msgstr "删除已安装版本"
+
+#~ msgid "Remove managed game"
+#~ msgstr "移除托管游戏"
+
+#~ msgid "Run in background"
+#~ msgstr "后台运行"
+
+#~ msgid "Select a local file when a download is unavailable or a licensed installation is required."
+#~ msgstr "没有可用下载或需要授权安装时，请选择本地文件。"
+
+#~ msgid "Select component"
+#~ msgstr "选择组件"
+
+#~ msgid "Select installed version"
+#~ msgstr "选择已安装版本"
+
+#~ msgid "Selected installation"
+#~ msgstr "选中的安装"
+
+#~ msgid "Show game type"
+#~ msgstr "显示游戏类型"
+
+#~ msgid "Show or hide sidebar"
+#~ msgstr "显示或隐藏侧栏"
+
+#~ msgid "Trusted plugin with access to local files, network and programs. Changes take effect after restart."
+#~ msgstr "可信插件可访问本机文件、网络和程序。更改在重新启动后生效。"
+
+#~ msgid "Use an existing installation"
+#~ msgstr "使用现有安装"
+
+#~ msgid "Use local file"
+#~ msgstr "使用本地文件"
+
+#~ msgid "Use this version"
+#~ msgstr "使用此版本"
+
+#~ msgid "View game details"
+#~ msgstr "查看游戏详情"
+
+#~ msgid "View task log"
+#~ msgstr "查看任务日志"
+
+#~ msgid "View tasks"
+#~ msgstr "查看任务"
+
+#~ msgid "View tasks and history"
+#~ msgstr "查看任务与历史"
+
+#~ msgid "Wine prefix"
+#~ msgstr "Wine prefix"
+
+#~ msgid "Leave blank to search PATH"
+#~ msgstr "留空时从 PATH 查找"

@@ -11,20 +11,7 @@ pub fn launch(settings: GameSettings) -> TaskHandle
 {
   task::spawn(move |context|
   {
-    if !settings.steam_app_id.is_empty()
-    {
-      let id = settings.steam_app_id.parse::<u32>().ok().filter(|id| *id > 0).ok_or_else(|| crate::tr!("Invalid Steam App ID"))?;
-      context.log(crate::tr!("Requesting Steam launch for app {id}; Steam manages the game lifecycle.\n", id = id));
-      context.check()?;
-      use std::os::unix::process::CommandExt;
-      let mut child = std::process::Command::new(util::executable("steam")?).args(["-applaunch", &id.to_string()])
-        .stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null())
-        .process_group(0).spawn().map_err(|e| crate::tr!("Steam launch request failed: {e}", e = e))?;
-      // Steam may keep the launcher alive for the entire client session.
-      // Reap it independently; cancelling Rubbris must not terminate the client.
-      std::thread::spawn(move || { let _ = child.wait(); });
-      return Ok(crate::tr!("Launch request sent to Steam for app {id}", id = id));
-    }
+    if settings.provider.is_some() { return crate::plugin::launch(&settings, &context); }
     let spec = prepare(&settings)?;
     for note in &settings.notes { context.log(crate::tr!("Note: {note}\n", note = note)); }
     context.log(crate::tr!("Launching: {program} {arguments}\n", program = spec.executable.display(), arguments = format!("{:?}", spec.arguments)));
@@ -144,4 +131,24 @@ pub fn categories(text: &str) -> Vec<String>
   for name in text.split([',', '，', '\n']).map(str::trim).filter(|name| !name.is_empty())
   { names.entry(name.to_lowercase()).or_insert_with(|| name.to_string()); }
   names.into_values().collect()
+}
+
+// Plugin managed sessions use the same host tools and process lifecycle.
+pub fn prepare_plugin(mut spec: LaunchSpec, settings: &GameSettings) -> Result<LaunchSpec, String>
+{
+  let mut environment=settings.environment.clone();environment.extend(spec.environment);
+  if !settings.execution.disable_runtime {crate::runtime::apply_environment(&settings.runtime_directory,&mut environment)?;}
+  spec.environment=environment;
+  execution::wrap(enhancements::apply(spec,&settings.tools)?)
+}
+
+/// Move to a stable target position. The persisted library vector is the order;
+/// filtered views only choose the two endpoints and never rewrite hidden items.
+pub fn reorder(games:&mut Vec<crate::types::LibraryGame>,source:&str,target:&str)->Option<(usize,usize)>
+{
+  if source==target {return None;}
+  let from=games.iter().position(|game|game.settings.game_id==source)?;
+  let to=games.iter().position(|game|game.settings.game_id==target)?;
+  let game=games.remove(from);
+  games.insert(to,game);Some((from,to))
 }

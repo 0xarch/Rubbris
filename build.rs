@@ -2,7 +2,13 @@ fn main()
 {
   for file in ["icons.gresource.xml", "rubbris.svg", "rubbris-symbolic.svg"]
   { println!("cargo:rerun-if-changed=packaging/assets/{file}"); }
+  println!("cargo:rerun-if-changed=plugins");
   let output = std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("OUT_DIR"));
+  let mut packages=std::fs::read_dir("plugins").expect("plugin sources").flatten().map(|entry|entry.path().join("manifest.json")).filter(|path|path.is_file()).collect::<Vec<_>>();
+  packages.sort();
+  let root=std::env::current_dir().expect("source directory");
+  let entries=packages.iter().map(|path|format!("include_str!({:?})",root.join(path))).collect::<Vec<_>>().join(",");
+  std::fs::write(output.join("official_plugins.rs"),format!("&[{entries}]" )).expect("official plugin catalog");
   println!("cargo:rerun-if-changed=po");
   const LANGUAGES: &[&str] = &["zh_CN"];
   for language in LANGUAGES

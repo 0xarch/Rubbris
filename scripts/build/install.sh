@@ -15,3 +15,9 @@ for language in zh_CN; do
   mkdir -p "$(dirname -- "$locale_file")"
   msgfmt --check --check-format -o "$locale_file" "po/$language.po"
 done
+for manifest in plugins/*/manifest.json; do
+  plugin_name=$(basename -- "$(dirname -- "$manifest")")
+  plugin_binary="$(dirname -- "$binary")/rubbris-plugin-$plugin_name"
+  install -Dm755 "$plugin_binary" "$DESTDIR$prefix/share/rubbris/plugins/org.rubbris.$plugin_name/rubbris-plugin-$plugin_name"
+  install -Dm644 "$manifest" "$DESTDIR$prefix/share/rubbris/plugins/org.rubbris.$plugin_name/manifest.json"
+done

@@ -4,51 +4,303 @@
 msgid ""
 msgstr "Project-Id-Version: Rubbris\nReport-Msgid-Bugs-To: https://github.com/0xarch/Rubbris/issues\nPOT-Creation-Date: 2026-12-01 00:00+0000\nPO-Revision-Date: 2026-12-01 00:00+0000\nLast-Translator: Rubbris contributors\nLanguage-Team: Rubbris contributors\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
-#: src/gui/tasks.rs:143
+#: src/gui/tasks.rs:172
+msgid "\n[Canceled] {status}\n"
+msgstr ""
+
+#: src/gui/tasks.rs:164
 msgid "\n[{result}] {status}\n"
 msgstr ""
 
-#: src/gui/tasks.rs:130
+#: src/gui/tasks.rs:151
 msgid "\n── Task {number} · {time} ──\n{status}\n"
 msgstr ""
 
-#: src/gui/library.rs:238
+#: plugins/sega/manifest.json
+msgid "-1 for no joystick; Linux event device index"
+msgstr ""
+
+#: plugins/commodore/manifest.json plugins/mednafen/manifest.json
+msgid "0"
+msgstr ""
+
+#: src/gui/library.rs:282
 msgid "0 games"
 msgstr ""
 
-#: src/gui/running.rs:33
-msgid "A game is running. Global desktop settings cannot be changed concurrently"
+#: src/gui/execution_options.rs:57
+msgid "0 uses the default"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "100"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "1024"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "1024 x 768"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "1048576"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "131072"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "1600 x 1200"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "16384"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "1680 x 1050"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "200"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "2048"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "2048 Game Clone"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "25"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "262144"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "2xsai"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "320 x 200"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "32768"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "393216"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "3D Engine"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "3DO"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "3DS"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "400"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "4096"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "4:3"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "50"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "524288"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "64-bit Wine prefix"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "640 x 480"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "65536"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68000"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68010"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68020"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68030"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68040"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68040-NOMMU"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68060"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68060-NOMMU"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68EC020"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68EC030"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68EC040"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68EC060"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68LC040"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "68LC060"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "75"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "786432"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "800"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "800 x 400"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "800 x 600"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "8192"
 msgstr ""
 
 #: src/gui/running.rs:35
+msgid "A game is running. Global desktop settings cannot be changed concurrently"
+msgstr ""
+
+#: src/gui/running.rs:38
 msgid "A game is using this Wine prefix. Stop that task first"
 msgstr ""
 
-#: src/gui/wine_options.rs:75
+#: src/gui/wine_options.rs:74
 msgid "A separate prefix is recommended for Proton."
 msgstr ""
 
-#: src/gui/config.rs:77
+#: plugins/commodore/manifest.json
+msgid "A1000"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "A1200"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "A3000"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "A4000"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "A500"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "A500+"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "A600"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "ALSA"
+msgstr ""
+
+#: src/gui/mod.rs:112 src/gui/mod.rs:115
+msgid "About Rubbris"
+msgstr ""
+
+#: src/gui/config.rs:96
 msgid "Absolute Wine executable path or command in PATH"
 msgstr ""
 
-#: src/gui/config.rs:78
+#: src/gui/config.rs:97
 msgid "Absolute Wine prefix path"
 msgstr ""
 
-#: src/gui/add_game.rs:27
+#: src/gui/mod.rs:108 src/gui/mod.rs:168 src/gui/mod.rs:438
+msgid "Add Game"
+msgstr ""
+
+#: src/gui/add_game.rs:28
 msgid "Add Method"
 msgstr ""
 
-#: src/gui/add_game.rs:41
+#: src/gui/add_game.rs:42
 msgid "Add a Local Game"
+msgstr ""
+
+#: src/gui/add_game.rs:47 src/gui/mod.rs:328
+msgid "Add a console game"
 msgstr ""
 
 #: src/gui/categories.rs:75
 msgid "Add category"
 msgstr ""
 
-#: src/gui/add_game.rs:23 src/gui/add_game.rs:34 src/gui/add_game.rs:37 src/gui/mod.rs:286 src/gui/mod.rs:87
+#: src/gui/add_game.rs:24 src/gui/add_game.rs:35 src/gui/add_game.rs:38
 msgid "Add game"
 msgstr ""
 
@@ -56,7 +308,15 @@ msgstr ""
 msgid "Add new category"
 msgstr ""
 
-#: src/gui/categories.rs:88 src/gui/library.rs:123
+#: src/gui/library.rs:87
+msgid "Add to Categories…"
+msgstr ""
+
+#: src/gui/library.rs:87
+msgid "Add to Favorites"
+msgstr ""
+
+#: src/gui/categories.rs:88
 msgid "Add to categories"
 msgstr ""
 
@@ -68,31 +328,71 @@ msgstr ""
 msgid "Additional Gamescope arguments cannot contain the -- command separator"
 msgstr ""
 
-#: src/gui/enhancements.rs:58
+#: plugins/arcade/manifest.json plugins/pico8/manifest.json src/gui/enhancements.rs:58
 msgid "Additional arguments"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Additional configuration file"
+msgstr ""
+
+#: plugins/sega/manifest.json plugins/sony/manifest.json plugins/xbox/manifest.json
+msgid "Additional emulator arguments"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Additional floppies (one absolute path per line)"
 msgstr ""
 
 #: src/gui/execution_options.rs:32
 msgid "Additional library directories"
 msgstr ""
 
-#: src/gui/library.rs:298
+#: src/gui/config.rs:127
+msgid "Advanced"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Advanced Test Core"
+msgstr ""
+
+#: src/gui/library.rs:355
 msgid "All categories"
 msgstr ""
 
-#: src/gui/library.rs:207 src/gui/library.rs:237 src/gui/library.rs:255
+#: src/gui/library.rs:248 src/gui/library.rs:281 src/gui/library.rs:299
 msgid "All games"
 msgstr ""
 
-#: src/gui/wine_options.rs:79
+#: src/gui/wine_options.rs:78
 msgid "Allow Proton to convert an existing Wine prefix (a separate prefix is recommended)"
 msgstr ""
 
-#: src/gui/wine_options.rs:79
+#: src/gui/wine_options.rs:78
 msgid "Allow conversion of an existing Wine prefix"
 msgstr ""
 
-#: src/gui/wine_options.rs:89
+#: plugins/xbox/manifest.json
+msgid "Allow converting an existing Wine prefix"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Amiga"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Amiga / CD32 / CDTV games"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Amiga model"
+msgstr ""
+
+#: src/gui/mod.rs:235
+msgid "Another task is using these resources; wait for it to finish"
+msgstr ""
+
+#: src/gui/wine_options.rs:88
 msgid "Anti-Cheat Runtimes"
 msgstr ""
 
@@ -104,8 +404,20 @@ msgstr ""
 msgid "AntiMicroX configuration path"
 msgstr ""
 
-#: src/storage/steam.rs:184
+#: plugins/steam/library.rs:184
 msgid "App ID does not match the filename"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Application ID"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Arcade (various)"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Arcade games"
 msgstr ""
 
 #: src/storage/components.rs:75
@@ -116,7 +428,11 @@ msgstr ""
 msgid "Archive contains unsupported special files"
 msgstr ""
 
-#: src/storage/archive.rs:43
+#: src/plugin/resources.rs:272
+msgid "Archive conversion timed out"
+msgstr ""
+
+#: src/plugin/resources.rs:235 src/plugin/resources.rs:271 src/storage/archive.rs:43
 msgid "Archive exceeds extraction limits"
 msgstr ""
 
@@ -140,32 +456,260 @@ msgstr ""
 msgid "Archive symbolic link escapes the destination"
 msgstr ""
 
-#: src/gui/mod.rs:584
+#: plugins/nintendo/manifest.json
+msgid "Archived Lutris build; upstream development has ended."
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "Arrow keys and Right Shift"
+msgstr ""
+
+#: plugins/mednafen/manifest.json plugins/sega/manifest.json
+msgid "Aspect ratio"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Atari 2600"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari 2600 games"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari 320 XE (Compy Shop)"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari 320 XE (Rambo)"
+msgstr ""
+
+#: plugins/atari/manifest.json plugins/retroarch/manifest.json
+msgid "Atari 5200"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari 5200 OS ROM"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Atari 7800"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari 7800 games"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari 8-bit / 5200 games"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari 800"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari 800 XL"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari Jaguar games"
+msgstr ""
+
+#: plugins/atari/manifest.json plugins/mednafen/manifest.json
+msgid "Atari Lynx games"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari ST games"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Atari ST/STE/TT/Falcon"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Atari800"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Audio"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Audio and video"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Auto"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Autoboot command"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Autoboot delay in seconds"
+msgstr ""
+
+#: plugins/arcade/main.rs:57
+msgid "Autoboot delay must be between 0 and 120 seconds"
+msgstr ""
+
+#: src/gui/mod.rs:760
 msgid "Autosave unavailable: {error}. Changes have not been saved. Fix the configuration file and restart."
 msgstr ""
 
-#: src/gui/add_game.rs:30
+#: plugins/nintendo/manifest.json
+msgid "Azahar"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "BASIC ROM"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "BGFX"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "BIOS"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "BIOS and firmware directory"
+msgstr ""
+
+#: plugins/atari/manifest.json plugins/intellivision/manifest.json plugins/mednafen/manifest.json plugins/odyssey/manifest.json
+msgid "BIOS directory"
+msgstr ""
+
+#: plugins/atari/main.rs:90
+msgid "BIOS directory contains too many files"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "BK-0010/BK-0011(M)"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "BSD socket library"
+msgstr ""
+
+#: src/gui/mod.rs:168 src/gui/preferences.rs:43 src/gui/widgets.rs:200
+msgid "Back"
+msgstr ""
+
+#: src/gui/add_game.rs:31
 msgid "Back to add methods"
 msgstr ""
 
-#: src/gui/details.rs:30
+#: src/gui/details.rs:35
 msgid "Back to library"
 msgstr ""
 
-#: src/gui/mod.rs:591
+#: src/gui/mod.rs:767
 msgid "Background task disconnected"
 msgstr ""
 
-#: src/task/mod.rs:34
+#: src/task/mod.rs:36
 msgid "Background task terminated unexpectedly"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Bandai WonderSwan games"
 msgstr ""
 
 #: src/gui/appearance.rs:25
 msgid "Banner"
 msgstr ""
 
-#: src/gui/wine_options.rs:91
+#: plugins/retroarch/manifest.json
+msgid "Base configuration file"
+msgstr ""
+
+#: src/gui/wine_options.rs:90
 msgid "BattlEye"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Boot disk"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Bundled"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "C128"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "C64"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "C64 SuperCPU"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "CBM-5x0"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "CBM-II"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "CD-ROM"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "CD-ROM 1"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "CD-ROM 2"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "CD-ROM image"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "CD32"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "CDTV"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "CHIP-8"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "CP System I"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "CP System II"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "CP System III"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "CPC"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "CPU"
 msgstr ""
 
 #: src/gui/execution_options.rs:28
@@ -184,8 +728,20 @@ msgstr ""
 msgid "CPU count must be a positive integer"
 msgstr ""
 
-#: src/gui/appearance.rs:29 src/gui/mod.rs:314 src/gui/mod.rs:335 src/gui/mod.rs:51
+#: plugins/arcade/manifest.json
+msgid "CRT effect"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "CRT shader directory"
+msgstr ""
+
+#: src/gui/appearance.rs:29 src/gui/mod.rs:466 src/gui/mod.rs:487 src/gui/mod.rs:54 src/gui/mod.rs:69 src/gui/plugin_ui.rs:10 src/gui/plugin_ui.rs:116
 msgid "Cancel"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:64
+msgid "Cancel Operation"
 msgstr ""
 
 #: src/process/mod.rs:49
@@ -196,7 +752,7 @@ msgstr ""
 msgid "Cannot allocate an SQLite connection"
 msgstr ""
 
-#: src/storage/discovery.rs:14 src/util/mod.rs:7
+#: src/storage/discovery.rs:14 src/util/mod.rs:8
 msgid "Cannot determine HOME"
 msgstr ""
 
@@ -216,28 +772,108 @@ msgstr ""
 msgid "Cannot read available CPUs"
 msgstr ""
 
-#: src/gui/categories.rs:71 src/gui/categories.rs:89 src/gui/config.rs:67
+#: plugins/arcade/manifest.json
+msgid "Cartridge"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Cartridge 1"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Cartridge 2"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Cartridge 3"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Cartridge 4"
+msgstr ""
+
+#: plugins/classic/mod.rs:19
+msgid "Cartridge exceeds 32 MiB"
+msgstr ""
+
+#: plugins/pico8/manifest.json
+msgid "Cartridge file, HTTPS URL or BBS ID"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Cassette (tape)"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Cassette 1 (tape)"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Cassette 2 (tape)"
+msgstr ""
+
+#: src/gui/categories.rs:71 src/gui/categories.rs:89 src/gui/config.rs:86
 msgid "Categories"
 msgstr ""
 
-#: src/gui/library.rs:165
+#: plugins/retroarch/manifest.json
+msgid "Cave Story Game Engine"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Cemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "ChaiLove"
+msgstr ""
+
+#: src/gui/preferences.rs:122
+msgid "Changes take effect after restart"
+msgstr ""
+
+#: src/gui/library.rs:196
 msgid "Check configuration"
 msgstr ""
 
-#: src/gui/add_game.rs:57
+#: src/gui/add_game.rs:60
 msgid "Choose Compatibility Tool"
 msgstr ""
 
-#: src/gui/add_game.rs:64
+#: src/gui/plugin_ui.rs:81
+msgid "Choose Core"
+msgstr ""
+
+#: src/gui/plugin_ui.rs:55
+msgid "Choose a downloadable core or enter a custom library path"
+msgstr ""
+
+#: src/gui/plugin_ui.rs:53
+msgid "Choose core"
+msgstr ""
+
+#: src/gui/add_game.rs:67
 msgid "Choose the Script Compatibility Tool"
 msgstr ""
 
-#: src/gui/mod.rs:133
+#: plugins/retroarch/manifest.json
+msgid "Classic Tomb Raider engine"
+msgstr ""
+
+#: src/gui/mod.rs:179
 msgid "Clear displayed logs"
 msgstr ""
 
-#: src/gui/preferences.rs:35
+#: src/gui/mod.rs:168
+msgid "Close Window"
+msgstr ""
+
+#: src/gui/preferences.rs:55
 msgid "Closing the main window quits the application when the tray is unavailable."
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "ColecoVision"
 msgstr ""
 
 #: src/game/execution.rs:41
@@ -256,48 +892,108 @@ msgstr ""
 msgid "Commands support quotes and do not implicitly invoke a shell. Specify /bin/sh -c for shell syntax. X11 desktop options do not apply to Wayland."
 msgstr ""
 
-#: src/gui/wine_options.rs:82
+#: plugins/commodore/manifest.json
+msgid "Commodore / Amiga"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Commodore 128"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Commodore 64"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Commodore Amiga"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Commodore CBM II"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Commodore PET"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Commodore Plus/4"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Commodore VIC20"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Commodore games"
+msgstr ""
+
+#: src/gui/wine_options.rs:81
 msgid "Compatibility and Display"
 msgstr ""
 
-#: src/gui/add_game.rs:37 src/gui/add_game.rs:57 src/gui/add_game.rs:64 src/gui/wine_options.rs:57 src/gui/wine_options.rs:67
+#: plugins/xbox/manifest.json
+msgid "Compatibility mode"
+msgstr ""
+
+#: src/gui/add_game.rs:38 src/gui/add_game.rs:60 src/gui/add_game.rs:67 src/gui/wine_options.rs:57 src/gui/wine_options.rs:66
 msgid "Compatibility tools"
 msgstr ""
 
-#: src/gui/components.rs:31
+#: src/gui/components.rs:34
 msgid "Compatibility tools apply to the game selected when installation starts. Deploy DLL packages to the prefix separately."
 msgstr ""
 
-#: src/gui/mod.rs:515
+#: src/gui/mod.rs:665
 msgid "Complete installation · Select executable"
 msgstr ""
 
-#: src/gui/tasks.rs:143
+#: src/gui/tasks.rs:164
 msgid "Completed"
+msgstr ""
+
+#: src/gui/components.rs:30
+msgid "Component Source"
 msgstr ""
 
 #: src/net/mod.rs:36
 msgid "Component catalog exceeds 8 MiB"
 msgstr ""
 
-#: src/gui/components.rs:27
-msgid "Component source"
+#: src/gui/components.rs:25 src/gui/components.rs:37
+msgid "Components"
 msgstr ""
 
-#: src/gui/components.rs:20 src/gui/library.rs:229
+#: src/gui/components.rs:21 src/gui/components.rs:23
+msgid "Components and Runtimes"
+msgstr ""
+
+#: src/gui/library.rs:273
 msgid "Components and runtimes"
 msgstr ""
 
-#: src/gui/mod.rs:365
+#: plugins/nintendo/main.rs:77 plugins/nintendo/manifest.json
+msgid "Compressed ROM"
+msgstr ""
+
+#: src/gui/mod.rs:517
 msgid "Configuration applied; waiting for autosave"
 msgstr ""
 
-#: src/gui/preferences.rs:46
+#: src/gui/preferences.rs:66
 msgid "Configuration directory"
 msgstr ""
 
-#: src/storage/state.rs:66
+#: src/plugin_sdk/mod.rs:94
+msgid "Configuration directory must be an absolute path"
+msgstr ""
+
+#: src/storage/state.rs:63
 msgid "Configuration exceeds 32 MiB and was not saved"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Configuration file"
 msgstr ""
 
 #: src/storage/state.rs:40
@@ -308,48 +1004,92 @@ msgstr ""
 msgid "Configuration is damaged; the original file was preserved: {e}"
 msgstr ""
 
-#: src/storage/state.rs:67
+#: src/storage/state.rs:64
 msgid "Configuration path has no parent directory"
 msgstr ""
 
-#: src/storage/mod.rs:32
+#: src/storage/mod.rs:31
 msgid "Configuration section {key} must be a mapping"
 msgstr ""
 
-#: src/storage/state.rs:64
+#: src/storage/state.rs:61
 msgid "Configuration was modified externally; restart to reload before saving. The original file was preserved"
 msgstr ""
 
-#: src/storage/state.rs:62
+#: src/storage/state.rs:59
 msgid "Configuration was not successfully loaded; refusing to overwrite"
 msgstr ""
 
-#: src/gui/add_game.rs:41
+#: src/gui/add_game.rs:42
 msgid "Configure an installed native or Wine game"
+msgstr ""
+
+#: src/gui/mod.rs:254
+msgid "Configure this Windows emulator from the game settings with Wine or Proton selected"
 msgstr ""
 
 #: src/gui/categories.rs:58
 msgid "Confirm rename"
 msgstr ""
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:168
+msgid "Context Menu"
+msgstr ""
+
+#: src/gui/plugin_ui.rs:10
+msgid "Continue"
+msgstr ""
+
+#: src/gui/mod.rs:535
 msgid "Control Panel"
 msgstr ""
 
-#: src/gui/wine_options.rs:79
+#: plugins/odyssey/manifest.json
+msgid "Controller 1"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "Controller 2"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Controller configuration file"
+msgstr ""
+
+#: src/gui/wine_options.rs:78
 msgid "Conversion may modify the prefix. Switching versions does not undo those changes."
 msgstr ""
 
-#: src/gui/mod.rs:132
+#: src/gui/mod.rs:178
 msgid "Copy all logs"
 msgstr ""
 
-#: src/gui/config.rs:72
+#: plugins/atari/main.rs:94
+msgid "Could not calculate BIOS checksum"
+msgstr ""
+
+#: src/gui/config.rs:91
 msgid "Create a Rubbris game data directory"
 msgstr ""
 
-#: src/gui/mod.rs:301
+#: src/gui/mod.rs:453
 msgid "Creating game data directory…"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Cruzes"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Custom"
+msgstr ""
+
+#: plugins/arcade/manifest.json plugins/mednafen/manifest.json plugins/nintendo/manifest.json plugins/retroarch/manifest.json
+msgid "Custom Configuration Directory"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Custom SDL emulator executable"
 msgstr ""
 
 #: src/gui/enhancements.rs:51
@@ -368,40 +1108,68 @@ msgstr ""
 msgid "Custom mangohud executable (blank to search PATH)"
 msgstr ""
 
-#: src/gui/wine_options.rs:88
+#: plugins/nintendo/manifest.json
+msgid "Custom mlc directory"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Custom user directory"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Cylinder"
+msgstr ""
+
+#: src/gui/wine_options.rs:87
 msgid "DLL overrides"
 msgstr ""
 
-#: src/gui/components.rs:24
-msgid "DXVK"
+#: plugins/retroarch/manifest.json
+msgid "DOOM Game Engine"
 msgstr ""
 
-#: src/gui/preferences.rs:45
+#: plugins/retroarch/manifest.json
+msgid "DOS"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "DS"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "DVD image file"
+msgstr ""
+
+#: src/gui/preferences.rs:65
 msgid "Database"
 msgstr ""
 
-#: src/gui/mod.rs:418
+#: src/gui/mod.rs:571
 msgid "Database and configuration directories must use absolute paths"
 msgstr ""
 
-#: src/gui/wine_options.rs:73
+#: src/gui/wine_options.rs:72
 msgid "Default (initialize, then launch)"
+msgstr ""
+
+#: src/gui/config.rs:93
+msgid "Delete Data and Record…"
+msgstr ""
+
+#: src/gui/config.rs:88
+msgid "Delete Record…"
 msgstr ""
 
 #: src/gui/categories.rs:43
 msgid "Delete category"
 msgstr ""
 
-#: src/gui/config.rs:74
-msgid "Delete data and record"
-msgstr ""
-
-#: src/gui/mod.rs:313
+#: src/gui/mod.rs:465
 msgid "Delete data and record?"
 msgstr ""
 
-#: src/gui/config.rs:69
-msgid "Delete record"
+#: src/gui/preferences.rs:128
+msgid "Dependency Unavailable"
 msgstr ""
 
 #: src/process/desktop.rs:44
@@ -416,15 +1184,19 @@ msgstr ""
 msgid "Destination exists and does not belong to this component installation; it was not overwritten"
 msgstr ""
 
-#: src/gui/config.rs:60
+#: src/gui/config.rs:75
 msgid "Details banner (optional)"
 msgstr ""
 
-#: src/gui/preferences.rs:42
+#: plugins/retroarch/manifest.json
+msgid "Dinothawr Game Engine"
+msgstr ""
+
+#: src/gui/preferences.rs:62
 msgid "Directory containing games and runners"
 msgstr ""
 
-#: src/gui/preferences.rs:42
+#: src/gui/preferences.rs:62
 msgid "Directory containing the wine subdirectory (optional)"
 msgstr ""
 
@@ -432,32 +1204,64 @@ msgstr ""
 msgid "Directory is not a child of the Rubbris game data root"
 msgstr ""
 
+#: plugins/commodore/manifest.json
+msgid "Disable CPU governor warning"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Disable emulator GameMode"
+msgstr ""
+
 #: src/gui/execution_options.rs:30
 msgid "Disable library runtime"
 msgstr ""
 
-#: src/gui/wine_options.rs:37
+#: plugins/odyssey/manifest.json src/gui/wine_options.rs:37
 msgid "Disabled"
 msgstr ""
 
-#: src/gui/config.rs:99
-msgid "Display and performance"
+#: plugins/sega/manifest.json
+msgid "Disc image file"
 msgstr ""
 
-#: src/gui/preferences.rs:34
-msgid "Double-click a game"
+#: plugins/atari/manifest.json
+msgid "Display borders"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Display status bar"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Dolphin"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Doom 3 Game Engine"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Doom 3 XP Game Engine"
+msgstr ""
+
+#: plugins/atari/manifest.json plugins/commodore/manifest.json
+msgid "Double window size"
+msgstr ""
+
+#: src/gui/preferences.rs:54
+msgid "Double-Click a Game"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:60
+msgid "Download Source"
 msgstr ""
 
 #: src/net/mod.rs:11
 msgid "Download URL must use HTTPS (HTTP is allowed for loopback tests)"
 msgstr ""
 
-#: src/gui/components.rs:31 src/gui/components.rs:33
+#: src/gui/components.rs:35 src/gui/plugin_resources.rs:65
 msgid "Download and Install"
-msgstr ""
-
-#: src/gui/components.rs:33
-msgid "Download and install into the selected directory"
 msgstr ""
 
 #: src/net/mod.rs:85
@@ -468,7 +1272,7 @@ msgstr ""
 msgid "Download did not complete"
 msgstr ""
 
-#: src/net/mod.rs:72
+#: src/net/mod.rs:72 src/plugin/resources.rs:139
 msgid "Download exceeds the 8 GiB limit"
 msgstr ""
 
@@ -480,7 +1284,11 @@ msgstr ""
 msgid "Download size mismatch"
 msgstr ""
 
-#: src/gui/mod.rs:445
+#: src/gui/config.rs:81
+msgid "Download tools or configure this game’s emulator profile"
+msgstr ""
+
+#: src/gui/mod.rs:591
 msgid "Downloading and installing component…"
 msgstr ""
 
@@ -488,11 +1296,19 @@ msgstr ""
 msgid "Downloading component"
 msgstr ""
 
-#: src/storage/steam.rs:45
+#: plugins/sony/manifest.json
+msgid "DuckStation"
+msgstr ""
+
+#: src/plugin_api/mod.rs:161
+msgid "Duplicate Content-Length"
+msgstr ""
+
+#: plugins/steam/library.rs:45
 msgid "Duplicate VDF key"
 msgstr ""
 
-#: src/gui/wine_options.rs:91
+#: src/gui/wine_options.rs:90
 msgid "EAC"
 msgstr ""
 
@@ -504,12 +1320,64 @@ msgstr ""
 msgid "Each step must contain exactly one command"
 msgstr ""
 
-#: src/gui/components.rs:29
+#: src/gui/components.rs:32
 msgid "Each version has its own directory. Existing directories are preserved."
 msgstr ""
 
 #: src/game/script.rs:51
 msgid "Empty step"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Emulate disk drive sound"
+msgstr ""
+
+#: src/gui/config.rs:116
+msgid "Emulator Overrides"
+msgstr ""
+
+#: plugins/nintendo/main.rs:31
+msgid "Emulator configuration destination is not a regular file"
+msgstr ""
+
+#: src/plugin_sdk/mod.rs:112 src/plugin_sdk/mod.rs:99
+msgid "Emulator data path contains a symlink or non-directory"
+msgstr ""
+
+#: plugins/arcade/manifest.json plugins/atari/manifest.json plugins/commodore/manifest.json plugins/intellivision/manifest.json plugins/mednafen/manifest.json plugins/msx/manifest.json plugins/nintendo/manifest.json plugins/odyssey/manifest.json plugins/pico8/manifest.json plugins/retroarch/manifest.json plugins/sega/manifest.json plugins/sony/manifest.json plugins/xbox/manifest.json
+msgid "Emulator executable"
+msgstr ""
+
+#: plugins/nintendo/main.rs:21
+msgid "Emulator keys directory is unsafe"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:59
+msgid "Emulator or Core"
+msgstr ""
+
+#: src/plugin/resources.rs:199
+msgid "Emulator package conflicts with reserved resource files"
+msgstr ""
+
+#: plugins/retroarch/main.rs:23 plugins/retroarch/main.rs:24
+msgid "Emulator path contains invalid text"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Emulator selection"
+msgstr ""
+
+#: src/gui/components.rs:38
+msgid "Emulators"
+msgstr ""
+
+#: src/gui/preferences.rs:134
+msgid "Emulators and Cores"
+msgstr ""
+
+#: src/gui/config.rs:79 src/gui/config.rs:81
+msgid "Emulators and cores"
 msgstr ""
 
 #: src/gui/enhancements.rs:61
@@ -524,10 +1392,6 @@ msgstr ""
 msgid "Enable only this display (off / primary / display name)"
 msgstr ""
 
-#: src/gui/preferences.rs:37
-msgid "Enable the tray and hide the window when closed"
-msgstr ""
-
 #: src/gui/wine_options.rs:37
 msgid "Enabled"
 msgstr ""
@@ -536,52 +1400,76 @@ msgstr ""
 msgid "Enabled tool {name} is unavailable: {error}"
 msgstr ""
 
-#: src/gui/config.rs:245
+#: plugins/sega/manifest.json
+msgid "English"
+msgstr ""
+
+#: src/gui/config.rs:343
 msgid "Enter a game name"
 msgstr ""
 
-#: src/gui/mod.rs:444
+#: plugins/sony/main.rs:17
+msgid "Enter a valid installed Vita application title ID"
+msgstr ""
+
+#: src/gui/mod.rs:590
 msgid "Enter an absolute path for the component installation root"
 msgstr ""
 
-#: src/game/mod.rs:123
+#: src/game/mod.rs:110
 msgid "Enter one KEY=VALUE environment variable per line"
 msgstr ""
 
-#: src/gui/add_game.rs:81
+#: src/gui/add_game.rs:84
 msgid "Enter the game name, installer and Wine executable"
 msgstr ""
 
-#: src/gui/config.rs:95 src/gui/config.rs:99
-msgid "Environment variables"
+#: src/gui/config.rs:123 src/gui/preferences.rs:237
+msgid "Environment Variables"
 msgstr ""
 
-#: src/storage/mod.rs:48
+#: src/storage/mod.rs:47
 msgid "Environment variables and DLL overrides must be strings, numbers or booleans"
 msgstr ""
 
-#: src/gui/wine_options.rs:85
+#: src/gui/wine_options.rs:84
 msgid "Esync"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Europe"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Example: -sl1 disk2"
 msgstr ""
 
 #: src/gui/execution_options.rs:38
 msgid "Excluded process names (space-separated)"
 msgstr ""
 
-#: src/gui/config.rs:62
+#: src/gui/config.rs:77
 msgid "Executable"
 msgstr ""
 
-#: src/util/mod.rs:18
+#: src/util/mod.rs:19
 msgid "Executable must be an absolute path or a command in PATH"
 msgstr ""
 
-#: src/util/mod.rs:21
+#: src/util/mod.rs:22
 msgid "Executable not found or not executable: {value}"
 msgstr ""
 
-#: src/game/wine.rs:9
+#: plugins/nintendo/manifest.json
+msgid "Exit Dolphin with the game"
+msgstr ""
+
+#: src/util/wine.rs:9
 msgid "Explicitly specify a Wine prefix"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Extended Kickstart ROM"
 msgstr ""
 
 #: src/game/script.rs:174 src/game/script.rs:182 src/game/script.rs:196
@@ -600,12 +1488,20 @@ msgstr ""
 msgid "Extraction destination already exists: {path}"
 msgstr ""
 
+#: plugins/retroarch/manifest.json
+msgid "FFmpeg"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "FS-UAE"
+msgstr ""
+
 #: src/game/enhancements.rs:73 src/gui/enhancements.rs:58
 msgid "FSR sharpness"
 msgstr ""
 
-#: src/gui/tasks.rs:143
-msgid "Failed or canceled"
+#: src/gui/tasks.rs:164
+msgid "Failed"
 msgstr ""
 
 #: src/storage/components.rs:60
@@ -628,39 +1524,39 @@ msgstr ""
 msgid "Failed to restore desktop settings: {error}"
 msgstr ""
 
-#: src/gui/mod.rs:634
+#: src/gui/mod.rs:810
 msgid "Failed to serialize configuration: {error}"
 msgstr ""
 
-#: src/gui/config.rs:66
+#: src/plugin/resources.rs:274
+msgid "Failed to unpack emulator package: {status}"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Fast memory (KiB)"
+msgstr ""
+
+#: src/gui/config.rs:85
 msgid "Favorite game"
 msgstr ""
 
-#: src/gui/library.rs:123 src/gui/library.rs:207 src/gui/library.rs:255
+#: src/gui/library.rs:248 src/gui/library.rs:299
 msgid "Favorites"
 msgstr ""
 
-#: src/gui/config.rs:65
-msgid "Favorites and categories"
+#: src/gui/config.rs:84
+msgid "Favorites and Categories"
 msgstr ""
 
-#: src/gui/mod.rs:443
+#: src/gui/components.rs:29 src/gui/plugin_resources.rs:58
+msgid "Fetch Available Versions"
+msgstr ""
+
+#: src/gui/mod.rs:589
 msgid "Fetch and select a component version first"
 msgstr ""
 
-#: src/gui/components.rs:26
-msgid "Fetch available versions"
-msgstr ""
-
-#: src/gui/components.rs:22
-msgid "Fetch available versions from official release sources."
-msgstr ""
-
-#: src/gui/mod.rs:436
-msgid "Fetching component catalog"
-msgstr ""
-
-#: src/gui/mod.rs:436
+#: src/gui/mod.rs:582
 msgid "Fetching component catalog…"
 msgstr ""
 
@@ -668,15 +1564,55 @@ msgstr ""
 msgid "Fill the card with the game image and display the name over it."
 msgstr ""
 
+#: plugins/retroarch/manifest.json
+msgid "Flashback Game Engine"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Floppy Disk A"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Floppy Disk B"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Floppy disk"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Floppy drive 1"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Floppy drive 2"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Floppy drive 3"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Floppy drive 4"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Floppy drive speed"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Floppy drive volume"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:80
+msgid "For existing installations or licensed software"
+msgstr ""
+
 #: src/gui/enhancements.rs:60
 msgid "Force mouse grab"
 msgstr ""
 
-#: src/gui/wine_options.rs:114
-msgid "Found {count} entries. Select a version to apply it to this game."
-msgstr ""
-
-#: src/game/mod.rs:136
+#: src/game/mod.rs:123
 msgid "Found {count} local Wine, Proton or UMU launchers"
 msgstr ""
 
@@ -684,15 +1620,35 @@ msgstr ""
 msgid "Frame limit"
 msgstr ""
 
-#: src/gui/wine_options.rs:85
+#: plugins/retroarch/manifest.json
+msgid "FreeChaF"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "French"
+msgstr ""
+
+#: src/gui/wine_options.rs:84
 msgid "Fsync"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Full boot"
 msgstr ""
 
 #: src/gui/appearance.rs:27
 msgid "Full-image cards"
 msgstr ""
 
-#: src/gui/components.rs:24
+#: plugins/arcade/manifest.json plugins/atari/manifest.json plugins/commodore/manifest.json plugins/intellivision/manifest.json plugins/mednafen/manifest.json plugins/nintendo/manifest.json plugins/odyssey/manifest.json plugins/pico8/manifest.json plugins/retroarch/manifest.json plugins/sega/manifest.json plugins/sony/manifest.json plugins/xbox/manifest.json
+msgid "Fullscreen"
+msgstr ""
+
+#: plugins/atari/manifest.json plugins/mednafen/manifest.json
+msgid "Fullscreen resolution"
+msgstr ""
+
+#: src/gui/components.rs:27
 msgid "GE-Proton"
 msgstr ""
 
@@ -700,27 +1656,51 @@ msgstr ""
 msgid "GPU (Mesa DRI_PRIME value or nvidia)"
 msgstr ""
 
-#: src/gui/details.rs:44
+#: src/gui/details.rs:50
 msgid "Game Activity"
 msgstr ""
 
-#: src/gui/details.rs:59
+#: plugins/retroarch/manifest.json
+msgid "Game Boy Advance"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Game Boy/Game Boy Color"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Game Boy/Game Boy Color/Game Boy Advance"
+msgstr ""
+
+#: src/gui/config.rs:127
+msgid "Game Information"
+msgstr ""
+
+#: src/gui/config.rs:142
+msgid "Game Properties"
+msgstr ""
+
+#: src/gui/config.rs:64 src/gui/config.rs:68 src/gui/details.rs:65
 msgid "Game Settings"
 msgstr ""
 
-#: src/gui/appearance.rs:19 src/gui/details.rs:61
+#: src/gui/appearance.rs:19 src/gui/details.rs:67
 msgid "Game appearance"
+msgstr ""
+
+#: src/plugin/mod.rs:391
+msgid "Game belongs to another provider"
 msgstr ""
 
 #: src/gui/appearance.rs:26
 msgid "Game cards"
 msgstr ""
 
-#: src/gui/config.rs:48 src/gui/mod.rs:294
+#: src/gui/mod.rs:446
 msgid "Game configuration"
 msgstr ""
 
-#: src/gui/config.rs:73
+#: src/gui/config.rs:92
 msgid "Game data directory"
 msgstr ""
 
@@ -732,39 +1712,55 @@ msgstr ""
 msgid "Game data moved to Trash and the library record removed"
 msgstr ""
 
-#: src/game/mod.rs:91
+#: plugins/nintendo/manifest.json
+msgid "Game directory"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Game engine"
+msgstr ""
+
+#: src/game/mod.rs:78
 msgid "Game executable must be a valid absolute file path"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "Game file (.xex or .iso)"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Game folder"
 msgstr ""
 
 #: src/gui/appearance.rs:24
 msgid "Game icon"
 msgstr ""
 
-#: src/gui/config.rs:60
+#: src/gui/config.rs:75
 msgid "Game icon (optional)"
 msgstr ""
 
-#: src/gui/config.rs:97 src/gui/details.rs:44
+#: plugins/sony/manifest.json
+msgid "Game image or executable"
+msgstr ""
+
+#: src/gui/details.rs:50
 msgid "Game information"
 msgstr ""
 
-#: src/gui/running.rs:46
+#: src/gui/running.rs:49
 msgid "Game is running"
 msgstr ""
 
-#: src/gui/add_game.rs:53 src/gui/config.rs:55
+#: src/gui/add_game.rs:56 src/gui/config.rs:70
 msgid "Game name"
 msgstr ""
 
-#: src/storage/steam.rs:190
+#: plugins/steam/library.rs:190
 msgid "Game name is empty"
 msgstr ""
 
-#: src/gui/config.rs:114
-msgid "Game properties"
-msgstr ""
-
-#: src/gui/mod.rs:348
+#: src/gui/mod.rs:500
 msgid "Game removed from library; waiting for autosave"
 msgstr ""
 
@@ -774,6 +1770,14 @@ msgstr ""
 
 #: src/gui/enhancements.rs:36
 msgid "Game resolution (optional, e.g. 1280x720)"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "GameCube / Wii"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "GameCube / Wii (Dolphin)"
 msgstr ""
 
 #: src/gui/enhancements.rs:63
@@ -786,6 +1790,30 @@ msgstr ""
 
 #: src/gui/enhancements.rs:61
 msgid "GameMode requires its system service."
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Gamepad 1 device ID"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Gamepad 2 device ID"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Gamepad 3 device ID"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Gamepad 4 device ID"
+msgstr ""
+
+#: plugins/sega/main.rs:40
+msgid "Gamepad device ID must be -1 or an integer from 0 to 255"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:70
+msgid "Games with an empty emulator path use the selected installation. A game-specific path overrides it."
 msgstr ""
 
 #: src/gui/enhancements.rs:55 src/gui/enhancements.rs:63
@@ -824,11 +1852,27 @@ msgstr ""
 msgid "Gamescope window mode: Windowed"
 msgstr ""
 
-#: src/gui/preferences.rs:39
+#: src/gui/mod.rs:167 src/gui/preferences.rs:59
 msgid "General"
 msgstr ""
 
-#: src/gui/library.rs:240
+#: plugins/sega/manifest.json
+msgid "German"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Graphics RAM (KiB)"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Graphics card"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Graphics renderer"
+msgstr ""
+
+#: src/gui/library.rs:284
 msgid "Grid view"
 msgstr ""
 
@@ -836,39 +1880,79 @@ msgstr ""
 msgid "HDR output"
 msgstr ""
 
+#: plugins/retroarch/manifest.json
+msgid "Handheld Electronic"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Hard Disk"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Hard Disk 1"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Hard Disk 2"
+msgstr ""
+
 #: src/storage/archive.rs:101
 msgid "Hard link escapes the destination"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Hatari"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Hide on-screen display"
+msgstr ""
+
+#: src/plugin/mod.rs:168
+msgid "Host callback not available during initialization"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "ISO file"
 msgstr ""
 
 #: src/gui/appearance.rs:22
 msgid "Images"
 msgstr ""
 
-#: src/gui/preferences.rs:48 src/gui/preferences.rs:53
+#: src/gui/plugin_resources.rs:82 src/gui/preferences.rs:188 src/gui/preferences.rs:68
 msgid "Import"
 msgstr ""
 
-#: src/gui/add_game.rs:41
+#: src/gui/plugin_resources.rs:82
+msgid "Import Local Package"
+msgstr ""
+
+#: src/gui/add_game.rs:42
 msgid "Import a Game Library"
 msgstr ""
 
-#: src/gui/preferences.rs:48 src/gui/preferences.rs:53
+#: src/gui/preferences.rs:189 src/gui/preferences.rs:68
 msgid "Import games"
 msgstr ""
 
-#: src/gui/preferences.rs:41
+#: src/gui/preferences.rs:61
 msgid "Import installed games, preserve local changes, and fill in missing images and playtime."
 msgstr ""
 
-#: src/gui/library.rs:200 src/gui/library.rs:40
+#: src/gui/library.rs:240 src/gui/library.rs:48
 msgid "Import your Lutris library or add a game using the button at the top left"
 msgstr ""
 
-#: src/storage/discovery.rs:45 src/storage/steam.rs:23
+#: src/plugin/mod.rs:328
+msgid "Imported {count} games"
+msgstr ""
+
+#: plugins/steam/library.rs:23 src/storage/discovery.rs:45
 msgid "Incomplete VDF escape sequence"
 msgstr ""
 
-#: src/util/mod.rs:31
+#: src/util/mod.rs:32
 msgid "Incomplete quote or escape sequence in arguments"
 msgstr ""
 
@@ -880,28 +1964,40 @@ msgstr ""
 msgid "Inhibit screen saver while running"
 msgstr ""
 
-#: src/gui/mod.rs:75
+#: src/gui/mod.rs:93
 msgid "Initialize libadwaita"
 msgstr ""
 
-#: src/gui/add_game.rs:63
+#: plugins/atari/main.rs:21 src/plugin_sdk/mod.rs:28
+msgid "Initialize the plugin before calling methods"
+msgstr ""
+
+#: src/gui/components.rs:35 src/gui/plugin_resources.rs:66
+msgid "Install Selected Version"
+msgstr ""
+
+#: src/gui/add_game.rs:66
 msgid "Install Using Script"
 msgstr ""
 
-#: src/gui/add_game.rs:37 src/gui/add_game.rs:45
+#: src/gui/add_game.rs:38 src/gui/add_game.rs:48
 msgid "Install a Wine Game"
 msgstr ""
 
-#: src/gui/add_game.rs:52
-msgid "Install from a Windows Installer"
-msgstr ""
-
-#: src/gui/components.rs:33
-msgid "Install selected version"
+#: src/plugin/resources.rs:263
+msgid "Install bsdtar (libarchive) to unpack this emulator package: {error}"
 msgstr ""
 
 #: src/gui/add_game.rs:55
+msgid "Install from a Windows Installer"
+msgstr ""
+
+#: src/gui/add_game.rs:58
 msgid "Install with the selected compatibility tool"
+msgstr ""
+
+#: src/gui/components.rs:32
+msgid "Installation Location"
 msgstr ""
 
 #: src/game/managed.rs:30
@@ -912,12 +2008,8 @@ msgstr ""
 msgid "Installation destination is a symbolic link; refusing to overwrite"
 msgstr ""
 
-#: src/gui/mod.rs:573
+#: src/gui/mod.rs:746
 msgid "Installation directory: {directory}\n"
-msgstr ""
-
-#: src/gui/components.rs:29
-msgid "Installation location"
 msgstr ""
 
 #: src/storage/components.rs:33
@@ -928,7 +2020,7 @@ msgstr ""
 msgid "Installation root must be an absolute path"
 msgstr ""
 
-#: src/gui/add_game.rs:62
+#: src/gui/add_game.rs:65
 msgid "Installation script"
 msgstr ""
 
@@ -940,19 +2032,31 @@ msgstr ""
 msgid "Installation steps must be single-command mappings"
 msgstr ""
 
-#: src/gui/wine_options.rs:90
+#: src/gui/plugin_resources.rs:182
+msgid "Installation unavailable"
+msgstr ""
+
+#: src/gui/wine_options.rs:89
 msgid "Installed BattlEye runtime directory (optional)"
 msgstr ""
 
-#: src/gui/wine_options.rs:90
+#: src/gui/wine_options.rs:89
 msgid "Installed EAC runtime directory (optional)"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:74
+msgid "Installed Version"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Installed application title ID"
 msgstr ""
 
 #: src/runtime/mod.rs:99
 msgid "Installed {name} {version}: {destination}"
 msgstr ""
 
-#: src/gui/add_game.rs:54
+#: src/gui/add_game.rs:57
 msgid "Installer"
 msgstr ""
 
@@ -960,11 +2064,35 @@ msgstr ""
 msgid "Installer finished; select the game executable to finish adding the game"
 msgstr ""
 
-#: src/gui/mod.rs:278
+#: src/gui/mod.rs:430
 msgid "Installing from Lutris script…"
 msgstr ""
 
-#: src/game/wine.rs:34
+#: plugins/nintendo/manifest.json
+msgid "Intel legacy graphics mode"
+msgstr ""
+
+#: plugins/intellivision/manifest.json plugins/retroarch/manifest.json
+msgid "Intellivision"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "Intellivision games"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Internal resolution scale (premium)"
+msgstr ""
+
+#: plugins/atari/main.rs:82
+msgid "Invalid Atari machine"
+msgstr ""
+
+#: plugins/atari/main.rs:40 plugins/atari/main.rs:44
+msgid "Invalid Atari option: {key}"
+msgstr ""
+
+#: src/util/wine.rs:34
 msgid "Invalid DLL overrides format"
 msgstr ""
 
@@ -972,24 +2100,88 @@ msgstr ""
 msgid "Invalid Gamescope window mode"
 msgstr ""
 
-#: src/runtime/mod.rs:69
+#: src/plugin_sdk/catalog.rs:59 src/runtime/mod.rs:69
 msgid "Invalid GitHub release catalog format"
+msgstr ""
+
+#: src/plugin_api/mod.rs:168
+msgid "Invalid JSON-RPC message"
+msgstr ""
+
+#: plugins/retroarch/main.rs:35
+msgid "Invalid Libretro core identifier"
+msgstr ""
+
+#: src/plugin_sdk/catalog.rs:45
+msgid "Invalid Lutris runner catalog"
 msgstr ""
 
 #: src/runtime/mod.rs:47
 msgid "Invalid Lutris runtime catalog format"
 msgstr ""
 
-#: src/game/wine.rs:74
+#: plugins/arcade/main.rs:45 plugins/arcade/main.rs:46
+msgid "Invalid MAME ROM name"
+msgstr ""
+
+#: plugins/arcade/main.rs:48
+msgid "Invalid MAME machine identifier"
+msgstr ""
+
+#: plugins/arcade/main.rs:29
+msgid "Invalid MAME menu key"
+msgstr ""
+
+#: plugins/arcade/main.rs:26
+msgid "Invalid MAME video backend"
+msgstr ""
+
+#: plugins/mednafen/main.rs:21
+msgid "Invalid Mednafen video scaler"
+msgstr ""
+
+#: plugins/nintendo/main.rs:91
+msgid "Invalid Nintendo platform"
+msgstr ""
+
+#: src/util/wine.rs:74
 msgid "Invalid Proton verb"
 msgstr ""
 
-#: src/game/mod.rs:16
+#: src/plugin_api/mod.rs:165
+msgid "Invalid RPC frame length"
+msgstr ""
+
+#: src/plugin_api/mod.rs:155 src/plugin_api/mod.rs:158
+msgid "Invalid RPC header"
+msgstr ""
+
+#: plugins/nintendo/main.rs:42 plugins/nintendo/main.rs:51 plugins/nintendo/main.rs:54 plugins/nintendo/main.rs:55 plugins/nintendo/main.rs:61
+msgid "Invalid SNES configuration file"
+msgstr ""
+
+#: plugins/nintendo/main.rs:102
+msgid "Invalid SNES sound driver"
+msgstr ""
+
+#: plugins/sega/main.rs:6
+msgid "Invalid Sega option: {key}"
+msgstr ""
+
+#: plugins/sony/main.rs:35
+msgid "Invalid ShadPS4 emulator selection"
+msgstr ""
+
+#: plugins/steam/main.rs:103
 msgid "Invalid Steam App ID"
 msgstr ""
 
 #: src/runtime/mod.rs:20
 msgid "Invalid Wine version name"
+msgstr ""
+
+#: src/plugin/mod.rs:154
+msgid "Invalid action ID"
 msgstr ""
 
 #: src/game/script.rs:108
@@ -998,6 +2190,10 @@ msgstr ""
 
 #: src/storage/archive.rs:14
 msgid "Invalid archive path: {path}"
+msgstr ""
+
+#: plugins/mednafen/main.rs:19
+msgid "Invalid aspect ratio mode"
 msgstr ""
 
 #: src/storage/components.rs:18
@@ -1012,19 +2208,51 @@ msgstr ""
 msgid "Invalid destination path encoding"
 msgstr ""
 
-#: src/storage/mod.rs:59
+#: src/plugin_sdk/mod.rs:111 src/plugin_sdk/mod.rs:97
+msgid "Invalid emulator data path"
+msgstr ""
+
+#: plugins/sony/main.rs:29
+msgid "Invalid emulator executable directory"
+msgstr ""
+
+#: plugins/classic/mod.rs:35 plugins/classic/mod.rs:45 plugins/classic/mod.rs:57 plugins/classic/mod.rs:6
+msgid "Invalid emulator machine"
+msgstr ""
+
+#: plugins/classic/mod.rs:60 src/plugin_sdk/mod.rs:47 src/plugin_sdk/mod.rs:51
+msgid "Invalid emulator option: {key}"
+msgstr ""
+
+#: src/plugin/resources.rs:126 src/plugin/resources.rs:183 src/plugin/resources.rs:200
+msgid "Invalid emulator package path"
+msgstr ""
+
+#: plugins/classic/mod.rs:27 plugins/classic/mod.rs:72 plugins/classic/mod.rs:73
+msgid "Invalid emulator resolution"
+msgstr ""
+
+#: src/storage/mod.rs:58
 msgid "Invalid environment variable name"
 msgstr ""
 
-#: src/game/mod.rs:124
+#: src/game/mod.rs:111
 msgid "Invalid environment variable name or value"
 msgstr ""
 
-#: src/game/mod.rs:85
+#: src/game/mod.rs:72
 msgid "Invalid environment variable: {key}"
 msgstr ""
 
-#: src/storage/steam.rs:188
+#: src/plugin/mod.rs:321
+msgid "Invalid game provider identity"
+msgstr ""
+
+#: plugins/classic/mod.rs:49
+msgid "Invalid graphics renderer"
+msgstr ""
+
+#: plugins/steam/library.rs:188
 msgid "Invalid installation directory"
 msgstr ""
 
@@ -1032,15 +2260,67 @@ msgstr ""
 msgid "Invalid installer filename"
 msgstr ""
 
+#: plugins/atari/main.rs:112 plugins/classic/mod.rs:40
+msgid "Invalid joystick mode"
+msgstr ""
+
 #: src/storage/managed.rs:33
 msgid "Invalid managed directory marker"
 msgstr ""
 
-#: src/game/script.rs:67
+#: src/plugin/mod.rs:108
+msgid "Invalid plugin ID"
+msgstr ""
+
+#: src/plugin/mod.rs:130 src/plugin/mod.rs:281
+msgid "Invalid plugin dependency"
+msgstr ""
+
+#: src/plugin/mod.rs:143 src/plugin/mod.rs:146 src/plugin/mod.rs:148 src/plugin/mod.rs:149
+msgid "Invalid plugin field"
+msgstr ""
+
+#: plugins/arcade/main.rs:70 plugins/atari/main.rs:59 plugins/mednafen/main.rs:42 plugins/nintendo/main.rs:70 plugins/retroarch/main.rs:76 src/gui/config.rs:350 src/plugin/mod.rs:39 src/plugin_sdk/mod.rs:31
+msgid "Invalid plugin game data"
+msgstr ""
+
+#: src/plugin/mod.rs:137
+msgid "Invalid plugin game type"
+msgstr ""
+
+#: src/plugin/mod.rs:325
+msgid "Invalid plugin pagination"
+msgstr ""
+
+#: src/plugin/mod.rs:114
+msgid "Invalid plugin path"
+msgstr ""
+
+#: src/plugin/mod.rs:123
+msgid "Invalid plugin resource"
+msgstr ""
+
+#: src/plugin/mod.rs:134 src/plugin/mod.rs:282
+msgid "Invalid plugin service"
+msgstr ""
+
+#: src/plugin/mod.rs:126
+msgid "Invalid plugin version"
+msgstr ""
+
+#: plugins/sega/main.rs:10 plugins/sony/main.rs:5 plugins/xbox/main.rs:5
+msgid "Invalid quoted emulator arguments"
+msgstr ""
+
+#: src/game/script.rs:67 src/plugin/resources.rs:27
 msgid "Invalid resource identifier"
 msgstr ""
 
-#: src/storage/mod.rs:109
+#: src/plugin/resources.rs:109 src/plugin/resources.rs:54 src/plugin/resources.rs:58 src/plugin/resources.rs:97
+msgid "Invalid resource installation record"
+msgstr ""
+
+#: src/storage/mod.rs:108
 msgid "Invalid runner or configpath"
 msgstr ""
 
@@ -1048,23 +2328,91 @@ msgstr ""
 msgid "Invalid step"
 msgstr ""
 
-#: src/storage/mod.rs:89
+#: src/storage/mod.rs:88
 msgid "Invalid system.gamescope_window_mode"
 msgstr ""
 
-#: src/gui/config.rs:70
+#: plugins/sega/manifest.json
+msgid "Italian"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "J2ME"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "JIT compiler"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Jaguar"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Japan"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Japanese"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Java ME"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "Jopac"
+msgstr ""
+
+#: plugins/atari/manifest.json plugins/odyssey/manifest.json
+msgid "Joystick"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Joystick 0"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Joystick 1"
+msgstr ""
+
+#: src/gui/config.rs:89
 msgid "Keep game files and platform installation records"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Keyboard"
+msgstr ""
+
+#: src/gui/mod.rs:113 src/gui/mod.rs:115 src/gui/mod.rs:167
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Kickstart ROM"
 msgstr ""
 
 #: src/gui/execution_options.rs:33
 msgid "Language, Audio and Input"
 msgstr ""
 
-#: src/gui/wine_options.rs:85
+#: src/gui/wine_options.rs:84
 msgid "Large address awareness"
 msgstr ""
 
-#: src/gui/config.rs:63
+#: src/gui/preferences.rs:53
+msgid "Launch Game"
+msgstr ""
+
+#: src/gui/wine_options.rs:66
+msgid "Launch Mode"
+msgstr ""
+
+#: src/gui/preferences.rs:162
+msgid "Launch Settings · {name}"
+msgstr ""
+
+#: src/gui/config.rs:77
 msgid "Launch arguments"
 msgstr ""
 
@@ -1072,31 +2420,23 @@ msgstr ""
 msgid "Launch failed: {error}"
 msgstr ""
 
-#: src/gui/preferences.rs:33
-msgid "Launch game directly"
+#: src/plugin/mod.rs:361
+msgid "Launch request sent to {name}"
 msgstr ""
 
-#: src/gui/wine_options.rs:67
-msgid "Launch mode"
-msgstr ""
-
-#: src/gui/config.rs:98
-msgid "Launch options"
-msgstr ""
-
-#: src/game/mod.rs:26
-msgid "Launch request sent to Steam for app {id}"
-msgstr ""
-
-#: src/storage/mod.rs:181
+#: src/storage/mod.rs:180
 msgid "Launch uses existing prefix components without automatically installing DXVK/VKD3D DLLs or changing the registry; UMU/Proton requires its corresponding mode and runtime configuration."
 msgstr ""
 
-#: src/game/mod.rs:30
+#: plugins/sony/manifest.json
+msgid "Launcher default"
+msgstr ""
+
+#: src/game/mod.rs:17
 msgid "Launching: {program} {arguments}\n"
 msgstr ""
 
-#: src/gui/preferences.rs:51
+#: plugins/steam/manifest.json
 msgid "Leave blank to detect automatically, or specify a Steam root directory containing steamapps"
 msgstr ""
 
@@ -1104,40 +2444,1128 @@ msgstr ""
 msgid "Leave blank to search PATH. Applies only to this game."
 msgstr ""
 
-#: src/gui/config.rs:59
+#: plugins/arcade/manifest.json plugins/mednafen/manifest.json plugins/nintendo/manifest.json plugins/retroarch/manifest.json
+msgid "Leave blank to use the emulator’s normal configuration"
+msgstr ""
+
+#: src/gui/config.rs:74
 msgid "Leave blank to use the executable's directory"
 msgstr ""
 
-#: src/gui/wine_options.rs:71
-msgid "Leave blank to use umu-default"
+#: plugins/arcade/manifest.json plugins/atari/manifest.json plugins/commodore/manifest.json plugins/intellivision/manifest.json plugins/mednafen/manifest.json plugins/msx/manifest.json plugins/nintendo/manifest.json plugins/odyssey/manifest.json plugins/pico8/manifest.json plugins/retroarch/manifest.json plugins/sega/manifest.json plugins/sony/manifest.json plugins/xbox/manifest.json
+msgid "Leave blank to use the selected installation or search PATH"
 msgstr ""
 
 #: src/gui/wine_options.rs:70
+msgid "Leave blank to use umu-default"
+msgstr ""
+
+#: src/gui/wine_options.rs:69
 msgid "Leave blank to use umu-run from PATH"
 msgstr ""
 
-#: src/gui/library.rs:205 src/gui/preferences.rs:32 src/gui/preferences.rs:54
+#: src/gui/library.rs:246 src/gui/preferences.rs:52 src/gui/preferences.rs:70
 msgid "Library"
 msgstr ""
 
-#: src/game/persistence.rs:9
+#: src/gui/config.rs:87
+msgid "Library Management"
+msgstr ""
+
+#: src/gui/config.rs:105 src/gui/preferences.rs:229
+msgid "Library Runtime"
+msgstr ""
+
+#: src/game/persistence.rs:11
 msgid "Library and settings loaded"
 msgstr ""
 
-#: src/game/persistence.rs:19
+#: src/game/persistence.rs:21
 msgid "Library and settings saved"
 msgstr ""
 
-#: src/gui/library.rs:206
+#: src/gui/library.rs:247
 msgid "Library filters"
 msgstr ""
 
-#: src/gui/config.rs:68
-msgid "Library management"
+#: plugins/retroarch/main.rs:34
+msgid "Libretro core"
 msgstr ""
 
-#: src/gui/config.rs:86
-msgid "Library runtime"
+#: plugins/retroarch/manifest.json
+msgid "Libretro core directory"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro core for RetroArch. Required BIOS files are selected separately."
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro core library"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "Libretro core override"
+msgstr ""
+
+#: plugins/retroarch/main.rs:43
+msgid "Libretro core was not found; choose its library or core directory"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro games"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · 2048"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · 3dengine"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · 81"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · DoubleCherryGB"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · a5200"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · amiarcadia"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · amiberry"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · anarch"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · applewin"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ardens"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · arduous"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · atari800"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · azahar"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · b2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bbkemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bennugd"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bk"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · blastem"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bluemsx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · boom3"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · boom3_xp"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes-jg"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes2014_accuracy"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes2014_balanced"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes2014_performance"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_cplusplus98"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_hd_beta"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_mercury_accuracy"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_mercury_balanced"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · bsnes_mercury_performance"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · cannonball"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · cap32"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · cdi2015"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · cemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · chailove"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · citra"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · citra2018"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · clownmdemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · coolbaremu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · craft"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · crocods"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · desmume"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · desmume2015"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dice"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dingooemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dinothawr"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dirksimple"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dolphin"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dosbox"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dosbox_core"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dosbox_pure"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · dosbox_svn"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · doukutsu_rs"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · easyrpg"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ecwolf"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · eduke32"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · emuscv"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ep128emu_core"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012_cps1"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012_cps2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012_cps3"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbalpha2012_neogeo"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fbneo"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fceumm"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fixgb"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fixnes"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · flashem"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · flycast"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fmsx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · freechaf"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · freeintv"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · frodo"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fsuae"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · fuse"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · galaksija"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gam4980"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gambatte"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gametank"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gearboy"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gearcoleco"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · geargrafx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gearlynx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gearsystem"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · geartowns"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · genesis_plus_gx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · genesis_plus_gx_wide"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · geolith"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gme"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gong"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gpsp"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · gw"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · handy"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hatari"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hatari2014"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hatarib"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hbmame"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · holani"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hyperscanemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · hypseushw"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · irogb"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · jaxe"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · jollycv"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · jumpnbump"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · kronos"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · linuxloader"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · lowresnx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · lutro"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · m2000"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2000"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2003"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2003_midway"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2003_plus"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2010"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2015"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mame2016"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mcsoftserve"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_gba"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_lynx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_ngp"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_pce"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_pce_fast"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_pcfx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_psx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_psx_hw"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_saturn"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_snes"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_supafaust"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_supergrafx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_vb"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mednafen_wswan"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · melonds"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · melondsds"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mesen"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mesen-s"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mesen2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · meteor"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mgba"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · minivmac"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mojozork"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mrboom"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · mupen64plus_next"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · n64emu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · native32emu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nekop2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · neocd"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nestopia"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nicaiemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · noods"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · np2kai"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nside_sfc_balanced"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nuance"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · numero"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · nxengine"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · o2em"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · oberon"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · odin"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · omicron"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · openlara"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · openmsx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · opera"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · panda3ds"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · parallel_dc"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · parallel_n64"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pcee2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pcem"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pcsx2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pcsx_rearmed"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pd777"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · picodrive"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · piece"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · play"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · playdiaemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pocketcdg"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pokemini"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pokket"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · pokketstation"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · potator"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ppsspp"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · prboom"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · prosystem"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · puae"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · puae2021"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · px68k"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · qemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · quasi88"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · quicknes"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · race"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · radio"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · reminiscence"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · remotejoy"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · retro8"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · romcleaner"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · rpcs3"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · rust_dos"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · rustynes"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · same_cdi"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · sameboy"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · sameduck"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · scummvm"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · skyemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · smsplus"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x2002"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x2005"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x2005_plus"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · snes9x2010"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · spmp8000emu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · squirreljme"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · stella"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · stella2014"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · stella2023"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · superbroswar"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · supermodel"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · swanstation"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tamalibretro"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tgbdual"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · theodore"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · thepowdertoy"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tia"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tic80"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · tyrquake"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · uw8"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · uzdoom"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · uzem"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vaporspec"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vba_next"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vbam"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vecx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vemulator"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_x128"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_x64"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_x64sc"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xcbm2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xcbm5x0"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xpet"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xplus4"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xscpu64"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vice_xvic"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · video_processor"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vircon32"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · virtualjaguar"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · virtualxt"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vita3k"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake2-rogue"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake2-xatrix"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake2-zaero"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · vitaquake3"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · wasm4"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · wqxemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · x1"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · x16emu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · xemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · xenia_edge"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · xrick"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · yabasanshiro"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · yabause"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Libretro · ymir"
 msgstr ""
 
 #: src/gui/execution_options.rs:29
@@ -1152,43 +3580,51 @@ msgstr ""
 msgid "Link parent directory escapes the destination"
 msgstr ""
 
-#: src/gui/library.rs:241
+#: src/gui/library.rs:285
 msgid "List view"
 msgstr ""
 
-#: src/game/mod.rs:67
-msgid "Loaded {count} installed games; select an entry to load its configuration"
+#: plugins/sony/manifest.json
+msgid "Load configuration file"
 msgstr ""
 
-#: src/service/mod.rs:15
-msgid "Loaded {count} locally installed Steam entries"
+#: src/game/mod.rs:54
+msgid "Loaded {count} installed games; select an entry to load its configuration"
 msgstr ""
 
 #: src/storage/mod.rs:203
 msgid "Loading cancelled"
 msgstr ""
 
-#: src/gui/preferences.rs:38
-msgid "Loading tray settings"
+#: src/gui/plugin_resources.rs:81
+msgid "Local File"
 msgstr ""
 
 #: src/gui/execution_options.rs:34
 msgid "Locale (e.g. zh_CN.UTF-8)"
 msgstr ""
 
-#: src/gui/running.rs:36
+#: src/gui/running.rs:39
 msgid "Log · {name}"
 msgstr ""
 
-#: src/gui/preferences.rs:41
+#: plugins/retroarch/manifest.json
+msgid "LowRes NX"
+msgstr ""
+
+#: src/gui/preferences.rs:61
 msgid "Lutris"
 msgstr ""
 
-#: src/gui/add_game.rs:62
+#: src/gui/add_game.rs:65
 msgid "Lutris JSON or YAML file"
 msgstr ""
 
-#: src/gui/add_game.rs:61
+#: src/gui/components.rs:27
+msgid "Lutris Runtime"
+msgstr ""
+
+#: src/gui/add_game.rs:64
 msgid "Lutris Script Installation"
 msgstr ""
 
@@ -1200,20 +3636,84 @@ msgstr ""
 msgid "Lutris runners"
 msgstr ""
 
-#: src/gui/components.rs:24
-msgid "Lutris runtime"
+#: plugins/retroarch/manifest.json
+msgid "Lutro"
 msgstr ""
 
-#: src/gui/mod.rs:89
-msgid "Main menu"
+#: plugins/retroarch/manifest.json
+msgid "Lynx"
 msgstr ""
 
-#: src/gui/categories.rs:70 src/gui/mod.rs:90 src/gui/mod.rs:91
+#: plugins/arcade/manifest.json
+msgid "MAME"
+msgstr ""
+
+#: plugins/arcade/main.rs:34
+msgid "MAME CRT shader files are missing"
+msgstr ""
+
+#: plugins/arcade/main.rs:31
+msgid "MAME CRT shaders require the OpenGL backend"
+msgstr ""
+
+#: plugins/arcade/main.rs:40
+msgid "MAME ROM paths cannot contain semicolons"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "MAME computer and console games"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "MPV"
+msgstr ""
+
+#: plugins/msx/manifest.json plugins/retroarch/manifest.json
+msgid "MSX"
+msgstr ""
+
+#: plugins/msx/manifest.json
+msgid "MSX / MSX2 / turboR games"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "MSX/SVI/ColecoVision/SG-1000"
+msgstr ""
+
+#: plugins/atari/manifest.json plugins/commodore/manifest.json
+msgid "Machine"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Machine identifier"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Magnavox Odyssey2 / Phillips Videopac+"
+msgstr ""
+
+#: src/gui/mod.rs:110
+msgid "Main Menu"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Maintain aspect ratio (4:3)"
+msgstr ""
+
+#: src/gui/mod.rs:114 src/gui/mod.rs:115
+msgid "Manage Categories…"
+msgstr ""
+
+#: src/gui/categories.rs:70
 msgid "Manage categories"
 msgstr ""
 
 #: src/storage/managed.rs:26
 msgid "Managed directory cannot be a symbolic link"
+msgstr ""
+
+#: src/plugin/mod.rs:351
+msgid "Managed sessions require host stopping and tracking"
 msgstr ""
 
 #: src/gui/enhancements.rs:63
@@ -1240,7 +3740,7 @@ msgstr ""
 msgid "MangoHud configuration contains invalid characters"
 msgstr ""
 
-#: src/gui/wine_options.rs:110 src/gui/wine_options.rs:59
+#: src/gui/wine_options.rs:109 src/gui/wine_options.rs:59
 msgid "Manual path / Current configuration"
 msgstr ""
 
@@ -1248,19 +3748,67 @@ msgstr ""
 msgid "Manual script"
 msgstr ""
 
-#: src/storage/steam.rs:182
+#: plugins/mednafen/manifest.json
+msgid "Mednafen"
+msgstr ""
+
+#: plugins/mednafen/main.rs:28
+msgid "Mednafen configuration"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Mega Duck"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Memory Card"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Menu mode key"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "Microsoft Xbox 360 · Xenia"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "Microsoft Xbox · xemu"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Minecraft Game Clone"
+msgstr ""
+
+#: plugins/steam/library.rs:182
 msgid "Missing AppState"
 msgstr ""
 
-#: src/storage/discovery.rs:68 src/storage/steam.rs:41
+#: plugins/retroarch/main.rs:53 src/plugin/mod.rs:162 src/plugin/resources.rs:37
+msgid "Missing HOME"
+msgstr ""
+
+#: src/plugin_sdk/mod.rs:85
+msgid "Missing RPC result"
+msgstr ""
+
+#: src/plugin/mod.rs:302
+msgid "Missing URL"
+msgstr ""
+
+#: plugins/steam/library.rs:41 src/storage/discovery.rs:68
 msgid "Missing VDF key"
 msgstr ""
 
-#: src/storage/discovery.rs:69 src/storage/discovery.rs:72 src/storage/steam.rs:42 src/storage/steam.rs:44
+#: plugins/steam/library.rs:42 plugins/steam/library.rs:44 src/storage/discovery.rs:69 src/storage/discovery.rs:72
 msgid "Missing VDF value"
 msgstr ""
 
-#: src/storage/discovery.rs:78 src/storage/steam.rs:47
+#: src/plugin/mod.rs:298
+msgid "Missing cache directory"
+msgstr ""
+
+#: plugins/steam/library.rs:47 src/storage/discovery.rs:78
 msgid "Missing closing brace in VDF"
 msgstr ""
 
@@ -1268,8 +3816,28 @@ msgstr ""
 msgid "Missing custom_wine_path"
 msgstr ""
 
+#: src/plugin/mod.rs:178
+msgid "Missing executable directory"
+msgstr ""
+
+#: src/plugin/mod.rs:320 src/plugin/mod.rs:390
+msgid "Missing game provider"
+msgstr ""
+
+#: src/plugin/resources.rs:152 src/plugin/resources.rs:197
+msgid "Missing installation directory"
+msgstr ""
+
 #: src/storage/archive.rs:64
 msgid "Missing link target"
+msgstr ""
+
+#: src/plugin/mod.rs:258
+msgid "Missing plugin dependency: {id}"
+msgstr ""
+
+#: src/plugin/mod.rs:337 src/plugin/mod.rs:367
+msgid "Missing provider"
 msgstr ""
 
 #: src/game/script.rs:75
@@ -1280,107 +3848,331 @@ msgstr ""
 msgid "Monitored process names (space-separated)"
 msgstr ""
 
-#: src/gui/config.rs:75
+#: plugins/retroarch/manifest.json
+msgid "Moonlight"
+msgstr ""
+
+#: src/gui/library.rs:87
+msgid "Move Down"
+msgstr ""
+
+#: src/gui/library.rs:87
+msgid "Move Up"
+msgstr ""
+
+#: src/gui/config.rs:94
 msgid "Move only data directories created by Rubbris to Trash"
 msgstr ""
 
-#: src/gui/mod.rs:313
+#: src/gui/mod.rs:465
 msgid "Move the data directory for “{name}” to Trash and delete its record:\n{directory}\nGame files, the prefix, and saves in this directory will all be moved."
 msgstr ""
 
-#: src/gui/mod.rs:314
+#: src/gui/mod.rs:466
 msgid "Move to Trash and delete record"
 msgstr ""
 
-#: src/gui/add_game.rs:54 src/gui/config.rs:61
+#: plugins/retroarch/manifest.json
+msgid "Mr.Boom"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Multi (various)"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Mupen64Plus"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Music"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "NEC PC Engine TurboGrafx-16 games"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "NEC PC-FX games"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "NSP / XCI file"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "NSight debugging"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "NTSC"
+msgstr ""
+
+#: src/gui/add_game.rs:57 src/gui/config.rs:76
 msgid "Name"
 msgstr ""
 
-#: src/gui/library.rs:164 src/types/mod.rs:103
+#: src/gui/library.rs:195 src/types/mod.rs:105
 msgid "Native application"
 msgstr ""
 
-#: src/gui/library_filter.rs:17
+#: src/gui/library_filter.rs:18
 msgid "Native application linux"
 msgstr ""
 
-#: src/gui/config.rs:86
+#: src/gui/config.rs:105
 msgid "Native applications and Wine can both use a shared-library runtime."
 msgstr ""
 
-#: src/gui/library.rs:207 src/gui/library.rs:255
+#: src/gui/library.rs:248 src/gui/library.rs:299
 msgid "Native games"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Neo Geo"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Neo Geo Pocket (Color)"
 msgstr ""
 
 #: src/gui/categories.rs:73 src/gui/categories.rs:97
 msgid "New category name"
 msgstr ""
 
-#: src/util/mod.rs:15
+#: plugins/nintendo/manifest.json
+msgid "Nintendo"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo 3DS (Azahar)"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Nintendo 64"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo 64 (Mupen64Plus)"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Nintendo DS"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Nintendo Entertainment System"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo Game Boy (Color) games"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo Game Boy Advance games"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo GameCube"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo NES games"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo SNES games"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo Switch (Ryujinx)"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo Switch (Yuzu)"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Nintendo Virtual Boy games"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Nintendo Wii"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "No GUI"
+msgstr ""
+
+#: src/gui/tray.rs:164
+msgid "No Games"
+msgstr ""
+
+#: src/gui/tasks.rs:109 src/gui/tasks.rs:119
+msgid "No Running Tasks"
+msgstr ""
+
+#: src/gui/mod.rs:247
+msgid "No compatible downloads are available; select a local package or visit the project website"
+msgstr ""
+
+#: src/util/mod.rs:16
 msgid "No executable specified"
 msgstr ""
 
-#: src/gui/library.rs:39
+#: src/gui/library.rs:47
 msgid "No games found"
 msgstr ""
 
-#: src/gui/config.rs:71
+#: src/gui/config.rs:90
 msgid "No managed directory created"
 msgstr ""
 
-#: src/gui/tasks.rs:106 src/gui/tasks.rs:96
-msgid "No running tasks"
+#: plugins/atari/main.rs:104
+msgid "No matching OS BIOS found for the selected Atari machine"
 msgstr ""
 
-#: src/gui/mod.rs:552
+#: src/gui/plugin_resources.rs:166
+msgid "No resource selected"
+msgstr ""
+
+#: src/gui/mod.rs:725
 msgid "No upstream checksum"
 msgstr ""
 
-#: src/gui/details.rs:42
+#: plugins/atari/manifest.json plugins/commodore/manifest.json plugins/sega/manifest.json
+msgid "None"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:181 src/gui/plugin_resources.rs:72
+msgid "Not Installed"
+msgstr ""
+
+#: src/gui/mod.rs:253
+msgid "Not installed"
+msgstr ""
+
+#: src/gui/details.rs:47
 msgid "Not played yet"
 msgstr ""
 
-#: src/game/mod.rs:29
+#: src/game/mod.rs:16
 msgid "Note: {note}\n"
 msgstr ""
 
-#: src/gui/wine_options.rs:88
+#: plugins/steam/manifest.json
+msgid "Numeric Steam App ID"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "O2EM"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "OS-A ROM"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "OS-B ROM"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "OSS"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Oberon RISC machine"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "Odyssey / Videopac"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "Odyssey 2"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "Odyssey 2 / Videopac games"
+msgstr ""
+
+#: src/gui/wine_options.rs:87
 msgid "One DLL=load-order per line, e.g. d3d11=n,b."
 msgstr ""
 
-#: src/gui/config.rs:95
+#: src/gui/preferences.rs:237
+msgid "One KEY=VALUE per line"
+msgstr ""
+
+#: src/gui/config.rs:123
 msgid "One KEY=VALUE per line. Applies only to this game and its child processes."
 msgstr ""
 
-#: src/gui/preferences.rs:33
-msgid "Open game details"
+#: src/gui/preferences.rs:53
+msgid "Open Details"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:71
+msgid "Open Emulator"
+msgstr ""
+
+#: plugins/nintendo/main.rs:112
+msgid "Open Snes9x once to initialize its settings before applying shared display options"
+msgstr ""
+
+#: src/gui/config.rs:80
+msgid "Open emulator for this game"
+msgstr ""
+
+#: plugins/arcade/manifest.json plugins/commodore/manifest.json
+msgid "OpenGL"
 msgstr ""
 
 #: src/gui/enhancements.rs:54
 msgid "OpenGL DLSYM support"
 msgstr ""
 
-#: src/gui/mod.rs:581
+#: src/gui/plugin_resources.rs:157
+msgid "Operation Canceled"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:157
+msgid "Operation Completed"
+msgstr ""
+
+#: src/gui/components.rs:36 src/gui/plugin_resources.rs:157
+msgid "Operation Failed"
+msgstr ""
+
+#: src/gui/mod.rs:259
 msgid "Operation completed"
 msgstr ""
 
-#: src/gui/mod.rs:581
-msgid "Operation not completed"
+#: plugins/mednafen/manifest.json
+msgid "Optional WIDTHxHEIGHT"
 msgstr ""
 
-#: src/gui/wine_options.rs:83
+#: src/gui/wine_options.rs:82
 msgid "Optional WINEDEBUG value, e.g. -all, +all or +seh"
 msgstr ""
 
-#: src/gui/config.rs:85
+#: plugins/atari/manifest.json
+msgid "Optional override; otherwise detect known BIOS checksums"
+msgstr ""
+
+#: src/gui/config.rs:104
 msgid "Optional: a shared-library directory or a directory containing lib / lib64"
 msgstr ""
 
-#: src/gui/wine_options.rs:71
+#: src/gui/wine_options.rs:70
 msgid "Optional: steam, etc."
 msgstr ""
 
-#: src/gui/details.rs:44
+#: plugins/sega/manifest.json
+msgid "Osmose"
+msgstr ""
+
+#: src/gui/details.rs:50
 msgid "Other Content"
 msgstr ""
 
@@ -1392,28 +4184,220 @@ msgstr ""
 msgid "Output resolution (optional, e.g. 1920x1080)"
 msgstr ""
 
+#: plugins/retroarch/manifest.json
+msgid "Outrun Game Engine"
+msgstr ""
+
 #: src/gui/enhancements.rs:54
 msgid "Overlay configuration"
 msgstr ""
 
-#: src/game/wine.rs:69
+#: src/gui/config.rs:114
+msgid "Override Plugin Launch Settings"
+msgstr ""
+
+#: src/gui/config.rs:113
+msgid "Override Shared Emulator Settings"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "PAL"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "PAL-M (Brazil)"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "PAL-N (Argentina, Paraguay, Uruguay)"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PC"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PC Engine SuperGrafx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PC Engine/PCE-CD"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PC Engine/SuperGrafx/CD"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PC-8000 / PC-8800 series"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PC-98"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PC-FX"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "PCSG00042"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "PCSX2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PET"
+msgstr ""
+
+#: plugins/pico8/manifest.json
+msgid "PICO-8"
+msgstr ""
+
+#: plugins/pico8/manifest.json
+msgid "PICO-8 games"
+msgstr ""
+
+#: plugins/pico8/manifest.json
+msgid "PICO-8 is commercial software. Import the Linux archive from your purchase, or select an installed executable."
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PICO8"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PLUS/4"
+msgstr ""
+
+#: src/util/wine.rs:69
 msgid "PROTONPATH must be an absolute Proton directory path or the GE-Proton automatic selector"
 msgstr ""
 
-#: src/gui/preferences.rs:42
+#: plugins/retroarch/manifest.json
+msgid "PSP"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Palm OS"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Path to EBOOT.BIN"
+msgstr ""
+
+#: src/gui/preferences.rs:62
 msgid "Path to pga.db"
+msgstr ""
+
+#: src/gui/config.rs:115
+msgid "Per-Game Overrides"
 msgstr ""
 
 #: src/gui/enhancements.rs:61
 msgid "Performance"
 msgstr ""
 
-#: src/gui/details.rs:53
+#: plugins/odyssey/manifest.json
+msgid "Philips C52"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Physics Toy"
+msgstr ""
+
+#: plugins/nintendo/manifest.json plugins/retroarch/manifest.json
+msgid "Platform"
+msgstr ""
+
+#: src/gui/details.rs:59
 msgid "Play"
 msgstr ""
 
-#: src/gui/details.rs:41
+#: src/gui/details.rs:46
 msgid "Play Time"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "PlayStation"
+msgstr ""
+
+#: src/gui/preferences.rs:175
+msgid "Plugin Settings"
+msgstr ""
+
+#: src/gui/preferences.rs:127
+msgid "Plugin Unavailable"
+msgstr ""
+
+#: src/plugin_io/mod.rs:32 src/plugin_sdk/mod.rs:82
+msgid "Plugin connection closed"
+msgstr ""
+
+#: src/plugin/mod.rs:268 src/plugin/mod.rs:284
+msgid "Plugin dependency cycle: {id}"
+msgstr ""
+
+#: src/plugin/mod.rs:260
+msgid "Plugin dependency unavailable: {id}"
+msgstr ""
+
+#: src/plugin/mod.rs:261 src/plugin/mod.rs:286
+msgid "Plugin dependency version or service mismatch: {id}"
+msgstr ""
+
+#: src/plugin/mod.rs:312
+msgid "Plugin does not provide imports"
+msgstr ""
+
+#: src/plugin/mod.rs:339
+msgid "Plugin does not provide launch"
+msgstr ""
+
+#: src/plugin/mod.rs:111
+msgid "Plugin entry cannot be a symlink"
+msgstr ""
+
+#: src/plugin/mod.rs:113
+msgid "Plugin entry escapes its package"
+msgstr ""
+
+#: src/plugin/mod.rs:109
+msgid "Plugin entry must be a file in its package"
+msgstr ""
+
+#: src/plugin/mod.rs:170
+msgid "Plugin handshake differs from package manifest"
+msgstr ""
+
+#: src/plugin/mod.rs:318
+msgid "Plugin import exceeds limit"
+msgstr ""
+
+#: src/plugin/mod.rs:343
+msgid "Plugin rejected game configuration"
+msgstr ""
+
+#: src/plugin_io/mod.rs:61
+msgid "Plugin request timed out"
+msgstr ""
+
+#: src/plugin/mod.rs:241 src/plugin/mod.rs:34
+msgid "Plugin unavailable: {id}"
+msgstr ""
+
+#: src/gui/preferences.rs:72
+msgid "Plugins"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Pokemon Mini"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Pong Game Clone"
 msgstr ""
 
 #: src/gui/execution_options.rs:27
@@ -1428,7 +4412,11 @@ msgstr ""
 msgid "Prefer system libraries"
 msgstr ""
 
-#: src/gui/config.rs:83
+#: src/gui/mod.rs:111 src/gui/mod.rs:115
+msgid "Preferences"
+msgstr ""
+
+#: src/gui/config.rs:102
 msgid "Prefix architecture"
 msgstr ""
 
@@ -1436,8 +4424,12 @@ msgstr ""
 msgid "Preloaded libraries (LD_PRELOAD)"
 msgstr ""
 
-#: src/gui/mod.rs:445
-msgid "Preparing download"
+#: plugins/commodore/manifest.json
+msgid "Preserve aspect ratio"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Print Out"
 msgstr ""
 
 #: src/gui/execution_options.rs:37
@@ -1456,19 +4448,15 @@ msgstr ""
 msgid "Process group stopped"
 msgstr ""
 
-#: src/gui/wine_options.rs:58
-msgid "Proton (via UMU)"
-msgstr ""
-
-#: src/gui/wine_options.rs:86
+#: src/gui/wine_options.rs:85
 msgid "Proton HDR"
 msgstr ""
 
-#: src/game/wine.rs:51
+#: src/util/wine.rs:51
 msgid "Proton Wayland/HDR options require UMU mode"
 msgstr ""
 
-#: src/gui/wine_options.rs:75
+#: src/gui/wine_options.rs:74
 msgid "Proton and UMU"
 msgstr ""
 
@@ -1476,23 +4464,31 @@ msgstr ""
 msgid "Proton archive is missing the proton file"
 msgstr ""
 
-#: src/gui/wine_options.rs:69
+#: src/gui/wine_options.rs:68
 msgid "Proton directory or GE-Proton automatic selector"
 msgstr ""
 
-#: src/gui/wine_options.rs:76
+#: plugins/xbox/manifest.json
+msgid "Proton directory or GE-Proton selector"
+msgstr ""
+
+#: src/gui/wine_options.rs:75
 msgid "Proton installation directory"
 msgstr ""
 
-#: src/gui/wine_options.rs:78
+#: src/gui/wine_options.rs:77
 msgid "Proton launch method"
 msgstr ""
 
-#: src/gui/wine_options.rs:86
+#: src/gui/wine_options.rs:85
 msgid "Proton native Wayland"
 msgstr ""
 
-#: src/game/wine.rs:21
+#: plugins/xbox/manifest.json
+msgid "Proton via UMU"
+msgstr ""
+
+#: src/util/wine.rs:21
 msgid "Proton/UMU does not support win32 prefixes"
 msgstr ""
 
@@ -1500,88 +4496,212 @@ msgstr ""
 msgid "Provide a script containing exactly one installation version"
 msgstr ""
 
-#: src/gui/mod.rs:91 src/gui/tray.rs:159
+#: plugins/arcade/manifest.json
+msgid "Punch Tape 1"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Punch Tape 2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Quake 3 Game Engine"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Quake Game Engine"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Quake II Game Engine"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Quickload"
+msgstr ""
+
+#: src/gui/mod.rs:168
+msgid "Quit"
+msgstr ""
+
+#: src/gui/mod.rs:115 src/gui/tray.rs:170
 msgid "Quit Rubbris"
 msgstr ""
 
-#: src/gui/mod.rs:89
+#: src/gui/mod.rs:110
 msgid "Quit Rubbris (Ctrl+Q)"
 msgstr ""
 
-#: src/gui/mod.rs:67
+#: src/gui/mod.rs:85
 msgid "Quitting; waiting for task cleanup…"
 msgstr ""
 
-#: src/gui/add_game.rs:41
+#: plugins/sega/manifest.json plugins/sony/manifest.json plugins/xbox/manifest.json
+msgid "Quotes are supported; no shell expansion"
+msgstr ""
+
+#: plugins/arcade/main.rs:14 plugins/mednafen/main.rs:14 plugins/nintendo/main.rs:78 plugins/retroarch/main.rs:30
+msgid "ROM"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "ROM and BIOS directory"
+msgstr ""
+
+#: plugins/arcade/manifest.json plugins/atari/manifest.json plugins/commodore/manifest.json plugins/intellivision/manifest.json plugins/mednafen/manifest.json plugins/msx/manifest.json plugins/nintendo/manifest.json plugins/odyssey/manifest.json plugins/retroarch/manifest.json plugins/sega/manifest.json
+msgid "ROM file"
+msgstr ""
+
+#: plugins/arcade/main.rs:38
+msgid "ROM has no parent directory"
+msgstr ""
+
+#: plugins/sega/main.rs:19
+msgid "ROM or disc image"
+msgstr ""
+
+#: src/plugin_api/mod.rs:175
+msgid "RPC frame exceeds limit; paginate the result"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "RPCS3"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "RPG Maker 2000/2003 Game Engine"
+msgstr ""
+
+#: src/gui/add_game.rs:42
 msgid "Read local Lutris or Steam games"
 msgstr ""
 
-#: src/gui/preferences.rs:50
+#: plugins/steam/manifest.json
 msgid "Read locally installed games and launch them using the Steam client in PATH. Steam manages game execution, stopping, and playtime."
 msgstr ""
 
-#: src/gui/preferences.rs:48
+#: src/gui/preferences.rs:68
 msgid "Read the local Lutris library"
 msgstr ""
 
-#: src/gui/preferences.rs:53
-msgid "Read the local Steam library"
+#: src/gui/preferences.rs:189
+msgid "Read the local game library"
 msgstr ""
 
-#: src/gui/mod.rs:419
+#: src/gui/mod.rs:572
 msgid "Reading Lutris library…"
 msgstr ""
 
-#: src/gui/mod.rs:427
-msgid "Reading local Steam games…"
+#: plugins/retroarch/manifest.json
+msgid "Redbook"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Redream"
 msgstr ""
 
 #: src/gui/execution_options.rs:34
 msgid "Reduce PulseAudio latency"
 msgstr ""
 
-#: src/gui/mod.rs:382
+#: plugins/sega/manifest.json
+msgid "Region"
+msgstr ""
+
+#: src/gui/mod.rs:535
 msgid "Registry Editor"
 msgstr ""
 
-#: src/gui/mod.rs:335
+#: plugins/sega/manifest.json
+msgid "Reicast"
+msgstr ""
+
+#: plugins/sega/main.rs:35
+msgid "Reicast disc image paths cannot contain commas or line breaks"
+msgstr ""
+
+#: src/gui/mod.rs:487
 msgid "Remove"
 msgstr ""
 
-#: src/gui/library.rs:123
-msgid "Remove from favorites"
+#: src/gui/config.rs:89
+msgid "Remove Game"
 msgstr ""
 
-#: src/gui/mod.rs:333
+#: src/gui/plugin_ui.rs:114
+msgid "Remove Installed Version?"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:77
+msgid "Remove Installed Version…"
+msgstr ""
+
+#: src/gui/config.rs:94
+msgid "Remove Managed Game"
+msgstr ""
+
+#: src/gui/plugin_ui.rs:116
+msgid "Remove Version"
+msgstr ""
+
+#: src/gui/library.rs:87
+msgid "Remove from Favorites"
+msgstr ""
+
+#: src/gui/mod.rs:485
 msgid "Remove from library?"
 msgstr ""
 
-#: src/gui/config.rs:70
-msgid "Remove game"
-msgstr ""
-
-#: src/gui/config.rs:75
-msgid "Remove managed game"
-msgstr ""
-
-#: src/gui/mod.rs:333
+#: src/gui/mod.rs:485
 msgid "Remove the Rubbris record for “{name}”, keeping game files and platform installation records. Import the game again to add it back."
+msgstr ""
+
+#: src/gui/plugin_ui.rs:115
+msgid "Remove version “{version}” from:\n{directory}\nOnly this managed installation is removed. Games and firmware are kept."
 msgstr ""
 
 #: src/gui/categories.rs:42 src/gui/categories.rs:49
 msgid "Rename category"
 msgstr ""
 
-#: src/game/mod.rs:17
-msgid "Requesting Steam launch for app {id}; Steam manages the game lifecycle.\n"
+#: plugins/nintendo/manifest.json
+msgid "Render upside down"
 msgstr ""
 
-#: src/gui/details.rs:48
+#: plugins/arcade/manifest.json
+msgid "Required for computer and console machines"
+msgstr ""
+
+#: src/plugin/mod.rs:93
+msgid "Required plugin is disabled: {name}"
+msgstr ""
+
+#: src/plugin/mod.rs:92
+msgid "Required plugin is not installed: {id}"
+msgstr ""
+
+#: src/plugin/mod.rs:94
+msgid "Required plugin is unavailable: {error}"
+msgstr ""
+
+#: src/gui/details.rs:54
 msgid "Reserved content area"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "Resolution"
 msgstr ""
 
 #: src/game/enhancements.rs:30
 msgid "Resolution height"
+msgstr ""
+
+#: plugins/atari/main.rs:76 plugins/atari/main.rs:78
+msgid "Resolution must be desktop or WIDTHxHEIGHT"
+msgstr ""
+
+#: plugins/mednafen/main.rs:25 plugins/mednafen/main.rs:26
+msgid "Resolution must use WIDTHxHEIGHT"
 msgstr ""
 
 #: src/game/enhancements.rs:29
@@ -1592,8 +4712,16 @@ msgstr ""
 msgid "Resolution width"
 msgstr ""
 
+#: src/plugin/resources.rs:66
+msgid "Resource executable escapes its installation"
+msgstr ""
+
 #: src/game/script.rs:68
 msgid "Resource is missing a URL"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:40
+msgid "Resources"
 msgstr ""
 
 #: src/gui/execution_options.rs:42
@@ -1604,11 +4732,23 @@ msgstr ""
 msgid "Retrieved {count} component versions"
 msgstr ""
 
-#: src/gui/components.rs:30
-msgid "Root directory"
+#: plugins/retroarch/manifest.json
+msgid "RetroArch"
 msgstr ""
 
-#: src/gui/mod.rs:105 src/gui/mod.rs:79
+#: plugins/retroarch/main.rs:49
+msgid "RetroArch configuration"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Rick Dangerous Game Engine"
+msgstr ""
+
+#: src/gui/components.rs:33
+msgid "Root Directory"
+msgstr ""
+
+#: src/gui/mod.rs:129 src/gui/mod.rs:97
 msgid "Rubbris"
 msgstr ""
 
@@ -1616,7 +4756,7 @@ msgstr ""
 msgid "Rubbris components"
 msgstr ""
 
-#: src/gui/add_game.rs:52
+#: src/gui/add_game.rs:55
 msgid "Run an .exe or .msi in a separate data directory and Wine prefix. Select the game executable after installation."
 msgstr ""
 
@@ -1624,39 +4764,43 @@ msgstr ""
 msgid "Run games in a separate compositor. Requires Gamescope to be installed."
 msgstr ""
 
+#: src/gui/preferences.rs:55
+msgid "Run in Background"
+msgstr ""
+
 #: src/gui/execution_options.rs:27
 msgid "Run in a terminal"
 msgstr ""
 
-#: src/gui/preferences.rs:35
-msgid "Run in background"
-msgstr ""
-
-#: src/gui/add_game.rs:63
+#: src/gui/add_game.rs:66
 msgid "Run installation script"
 msgstr ""
 
-#: src/gui/add_game.rs:55
+#: src/gui/add_game.rs:58
 msgid "Run installer"
 msgstr ""
 
-#: src/gui/add_game.rs:63
+#: src/gui/plugin_ui.rs:8
+msgid "Run plugin action?"
+msgstr ""
+
+#: src/gui/add_game.rs:66
 msgid "Run the selected JSON or YAML script"
 msgstr ""
 
-#: src/gui/config.rs:61
+#: src/gui/config.rs:76
 msgid "Runner"
 msgstr ""
 
-#: src/gui/preferences.rs:47
+#: src/gui/preferences.rs:67
 msgid "Runner directory"
 msgstr ""
 
-#: src/gui/mod.rs:270
+#: src/gui/mod.rs:422
 msgid "Running Windows installer…"
 msgstr ""
 
-#: src/gui/mod.rs:390
+#: src/gui/mod.rs:543
 msgid "Running Wine tool…"
 msgstr ""
 
@@ -1668,7 +4812,15 @@ msgstr ""
 msgid "Running installation script"
 msgstr ""
 
-#: src/gui/config.rs:87
+#: src/gui/mod.rs:277 src/gui/mod.rs:691
+msgid "Running plugin task…"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "Runs the Windows build through the configured Wine or Proton compatibility tool."
+msgstr ""
+
+#: src/gui/config.rs:106
 msgid "Runtime directory"
 msgstr ""
 
@@ -1680,8 +4832,20 @@ msgstr ""
 msgid "Runtime directory must be a valid absolute path"
 msgstr ""
 
-#: src/gui/mod.rs:127
+#: src/gui/mod.rs:173
 msgid "Runtime logs"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Ryujinx"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "SAM coupe"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "SDL"
 msgstr ""
 
 #: src/gui/execution_options.rs:35
@@ -1692,11 +4856,19 @@ msgstr ""
 msgid "SDL fullscreen display index"
 msgstr ""
 
-#: src/gui/mod.rs:552
+#: plugins/arcade/manifest.json
+msgid "SDL2"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "SEGA Visual Memory Unit"
+msgstr ""
+
+#: src/gui/mod.rs:725
 msgid "SHA-256"
 msgstr ""
 
-#: src/net/mod.rs:84
+#: src/net/mod.rs:84 src/plugin/resources.rs:169
 msgid "SHA-256 verification failed; the component was not installed"
 msgstr ""
 
@@ -1704,23 +4876,39 @@ msgstr ""
 msgid "SHA-256: {digest}\n"
 msgstr ""
 
+#: plugins/sega/manifest.json
+msgid "SMS, GG or ZIP"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "SNK Neo Geo CD"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "SNK Neo Geo Pocket (Color) games"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Saturn"
+msgstr ""
+
 #: src/gui/appearance.rs:29
 msgid "Save"
 msgstr ""
 
-#: src/gui/mod.rs:631
+#: src/gui/mod.rs:807
 msgid "Saving library and settings…"
 msgstr ""
 
-#: src/gui/wine_options.rs:66
-msgid "Scan automatically when opening settings, or refresh manually. Scanning keeps the selected version."
+#: plugins/commodore/manifest.json plugins/odyssey/manifest.json
+msgid "Scanlines"
 msgstr ""
 
 #: src/storage/discovery.rs:145
 msgid "Scanned directory exceeds 10000 entries"
 msgstr ""
 
-#: src/gui/mod.rs:401
+#: src/gui/mod.rs:554
 msgid "Scanning local Wine and Proton installations…"
 msgstr ""
 
@@ -1760,32 +4948,160 @@ msgstr ""
 msgid "Script path traverses a symbolic link"
 msgstr ""
 
+#: src/gui/mod.rs:168
+msgid "Search"
+msgstr ""
+
 #: src/gui/wine_options.rs:64
 msgid "Search Steam libraries, compatibilitytools.d, Lutris runners, Rubbris components and PATH without running discovered executables"
 msgstr ""
 
-#: src/gui/library.rs:239
+#: src/gui/library.rs:283
 msgid "Search games"
 msgstr ""
 
-#: src/gui/mod.rs:51
+#: plugins/retroarch/manifest.json
+msgid "Sega 8-bit"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sega 8-bit (MS/GG/SG-1000)"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sega 8/16-bit (Various)"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sega 8/16-bit + 32X (Various)"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Sega Consoles"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sega Dreamcast"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Sega Dreamcast · Redream"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Sega Dreamcast · Reicast"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Sega Game Gear games"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sega Genesis"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Sega Genesis/Mega Drive games"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sega Master System"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Sega Master System / Game Gear · Osmose"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Sega Master System games"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Sega Saturn games"
+msgstr ""
+
+#: src/gui/mod.rs:54 src/gui/mod.rs:69
 msgid "Select"
 msgstr ""
 
-#: src/gui/add_game.rs:57
+#: src/gui/mod.rs:50
+msgid "Select Directory"
+msgstr ""
+
+#: src/gui/mod.rs:50
+msgid "Select File"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:76
+msgid "Select Installed Version"
+msgstr ""
+
+#: src/gui/add_game.rs:60
 msgid "Select Wine or Proton/UMU"
 msgstr ""
 
-#: src/service/mod.rs:9
+#: plugins/retroarch/main.rs:33
+msgid "Select a Libretro core"
+msgstr ""
+
+#: plugins/arcade/main.rs:43
+msgid "Select a MAME machine identifier"
+msgstr ""
+
+#: plugins/steam/main.rs:49
 msgid "Select a Steam root directory containing steamapps"
 msgstr ""
 
-#: src/gui/add_game.rs:27
+#: plugins/sony/main.rs:22
+msgid "Select a Vita3K configuration before enabling configuration loading"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:81
+msgid "Select a local package, executable or core library"
+msgstr ""
+
+#: src/gui/add_game.rs:28
 msgid "Select a method to continue"
 msgstr ""
 
-#: src/gui/config.rs:243
+#: src/gui/config.rs:341
 msgid "Select a native application or Wine"
+msgstr ""
+
+#: plugins/atari/main.rs:88 plugins/classic/mod.rs:80
+msgid "Select a valid BIOS directory"
+msgstr ""
+
+#: plugins/arcade/main.rs:52
+msgid "Select a valid MAME storage device"
+msgstr ""
+
+#: plugins/sony/main.rs:26
+msgid "Select a valid PlayStation 4 game directory"
+msgstr ""
+
+#: plugins/nintendo/main.rs:12
+msgid "Select a valid emulator data directory"
+msgstr ""
+
+#: plugins/arcade/main.rs:66 plugins/mednafen/main.rs:38 plugins/retroarch/main.rs:72
+msgid "Select a valid emulator directory"
+msgstr ""
+
+#: src/plugin/resources.rs:125
+msgid "Select a valid emulator package"
+msgstr ""
+
+#: plugins/atari/main.rs:49 src/plugin_sdk/mod.rs:56
+msgid "Select a valid {label} file"
+msgstr ""
+
+#: src/gui/mod.rs:248 src/gui/mod.rs:250 src/gui/mod.rs:251
+msgid "Select a version"
+msgstr ""
+
+#: src/gui/add_game.rs:47
+msgid "Select an emulator and a game ROM or image"
 msgstr ""
 
 #: src/gui/wine_options.rs:57
@@ -1800,19 +5116,15 @@ msgstr ""
 msgid "Select categories"
 msgstr ""
 
-#: src/gui/components.rs:22
-msgid "Select component"
-msgstr ""
-
-#: src/gui/mod.rs:44 src/gui/mod.rs:49
+#: src/gui/mod.rs:62 src/gui/mod.rs:67
 msgid "Select directory"
 msgstr ""
 
-#: src/gui/mod.rs:44 src/gui/mod.rs:49
+#: src/gui/mod.rs:62 src/gui/mod.rs:67
 msgid "Select file"
 msgstr ""
 
-#: src/gui/config.rs:57
+#: src/gui/config.rs:72
 msgid "Select game executable"
 msgstr ""
 
@@ -1828,59 +5140,79 @@ msgstr ""
 msgid "Select the absolute path of an existing .exe or .msi installer"
 msgstr ""
 
-#: src/gui/components.rs:30
+#: src/gui/components.rs:33
 msgid "Select the component installation root"
 msgstr ""
 
-#: src/gui/config.rs:246
+#: src/gui/config.rs:344
 msgid "Select the game executable"
 msgstr ""
 
-#: src/game/wine.rs:54
+#: src/util/wine.rs:54
 msgid "Select umu mode in Wine options"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:70
+msgid "Selected Installation"
 msgstr ""
 
 #: src/process/desktop.rs:67
 msgid "Selected monitor is not connected"
 msgstr ""
 
-#: src/gui/config.rs:65
+#: src/gui/config.rs:84
 msgid "Separate category names with commas or newlines. A game can belong to multiple categories."
 msgstr ""
 
-#: src/gui/library.rs:229 src/gui/preferences.rs:27
+#: src/gui/library.rs:273 src/gui/preferences.rs:34 src/gui/preferences.rs:37 src/gui/preferences.rs:39
 msgid "Settings"
 msgstr ""
 
-#: src/gui/tray.rs:148
+#: src/gui/config.rs:115
+msgid "Shared emulator and launch settings are managed in plugin preferences"
+msgstr ""
+
+#: src/gui/preferences.rs:131
+msgid "Shared paths are used when a game leaves the corresponding field empty"
+msgstr ""
+
+#: plugins/arcade/manifest.json plugins/atari/manifest.json plugins/commodore/manifest.json plugins/intellivision/manifest.json plugins/mednafen/manifest.json plugins/msx/manifest.json plugins/nintendo/manifest.json plugins/odyssey/manifest.json plugins/pico8/manifest.json plugins/retroarch/manifest.json plugins/sega/manifest.json plugins/sony/manifest.json plugins/xbox/manifest.json
+msgid "Shared settings for this emulator. Game-specific paths and configuration files are set on each game."
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sharp X1"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sharp X68000"
+msgstr ""
+
+#: src/gui/preferences.rs:54
+msgid "Show Game Type"
+msgstr ""
+
+#: src/gui/tray.rs:163
 msgid "Show Window"
 msgstr ""
 
-#: src/gui/preferences.rs:34
-msgid "Show game type"
-msgstr ""
-
-#: src/gui/mod.rs:99
-msgid "Show or hide sidebar"
+#: src/gui/mod.rs:123
+msgid "Show or Hide Sidebar"
 msgstr ""
 
 #: src/gui/enhancements.rs:53
 msgid "Show performance overlay"
 msgstr ""
 
-#: src/gui/tray.rs:136
-msgid "Show the window, stop current tasks or quit Rubbris"
-msgstr ""
-
-#: src/storage/discovery.rs:100 src/storage/steam.rs:161
+#: plugins/steam/library.rs:161 src/storage/discovery.rs:100
 msgid "Skipping Steam library configuration: {error}\n"
 msgstr ""
 
-#: src/storage/steam.rs:200
+#: plugins/steam/library.rs:200
 msgid "Skipping Steam manifest {name}: {error}\n"
 msgstr ""
 
-#: src/storage/steam.rs:101
+#: plugins/steam/library.rs:101
 msgid "Skipping local Steam playtime: {error}\n"
 msgstr ""
 
@@ -1888,27 +5220,99 @@ msgstr ""
 msgid "Skipping {path}: {error}\n"
 msgstr ""
 
-#: src/gui/wine_options.rs:78
+#: plugins/arcade/manifest.json
+msgid "Slot arguments"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Snapshot"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Snapshot (dump)"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Snes9x"
+msgstr ""
+
+#: plugins/arcade/manifest.json plugins/commodore/manifest.json
+msgid "Software"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Sony Consoles"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Sony PlayStation 2"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation 2 · PCSX2"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation 3 · RPCS3"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation 4 · ShadPS4"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation Vita · Vita3K"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Sony PlayStation games"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "Sony PlayStation · DuckStation"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Sound device"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Sound driver"
+msgstr ""
+
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:77
 msgid "Source store"
 msgstr ""
 
-#: src/gui/wine_options.rs:58
+#: plugins/sega/manifest.json
+msgid "Spanish"
+msgstr ""
+
+#: plugins/xbox/manifest.json
 msgid "Standard Wine"
 msgstr ""
 
-#: src/gui/add_game.rs:55
+#: src/gui/add_game.rs:58
 msgid "Start Installation"
 msgstr ""
 
-#: src/gui/running.rs:47
+#: plugins/pico8/manifest.json
+msgid "Start in Splore"
+msgstr ""
+
+#: src/gui/running.rs:50
 msgid "Starting: {name}\n"
 msgstr ""
 
-#: src/gui/library.rs:164 src/gui/preferences.rs:50
+#: plugins/steam/manifest.json
 msgid "Steam"
 msgstr ""
 
-#: src/storage/steam.rs:56
+#: plugins/steam/manifest.json
+msgid "Steam App ID"
+msgstr ""
+
+#: plugins/steam/library.rs:56
 msgid "Steam configuration exceeds 32 MiB"
 msgstr ""
 
@@ -1916,16 +5320,12 @@ msgstr ""
 msgid "Steam custom tools"
 msgstr ""
 
-#: src/gui/preferences.rs:52
+#: plugins/steam/manifest.json
 msgid "Steam directory"
 msgstr ""
 
-#: src/gui/library.rs:207 src/gui/library.rs:255
+#: plugins/steam/manifest.json
 msgid "Steam games"
-msgstr ""
-
-#: src/game/mod.rs:22
-msgid "Steam launch request failed: {e}"
 msgstr ""
 
 #: src/storage/discovery.rs:128
@@ -1936,15 +5336,15 @@ msgstr ""
 msgid "Steam library configuration exceeds 2 MiB; skipping\n"
 msgstr ""
 
-#: src/storage/discovery.rs:107 src/storage/steam.rs:164
+#: plugins/steam/library.rs:164 src/storage/discovery.rs:107
 msgid "Steam library count exceeds 512"
 msgstr ""
 
-#: src/storage/steam.rs:176
+#: plugins/steam/library.rs:176
 msgid "Steam library directory exceeds the entry limit"
 msgstr ""
 
-#: src/storage/steam.rs:29
+#: plugins/steam/library.rs:29
 msgid "Steam manifest contains unsupported unquoted content"
 msgstr ""
 
@@ -1952,11 +5352,11 @@ msgstr ""
 msgid "Step {number}: {command}\n"
 msgstr ""
 
-#: src/gui/tray.rs:153
+#: src/gui/tray.rs:170
 msgid "Stop Current Tasks"
 msgstr ""
 
-#: src/gui/details.rs:53
+#: src/gui/details.rs:59
 msgid "Stop Game"
 msgstr ""
 
@@ -1964,23 +5364,51 @@ msgstr ""
 msgid "Stop game when this file is removed"
 msgstr ""
 
-#: src/gui/running.rs:44 src/gui/tasks.rs:98
+#: src/gui/mod.rs:311 src/gui/mod.rs:361
+msgid "Stop running tasks before reordering games"
+msgstr ""
+
+#: src/gui/running.rs:47 src/gui/tasks.rs:111
 msgid "Stop task"
 msgstr ""
 
-#: src/gui/mod.rs:483
+#: src/gui/mod.rs:638
 msgid "Stopping current task…"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Storage type"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Stretch"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Super Nintendo (Snes9x)"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Super Nintendo Entertainment System"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Super Nintendo Entertainment System / Game Boy / Game Boy Color"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Supervision"
 msgstr ""
 
 #: src/storage/archive.rs:30
 msgid "Supported archives: tar, tar.gz, tar.xz and tar.zst"
 msgstr ""
 
-#: src/gui/add_game.rs:61
+#: src/gui/add_game.rs:64
 msgid "Supports JSON / YAML. Resources, files and prefixes are stored in Rubbris-managed directories. Unsupported instructions are rejected."
 msgstr ""
 
-#: src/gui/config.rs:58
+#: src/gui/config.rs:73
 msgid "Supports quotes; shell expansion is not performed"
 msgstr ""
 
@@ -1992,11 +5420,15 @@ msgstr ""
 msgid "System Wine"
 msgstr ""
 
-#: src/gui/tray.rs:33 src/gui/tray.rs:87
+#: plugins/sega/manifest.json
+msgid "System language"
+msgstr ""
+
+#: src/gui/tray.rs:42 src/gui/tray.rs:99
 msgid "System tray disabled"
 msgstr ""
 
-#: src/gui/tray.rs:105
+#: src/gui/tray.rs:121
 msgid "System tray disconnected"
 msgstr ""
 
@@ -2004,44 +5436,76 @@ msgstr ""
 msgid "System {program}"
 msgstr ""
 
-#: src/gui/tasks.rs:84
+#: plugins/retroarch/manifest.json
+msgid "TIC-80"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "TOS BIOS file"
+msgstr ""
+
+#: src/gui/tasks.rs:97
 msgid "Task History · Current Session"
 msgstr ""
 
-#: src/gui/tasks.rs:91
+#: src/gui/tasks.rs:104
 msgid "Task Log"
 msgstr ""
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:535
 msgid "Task Manager"
 msgstr ""
 
-#: src/context/mod.rs:20 src/net/mod.rs:44 src/net/mod.rs:92
+#: src/context/mod.rs:20 src/net/mod.rs:44 src/net/mod.rs:92 src/plugin_io/mod.rs:59 src/plugin_sdk/mod.rs:87
 msgid "Task cancelled"
 msgstr ""
 
-#: src/gui/tasks.rs:159 src/gui/tasks.rs:77 src/gui/tasks.rs:81
+#: src/gui/tasks.rs:185 src/gui/tasks.rs:90 src/gui/tasks.rs:94
 msgid "Tasks"
 msgstr ""
 
-#: src/gui/tasks.rs:159
+#: src/gui/tasks.rs:204
+msgid "Tasks in Progress"
+msgstr ""
+
+#: src/gui/tasks.rs:185
 msgid "Tasks in progress"
 msgstr ""
 
-#: src/gui/tasks.rs:178
+#: src/gui/tasks.rs:204
+msgid "Tasks · {percent}%"
+msgstr ""
+
+#: src/gui/tasks.rs:204
 msgid "Tasks · {status}"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Television system"
 msgstr ""
 
 #: src/gui/execution_options.rs:27
 msgid "Terminal executable and arguments"
 msgstr ""
 
-#: src/game/wine.rs:65
+#: plugins/retroarch/manifest.json
+msgid "Test for netplay"
+msgstr ""
+
+#: src/util/wine.rs:65
 msgid "The Proton directory is missing the proton launcher"
 msgstr ""
 
 #: src/game/enhancements.rs:87
 msgid "The custom MangoApp executable must be named mangoapp"
+msgstr ""
+
+#: src/plugin/resources.rs:253
+msgid "The emulator package contains no supported executable"
+msgstr ""
+
+#: src/plugin/mod.rs:95
+msgid "The enabled plugin does not support this game type: {kind}"
 msgstr ""
 
 #: src/game/script.rs:120
@@ -2072,7 +5536,7 @@ msgstr ""
 msgid "The mangoapp executable has no parent directory"
 msgstr ""
 
-#: src/game/wine.rs:20
+#: src/util/wine.rs:20
 msgid "The selected architecture does not match the existing prefix"
 msgstr ""
 
@@ -2080,15 +5544,31 @@ msgstr ""
 msgid "The source file has no name"
 msgstr ""
 
+#: src/gui/plugin_ui.rs:9
+msgid "This action can change or remove local game data. Continue only if you trust this plugin."
+msgstr ""
+
+#: src/plugin_sdk/configuration.rs:46
+msgid "This emulator uses in-game menus or configuration files; configure it while the game is running"
+msgstr ""
+
 #: src/runtime/mod.rs:8
 msgid "This entry uses Proton/UMU; version 0.2.0 supports standard Wine. Select a compatible Wine executable and prefix manually"
 msgstr ""
 
-#: src/gui/running.rs:29
+#: src/gui/running.rs:30
 msgid "This game is already running"
 msgstr ""
 
-#: src/game/wine.rs:59
+#: src/gui/mod.rs:636
+msgid "This game is no longer in the library"
+msgstr ""
+
+#: src/plugin_sdk/configuration.rs:47
+msgid "This plugin does not provide an emulator configuration window"
+msgstr ""
+
+#: src/util/wine.rs:59
 msgid "This prefix may belong to standard Wine. Use a new prefix or explicitly set allow_prefix_conversion=true to allow Proton conversion"
 msgstr ""
 
@@ -2096,43 +5576,59 @@ msgstr ""
 msgid "This terminal launches through a background service and cannot be reliably monitored; use xterm, foot, kitty or konsole --separate"
 msgstr ""
 
-#: src/runtime/mod.rs:109
+#: src/plugin/resources.rs:157 src/runtime/mod.rs:109
 msgid "This version is installed; skipping download\n"
 msgstr ""
 
-#: src/storage/discovery.rs:59 src/storage/steam.rs:31
+#: plugins/retroarch/manifest.json
+msgid "Thomson MO/TO"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "Time synchronization"
+msgstr ""
+
+#: src/plugin/mod.rs:153
+msgid "Too many UI controls"
+msgstr ""
+
+#: plugins/steam/library.rs:31 src/storage/discovery.rs:59
 msgid "Too many VDF entries"
+msgstr ""
+
+#: plugins/classic/mod.rs:66
+msgid "Too many disk images"
+msgstr ""
+
+#: src/plugin/mod.rs:115 src/plugin/mod.rs:116 src/plugin/mod.rs:127
+msgid "Too many plugin contributions"
 msgstr ""
 
 #: src/gui/enhancements.rs:62
 msgid "Tool executables"
 msgstr ""
 
-#: src/gui/mod.rs:487 src/gui/mod.rs:500
-msgid "Tray connected"
+#: src/gui/preferences.rs:57
+msgid "Tray Icon"
 msgstr ""
 
-#: src/gui/mod.rs:487 src/gui/mod.rs:496 src/gui/mod.rs:500
-msgid "Tray disabled; closing the window quits"
-msgstr ""
-
-#: src/gui/mod.rs:487 src/gui/mod.rs:500
-msgid "Tray unavailable; closing the window quits"
-msgstr ""
-
-#: src/gui/library.rs:40
+#: src/gui/library.rs:48
 msgid "Try different keywords or select another category in the sidebar"
 msgstr ""
 
-#: src/gui/components.rs:24
+#: plugins/retroarch/manifest.json
+msgid "Tyrian Game Engine"
+msgstr ""
+
+#: src/gui/components.rs:27
 msgid "UMU Launcher"
 msgstr ""
 
-#: src/gui/wine_options.rs:77
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:76
 msgid "UMU executable"
 msgstr ""
 
-#: src/gui/wine_options.rs:78
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:77
 msgid "UMU game ID"
 msgstr ""
 
@@ -2140,19 +5636,35 @@ msgstr ""
 msgid "UMU initializes Proton prefixes on first launch; standalone create_prefix steps are unsupported"
 msgstr ""
 
-#: src/game/mod.rs:49
+#: src/game/mod.rs:36
 msgid "UMU selected for this Proton entry; specify its Proton installation directory to avoid silently switching to the latest version"
 msgstr ""
 
-#: src/storage/mod.rs:180
+#: plugins/sega/manifest.json
+msgid "USA"
+msgstr ""
+
+#: src/storage/mod.rs:179
 msgid "Unapplied system options: {options}"
 msgstr ""
 
-#: src/storage/discovery.rs:67 src/storage/steam.rs:40
+#: src/plugin/mod.rs:394
+msgid "Undeclared plugin action"
+msgstr ""
+
+#: src/plugin/mod.rs:132 src/plugin/mod.rs:283
+msgid "Undeclared plugin dependency"
+msgstr ""
+
+#: src/plugin_io/mod.rs:87 src/plugin_sdk/mod.rs:88
+msgid "Unexpected RPC response ID"
+msgstr ""
+
+#: plugins/steam/library.rs:40 src/storage/discovery.rs:67
 msgid "Unexpected closing brace in VDF"
 msgstr ""
 
-#: src/game/wine.rs:88
+#: src/game/wine.rs:9
 msgid "Unknown Wine tool"
 msgstr ""
 
@@ -2160,8 +5672,20 @@ msgstr ""
 msgid "Unknown component source"
 msgstr ""
 
-#: src/gui/wine_options.rs:82
+#: src/plugin_sdk/catalog.rs:77
+msgid "Unknown plugin resource source"
+msgstr ""
+
+#: plugins/arcade/main.rs:12 plugins/atari/main.rs:62 plugins/atari/main.rs:67 plugins/classic/mod.rs:6 plugins/mednafen/main.rs:12 plugins/mednafen/main.rs:13 plugins/nintendo/main.rs:71 plugins/retroarch/main.rs:13 plugins/sega/main.rs:16 plugins/sega/main.rs:17 plugins/sony/main.rs:11 plugins/sony/main.rs:12 plugins/xbox/main.rs:30 src/plugin/mod.rs:340 src/plugin/mod.rs:35 src/plugin_sdk/configuration.rs:20
+msgid "Unregistered plugin game type"
+msgstr ""
+
+#: src/gui/wine_options.rs:81
 msgid "Unspecified options use runner defaults."
+msgstr ""
+
+#: src/plugin/mod.rs:140
+msgid "Unsupported UI action"
 msgstr ""
 
 #: src/game/script.rs:55
@@ -2172,19 +5696,35 @@ msgstr ""
 msgid "Unsupported configuration version {schema}; the original file was preserved"
 msgstr ""
 
+#: src/plugin/resources.rs:185
+msgid "Unsupported emulator package format"
+msgstr ""
+
 #: src/game/script.rs:108
 msgid "Unsupported extract format: {other}"
 msgstr ""
 
-#: src/game/mod.rs:113
+#: src/plugin/mod.rs:305
+msgid "Unsupported host callback or undeclared capability"
+msgstr ""
+
+#: plugins/atari/main.rs:30 plugins/retroarch/main.rs:18 src/plugin_sdk/mod.rs:12 src/plugin_sdk/mod.rs:37
+msgid "Unsupported plugin method"
+msgstr ""
+
+#: plugins/atari/main.rs:18 src/plugin/mod.rs:107 src/plugin_sdk/mod.rs:25
+msgid "Unsupported plugin protocol"
+msgstr ""
+
+#: src/game/mod.rs:100
 msgid "Unsupported runner: {other}"
 msgstr ""
 
-#: src/game/mod.rs:75
+#: src/game/mod.rs:62
 msgid "Unsupported runner: {runner}; select a native application or standard Wine"
 msgstr ""
 
-#: src/storage/mod.rs:104
+#: src/storage/mod.rs:103
 msgid "Unsupported runner: {runner}; this entry requires a native application or standard Wine configuration"
 msgstr ""
 
@@ -2196,7 +5736,11 @@ msgstr ""
 msgid "Unsupported script variable: {value}"
 msgstr ""
 
-#: src/storage/discovery.rs:50 src/storage/steam.rs:27
+#: src/plugin/mod.rs:355
+msgid "Unsupported session lifecycle"
+msgstr ""
+
+#: plugins/steam/library.rs:27 src/storage/discovery.rs:50
 msgid "Unterminated VDF quote"
 msgstr ""
 
@@ -2208,19 +5752,31 @@ msgstr ""
 msgid "Use Steam Sniper runtime"
 msgstr ""
 
+#: src/gui/plugin_resources.rs:75
+msgid "Use This Version"
+msgstr ""
+
 #: src/gui/execution_options.rs:42
 msgid "Use US keyboard layout while running"
 msgstr ""
 
-#: src/gui/add_game.rs:37 src/gui/add_game.rs:45
+#: src/gui/plugin_resources.rs:80
+msgid "Use a Local Package"
+msgstr ""
+
+#: src/gui/add_game.rs:38 src/gui/add_game.rs:48
 msgid "Use an Installation Script"
 msgstr ""
 
-#: src/gui/wine_options.rs:89
+#: src/gui/wine_options.rs:88
 msgid "Use installed runtime directories."
 msgstr ""
 
-#: src/gui/add_game.rs:64
+#: plugins/commodore/manifest.json
+msgid "Use joysticks"
+msgstr ""
+
+#: src/gui/add_game.rs:67
 msgid "Used for Wine installation tasks in the script"
 msgstr ""
 
@@ -2228,71 +5784,143 @@ msgstr ""
 msgid "Uses MangoApp when combined with Gamescope."
 msgstr ""
 
-#: src/storage/discovery.rs:63 src/storage/steam.rs:35
+#: plugins/retroarch/manifest.json
+msgid "Uzebox"
+msgstr ""
+
+#: plugins/steam/library.rs:35 src/storage/discovery.rs:63
 msgid "VDF nesting exceeds the depth limit"
 msgstr ""
 
-#: src/gui/components.rs:24
-msgid "VKD3D-Proton"
+#: plugins/retroarch/manifest.json
+msgid "VIC-20"
 msgstr ""
 
-#: src/gui/components.rs:28
+#: plugins/commodore/manifest.json
+msgid "VICE"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Vectrex"
+msgstr ""
+
+#: plugins/arcade/manifest.json plugins/retroarch/manifest.json
+msgid "Verbose logging"
+msgstr ""
+
+#: src/gui/components.rs:31 src/gui/plugin_resources.rs:62
 msgid "Version"
 msgstr ""
 
-#: src/gui/library.rs:123
-msgid "View game details"
+#: plugins/sega/manifest.json
+msgid "Video"
 msgstr ""
 
-#: src/gui/mod.rs:88 src/gui/mod.rs:91 src/gui/running.rs:42
+#: plugins/arcade/manifest.json
+msgid "Video backend"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "Video scaler"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "Videopac+"
+msgstr ""
+
+#: src/gui/library.rs:87
+msgid "View Game Details"
+msgstr ""
+
+#: src/gui/mod.rs:109 src/gui/mod.rs:115
+msgid "View Logs"
+msgstr ""
+
+#: src/gui/tasks.rs:112
+msgid "View Task Log"
+msgstr ""
+
+#: src/gui/tasks.rs:141 src/gui/tasks.rs:92
+msgid "View Tasks"
+msgstr ""
+
+#: src/gui/running.rs:45
 msgid "View logs"
 msgstr ""
 
-#: src/gui/tasks.rs:89
+#: src/gui/tasks.rs:102
 msgid "View task history"
 msgstr ""
 
-#: src/gui/tasks.rs:99
-msgid "View task log"
+#: plugins/retroarch/manifest.json
+msgid "Virtual Boy"
 msgstr ""
 
-#: src/gui/tasks.rs:79
-msgid "View tasks"
+#: plugins/sony/manifest.json
+msgid "Vita3K"
 msgstr ""
 
-#: src/gui/components.rs:34
-msgid "View tasks and history"
+#: plugins/sony/main.rs:21
+msgid "Vita3K configuration"
+msgstr ""
+
+#: plugins/odyssey/manifest.json
+msgid "WASD and Space"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "Wait for VSync"
 msgstr ""
 
 #: src/gui/execution_options.rs:26
 msgid "Wait for pre-launch command"
 msgstr ""
 
-#: src/gui/mod.rs:356
+#: src/gui/mod.rs:508
 msgid "Wait for the current task to finish"
+msgstr ""
+
+#: src/gui/mod.rs:631
+msgid "Wait for the resource removal to finish before launching a game"
+msgstr ""
+
+#: src/gui/plugin_resources.rs:61
+msgid "Website"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Wii U (Cemu)"
 msgstr ""
 
 #: src/gui/enhancements.rs:58
 msgid "Window mode"
 msgstr ""
 
-#: src/gui/add_game.rs:53
+#: plugins/pico8/manifest.json
+msgid "Window size"
+msgstr ""
+
+#: src/gui/add_game.rs:56
 msgid "Windows installer path"
 msgstr ""
 
-#: src/gui/config.rs:97 src/gui/library.rs:164
+#: src/gui/config.rs:127 src/gui/library.rs:195
 msgid "Wine"
 msgstr ""
 
-#: src/gui/wine_options.rs:85
+#: src/gui/wine_options.rs:84
 msgid "Wine FSR"
 msgstr ""
 
-#: src/gui/details.rs:55
+#: src/gui/config.rs:101 src/gui/config.rs:99
+msgid "Wine Prefix"
+msgstr ""
+
+#: src/gui/details.rs:61
 msgid "Wine Tools"
 msgstr ""
 
-#: src/game/wine.rs:18
+#: src/util/wine.rs:18
 msgid "Wine architecture must be auto, win32 or win64"
 msgstr ""
 
@@ -2300,59 +5928,63 @@ msgstr ""
 msgid "Wine archive is missing bin/wine"
 msgstr ""
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:535
 msgid "Wine configuration"
 msgstr ""
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:535
 msgid "Wine console"
 msgstr ""
 
-#: src/gui/wine_options.rs:83
+#: src/gui/wine_options.rs:82
 msgid "Wine debug output"
 msgstr ""
 
-#: src/gui/wine_options.rs:68
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:67
 msgid "Wine executable"
 msgstr ""
 
-#: src/gui/add_game.rs:53
+#: src/gui/add_game.rs:56
 msgid "Wine executable path or command"
 msgstr ""
 
-#: src/gui/library.rs:207 src/gui/library.rs:255 src/types/mod.rs:103
+#: src/gui/library.rs:248 src/gui/library.rs:299 src/types/mod.rs:105
 msgid "Wine games"
 msgstr ""
 
-#: src/game/wine.rs:8
+#: src/util/wine.rs:8
 msgid "Wine mode must be wine or umu"
 msgstr ""
 
-#: src/gui/config.rs:80 src/gui/config.rs:82
-msgid "Wine prefix"
-msgstr ""
-
-#: src/game/wine.rs:11
+#: src/util/wine.rs:11
 msgid "Wine prefix must be an absolute directory path"
 msgstr ""
 
-#: src/gui/components.rs:24
+#: src/gui/components.rs:27
 msgid "Wine · Lutris"
 msgstr ""
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:535
 msgid "Winetricks"
 msgstr ""
 
-#: src/game/wine.rs:93
+#: src/game/wine.rs:14
 msgid "Winetricks with UMU requires a supported external entry point and cannot be launched automatically"
 msgstr ""
 
-#: src/gui/config.rs:64
+#: plugins/retroarch/manifest.json
+msgid "Wolfenstein 3D Game Engine"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "WonderSwan/Color"
+msgstr ""
+
+#: src/gui/config.rs:77
 msgid "Working directory"
 msgstr ""
 
-#: src/game/mod.rs:100
+#: src/game/mod.rs:87
 msgid "Working directory must be a valid absolute path"
 msgstr ""
 
@@ -2364,8 +5996,40 @@ msgstr ""
 msgid "X11 Desktop"
 msgstr ""
 
-#: src/gui/library.rs:199 src/gui/library.rs:39
+#: plugins/atari/manifest.json
+msgid "XL/XE OS ROM"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "Xbox"
+msgstr ""
+
+#: plugins/xbox/main.rs:23
+msgid "Xbox 360 game"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "Xbox Consoles"
+msgstr ""
+
+#: plugins/xbox/main.rs:14
+msgid "Xbox DVD image"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "Xenia Canary (Wine)"
+msgstr ""
+
+#: plugins/xbox/main.rs:22 plugins/xbox/manifest.json
+msgid "Xenia Windows executable"
+msgstr ""
+
+#: src/gui/library.rs:239 src/gui/library.rs:47
 msgid "Your library is empty"
+msgstr ""
+
+#: plugins/nintendo/manifest.json
+msgid "Yuzu"
 msgstr ""
 
 #: src/storage/archive.rs:113
@@ -2388,43 +6052,247 @@ msgstr ""
 msgid "ZIP symbolic links are unsupported"
 msgstr ""
 
-#: src/gui/running.rs:67
+#: plugins/retroarch/manifest.json
+msgid "ZX Spectrum (various)"
+msgstr ""
+
+#: plugins/retroarch/manifest.json
+msgid "ZX81"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "Zorro III RAM (KiB)"
+msgstr ""
+
+#: src/gui/running.rs:70
 msgid "[{name}] Background task disconnected\n"
 msgstr ""
 
-#: src/gui/running.rs:65
+#: src/gui/running.rs:68
 msgid "[{name}] {message}"
 msgstr ""
 
-#: src/gui/running.rs:66
+#: src/gui/running.rs:69
 msgid "[{name}] {result}\n"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "aspect"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "aspect_int"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "aspect_mult2"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "auto"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "bitbanger"
+msgstr ""
+
+#: plugins/atari/manifest.json
+msgid "desktop or WIDTHxHEIGHT"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "full"
+msgstr ""
+
+#: plugins/sony/main.rs:39
+msgid "game image or executable"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "hq2x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "hq3x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "hq4x"
+msgstr ""
+
+#: plugins/intellivision/manifest.json
+msgid "jzIntv"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "magtape1"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "magtape2"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "magtape3"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "magtape4"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "microtape1"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "microtape2"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "midiin"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "midiout"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "nn2x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "nn3x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "nn4x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "nny2x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "nny3x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "nny4x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "none"
+msgstr ""
+
+#: plugins/msx/manifest.json
+msgid "openMSX"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "picasso-ii"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "picasso-ii+"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "picasso-iv"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "picasso-iv-z2"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "picasso-iv-z3"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "romimage1"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "romimage2"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "romimage3"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "romimage4"
+msgstr ""
+
+#: plugins/arcade/manifest.json
+msgid "romimage5"
 msgstr ""
 
 #: src/gui/execution_options.rs:31
 msgid "run-in-sniper executable path"
 msgstr ""
 
-#: src/storage/mod.rs:62
+#: plugins/mednafen/manifest.json
+msgid "scale2x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "scale3x"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "scale4x"
+msgstr ""
+
+#: plugins/sony/manifest.json
+msgid "shadPS4"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "super2xsai"
+msgstr ""
+
+#: plugins/mednafen/manifest.json
+msgid "supereagle"
+msgstr ""
+
+#: src/storage/mod.rs:61
 msgid "system.env must be a mapping"
 msgstr ""
 
-#: src/storage/mod.rs:72
+#: src/storage/mod.rs:71
 msgid "system.{key} must be a boolean"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "uaegfx"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "uaegfx-z2"
+msgstr ""
+
+#: plugins/commodore/manifest.json
+msgid "uaegfx-z3"
+msgstr ""
+
+#: plugins/xbox/manifest.json
+msgid "xemu"
 msgstr ""
 
 #: src/gui/details_layout.rs:12
 msgid "{hours} hours {minutes} minutes"
 msgstr ""
 
-#: src/game/wine.rs:45
+#: src/util/wine.rs:45
 msgid "{key} must point to an installed runtime directory"
 msgstr ""
 
-#: src/gui/library.rs:165
+#: src/gui/library.rs:196
 msgid "{kind} · Check configuration"
 msgstr ""
 
-#: src/gui/wine_options.rs:112
+#: src/gui/wine_options.rs:111
 msgid "{kind} · {name} · {source}"
 msgstr ""
 
@@ -2436,11 +6304,11 @@ msgstr ""
 msgid "{label} must be between {minimum} and {maximum}"
 msgstr ""
 
-#: src/gui/mod.rs:579
+#: src/gui/mod.rs:753
 msgid "{label} · {current}"
 msgstr ""
 
-#: src/gui/mod.rs:578
+#: src/gui/mod.rs:752
 msgid "{label} · {current} / {total} MiB"
 msgstr ""
 
@@ -2448,11 +6316,11 @@ msgstr ""
 msgid "{minutes} minutes"
 msgstr ""
 
-#: src/gui/mod.rs:552
+#: src/gui/mod.rs:725
 msgid "{name} {version} · {checksum}"
 msgstr ""
 
-#: src/storage/mod.rs:22
+#: src/storage/mod.rs:21
 msgid "{path}: configuration must be a mapping"
 msgstr ""
 
@@ -2468,6 +6336,42 @@ msgstr ""
 msgid "{seconds} seconds"
 msgstr ""
 
-#: src/gui/library.rs:37
+#: src/gui/library.rs:45
 msgid "{shown} / {total} games"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "×1"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "×2"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "×3"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "×4"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "×5"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "×6"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "×7"
+msgstr ""
+
+#: plugins/sega/manifest.json
+msgid "×8"
+msgstr ""
+
+#: src/gui/execution_options.rs:57
+msgid "−1 uses the default"
 msgstr ""

@@ -3,36 +3,43 @@ use adw::prelude::*;
 #[derive(Clone)]
 pub struct Components
 {
-  pub window: gtk::Window,
-  pub source: gtk::ComboBoxText,
-  pub refresh: gtk::Button,
-  pub releases: gtk::ComboBoxText,
-  pub root: gtk::Entry,
-  pub install: gtk::Button,
-  pub tasks: gtk::Button,
-  pub progress: gtk::ProgressBar,
+  pub window:gtk::Window,
+  pub source:gtk::ComboBoxText,
+  pub refresh:gtk::Button,
+  pub releases:gtk::ComboBoxText,
+  pub root:gtk::Entry,
+  pub install:gtk::Button,
+  pub tasks:gtk::Button,
+  pub emulators:super::plugin_resources::PluginResources,
+  feedback:adw::ActionRow,
 }
 
 impl Components
 {
-  pub fn new(parent: &gtk::ApplicationWindow) -> Self
+  pub fn new(parent:&gtk::ApplicationWindow,tasks:gtk::Button)->Self
   {
-    let shell = super::widgets::WindowShell::new(parent, crate::tr!("Components and runtimes").as_str(), 740, 600); let window = shell.window.clone();
-    let page = adw::PreferencesPage::new();
-    let versions = super::widgets::group(crate::tr!("Select component").as_str(), crate::tr!("Fetch available versions from official release sources.").as_str());
-    let source = gtk::ComboBoxText::new();
-    for (id, label) in [("wine", crate::tr!("Wine · Lutris").as_str()), ("proton", crate::tr!("GE-Proton").as_str()), ("umu", crate::tr!("UMU Launcher").as_str()), ("dxvk", crate::tr!("DXVK").as_str()), ("vkd3d", crate::tr!("VKD3D-Proton").as_str()), ("lutris-runtime", crate::tr!("Lutris runtime").as_str())]
-    { source.append(Some(id), label); } source.set_active_id(Some("dxvk"));
-    let refresh = gtk::Button::builder().icon_name("view-refresh-symbolic").tooltip_text(crate::tr!("Fetch available versions").as_str()).build();
-    let source_row = super::field(crate::tr!("Component source").as_str(), &source); source_row.add_suffix(&refresh); versions.add(&source_row);
-    let releases = gtk::ComboBoxText::new(); releases.set_hexpand(true); versions.add(&super::field(crate::tr!("Version").as_str(), &releases)); page.add(&versions);
-    let location = super::widgets::group(crate::tr!("Installation location").as_str(), crate::tr!("Each version has its own directory. Existing directories are preserved.").as_str());
-    let root = super::entry(crate::tr!("Select the component installation root").as_str()); location.add(&super::field(crate::tr!("Root directory").as_str(), &super::path_input(&window, &root, true))); page.add(&location);
-    let download = super::widgets::group(crate::tr!("Download and Install").as_str(), crate::tr!("Compatibility tools apply to the game selected when installation starts. Deploy DLL packages to the prefix separately.").as_str());
-    let progress = gtk::ProgressBar::builder().show_text(true).build(); progress.set_margin_top(8); download.add(&progress);
-    let install = gtk::Button::with_label(crate::tr!("Download and Install").as_str()); install.add_css_class("suggested-action"); install.set_sensitive(false); download.add(&super::widgets::action(crate::tr!("Install selected version").as_str(), crate::tr!("Download and install into the selected directory").as_str(), &install)); page.add(&download);
-    let tasks = gtk::Button::builder().icon_name("view-list-symbolic").tooltip_text(crate::tr!("View tasks and history").as_str()).build(); shell.header.pack_start(&tasks);
-    shell.content(&page);
-    Self { window, source, refresh, releases, root, install, tasks, progress }
+    let shell=super::widgets::WindowShell::new(parent,&crate::tr!("Components and Runtimes"),740,600);
+    let window=shell.window.clone();let tabs=adw::ViewStack::new();
+    super::widgets::view_switcher(&shell,&tabs,&crate::tr!("Components and Runtimes"));
+    let page=adw::PreferencesPage::new();
+    let versions=super::widgets::group(&crate::tr!("Components"),"");
+    let source=gtk::ComboBoxText::new();
+    for (id,title) in [("wine",crate::tr!("Wine · Lutris")),("proton",crate::tr!("GE-Proton")),("umu",crate::tr!("UMU Launcher")),("dxvk","DXVK".into()),("vkd3d","VKD3D-Proton".into()),("lutris-runtime",crate::tr!("Lutris Runtime"))] {source.append(Some(id),&title);}
+    source.set_active_id(Some("dxvk"));
+    let refresh=gtk::Button::builder().icon_name("view-refresh-symbolic").tooltip_text(crate::tr!("Fetch Available Versions")).valign(gtk::Align::Center).build();refresh.add_css_class("flat");
+    let source_row=super::widgets::combo_row(&crate::tr!("Component Source"),&source);source_row.add_suffix(&refresh);versions.add(&source_row);
+    let releases=gtk::ComboBoxText::new();versions.add(&super::widgets::combo_row(&crate::tr!("Version"),&releases));page.add(&versions);
+    let location=super::widgets::group(&crate::tr!("Installation Location"),&crate::tr!("Each version has its own directory. Existing directories are preserved."));
+    let root=super::entry(&crate::tr!("Select the component installation root"));let path=super::widgets::entry_row(&crate::tr!("Root Directory"),&root);super::append_file_button(&window,&path,&root,true);location.add(&path);page.add(&location);
+    let download=super::widgets::group("",&crate::tr!("Compatibility tools apply to the game selected when installation starts. Deploy DLL packages to the prefix separately."));
+    let install=gtk::Button::with_label(&crate::tr!("Download and Install"));install.add_css_class("suggested-action");install.set_sensitive(false);download.add(&super::widgets::action(&crate::tr!("Install Selected Version"),"",&install));
+    let feedback=adw::ActionRow::builder().title(crate::tr!("Operation Failed")).visible(false).build();feedback.set_use_markup(false);download.add(&feedback);page.add(&download);
+    tabs.add_titled(&page,Some("components"),&crate::tr!("Components")).set_icon_name(Some("application-x-addon-symbolic"));
+    let emulators=super::plugin_resources::PluginResources::new(&window,&tabs);tabs.add_titled(&emulators.page,Some("emulators"),&crate::tr!("Emulators")).set_icon_name(Some("input-gaming-symbolic"));
+    shell.header.pack_start(&tasks);shell.content(&tabs);
+    Self {window,source,refresh,releases,root,install,tasks,emulators,feedback}
   }
+
+  pub fn clear_feedback(&self) {self.feedback.set_visible(false);}
+  pub fn error(&self,message:&str) {self.feedback.set_subtitle(message);self.feedback.set_visible(true);self.feedback.add_css_class("error");}
 }

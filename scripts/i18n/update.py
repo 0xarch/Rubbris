@@ -32,7 +32,7 @@ def catalog(messages, language='', translations=None):
 def extract():
   messages = {}
   # tr! translates immediately; mark! marks const labels translated at display time.
-  for path in sorted((ROOT / 'src').rglob('*.rs')):
+  for path in sorted([*(ROOT / 'src').rglob('*.rs'), *(ROOT / 'plugins').rglob('*.rs')]):
     source = path.read_text()
     for match in TOKEN.finditer(source):
       if not match.group().startswith('"'): continue
@@ -45,6 +45,18 @@ def extract():
         continue
       line = source.count('\n', 0, match.start()) + 1
       messages.setdefault(message, set()).add(f'{path.relative_to(ROOT)}:{line}')
+  # Official plugin metadata shares the bundled translation domain.
+  def labels(value, reference):
+    if isinstance(value, dict):
+      for key, child in value.items():
+        if key in ['title', 'description', 'placeholder', 'name'] and isinstance(child, str) and child:
+          messages.setdefault(child, set()).add(reference)
+        elif isinstance(child, (list, dict)):
+          labels(child, reference)
+    elif isinstance(value, list):
+      for child in value: labels(child, reference)
+  for manifest in (ROOT / 'plugins').glob('*/manifest.json'):
+    labels(json.loads(manifest.read_text()), str(manifest.relative_to(ROOT)))
   for message in json.loads((PO / 'extra-messages.json').read_text()):
     messages.setdefault(message, set()).add('po/extra-messages.json')
   return messages

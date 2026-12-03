@@ -6,6 +6,7 @@ pub struct AddGame
 {
   pub window: gtk::Window,
   pub local: gtk::Button,
+  pub console: gtk::Button,
   pub import: gtk::Button,
   pub install: gtk::Button,
   name: gtk::Entry,
@@ -42,6 +43,8 @@ impl AddGame
       button.add_css_class("flat"); button.set_valign(gtk::Align::Center);
       let row = adw::ActionRow::builder().title(title).subtitle(subtitle).activatable_widget(button).build(); row.add_suffix(button); choice_group.add(&row);
     }
+    let console = gtk::Button::from_icon_name("go-next-symbolic");
+    choice_group.add(&super::widgets::action(&crate::tr!("Add a console game"), &crate::tr!("Select an emulator and a game ROM or image"), &console));
     for (id, label) in [("wine", crate::tr!("Install a Wine Game").as_str()), ("script", crate::tr!("Use an Installation Script").as_str())]
     {
       let next = gtk::Button::builder().icon_name("go-next-symbolic").valign(gtk::Align::Center).build();
@@ -65,7 +68,7 @@ impl AddGame
     script_install.add_css_class("suggested-action");
     let content = gtk::Box::new(gtk::Orientation::Vertical, 0); content.append(&stack); stack.set_vexpand(true);
     installer.remove(&error); super::margins(&error, 12); content.append(&error);
-    shell.content(&content); Self { tools, script_install, script, window, local, import, install, name, setup, wine, error }
+    shell.content(&content); Self { tools, script_install, script, window, local, console, import, install, name, setup, wine, error }
   }
   pub fn settings(&self) -> Option<crate::types::GameSettings>
   {

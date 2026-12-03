@@ -9,6 +9,6 @@ Homepage: https://github.com/0xarch/Rubbris
 
 Package: rubbris
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, libglib2.0-bin
+Depends: ${shlibs:Depends}, ${misc:Depends}, libglib2.0-bin, libarchive-tools
 Description: GTK4 game library and launcher
  Manage native, Wine and Steam game entries with a GTK4 interface.

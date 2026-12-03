@@ -6,17 +6,17 @@ Rubbris 使用 Rust、GTK4 和 libadwaita。模块按五层组织，只允许同
 | --- | --- | --- |
 | T1 | src/main | 初始化语言环境、GTK 应用及入口 |
 | T2 | src/gui | 界面、交互、游戏会话和任务结果消费 |
-| T3 | src/game、src/service、src/runtime | 游戏启动、安装、平台导入、组件协调 |
-| T4 | src/net、src/process、src/storage、src/util | 网络、进程、文件与配置存储、参数和路径工具 |
-| T5 | src/types、src/context、src/task、src/i18n | 公共数据、事件上下文、任务句柄、gettext 接口 |
+| T3 | src/game、src/service、src/runtime、src/plugin | 游戏启动、安装、平台导入、组件协调 |
+| T4 | src/net、src/process、src/storage、src/util、src/plugin_io | 网络、进程、文件与配置存储、参数和路径工具 |
+| T5 | src/types、src/context、src/task、src/i18n、src/plugin_api | 公共数据、事件上下文、任务句柄、gettext 接口 |
 
 ## 线程与任务
 
-主线程运行 GTK/GLib 事件循环，负责控件操作与事件分发。网络、阻塞 I/O、扫描、解压、启动准备和进程等待在后台执行，通过有界事件通道返回结果；线程间只传递数据和取消标志。主循环每 50 毫秒分批消费事件，日志缓冲和事件队列限制内存使用。
+主线程运行 GTK/GLib 事件循环，负责控件操作与事件分发。网络、阻塞 I/O、扫描、解压、启动准备和进程等待在后台执行，通过有界事件通道返回结果；游戏图标与 Banner 由 Gio 工作池读取和缩放，主线程从像素数据创建纹理；缓存限制为 64 项与 32 MiB，虚拟化条目与详情页通过请求身份拒绝过期结果。线程间只传递数据和取消标志。主循环每 50 毫秒分批消费事件，日志缓冲和事件队列限制内存使用。
 
 `task::spawn` 创建独立任务和取消句柄，捕获后台 panic 并发送完成事件。释放句柄会请求取消。管理操作使用单一串行通道，游戏会话由 `gui/running` 独立管理，可与组件下载及配置保存并行；多个安装或导入操作不能同时执行。
 
-每个游戏会话持有任务 Row、日志、计时起点和屏保抑制引用。同一游戏、共享规范 Wine prefix、涉及全局桌面修改的冲突会阻止并发。运行期间限制导入和删除以保持索引稳定，运行游戏的配置禁止编辑。托盘停止取消全部游戏及管理任务。
+每个游戏会话持有任务 Row、日志、计时起点和屏保抑制引用。同一游戏、共享规范 Wine prefix、涉及全局桌面修改的冲突会阻止并发。运行期间限制导入和删除以保持索引稳定，运行游戏的配置禁止编辑。托盘停止取消全部游戏及管理任务。托盘菜单按稳定 game_id 发送启动请求，GTK 主线程查找记录并复用游戏会话启动；运行中的条目不可用，菜单快照变化不依赖列表索引。
 
 退出时禁用界面、取消任务并继续处理清理事件，等待游戏结束后应用有效的待保存表单，保留最终游玩时长，再完成持久化。强制终止应用不保证清理或保存。
 
@@ -24,7 +24,7 @@ Rubbris 使用 Rust、GTK4 和 libadwaita。模块按五层组织，只允许同
 
 `types::AppData` 保存游戏列表、默认启动配置、平台路径、组件根目录、分类及界面设置。`game/persistence` 调度加载与保存，`storage/state` 处理 schema、摘要和原子提交。
 
-配置位于 `$XDG_CONFIG_HOME/rubbris/state.json`；XDG_CONFIG_HOME 缺失或不是绝对路径时使用 `$HOME/.config/rubbris/state.json`。文件格式为 schema 1，大小上限 32 MiB。损坏、未知版本或读取失败的文件拒绝覆盖。启动读取 Rubbris 配置，平台数据通过导入操作读取。
+配置位于 `$XDG_CONFIG_HOME/rubbris/state.json`；XDG_CONFIG_HOME 缺失或不是绝对路径时使用 `$HOME/.config/rubbris/state.json`。文件格式为 schema 2 的当前插件结构，不提供无插件版本和插件开发中间格式迁移，大小上限 32 MiB。损坏、未知版本或读取失败的文件拒绝覆盖。启动读取 Rubbris 配置，平台数据通过导入操作读取。
 
 空闲时每 500 毫秒比较快照，存在修改时后台保存。文件使用私有权限的同目录临时文件，写入并同步后重命名提交，再同步父目录。保存前核对加载摘要，外部修改或删除会阻止覆盖；摘要检查不提供跨进程事务锁。
 
@@ -40,7 +40,7 @@ Rubbris 使用 Rust、GTK4 和 libadwaita。模块按五层组织，只允许同
 
 ### Steam
 
-`service::import_steam` 调度 `storage/steam`。用户可指定根目录，空路径使用常见原生、Flatpak、Snap 候选位置。导入读取 libraryfolders.vdf 和 appmanifest 文件，规范库路径及 App ID 去重。App ID 必须与文件名一致、安装完成位有效、安装目录存在且 installdir 为单个普通路径分量。
+`service::import_games` 经插件路由调用官方 Steam 插件，具体解析位于 `plugins/steam/library.rs`。用户可指定根目录，空路径使用常见原生、Flatpak、Snap 候选位置。导入读取 libraryfolders.vdf 和 appmanifest 文件，规范库路径及 App ID 去重。App ID 必须与文件名一致、安装完成位有效、安装目录存在且 installdir 为单个普通路径分量。
 
 元数据解析支持嵌套、注释和引号转义，单文件上限 32 MiB、一百万 token、32 层嵌套；库发现配置限制 2 MiB、十万 token，库数量最多 512，每库枚举最多两万项。损坏条目记录日志并跳过。
 
@@ -50,7 +50,7 @@ Steam 条目按 App ID 标识，使用 `steam -applaunch <appid>` 提交启动�
 
 ## 启动与进程生命周期
 
-原生和 Wine 启动参数由 Rust 构造，命令不隐式经过 shell。默认工作目录为可执行文件目录。受支持运行器为 linux 和 wine，Steam 通过独立平台字段调度。其他导入运行器显示配置错误，要求选择受支持类型。
+原生和 Wine 启动参数由 Rust 构造，命令不隐式经过 shell。默认工作目录为可执行文件目录。核心运行器为 linux 和 wine；Steam 与模拟器使用 provider 字段通过插件调度。缺失插件保留配置并报告错误。
 
 每次启动创建独立进程组，直接进程退出后继续监控组内成员。取消、killswitch 消失或剩余进程全部被排除监控时，对进程组发送 SIGTERM，最多等待两秒后对存活成员发送 SIGKILL。扫描 `/proc` 忽略僵尸进程。前置、后置和辅助命令也清理自身进程组，即使直接子进程已回收。
 
@@ -116,7 +116,7 @@ Scoped 表示资源、脚本、文件与 prefix 由 Rubbris 管理；外部安�
 
 ## 托盘与窗口生命周期
 
-`gui/tray` 使用 ksni，在独立线程提供 StatusNotifierItem 与 D-Bus 菜单；`AppContext` 将操作送回 GTK 主循环。标题为 Rubbris，图标提供同源 ARGB 回退，菜单支持显示、停止任务及退出。
+`gui/tray` 使用 ksni，在独立线程提供 StatusNotifierItem 与 D-Bus 菜单；`AppContext` 将操作送回 GTK 主循环。标题为 Rubbris，图标提供同源 ARGB 回退，tooltip 仅为 Rubbris，菜单直接列出游戏，并支持显示窗口、停止任务及退出。
 
 设置加载完成后按开关创建托盘，禁用时关闭实例，启用时注册。托盘可用且关闭隐藏开关开启时，关闭窗口隐藏主辅窗口；其他情况进入退出清理。宿主离线时恢复隐藏窗口，连接失败按三秒间隔重试。Wayland 激活令牌交给合成器处理。
 
@@ -129,6 +129,14 @@ Scoped 表示资源、脚本、文件与 prefix 由 Rubbris 管理；外部安�
 build.rs 通过 glib-compile-resources 内嵌应用 SVG，GUI 注册 IconTheme 资源路径。彩色与符号图标位于 packaging/assets，托盘回退为同源 32×32 ARGB；调整 SVG 后用 resvg 渲染并按 A,R,G,B 更新备用数据。
 
 发行版脚本、原生包与 GitHub Actions 共用 Cargo/xtask 入口，支持矩阵与操作见 [发行版构建](docs/build/DISTRIBUTIONS.md)。Rust 基本流程不桥接 Lutris Python；可选 UMU 工具及用户外部程序可有自身运行时依赖。
+
+## 插件扩展
+
+[插件系统](docs/architecture/PLUGINS.md) 定义独立进程、版本化 JSON-RPC、声明式 GUI 与游戏提供者。核心保留原生/Wine，Steam 与模拟器按官方插件注册类型；Nintendo、Sony、Sega、Xbox、Atari 及经典硬件分组与通用 RetroArch/Mednafen/MAME 提供配置和启动计划。覆盖范围见 [游戏机插件](docs/architecture/CONSOLES.md)。T3 plugin 负责发现、注册和路由，T4 plugin_io 负责管道与控制进程，T5 plugin_api 保存协议数据。
+
+插件依赖以 SemVer 与服务声明解析，必需依赖按拓扑顺序加载，可选依赖按类型 requires 控制注册；跨插件调用由宿主检查和转发。
+
+插件资源声明来源、适用类型和入口候选，由宿主后台下载、校验、解包和原子安装；托管版本选择与删除使用安装记录。共享配置按模拟器 settings_key 保存，默认读取全局设置与选中安装；单游戏显式开启 override_shared/override_launch 才采用相应高级覆盖；RetroArch 服务调用复用同一解析。插件设置按命名空间保存，游戏持有稳定 game_id 与 provider 私有数据。缺失或禁用插件保留游戏记录并通过卡片遮罩/详情标注不可用原因，启动与托盘入口禁用；默认仅启用 Steam，显式状态优先。导入按提供者与外部 ID 去重。GUI 从清单生成导入表单、设置分组、类型字段和详情动作；插件偏好字段按机型展开时创建，官方插件身份缓存，类型查询只读取所需类型。插件拥有用户级本机访问，独立进程不构成系统沙箱。
 
 ## 验证与功能边界
 

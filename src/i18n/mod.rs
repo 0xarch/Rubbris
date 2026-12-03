@@ -90,3 +90,22 @@ macro_rules! mark
 {
   ($message:literal) => { $message };
 }
+
+pub fn bind_plugin(id: &str, directory: &std::path::Path) -> Result<(), String>
+{
+  use std::os::unix::ffi::OsStrExt;
+  let domain=CString::new(format!("rubbris-plugin.{id}")).map_err(|e|e.to_string())?;
+  let directory=CString::new(directory.as_os_str().as_bytes()).map_err(|e|e.to_string())?;
+  unsafe {
+    if bindtextdomain(domain.as_ptr(),directory.as_ptr()).is_null() || bind_textdomain_codeset(domain.as_ptr(),c"UTF-8".as_ptr()).is_null() {return Err("Failed to bind plugin translations".into());}
+  }
+  Ok(())
+}
+
+pub fn plugin_gettext(id: &str, message: &str) -> String
+{
+  let Ok(domain)=CString::new(format!("rubbris-plugin.{id}")) else {return message.into();};
+  let Ok(input)=CString::new(message) else {return message.into();};
+  let translated=unsafe {dgettext(domain.as_ptr(),input.as_ptr())};
+  if translated.is_null() {message.into()} else {unsafe {CStr::from_ptr(translated)}.to_string_lossy().into_owned()}
+}

@@ -1389,7 +1389,7 @@ dependencies = [
 
 [[package]]
 name = "rubbris"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "flate2",
  "gtk4",
@@ -1397,6 +1397,7 @@ dependencies = [
  "libadwaita",
  "libc",
  "reqwest",
+ "semver",
  "serde",
  "serde_json",
  "serde_yaml",

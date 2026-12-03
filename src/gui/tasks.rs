@@ -3,45 +3,10 @@ use task_indicator::{Indicator, Symbol};
 use std::{cell::{Cell, RefCell}, rc::Rc, time::Instant};
 use gtk::prelude::*;
 
-pub struct TaskPanel
+fn indicator_ring(symbol:Rc<Cell<Symbol>>,fraction:Rc<Cell<Option<f64>>>,phase:Rc<Cell<f64>>)->gtk::DrawingArea
 {
-  pub button: gtk::Button,
-  pub window: gtk::Window,
-  pub history_window: gtk::Window,
-  pub log_window: gtk::Window,
-  pub list: gtk::ListBox,
-  current: gtk::TextBuffer,
-  running_row: gtk::ListBoxRow,
-  empty: gtk::Label,
-  history: gtk::TextBuffer,
-  recording: Cell<bool>,
-  sequence: Cell<u64>,
-  pub status: gtk::Label,
-  pub progress: gtk::ProgressBar,
-  pub stop: gtk::Button,
-  ring: gtk::DrawingArea,
-  fraction: Rc<Cell<Option<f64>>>,
-  phase: Rc<Cell<f64>>,
-  indicator: Rc<RefCell<Indicator>>,
-  symbol: Rc<Cell<Symbol>>,
-  icon: gtk::Image,
-  visual: gtk::Stack,
-  pub determinate: Cell<bool>,
-  summary: gtk::Label,
-}
-
-impl TaskPanel
-{
-  pub fn new(parent: &gtk::ApplicationWindow) -> Self
-  {
-    let indicator = Rc::new(RefCell::new(Indicator::default()));
-    let symbol = Rc::new(Cell::new(Symbol::Task));
-    let draw_symbol = symbol.clone();
-    let fraction = Rc::new(Cell::new(Some(0.0)));
-    let phase = Rc::new(Cell::new(0.0));
-    let draw_phase = phase.clone();
-    let ring = gtk::DrawingArea::builder().content_width(24).content_height(24).build();
-    let state = fraction.clone();
+  let draw_symbol=symbol;let draw_phase=phase;let state=fraction;
+  let ring=gtk::DrawingArea::builder().content_width(24).content_height(24).build();
     ring.set_draw_func(move |area, cr, width, height| {
       let color = area.style_context().color();
       let x = width as f64 / 2.0; let y = height as f64 / 2.0;
@@ -72,11 +37,59 @@ impl TaskPanel
       cr.set_source_rgba(color.red() as f64, color.green() as f64, color.blue() as f64, 1.0);
       cr.arc(x, y, 8.0, start, start + value.clamp(0.0, 1.0) * std::f64::consts::TAU); let _ = cr.stroke();
     });
+  ring
+}
+
+struct Mirror
+{
+  button:gtk::Button,
+  ring:gtk::DrawingArea,
+  icon:gtk::Image,
+  visual:gtk::Stack,
+}
+
+pub struct TaskPanel
+{
+  pub button: gtk::Button,
+  pub window: gtk::Window,
+  pub history_window: gtk::Window,
+  pub log_window: gtk::Window,
+  pub list: gtk::ListBox,
+  current: gtk::TextBuffer,
+  running_row: gtk::ListBoxRow,
+  empty: gtk::Label,
+  history: gtk::TextBuffer,
+  recording: Cell<bool>,
+  sequence: Cell<u64>,
+  pub status: gtk::Label,
+  pub progress: gtk::ProgressBar,
+  pub stop: gtk::Button,
+  ring: gtk::DrawingArea,
+  fraction: Rc<Cell<Option<f64>>>,
+  phase: Rc<Cell<f64>>,
+  indicator: Rc<RefCell<Indicator>>,
+  symbol: Rc<Cell<Symbol>>,
+  icon: gtk::Image,
+  visual: gtk::Stack,
+  pub determinate: Cell<bool>,
+  mirrors:RefCell<Vec<Mirror>>,
+  summary: gtk::Label,
+}
+
+impl TaskPanel
+{
+  pub fn new(parent: &gtk::ApplicationWindow) -> Self
+  {
+    let indicator = Rc::new(RefCell::new(Indicator::default()));
+    let symbol = Rc::new(Cell::new(Symbol::Task));
+    let fraction = Rc::new(Cell::new(Some(0.0)));
+    let phase = Rc::new(Cell::new(0.0));
+    let ring=indicator_ring(symbol.clone(),fraction.clone(),phase.clone());
     let icon = gtk::Image::from_icon_name("view-list-symbolic"); icon.set_pixel_size(20);
     let visual = gtk::Stack::new(); visual.add_named(&icon, Some("task")); visual.add_named(&ring, Some("indicator"));
     let summary = gtk::Label::new(Some(crate::tr!("Tasks").as_str())); summary.set_xalign(0.0); summary.set_hexpand(true); summary.set_ellipsize(gtk::pango::EllipsizeMode::End); summary.set_max_width_chars(20);
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 9); row.append(&visual); row.append(&summary);
-    let button = gtk::Button::builder().child(&row).tooltip_text(crate::tr!("View tasks").as_str()).build();
+    let button = gtk::Button::builder().child(&row).tooltip_text(crate::tr!("View Tasks").as_str()).build();
     button.add_css_class("flat"); button.add_css_class("task-button");
     let shell = super::widgets::WindowShell::new(parent, crate::tr!("Tasks").as_str(), 720, 600);
     let window = shell.window.clone();
@@ -87,23 +100,23 @@ impl TaskPanel
     let history = history_view.buffer(); super::margins(&history_view, 12);
     history_shell.content(&gtk::ScrolledWindow::builder().child(&history_view).vexpand(true).build());
     let history_button = gtk::Button::builder().icon_name("document-open-recent-symbolic").tooltip_text(crate::tr!("View task history").as_str()).build(); shell.header.pack_start(&history_button);
-    let history_dialog = history_window.clone(); history_button.connect_clicked(move |_| history_dialog.present());
+    let (history_dialog,source) = (history_window.clone(),window.clone()); history_button.connect_clicked(move |_| super::widgets::open_related(&history_dialog,&source));
     let log_shell = super::widgets::WindowShell::new(parent, crate::tr!("Task Log").as_str(), 720, 560);
     let log_window = log_shell.window.clone(); log_window.set_transient_for(Some(&window));
     let log_view = gtk::TextView::builder().editable(false).monospace(true).wrap_mode(gtk::WrapMode::WordChar).build();
     let current = log_view.buffer(); super::margins(&log_view, 12);
     log_shell.content(&gtk::ScrolledWindow::builder().child(&log_view).vexpand(true).build());
-    let status = gtk::Label::new(Some(crate::tr!("No running tasks").as_str())); status.set_wrap(true); status.set_xalign(0.0); status.set_selectable(true); status.set_hexpand(true);
+    let status = gtk::Label::new(Some(crate::tr!("No Running Tasks").as_str())); status.set_wrap(true); status.set_xalign(0.0); status.set_selectable(true); status.set_hexpand(true);
     let progress = gtk::ProgressBar::builder().show_text(true).visible(false).build();
     let stop = gtk::Button::builder().icon_name("process-stop-symbolic").tooltip_text(crate::tr!("Stop task").as_str()).valign(gtk::Align::Center).build(); stop.add_css_class("flat"); stop.set_sensitive(false);
-    let logs = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text(crate::tr!("View task log").as_str()).valign(gtk::Align::Center).build(); logs.add_css_class("flat");
-    let dialog = log_window.clone(); logs.connect_clicked(move |_| dialog.present());
+    let logs = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text(crate::tr!("View Task Log").as_str()).valign(gtk::Align::Center).build(); logs.add_css_class("flat");
+    let (dialog,source) = (log_window.clone(),window.clone()); logs.connect_clicked(move |_| super::widgets::open_related(&dialog,&source));
     let operation = gtk::Box::new(gtk::Orientation::Horizontal, 12); super::margins(&operation, 12);
     let text = gtk::Box::new(gtk::Orientation::Vertical, 8); text.set_hexpand(true); text.append(&status); text.append(&progress);
     operation.append(&text); operation.append(&logs); operation.append(&stop);
     let running_row = gtk::ListBoxRow::new(); running_row.set_activatable(false); running_row.set_selectable(false); running_row.set_child(Some(&operation)); running_row.set_visible(false);
     let list = gtk::ListBox::new(); list.set_selection_mode(gtk::SelectionMode::None); list.add_css_class("boxed-list"); list.append(&running_row);
-    let empty = gtk::Label::new(Some(crate::tr!("No running tasks").as_str())); empty.add_css_class("dim-label"); super::margins(&empty, 24);
+    let empty = gtk::Label::new(Some(crate::tr!("No Running Tasks").as_str())); empty.add_css_class("dim-label"); super::margins(&empty, 24);
     content.append(&list); content.append(&empty);
     let acknowledged = indicator.clone();
     let weak_icon = icon.downgrade();
@@ -118,7 +131,15 @@ impl TaskPanel
     });
     shell.content(&content);
     let dialog = window.clone(); button.connect_clicked(move |_| dialog.present());
-    Self { list, button, window, history_window, log_window, current, running_row, empty, history, recording: Cell::new(false), sequence: Cell::new(0), status, progress, stop, ring, fraction, phase, indicator, symbol, icon, visual, determinate: Cell::new(false), summary }
+    Self { mirrors:RefCell::new(vec![]), list, button, window, history_window, log_window, current, running_row, empty, history, recording: Cell::new(false), sequence: Cell::new(0), status, progress, stop, ring, fraction, phase, indicator, symbol, icon, visual, determinate: Cell::new(false), summary }
+  }
+
+  pub fn indicator_button(&self)->gtk::Button
+  {
+    let ring=indicator_ring(self.symbol.clone(),self.fraction.clone(),self.phase.clone());
+    let icon=gtk::Image::from_icon_name("view-list-symbolic");let visual=gtk::Stack::new();visual.add_named(&icon,Some("task"));visual.add_named(&ring,Some("indicator"));
+    let button=gtk::Button::builder().child(&visual).tooltip_text(crate::tr!("View Tasks")).build();button.add_css_class("flat");
+    self.mirrors.borrow_mut().push(Mirror {button:button.clone(),ring,icon,visual});button
   }
 
   pub fn begin(&self)
@@ -140,16 +161,21 @@ impl TaskPanel
 
   pub fn finished(&self, success: bool)
   {
-    self.record(&crate::tr!("\n[{result}] {status}\n", result = if success { crate::tr!("Completed") } else { crate::tr!("Failed or canceled") }, status = self.status.text()));
+    self.record(&crate::tr!("\n[{result}] {status}\n", result = if success { crate::tr!("Completed") } else { crate::tr!("Failed") }, status = self.status.text()));
     self.recording.set(false);
     self.determinate.set(false);
     self.indicator.borrow_mut().finish(success, Instant::now());
   }
 
-  pub fn game_finished(&self, success: bool)
+  pub fn cancelled(&self)
+  {
+    self.record(&crate::tr!("\n[Canceled] {status}\n",status=self.status.text()));self.recording.set(false);self.determinate.set(false);self.indicator.borrow_mut().cancel();
+  }
+
+  pub fn game_finished(&self, success: Option<bool>)
   {
     // A concurrent management task retains its own log and recording state.
-    self.indicator.borrow_mut().finish(success, Instant::now());
+    if let Some(success)=success {self.indicator.borrow_mut().finish(success, Instant::now());}else{self.indicator.borrow_mut().cancel();}
   }
 
   pub fn update(&self, busy: bool, games_busy: bool)
@@ -175,7 +201,17 @@ impl TaskPanel
       if failure { widget.add_css_class("task-failure"); } else { widget.remove_css_class("task-failure"); }
       if success && !failure { widget.add_css_class("task-success"); } else { widget.remove_css_class("task-success"); }
     }
-    self.button.set_tooltip_text(Some(&crate::tr!("Tasks · {status}", status = self.status.text())));
+    let description=if busy || games_busy {if let Some(fraction)=self.fraction.get() {crate::tr!("Tasks · {percent}%",percent=(fraction*100.0).round())}else{crate::tr!("Tasks in Progress")}}else{crate::tr!("Tasks · {status}",status=self.status.text())};
+    self.button.set_tooltip_text(Some(&description));super::widgets::accessible_label(&self.button,&description);super::widgets::accessible_label(&self.ring,&description);
     if symbol != Symbol::Task { self.ring.queue_draw(); }
+    for mirror in self.mirrors.borrow().iter() {
+      mirror.visual.set_visible_child_name(if symbol==Symbol::Task {"task"}else{"indicator"});
+      for widget in [mirror.icon.upcast_ref::<gtk::Widget>(),mirror.ring.upcast_ref()] {
+        if failure {widget.add_css_class("task-failure");}else{widget.remove_css_class("task-failure");}
+        if success && !failure {widget.add_css_class("task-success");}else{widget.remove_css_class("task-success");}
+      }
+      mirror.button.set_tooltip_text(Some(&description));super::widgets::accessible_label(&mirror.button,&description);
+      if symbol!=Symbol::Task {mirror.ring.queue_draw();}
+    }
   }
 }

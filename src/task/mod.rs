@@ -9,6 +9,8 @@ pub struct TaskHandle
 
 impl TaskHandle
 {
+  pub fn is_cancelled(&self)->bool {self.cancelled.load(Ordering::Relaxed)}
+
   pub fn cancel(&self)
   {
     self.cancelled.store(true, Ordering::Relaxed);

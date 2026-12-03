@@ -8,7 +8,7 @@
 
 ## 构建命令
 
-Cargo 别名位于 `.cargo/config.toml`，调用无外部依赖的 xtask workspace 成员。默认 workspace 成员为 Rubbris，普通 cargo build/run 构建和运行应用。
+Cargo 别名位于 `.cargo/config.toml`，调用无外部依赖的 xtask workspace 成员。默认 workspace 成员为 Rubbris，`cargo build --bins` 构建应用和官方插件；`cargo run` 构建并运行主程序。开发测试先执行 `cargo build --offline --locked --bins`，确保同目录的全部官方插件程序可用。
 
 | 命令 | 行为 |
 | --- | --- |
@@ -22,7 +22,7 @@ Cargo 别名位于 `.cargo/config.toml`，调用无外部依赖的 xtask workspa
 
 `cargo build-arch`、`cargo build-debian`、`cargo build-ubuntu` 和 `cargo build-fedora` 分别调用对应 release 打包入口。指定发行版必须与 /etc/os-release 匹配，命令不提供跨发行版交叉打包。
 
-二进制通常位于 target/release/rubbris，Cargo 配置或 CARGO_TARGET_DIR 可改变输出位置。依赖已缓存时可使用 `cargo build --offline --locked`。运行需要对应发行版动态库，Wine、Steam、桌面工具和托盘宿主按功能配置。
+二进制通常位于 target/release/rubbris，Cargo 配置或 CARGO_TARGET_DIR 可改变输出位置。依赖已缓存时可使用 `cargo build --offline --locked`。运行需要对应发行版动态库，Wine、Steam、桌面工具和托盘宿主按功能配置。模拟器 7z/bzip2 安装包通过 bsdtar 转换，原生包依赖 Arch 的 libarchive、Debian/Ubuntu 的 libarchive-tools 或 Fedora 的 bsdtar。
 
 ## 原生打包与安装暂存
 
@@ -38,7 +38,7 @@ Cargo 别名位于 `.cargo/config.toml`，调用无外部依赖的 xtask workspa
 
 Arch 以普通用户打包。CI 在 GITHUB_ACTIONS=true 时创建 builder 并切换用户；本地不自动提权或创建账户。Debian/RPM 使用工具提取动态库依赖，Arch 显式声明依赖。
 
-`install.sh` 要求显式 DESTDIR，PREFIX 默认 /usr。它暂存程序、桌面入口、彩色与符号图标、zh_CN 的 MO 翻译和许可证。桌面文件位于 packaging/assets，与应用 ID `io.github._0xarch.Rubbris` 一致；图标名为 rubbris。许可证为 GPL-3.0-only，正文安装至 share/licenses/rubbris/LICENSE。
+`install.sh` 要求显式 DESTDIR，PREFIX 默认 /usr。它暂存主程序、全部官方插件的清单和独立程序、桌面入口、彩色与符号图标、zh_CN 的 MO 翻译和许可证。桌面文件位于 packaging/assets，与应用 ID `io.github._0xarch.Rubbris` 一致；图标名为 rubbris。许可证为 GPL-3.0-only，正文安装至 share/licenses/rubbris/LICENSE。
 
 Arch 配方消费包装脚本生成的源码包，源码校验当前使用 SKIP；提交发行仓库需提供可验证的发布源。项目配方不代表符合 AUR、Debian 或 Fedora 官方仓库准入规则。
 
@@ -46,7 +46,7 @@ Arch 配方消费包装脚本生成的源码包，源码校验当前使用 SKIP�
 
 `.github/workflows/build.yml` 对 push、pull_request 和手动调度运行容器矩阵，docs 和 Markdown 变更按工作流规则跳过自动构建。容器先安装 Git 和 CA，再安装开发依赖、固定 Rust 工具链，执行 `cargo release-package`。各矩阵任务独立报告结果，同一引用的后续运行可取消前一次运行。
 
-手动调度的 distribution=all 执行完整矩阵，distribution=fedora-45 单独构建 Fedora 45。每个发行版上传原生安装包、rubbris、SHA256SUMS 和 runtime-libraries.txt。在解压后的产物目录执行：
+手动调度的 distribution=all 执行完整矩阵，distribution=fedora-45 单独构建 Fedora 45。每个发行版上传原生安装包、rubbris、同目录的全部 rubbris-plugin-*、SHA256SUMS 和 runtime-libraries.txt。在解压后的产物目录执行：
 
 ```sh
 sha256sum -c SHA256SUMS

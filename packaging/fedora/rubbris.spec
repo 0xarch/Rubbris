@@ -1,10 +1,10 @@
 Name:           rubbris
-Version:        0.17.0
+Version:        0.18.0
 Release:        1%{?dist}
 Summary:        GTK4 game library and launcher
 License:        GPL-3.0-only
 URL:            https://github.com/0xarch/Rubbris
-Source0:        rubbris-0.17.0.tar.gz
+Source0:        rubbris-0.18.0.tar.gz
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
@@ -15,12 +15,13 @@ BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  pkgconfig(liblzma)
 BuildRequires:  pkgconfig(libzstd)
 Requires:       glib2
+Requires:       bsdtar
 
 %description
-Manage native, Wine and Steam game entries with a GTK4 interface.
+Manage native and Wine games with a GTK4 interface and optional platform and console plugins.
 
 %prep
-%setup -q -n rubbris-0.17.0
+%setup -q -n rubbris-0.18.0
 
 %build
 bash scripts/build/build.sh release
@@ -35,3 +36,4 @@ DESTDIR=%{buildroot} bash scripts/build/install.sh
 %{_datadir}/icons/hicolor/scalable/apps/rubbris.svg
 %{_datadir}/icons/hicolor/symbolic/apps/rubbris-symbolic.svg
 %{_datadir}/locale/zh_CN/LC_MESSAGES/rubbris.mo
+%{_datadir}/rubbris/plugins/

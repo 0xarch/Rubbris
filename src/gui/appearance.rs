@@ -8,7 +8,7 @@ pub struct Appearance
   pub save: gtk::Button,
   icon: gtk::Entry,
   banner: gtk::Entry,
-  full: gtk::CheckButton,
+  full: gtk::Switch,
   error: gtk::Label,
 }
 
@@ -24,7 +24,7 @@ impl Appearance
     images.add(&super::field(&crate::tr!("Game icon"), &super::path_input(&window, &icon, false)));
     images.add(&super::field(&crate::tr!("Banner"), &super::path_input(&window, &banner, false))); page.add(&images);
     let cards = super::widgets::group(&crate::tr!("Game cards"), &crate::tr!("Fill the card with the game image and display the name over it."));
-    let full = gtk::CheckButton::new(); cards.add(&super::widgets::toggle(&crate::tr!("Full-image cards"), &full)); page.add(&cards);
+    let full = gtk::Switch::new(); cards.add(&super::widgets::toggle(&crate::tr!("Full-image cards"), &full)); page.add(&cards);
     let error = gtk::Label::new(None); error.set_wrap(true); error.add_css_class("error"); error.set_visible(false); cards.add(&error);
     let cancel = gtk::Button::with_label(&crate::tr!("Cancel")); let save = gtk::Button::with_label(&crate::tr!("Save")); save.add_css_class("suggested-action");
     shell.header.set_show_start_title_buttons(false); shell.header.set_show_end_title_buttons(false);

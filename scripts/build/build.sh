@@ -14,4 +14,4 @@ pkg-config --atleast-version=1.4 libadwaita-1
 pkg-config --exists sqlite3
 rustc --version
 pkg-config --modversion gtk4 libadwaita-1 sqlite3
-cargo build --locked "${cargo_flags[@]}"
+cargo build --bins --locked "${cargo_flags[@]}"

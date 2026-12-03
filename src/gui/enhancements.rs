@@ -5,19 +5,19 @@ use crate::types::LaunchTools;
 pub struct ToolControls
 {
   pub widget: gtk::Box,
-  mangohud: gtk::CheckButton,
-  dlsym: gtk::CheckButton,
+  mangohud: gtk::Switch,
+  dlsym: gtk::Switch,
   config: gtk::Entry,
-  gamescope: gtk::CheckButton,
+  gamescope: gtk::Switch,
   game_resolution: gtk::Entry,
   output_resolution: gtk::Entry,
   mode: gtk::ComboBoxText,
   fps: gtk::Entry,
   fsr: gtk::Entry,
-  hdr: gtk::CheckButton,
-  grab: gtk::CheckButton,
+  hdr: gtk::Switch,
+  grab: gtk::Switch,
   flags: gtk::Entry,
-  gamemode: gtk::CheckButton,
+  gamemode: gtk::Switch,
   mangohud_program: gtk::Entry,
   mangoapp_program: gtk::Entry,
   gamescope_program: gtk::Entry,
@@ -29,10 +29,10 @@ impl ToolControls
   pub fn new() -> Self
   {
     let layout = gtk::Box::new(gtk::Orientation::Vertical, 8);
-    let mangohud = gtk::CheckButton::with_label(crate::tr!("MangoHud (uses MangoApp with Gamescope)").as_str());
-    let dlsym = gtk::CheckButton::with_label(crate::tr!("MangoHud OpenGL DLSYM support (without Gamescope)").as_str());
+    let mangohud = gtk::Switch::builder().tooltip_text(crate::tr!("MangoHud (uses MangoApp with Gamescope)").as_str()).build();
+    let dlsym = gtk::Switch::builder().tooltip_text(crate::tr!("MangoHud OpenGL DLSYM support (without Gamescope)").as_str()).build();
     let config = super::entry(crate::tr!("MangoHud configuration (optional, e.g. fps,cpu_stats,gpu_stats)").as_str());
-    let gamescope = gtk::CheckButton::with_label(crate::tr!("Gamescope (must be installed)").as_str());
+    let gamescope = gtk::Switch::builder().tooltip_text(crate::tr!("Gamescope (must be installed)").as_str()).build();
     let game_resolution = super::entry(crate::tr!("Game resolution (optional, e.g. 1280x720)").as_str());
     let output_resolution = super::entry(crate::tr!("Output resolution (optional, e.g. 1920x1080)").as_str());
     let mode = gtk::ComboBoxText::new();
@@ -41,10 +41,10 @@ impl ToolControls
     mode.set_active_id(Some(""));
     let fps = super::entry(crate::tr!("Gamescope frame limit (optional, 0 for unlimited)").as_str());
     let fsr = super::entry(crate::tr!("Gamescope FSR sharpness (blank to disable, 0–20; 0 is sharpest)").as_str());
-    let hdr = gtk::CheckButton::with_label(crate::tr!("Gamescope HDR (requires display and desktop support)").as_str());
-    let grab = gtk::CheckButton::with_label(crate::tr!("Gamescope force mouse grab").as_str());
+    let hdr = gtk::Switch::builder().tooltip_text(crate::tr!("Gamescope HDR (requires display and desktop support)").as_str()).build();
+    let grab = gtk::Switch::builder().tooltip_text(crate::tr!("Gamescope force mouse grab").as_str()).build();
     let flags = super::entry(crate::tr!("Additional Gamescope arguments (quotes supported; omit the -- separator)").as_str());
-    let gamemode = gtk::CheckButton::with_label(crate::tr!("GameMode (requires gamemoderun and the service)").as_str());
+    let gamemode = gtk::Switch::builder().tooltip_text(crate::tr!("GameMode (requires gamemoderun and the service)").as_str()).build();
     let mangohud_program = super::entry(crate::tr!("Custom mangohud executable (blank to search PATH)").as_str());
     let mangoapp_program = super::entry(crate::tr!("Custom mangoapp executable (blank to search PATH; filename must be mangoapp)").as_str());
     let gamescope_program = super::entry(crate::tr!("Custom gamescope executable (blank to search PATH)").as_str());
@@ -70,7 +70,7 @@ impl ToolControls
       controls.mode.clone().upcast(), controls.fps.clone().upcast(), controls.fsr.clone().upcast(),
       controls.hdr.clone().upcast(), controls.grab.clone().upcast(), controls.flags.clone().upcast()];
     for widget in &dependent { widget.set_sensitive(false); }
-    controls.gamescope.connect_toggled(move |toggle| {
+    controls.gamescope.connect_active_notify(move |toggle| {
       for widget in &dependent { widget.set_sensitive(toggle.is_active()); }
     });
     controls

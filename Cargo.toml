@@ -1,14 +1,72 @@
 [package]
 name = "rubbris"
-version = "0.17.0"
+version = "0.18.0"
 edition = "2024"
 license = "GPL-3.0-only"
+default-run = "rubbris"
 
 [[bin]]
 name = "rubbris"
 path = "src/main/main.rs"
 
+[[bin]]
+name = "rubbris-plugin-steam"
+path = "plugins/steam/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-atari"
+path = "plugins/atari/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-nintendo"
+path = "plugins/nintendo/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-sony"
+path = "plugins/sony/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-sega"
+path = "plugins/sega/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-xbox"
+path = "plugins/xbox/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-retroarch"
+path = "plugins/retroarch/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-mednafen"
+path = "plugins/mednafen/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-arcade"
+path = "plugins/arcade/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-commodore"
+path = "plugins/commodore/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-msx"
+path = "plugins/msx/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-intellivision"
+path = "plugins/intellivision/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-odyssey"
+path = "plugins/odyssey/main.rs"
+
+[[bin]]
+name = "rubbris-plugin-pico8"
+path = "plugins/pico8/main.rs"
+
 [dependencies]
+semver = "1.0.28"
 gtk = { package = "gtk4", version = "0.11.5", features = ["v4_8"] }
 serde_yaml = "0.9.34"
 shlex = "1.3.0"

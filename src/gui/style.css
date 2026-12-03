@@ -1,5 +1,5 @@
 .rubbris-window .library-sidebar { padding: 0; }
-.rubbris-window .section-heading { font-weight: bold; font-size: 12px; opacity: 0.65; margin: 8px 12px 0; }
+.rubbris-window .section-heading { font-weight: bold; font-size: 0.9em; margin: 8px 12px 0; }
 .library-title, .empty-title { font-size: 1.35em; font-weight: bold; }
 .rubbris-window .library-grid, .rubbris-window .library-list { padding: 8px 12px; background: @theme_bg_color; }
 /* Only style GridView cells; a descendant selector also changes GtkOverlay's
@@ -28,3 +28,19 @@
 .rubbris-window .full-icon-card { background: transparent; padding: 0; }
 .rubbris-window .full-icon-card > box { padding: 32px 12px 12px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: white; }
 .rubbris-window .full-icon-card .dim-label { opacity: 1; }
+
+/* Theme-selected outlines remain visible when shadows disappear in high contrast. */
+.rubbris-window .game-card-surface:focus-within { outline: 2px solid @accent_color; outline-offset: -2px; }
+
+.rubbris-window.high-contrast .game-card-surface { border: 1px solid @theme_fg_color; box-shadow: none; }
+.rubbris-window.high-contrast .library-grid > child:hover .game-card-surface { box-shadow: none; border-color: @accent_color; }
+.rubbris-window.high-contrast .full-icon-card > box { background: @theme_bg_color; color: @theme_fg_color; }
+
+/* Compatibility for libadwaita < 1.7; native ToggleGroup keeps its own theme. */
+.rubbris-toggle-group { border-radius: 9px; padding: 3px; background: @shade_color; }
+.rubbris-toggle-group > button { border-radius: 6px; border: none; box-shadow: none; background: transparent; }
+.rubbris-toggle-group > button:checked { background: @theme_bg_color; box-shadow: 0 1px 3px alpha(black, 0.15); }
+.rubbris-toggle-group > button:focus-visible { outline: 2px solid @accent_color; outline-offset: -2px; }
+
+.game-unavailable { margin: 8px; padding: 5px; border-radius: 999px; background: @theme_bg_color; color: @error_color; border: 1px solid @error_color; }
+.game-unavailable image { -gtk-icon-size: 20px; }

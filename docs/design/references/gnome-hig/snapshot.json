@@ -1,0 +1,1054 @@
+{
+  "retrieved_date": "2026-12-03",
+  "source": "https://developer.gnome.org/hig/",
+  "documents": [
+    {
+      "document": "guidelines",
+      "url": "https://developer.gnome.org/hig/guidelines.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines.rst.txt",
+      "sha256": "d360ca8334aa39bea23bb8e414c24f17bce237fb8a5273aa02bf28e99ce51cef"
+    },
+    {
+      "document": "guidelines/accessibility",
+      "url": "https://developer.gnome.org/hig/guidelines/accessibility.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/accessibility.rst.txt",
+      "sha256": "5b6d51ffac427236a6e0ff88888e21ec599e1a903d033f0275edba792f9e7df7"
+    },
+    {
+      "document": "guidelines/adaptive",
+      "url": "https://developer.gnome.org/hig/guidelines/adaptive.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/adaptive.rst.txt",
+      "sha256": "f77bf1e7eae60d827d59268e59e0c80cb8781ffa3b42e3215fa2911881a88519"
+    },
+    {
+      "document": "guidelines/app-icons",
+      "url": "https://developer.gnome.org/hig/guidelines/app-icons.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/app-icons.rst.txt",
+      "sha256": "d6ee088547170778edc0fa755f94f92fec66e4283098298bb6270d2bf5954789"
+    },
+    {
+      "document": "guidelines/app-naming",
+      "url": "https://developer.gnome.org/hig/guidelines/app-naming.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/app-naming.rst.txt",
+      "sha256": "5d46e5b160857a9d3747f67cd3d72a8d793cf14c22f437a25ceedcd869678d3c"
+    },
+    {
+      "document": "guidelines/keyboard",
+      "url": "https://developer.gnome.org/hig/guidelines/keyboard.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/keyboard.rst.txt",
+      "sha256": "31c851b0e6e4e07e5a4ec40b78efcda5544072f6dbdf4fb31d9c2fbe05e1a430"
+    },
+    {
+      "document": "guidelines/navigation",
+      "url": "https://developer.gnome.org/hig/guidelines/navigation.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/navigation.rst.txt",
+      "sha256": "60e7029a14845f44c5df9c68e367c2790533d74d11bc63cb8ed98f26a9a78b49"
+    },
+    {
+      "document": "guidelines/pointer-touch",
+      "url": "https://developer.gnome.org/hig/guidelines/pointer-touch.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/pointer-touch.rst.txt",
+      "sha256": "d4acfdfad481be9a116637e2301f5b0bfab4eb1b95b2a35d30aebcd7d55e2e14"
+    },
+    {
+      "document": "guidelines/typography",
+      "url": "https://developer.gnome.org/hig/guidelines/typography.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/typography.rst.txt",
+      "sha256": "c1918ab9b68ddc3ab995548e6fc86d8b38c59d3d46cb80d46f7906b9d8359c37"
+    },
+    {
+      "document": "guidelines/ui-icons",
+      "url": "https://developer.gnome.org/hig/guidelines/ui-icons.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/ui-icons.rst.txt",
+      "sha256": "1161646c7f6ced23ab18f00de96a24c244370cde191fffbc9c356fa1c7ea327e"
+    },
+    {
+      "document": "guidelines/ui-styling",
+      "url": "https://developer.gnome.org/hig/guidelines/ui-styling.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/ui-styling.rst.txt",
+      "sha256": "5ddff9ac85f8333b93a0741c118a58fede6f87631ca298a84bcf756d2dc5b806"
+    },
+    {
+      "document": "guidelines/writing-style",
+      "url": "https://developer.gnome.org/hig/guidelines/writing-style.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/guidelines/writing-style.rst.txt",
+      "sha256": "5217ca31f1bfc0067aaa33797f9924cf6b10511df5e525e6e3b234c25b8c8406"
+    },
+    {
+      "document": "index",
+      "url": "https://developer.gnome.org/hig/",
+      "source_url": "https://developer.gnome.org/hig/_sources/index.rst.txt",
+      "sha256": "3f83c0d8e5e63d58e1335d89a260fc805b18d60cbe0b1820b773dff674443d2b"
+    },
+    {
+      "document": "patterns",
+      "url": "https://developer.gnome.org/hig/patterns.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns.rst.txt",
+      "sha256": "b7f3413ed0f4fa7d37db8ffb6af813d05960cf5bce691df8f81f6503f284a381"
+    },
+    {
+      "document": "patterns/containers",
+      "url": "https://developer.gnome.org/hig/patterns/containers.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers.rst.txt",
+      "sha256": "e602d54b636f25a55f0ca27e9bf020a4cc3a47a0bf70d17b996a75fc2b9e4334"
+    },
+    {
+      "document": "patterns/containers/boxed-lists",
+      "url": "https://developer.gnome.org/hig/patterns/containers/boxed-lists.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers/boxed-lists.rst.txt",
+      "sha256": "e110b8e058c1f0210d89ca82201defadbc25911231d9336111a9822f08ab5ed4"
+    },
+    {
+      "document": "patterns/containers/grid-views",
+      "url": "https://developer.gnome.org/hig/patterns/containers/grid-views.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers/grid-views.rst.txt",
+      "sha256": "7455b63b4362b59353ffbba1f85880466c080446553ee8a873aa7d706ade9481"
+    },
+    {
+      "document": "patterns/containers/header-bars",
+      "url": "https://developer.gnome.org/hig/patterns/containers/header-bars.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers/header-bars.rst.txt",
+      "sha256": "8eca1d81666829c864da0739f398943a6147d1d7d593ad53b0105f483133fe20"
+    },
+    {
+      "document": "patterns/containers/list-column-views",
+      "url": "https://developer.gnome.org/hig/patterns/containers/list-column-views.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers/list-column-views.rst.txt",
+      "sha256": "aadcbbc18e7682f31597652e2dad2dd998f864c73d34d654c8f71c8ba202bdcf"
+    },
+    {
+      "document": "patterns/containers/popovers",
+      "url": "https://developer.gnome.org/hig/patterns/containers/popovers.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers/popovers.rst.txt",
+      "sha256": "031d3734499b2f4beeee92f7fc2722c703dff25cc3c5a1d28dc365419e26a24b"
+    },
+    {
+      "document": "patterns/containers/selection-mode",
+      "url": "https://developer.gnome.org/hig/patterns/containers/selection-mode.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers/selection-mode.rst.txt",
+      "sha256": "152a5f538076ea1777e86cdc711601ec5ac39b8aa5fa6f942a67a1013bfd3be6"
+    },
+    {
+      "document": "patterns/containers/utility-panes",
+      "url": "https://developer.gnome.org/hig/patterns/containers/utility-panes.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers/utility-panes.rst.txt",
+      "sha256": "9312b1208c4b30befa4b2a3ebc2913ddcf23e226bd6981776c7c596f52ee253c"
+    },
+    {
+      "document": "patterns/containers/windows",
+      "url": "https://developer.gnome.org/hig/patterns/containers/windows.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/containers/windows.rst.txt",
+      "sha256": "e096e2ab970d5157e1824dd4305ae529b23f07ab75c5d692bfda578282f07cfe"
+    },
+    {
+      "document": "patterns/controls",
+      "url": "https://developer.gnome.org/hig/patterns/controls.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls.rst.txt",
+      "sha256": "dfce30cbe4866012a656dcfe3e861c9f2744f87b133aed4edcc3c42240bb1166"
+    },
+    {
+      "document": "patterns/controls/buttons",
+      "url": "https://developer.gnome.org/hig/patterns/controls/buttons.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/buttons.rst.txt",
+      "sha256": "056df68b39a9be95dc0f0cf81b1974d1603f33d26715642df5d5ba6c80f176df"
+    },
+    {
+      "document": "patterns/controls/checkboxes",
+      "url": "https://developer.gnome.org/hig/patterns/controls/checkboxes.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/checkboxes.rst.txt",
+      "sha256": "1c75be7ba04547c5b0949afd26c07f84f5252a7796de81a45e3ba4e638555045"
+    },
+    {
+      "document": "patterns/controls/drop-downs",
+      "url": "https://developer.gnome.org/hig/patterns/controls/drop-downs.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/drop-downs.rst.txt",
+      "sha256": "9bac86fa5628d925f3561c241b28687bcd25fc42f80395cc809fc6b9311be58f"
+    },
+    {
+      "document": "patterns/controls/menus",
+      "url": "https://developer.gnome.org/hig/patterns/controls/menus.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/menus.rst.txt",
+      "sha256": "b167ba82552bccefc86faef5a7d4168edeb08d09bdab5d11fd2fe3081ef0ace9"
+    },
+    {
+      "document": "patterns/controls/overlaid",
+      "url": "https://developer.gnome.org/hig/patterns/controls/overlaid.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/overlaid.rst.txt",
+      "sha256": "f0790615afee93081c1818235d99764c148cf0984dce65927a1959f108ea04a8"
+    },
+    {
+      "document": "patterns/controls/radio-buttons",
+      "url": "https://developer.gnome.org/hig/patterns/controls/radio-buttons.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/radio-buttons.rst.txt",
+      "sha256": "e2303b4bcb1b55e314023a2a6b2bb2f87e4ab702a7451e26d65f83975423a4b0"
+    },
+    {
+      "document": "patterns/controls/sliders",
+      "url": "https://developer.gnome.org/hig/patterns/controls/sliders.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/sliders.rst.txt",
+      "sha256": "e8d2ea2de9cc3df775fa753fa600b9669de0eec396dbd7740c5d9797e800eb16"
+    },
+    {
+      "document": "patterns/controls/spin-buttons",
+      "url": "https://developer.gnome.org/hig/patterns/controls/spin-buttons.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/spin-buttons.rst.txt",
+      "sha256": "620c9e7ed15871c1ad3217769db7cf7f940dfadf22bbad13d3f6913523fc8c24"
+    },
+    {
+      "document": "patterns/controls/switches",
+      "url": "https://developer.gnome.org/hig/patterns/controls/switches.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/switches.rst.txt",
+      "sha256": "34ac9ed33b03ea5f15ef85a61fd17ebf697ada6c94f325cd5375e890b800556b"
+    },
+    {
+      "document": "patterns/controls/text-fields",
+      "url": "https://developer.gnome.org/hig/patterns/controls/text-fields.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/controls/text-fields.rst.txt",
+      "sha256": "c21ba0872cca8f076b5a292b7588c1bc8a1d8276578ad7ad94912ab09e1ad07e"
+    },
+    {
+      "document": "patterns/feedback",
+      "url": "https://developer.gnome.org/hig/patterns/feedback.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback.rst.txt",
+      "sha256": "ce18da9517dce746f1495184f7ca75d917901524a176b234eb1dd0a59643a6d3"
+    },
+    {
+      "document": "patterns/feedback/banners",
+      "url": "https://developer.gnome.org/hig/patterns/feedback/banners.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback/banners.rst.txt",
+      "sha256": "21bc07f1ffe9beae162cfa42d63bee4a7f3d46fb244175b9fff06ec4144c8095"
+    },
+    {
+      "document": "patterns/feedback/dialogs",
+      "url": "https://developer.gnome.org/hig/patterns/feedback/dialogs.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback/dialogs.rst.txt",
+      "sha256": "8cd1e9af6b5dd0df775984cf7f40c0d0681d1f86ab573fa3b4c58f661da688f1"
+    },
+    {
+      "document": "patterns/feedback/notifications",
+      "url": "https://developer.gnome.org/hig/patterns/feedback/notifications.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback/notifications.rst.txt",
+      "sha256": "2276e83f9dfa3aea4040f49748b542172012eb039d244e62d265ee059399f041"
+    },
+    {
+      "document": "patterns/feedback/placeholders",
+      "url": "https://developer.gnome.org/hig/patterns/feedback/placeholders.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback/placeholders.rst.txt",
+      "sha256": "1661616617fdb25d15f9e047195bd77b40d97e9fa45bf9831ce9edeffbf56bd2"
+    },
+    {
+      "document": "patterns/feedback/progress-bars",
+      "url": "https://developer.gnome.org/hig/patterns/feedback/progress-bars.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback/progress-bars.rst.txt",
+      "sha256": "e1189d7bb3d65e9847496eb392bb9c155a7a10da3ca4187ad8558546c39086d0"
+    },
+    {
+      "document": "patterns/feedback/spinners",
+      "url": "https://developer.gnome.org/hig/patterns/feedback/spinners.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback/spinners.rst.txt",
+      "sha256": "970a1ee00a20baf8b61d8fa9a871b29fe0ba63049f7cd3d910fd5ca700a7d536"
+    },
+    {
+      "document": "patterns/feedback/toasts",
+      "url": "https://developer.gnome.org/hig/patterns/feedback/toasts.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback/toasts.rst.txt",
+      "sha256": "2e2a32f59233446341492972dd6cd414fb9bae763c98a5ba5e50457a7db7f715"
+    },
+    {
+      "document": "patterns/feedback/tooltips",
+      "url": "https://developer.gnome.org/hig/patterns/feedback/tooltips.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/feedback/tooltips.rst.txt",
+      "sha256": "32895840c1623c2f294fd8a5cbec2647655ff5430bf4b0ef5c835335ab372bdf"
+    },
+    {
+      "document": "patterns/nav",
+      "url": "https://developer.gnome.org/hig/patterns/nav.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/nav.rst.txt",
+      "sha256": "04b0bddb59407421cca6617ca744035ac379e274faf76157d99ffa3b2e138cf5"
+    },
+    {
+      "document": "patterns/nav/browsing",
+      "url": "https://developer.gnome.org/hig/patterns/nav/browsing.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/nav/browsing.rst.txt",
+      "sha256": "901cdba26a6b2acdafacda1ae7c84f3487868f9959bc19c6afc99db553382805"
+    },
+    {
+      "document": "patterns/nav/search",
+      "url": "https://developer.gnome.org/hig/patterns/nav/search.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/nav/search.rst.txt",
+      "sha256": "a05da2a33e82be8c239d7d0f3982cbe2d2450e33fe05a44aaa06e15115d04737"
+    },
+    {
+      "document": "patterns/nav/sidebars",
+      "url": "https://developer.gnome.org/hig/patterns/nav/sidebars.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/nav/sidebars.rst.txt",
+      "sha256": "36a9889ec140f39c472f91ab4629e2b1901e89128d5f3ee79fd413c63d35f57e"
+    },
+    {
+      "document": "patterns/nav/tabs",
+      "url": "https://developer.gnome.org/hig/patterns/nav/tabs.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/nav/tabs.rst.txt",
+      "sha256": "3dee11a9ef28856525b4eed427e2778e9cfcdbf7553452b35cd669185be01293"
+    },
+    {
+      "document": "patterns/nav/view-switchers",
+      "url": "https://developer.gnome.org/hig/patterns/nav/view-switchers.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/patterns/nav/view-switchers.rst.txt",
+      "sha256": "0538e3854aec6fd65b57a8ef59bdadd378bef8aa8474ccbeb68aeacfde5fefe0"
+    },
+    {
+      "document": "principles",
+      "url": "https://developer.gnome.org/hig/principles.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/principles.rst.txt",
+      "sha256": "8fb4b68a967a01e5c005fa90feffcdc518c3b7d5e47821b748fb4dec73a85065"
+    },
+    {
+      "document": "reference",
+      "url": "https://developer.gnome.org/hig/reference.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/reference.rst.txt",
+      "sha256": "27b73ecf7e9f59ff9c443b5441690a95d0b54d60fa038db9109f37ca00a1ce7a"
+    },
+    {
+      "document": "reference/backgrounds",
+      "url": "https://developer.gnome.org/hig/reference/backgrounds.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/reference/backgrounds.rst.txt",
+      "sha256": "257d6adcb98967d55d848926d49f0b7a93d0d26d73cae6dea15471ae4b87c736"
+    },
+    {
+      "document": "reference/keyboard",
+      "url": "https://developer.gnome.org/hig/reference/keyboard.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/reference/keyboard.rst.txt",
+      "sha256": "4bcc5afed30085a82a5e6749eb6d1e0adbdb9248a5b90007a8d2f98b8e10675a"
+    },
+    {
+      "document": "reference/palette",
+      "url": "https://developer.gnome.org/hig/reference/palette.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/reference/palette.rst.txt",
+      "sha256": "10fc3ad6391bc32ee9a485b2f7b17957537292dcf0985dafb578763ef2eba45e"
+    },
+    {
+      "document": "resources",
+      "url": "https://developer.gnome.org/hig/resources.html",
+      "source_url": "https://developer.gnome.org/hig/_sources/resources.rst.txt",
+      "sha256": "59b58acbf100e8e0070954fe75bcd7fcb73d9f20dd460766e6a45affa206e873"
+    }
+  ],
+  "license_source": "https://gitlab.gnome.org/Teams/Websites/developer.gnome.org-hig/-/raw/97028eac37922e787cad5796215f7e986451883a/COPYING.md",
+  "images": [
+    {
+      "path": "img/adw-screenshots/action-row-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/action-row-dark.png",
+      "sha256": "f0d0f3d9322ed5f6019da68f3d91fb40a73b6bdba3b952261a1b019cfb1342c9"
+    },
+    {
+      "path": "img/adw-screenshots/action-row.png",
+      "source_url": "https://developer.gnome.org/hig/_images/action-row.png",
+      "sha256": "8b510d8b72b9ccf80332e2a0720da12262ddf5946a77ef93547c5acc2dd793a8"
+    },
+    {
+      "path": "img/adw-screenshots/adaptive-sidebar-wide-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/adaptive-sidebar-wide-dark.png",
+      "sha256": "c8d4b2ef92c567e88224adde56dde6af9816dd3600a3a59f6466238966383e3e"
+    },
+    {
+      "path": "img/adw-screenshots/adaptive-sidebar-wide.png",
+      "source_url": "https://developer.gnome.org/hig/_images/adaptive-sidebar-wide.png",
+      "sha256": "c39d4b46072d5d1ef8468eac936114ffb5b7026451d170b5c504db6fa2eb1657"
+    },
+    {
+      "path": "img/adw-screenshots/adaptive-utility-pane-wide-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/adaptive-utility-pane-wide-dark.png",
+      "sha256": "2750e56b6f5098eac3e85765106715215fbff225db715bba5cec21098bb0299f"
+    },
+    {
+      "path": "img/adw-screenshots/adaptive-utility-pane-wide.png",
+      "source_url": "https://developer.gnome.org/hig/_images/adaptive-utility-pane-wide.png",
+      "sha256": "f4185905f730902abbffe46adafdbcb058b7588d4f235ba38b3406e36113ed96"
+    },
+    {
+      "path": "img/adw-screenshots/alert-dialog-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/alert-dialog-dark.png",
+      "sha256": "b231456cdfa5538200e39004105f26d3cd3494f8d97d396ea017a873cb00f9c5"
+    },
+    {
+      "path": "img/adw-screenshots/alert-dialog.png",
+      "source_url": "https://developer.gnome.org/hig/_images/alert-dialog.png",
+      "sha256": "c5a528673438c998060c74f302ae841cfda328d6e707ffa45d4d216d8f4ddaaf"
+    },
+    {
+      "path": "img/adw-screenshots/application-window-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/application-window-dark.png",
+      "sha256": "a70c6faf4ead7c49de36b14b29e2ad10c7cdd3c6d8894706f9c8be0b356ea8d9"
+    },
+    {
+      "path": "img/adw-screenshots/application-window.png",
+      "source_url": "https://developer.gnome.org/hig/_images/application-window.png",
+      "sha256": "42c5dcdc01ce38c7a1d967428d96ad7ca9e41d903ff9131ba2fc773a6bdc4da9"
+    },
+    {
+      "path": "img/adw-screenshots/banner-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/banner-dark.png",
+      "sha256": "a935f6846ecb589aae8e6cefd03a599d12fc5210808859f30bacbf5ccb8603b0"
+    },
+    {
+      "path": "img/adw-screenshots/banner.png",
+      "source_url": "https://developer.gnome.org/hig/_images/banner.png",
+      "sha256": "894909f08707e41beb90566a140ee52a14f19483ff190e2c92d09013e82cd5f2"
+    },
+    {
+      "path": "img/adw-screenshots/button-rows-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/button-rows-dark.png",
+      "sha256": "469066afd765fea713f0d845e2c3fed945d96d1225d6435897739ef02a89960b"
+    },
+    {
+      "path": "img/adw-screenshots/button-rows.png",
+      "source_url": "https://developer.gnome.org/hig/_images/button-rows.png",
+      "sha256": "03368115d1f448e26bf68c49cf45c81a747f0fee03ab61a25fd5e94fd9517e11"
+    },
+    {
+      "path": "img/adw-screenshots/combo-row-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/combo-row-dark.png",
+      "sha256": "7a9a2cb9421efbc9a868daa7c456d0a3225018dfe0794097832c9b51354373d7"
+    },
+    {
+      "path": "img/adw-screenshots/combo-row.png",
+      "source_url": "https://developer.gnome.org/hig/_images/combo-row.png",
+      "sha256": "ff463434cb8d8568a2d3171972de5625cc161a5c5419443198aa219abab53e6b"
+    },
+    {
+      "path": "img/adw-screenshots/entry-row-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/entry-row-dark.png",
+      "sha256": "40fda60040ab8ffc725d97782d2b09936d079b49e91b664ceb29e52c570a1fa6"
+    },
+    {
+      "path": "img/adw-screenshots/entry-row.png",
+      "source_url": "https://developer.gnome.org/hig/_images/entry-row.png",
+      "sha256": "8058558b754bf3256f602b7ce4d41f680cae5eab58337b4e82d703020042b12c"
+    },
+    {
+      "path": "img/adw-screenshots/expander-row-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/expander-row-dark.png",
+      "sha256": "8d4c5ebc679154bafd0bbe4960fab0e9f181a25e38f043c6c677df927aeab60c"
+    },
+    {
+      "path": "img/adw-screenshots/expander-row.png",
+      "source_url": "https://developer.gnome.org/hig/_images/expander-row.png",
+      "sha256": "b39ea31c3788f1f96068959ece9ec89144e4d06960add485e4d185339d6a496c"
+    },
+    {
+      "path": "img/adw-screenshots/header-bar-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/header-bar-dark.png",
+      "sha256": "58079724a7e1fb0fd5904cca380c8e3caf0c664bcaceff1bd546b42933ea6457"
+    },
+    {
+      "path": "img/adw-screenshots/header-bar.png",
+      "source_url": "https://developer.gnome.org/hig/_images/header-bar.png",
+      "sha256": "d770aa6468b7b444da46e0f70d812eccaad82614929527afb84f18a0392bdce1"
+    },
+    {
+      "path": "img/adw-screenshots/osd-progress-bar-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/osd-progress-bar-dark.png",
+      "sha256": "67cabca8907adf4ef8b2588d7ea62c0c6af136e2cce607e614d8a960a168a5c4"
+    },
+    {
+      "path": "img/adw-screenshots/osd-progress-bar.png",
+      "source_url": "https://developer.gnome.org/hig/_images/osd-progress-bar.png",
+      "sha256": "df28e1acbcdce541447e04f2d875bb2e0444719c7a2decf6bece068cadee1fe8"
+    },
+    {
+      "path": "img/adw-screenshots/popover-menu-list-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/popover-menu-list-dark.png",
+      "sha256": "7597242993752a02772ab22243326fbfcfcaf08ba9be6cea68b7491d3b66dd11"
+    },
+    {
+      "path": "img/adw-screenshots/popover-menu-list.png",
+      "source_url": "https://developer.gnome.org/hig/_images/popover-menu-list.png",
+      "sha256": "b7e6ccc9a9b00bab5784b5e0b5527e5afed7a126cbecaf44b5ad2673d3213ffd"
+    },
+    {
+      "path": "img/adw-screenshots/property-row-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/property-row-dark.png",
+      "sha256": "ef659c0f24cfed5d146ee26ddfbe8285259e32c67d8af6ed3855c4a45342d04c"
+    },
+    {
+      "path": "img/adw-screenshots/property-row.png",
+      "source_url": "https://developer.gnome.org/hig/_images/property-row.png",
+      "sha256": "20a28328a0831ca6bc430190181ded60552799652172ac1160c62f5873e81d8a"
+    },
+    {
+      "path": "img/adw-screenshots/spin-row-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/spin-row-dark.png",
+      "sha256": "4b25a49a6e71a82a86b1eeb9390c08ccaebf134e33d18e2ec3034c77a5f34f74"
+    },
+    {
+      "path": "img/adw-screenshots/spin-row.png",
+      "source_url": "https://developer.gnome.org/hig/_images/spin-row.png",
+      "sha256": "6468bd7780097a8af91a2660004c4cd168b95c4a1574f6db082aef610e92e23a"
+    },
+    {
+      "path": "img/adw-screenshots/switch-row-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/switch-row-dark.png",
+      "sha256": "fd266cff0ca1ce4e5dd0535b25bf3e78583397c3f1ec1c658ba73aaf8e910fe3"
+    },
+    {
+      "path": "img/adw-screenshots/switch-row.png",
+      "source_url": "https://developer.gnome.org/hig/_images/switch-row.png",
+      "sha256": "9cbd3bddc09d350700a220d71e879e86f7d7b082d76edba9d49174accd0ffff9"
+    },
+    {
+      "path": "img/adw-screenshots/tab-bar-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/tab-bar-dark.png",
+      "sha256": "019bcfef50d7bdeeb99e00b254a50df7a6c2de1546434c18239690519c39c3e9"
+    },
+    {
+      "path": "img/adw-screenshots/tab-bar.png",
+      "source_url": "https://developer.gnome.org/hig/_images/tab-bar.png",
+      "sha256": "c64ec0e3f4e2785ca06d17439ea3c6b5bb517ad79601d32ec6a81105dc9879ec"
+    },
+    {
+      "path": "img/adw-screenshots/toast-overlay-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/toast-overlay-dark.png",
+      "sha256": "bd049616bfd4a5c9642863394aa74d34884c02f735e6b3939c10bf7493619ea6"
+    },
+    {
+      "path": "img/adw-screenshots/toast-overlay.png",
+      "source_url": "https://developer.gnome.org/hig/_images/toast-overlay.png",
+      "sha256": "bd049616bfd4a5c9642863394aa74d34884c02f735e6b3939c10bf7493619ea6"
+    },
+    {
+      "path": "img/adw-screenshots/view-switcher-title-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/view-switcher-title-dark.png",
+      "sha256": "6f1b95da6125b385e389addac299107cefb183a47856da32e890cc753f24d1fe"
+    },
+    {
+      "path": "img/adw-screenshots/view-switcher-title.png",
+      "source_url": "https://developer.gnome.org/hig/_images/view-switcher-title.png",
+      "sha256": "f40dfe373b2557b82fb3a19bb57b0845f8a3f36d7ece643091a49e92c5e003c1"
+    },
+    {
+      "path": "img/backgrounds/background-cropping-1920.webp",
+      "source_url": "https://developer.gnome.org/hig/_images/background-cropping-1920.webp",
+      "sha256": "b28c9313346819aff8dd14731fd970365f19942fe480fc78336ba0831fbbc39b"
+    },
+    {
+      "path": "img/backgrounds/background-cropping-landscape.webp",
+      "source_url": "https://developer.gnome.org/hig/_images/background-cropping-landscape.webp",
+      "sha256": "c83804842ad25ec2cea3767ac5eb0f401ee828da01bc1f461d6bfac3864ee8cd"
+    },
+    {
+      "path": "img/backgrounds/background-cropping-portrait.webp",
+      "source_url": "https://developer.gnome.org/hig/_images/background-cropping-portrait.webp",
+      "sha256": "8c685d9fc484bec042188acbde3b67fc96cfec9b7c2388d1de8863ae4e15c30d"
+    },
+    {
+      "path": "img/backgrounds/lock-screen-auth.webp",
+      "source_url": "https://developer.gnome.org/hig/_images/lock-screen-auth.webp",
+      "sha256": "ff1f8414894ebdf493bd9c3d1cfcdf40643d7a52716706082c878be64e698f31"
+    },
+    {
+      "path": "img/backgrounds/lock-screen.webp",
+      "source_url": "https://developer.gnome.org/hig/_images/lock-screen.webp",
+      "sha256": "c6ec5335a7cd56120a264e86381f06d47f5297889a96691db8d7e37120b4c629"
+    },
+    {
+      "path": "img/design-for-people.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/design-for-people.svg",
+      "sha256": "23fd42596a4bb184a578a9be929c6aec4e22487760ef2971bf9d52ca28145a8c"
+    },
+    {
+      "path": "img/hig.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/hig.svg",
+      "sha256": "63f14d8f8f5d9e303efb788eaf98e6faa616e894ed3032d974c971beb7389f80"
+    },
+    {
+      "path": "img/icons/app-icon-nightly.png",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icon-nightly.png",
+      "sha256": "6e933f7b9d45dd833a40f8ebba7def34ed3e21f41e1c00efbf5fa9b0687ae833"
+    },
+    {
+      "path": "img/icons/app-icon-perspective-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icon-perspective-dark.svg",
+      "sha256": "3dfb9017f5d18beae109182a644a2ca34d73eaa943587b8bfa84bd2706cac3f6"
+    },
+    {
+      "path": "img/icons/app-icon-perspective.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icon-perspective.svg",
+      "sha256": "1397fa90d550935cc49cf69ebffc3c52f6c12ba7a2e41dfa8ce7e90fb22bf0d6"
+    },
+    {
+      "path": "img/icons/app-icon-preview.png",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icon-preview.png",
+      "sha256": "19b12c920d5ae6297bf9112465834b76ab6c6741526f6c2e9b24e3e47a9b1ba0"
+    },
+    {
+      "path": "img/icons/app-icon-sizes-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icon-sizes-dark.svg",
+      "sha256": "3b0d2baeaf0b2cc8cfef14772710e87a857264cda3b50b912f2e652c1c69a7ef"
+    },
+    {
+      "path": "img/icons/app-icon-sizes.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icon-sizes.svg",
+      "sha256": "03617e5a7950855dbf34a1a9b02a5b5b96482822cf302ed650689d47a1f3348e"
+    },
+    {
+      "path": "img/icons/app-icons-symbolic-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icons-symbolic-dark.svg",
+      "sha256": "559593e05afd86df835e94a7baf94eb5a761b0b90bfeff2ed591ffb48f824408"
+    },
+    {
+      "path": "img/icons/app-icons-symbolic.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icons-symbolic.svg",
+      "sha256": "8ae5db99a748449d6fd9459446f4e0f3e276ec77dbdd52ba5634737abc731b37"
+    },
+    {
+      "path": "img/icons/app-icons.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/app-icons.svg",
+      "sha256": "9c26402280c13d2733ed799b68234a75c8bb22c958be5a7782d7048c5018f902"
+    },
+    {
+      "path": "img/icons/symbolic-icons-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/symbolic-icons-dark.svg",
+      "sha256": "d23554f6c15114932e1df3ba32769da6992cfce4bfe18be01a0059eb0a86f77e"
+    },
+    {
+      "path": "img/icons/symbolic-icons.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/symbolic-icons.svg",
+      "sha256": "40507f81c956bf64a390aee3feca5e889435ea72f722006169d009c0cbf65d9d"
+    },
+    {
+      "path": "img/icons/symbolic-inversion-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/symbolic-inversion-dark.svg",
+      "sha256": "17f55612afaefe01a17b851db3971fa37aeb124ba82effe6a1c39967c9a5b79b"
+    },
+    {
+      "path": "img/icons/symbolic-inversion.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/symbolic-inversion.svg",
+      "sha256": "ee8082b56629121fe26f1abb234128abc8382a59f4c4b94b670d758ef6319bdb"
+    },
+    {
+      "path": "img/navigation/combined.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/combined.svg",
+      "sha256": "de76e24f3f70664ac2318d7057908bfb9b0cd3275f34830db11f7e3a88964855"
+    },
+    {
+      "path": "img/navigation/flat.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/flat.svg",
+      "sha256": "4eeb165b0bbb76562e5b3e8106ad5b4a1c19a93267f3902a653cf330b551a9dd"
+    },
+    {
+      "path": "img/navigation/hierarchical.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/hierarchical.svg",
+      "sha256": "192d8afc0679a70305b46b503b2dab63e280d3d5c2d1744e5358995ca3bc6f27"
+    },
+    {
+      "path": "img/screenshots/action-dialog-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/action-dialog-dark.png",
+      "sha256": "80e81b2c84ffbcef015d1c5529631e37f4ab86dd482c120c6f0dec7c761b495f"
+    },
+    {
+      "path": "img/screenshots/action-dialog.png",
+      "source_url": "https://developer.gnome.org/hig/_images/action-dialog.png",
+      "sha256": "ce43ca3a4cfad3bdc0ee1671a806f8ed5f316ef961c68aa149dcd7a88076ea14"
+    },
+    {
+      "path": "img/screenshots/boxed-lists-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/boxed-lists-dark.png",
+      "sha256": "48faf25ba040ef61d9ef5b2d7daf64f5f6918e47719b0eaae33dae8cd0ef4870"
+    },
+    {
+      "path": "img/screenshots/boxed-lists.png",
+      "source_url": "https://developer.gnome.org/hig/_images/boxed-lists.png",
+      "sha256": "e4e77833ad1533529571875e838e6c4b2a00ca6ce19672ec4aaa92648de372cf"
+    },
+    {
+      "path": "img/screenshots/button-shapes-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/button-shapes-dark.png",
+      "sha256": "c97f4203c11d754ccb1af61bf430a558570ab2661cac79b016760ecf3e6b9559"
+    },
+    {
+      "path": "img/screenshots/button-shapes.png",
+      "source_url": "https://developer.gnome.org/hig/_images/button-shapes.png",
+      "sha256": "e88dfc91bc4d603484fa958b8ceb251e64d10d66ee8633fcb026ab2c3b4d5c2d"
+    },
+    {
+      "path": "img/screenshots/buttons-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/buttons-dark.png",
+      "sha256": "8385f9b57c2a952f59406d63b4dd9c8db044009600b501e0f65a3d972f640b15"
+    },
+    {
+      "path": "img/screenshots/buttons-suggested-destructive-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/buttons-suggested-destructive-dark.png",
+      "sha256": "db893dafb83e6387f80ed957de1e8884e8848918c63ee5af5e572372dfec9fe3"
+    },
+    {
+      "path": "img/screenshots/buttons-suggested-destructive.png",
+      "source_url": "https://developer.gnome.org/hig/_images/buttons-suggested-destructive.png",
+      "sha256": "fa02dee75a541a4ef055575c1344e183b9efed9557305c32f2c2c3fd005be5b9"
+    },
+    {
+      "path": "img/screenshots/buttons.png",
+      "source_url": "https://developer.gnome.org/hig/_images/buttons.png",
+      "sha256": "1da5c9220e7b763ba36a0f287269ab938f234d7f102b3678509c738f98fa01fd"
+    },
+    {
+      "path": "img/screenshots/checkboxes-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/checkboxes-dark.png",
+      "sha256": "b00ef2bb469c01704f29a9c35d29f4b0485ba2387d6b2ab648fc259f47404d4f"
+    },
+    {
+      "path": "img/screenshots/checkboxes.png",
+      "source_url": "https://developer.gnome.org/hig/_images/checkboxes.png",
+      "sha256": "e9342ccb59c9604690eba0baa02c8349c06f44010f28bd9b3279f85afb59a5a9"
+    },
+    {
+      "path": "img/screenshots/header-bar-buttons.png",
+      "source_url": "https://developer.gnome.org/hig/_images/header-bar-buttons.png",
+      "sha256": "d2a67b0be860dfdfdccd973d000a650dacefc27866ae6809b6599ca74277e13e"
+    },
+    {
+      "path": "img/screenshots/notification.png",
+      "source_url": "https://developer.gnome.org/hig/_images/notification.png",
+      "sha256": "47c996afacb1c10c0c5e65aff97ffccef760c81b483767d27bb4886c25d5eb74"
+    },
+    {
+      "path": "img/screenshots/osd-toolbar-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/osd-toolbar-dark.png",
+      "sha256": "04a122dc8ff401cd2c64bc1493cb4edd4d0530effab23bb66321efc5983e15c7"
+    },
+    {
+      "path": "img/screenshots/osd-toolbar.png",
+      "source_url": "https://developer.gnome.org/hig/_images/osd-toolbar.png",
+      "sha256": "7b8f35f6baee3da36a4ba468de88c0b327068f6f5ce015d54c5efcb36f4e673c"
+    },
+    {
+      "path": "img/screenshots/placeholder-illustration-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/placeholder-illustration-dark.png",
+      "sha256": "c02201a76a0022f0e41f2703eb35f21b731ce3ff0551f731dae4d06e2c5900a6"
+    },
+    {
+      "path": "img/screenshots/placeholder-illustration.png",
+      "source_url": "https://developer.gnome.org/hig/_images/placeholder-illustration.png",
+      "sha256": "e2075a774f02a4d33a3a7376f3c75580fc929c5c146e60573f9e9cfed99dc6c2"
+    },
+    {
+      "path": "img/screenshots/placeholder-symbolic-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/placeholder-symbolic-dark.png",
+      "sha256": "4d5e20b21b5e59a83106d22bbe9a12572bdc8b9662677eaed1e4158ac136966a"
+    },
+    {
+      "path": "img/screenshots/placeholder-symbolic.png",
+      "source_url": "https://developer.gnome.org/hig/_images/placeholder-symbolic.png",
+      "sha256": "ea869ebaf91d42c57232a051ed27b4a79c8ea5f8a27606fc248954f0dc4fd669"
+    },
+    {
+      "path": "img/screenshots/popover-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/popover-dark.png",
+      "sha256": "64578d796ce00fc331399257b868623feaa282144f15965b0dc3f4ef2305a211"
+    },
+    {
+      "path": "img/screenshots/popover.png",
+      "source_url": "https://developer.gnome.org/hig/_images/popover.png",
+      "sha256": "f5beaf3f1d14f08b709c76b1453587d064860ddeedb35016e0e20fe6e1697bba"
+    },
+    {
+      "path": "img/screenshots/progress-bar-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/progress-bar-dark.png",
+      "sha256": "384521604093eceb40cca143e99e34efbfc0d44cfd7fc998fd48f515a7450f00"
+    },
+    {
+      "path": "img/screenshots/progress-bar.png",
+      "source_url": "https://developer.gnome.org/hig/_images/progress-bar.png",
+      "sha256": "a83fb69f2b7431aa2e1d7b71d1093d3550092fd0ff8cf9004223829d872ef361"
+    },
+    {
+      "path": "img/screenshots/radio-buttons-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/radio-buttons-dark.png",
+      "sha256": "1aa1f916c8a993f9c3fc45381c3118b0666e2599660d7af2471618111ff3672e"
+    },
+    {
+      "path": "img/screenshots/radio-buttons.png",
+      "source_url": "https://developer.gnome.org/hig/_images/radio-buttons.png",
+      "sha256": "2743dbba3dc0b749aac8df07aa5af3349565026d959e63e4c0f5e9e6ca11497e"
+    },
+    {
+      "path": "img/screenshots/search-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/search-dark.png",
+      "sha256": "f6a6623595c415982690ec1fd31fab477b210c7655567df1d49091ac59984e23"
+    },
+    {
+      "path": "img/screenshots/search.png",
+      "source_url": "https://developer.gnome.org/hig/_images/search.png",
+      "sha256": "e3ea870096996b5b9487bf59f01b9a49936c722f58f3c332d43067491f9b1262"
+    },
+    {
+      "path": "img/screenshots/sliders-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/sliders-dark.png",
+      "sha256": "f74dd226c75dec49360b5982d20a76ca30526300684fbd22401f5f019bb46b08"
+    },
+    {
+      "path": "img/screenshots/sliders.png",
+      "source_url": "https://developer.gnome.org/hig/_images/sliders.png",
+      "sha256": "6827cf6a0780ccb9a2844d3073c0019e98b37bcc761d82b6523d793d11cdbff5"
+    },
+    {
+      "path": "img/screenshots/spin-button-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/spin-button-dark.png",
+      "sha256": "96f92cfd64e55788bd8742e315b88bafb440c6f259d2fbfe3e284d5146f61792"
+    },
+    {
+      "path": "img/screenshots/spin-button.png",
+      "source_url": "https://developer.gnome.org/hig/_images/spin-button.png",
+      "sha256": "29a5b6b167524c08b144cef6858d04e8bc14f8ea7ef07ba34d99a58fe8b4c759"
+    },
+    {
+      "path": "img/screenshots/spinner-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/spinner-dark.png",
+      "sha256": "c046af3aac8a62d3cf8e0ba70109ba9fd26e1ad0cca883e30367a5c47e6db98f"
+    },
+    {
+      "path": "img/screenshots/spinner.png",
+      "source_url": "https://developer.gnome.org/hig/_images/spinner.png",
+      "sha256": "81803f5fd5f81cff3e09c2dee21b1883e383a005f829e4c3260e7c96081e07e3"
+    },
+    {
+      "path": "img/screenshots/switches-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/switches-dark.png",
+      "sha256": "66688f8e105f94675980039b4516b832b905217d22a5b7913f67f3fb6bf1538d"
+    },
+    {
+      "path": "img/screenshots/switches.png",
+      "source_url": "https://developer.gnome.org/hig/_images/switches.png",
+      "sha256": "106e6081517d7c84781f3b87a0a57ccf63daa532846a21cf38f8f83a2af9fc17"
+    },
+    {
+      "path": "img/screenshots/text-fields-dark.png",
+      "source_url": "https://developer.gnome.org/hig/_images/text-fields-dark.png",
+      "sha256": "5d6571629660ad7cf33ceddaa2fd74812b5f50bdfd82de0ad3f1281446a9a8c3"
+    },
+    {
+      "path": "img/screenshots/text-fields.png",
+      "source_url": "https://developer.gnome.org/hig/_images/text-fields.png",
+      "sha256": "72af5a3038bef23014442930b2ad99250775050711a26f1d7f36c39c0dc94239"
+    },
+    {
+      "path": "img/tiles/containers-boxedlists-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/containers-boxedlists-dark.svg",
+      "sha256": "1c64df38059364b984b8153999b01858c77c1dcb3003869519ec1829b33d8edf"
+    },
+    {
+      "path": "img/tiles/containers-gridviews-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/containers-gridviews-dark.svg",
+      "sha256": "01c6803f81c3d9b3a467acfe1af96c2d0a0d8834b534050fcf5aacd2bc029d5a"
+    },
+    {
+      "path": "img/tiles/containers-headerbars-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/containers-headerbars-dark.svg",
+      "sha256": "ed9a66a040ace9706bb936c274c42d6e7b849bc531658e9f0c52592e825caa38"
+    },
+    {
+      "path": "img/tiles/containers-listcolumnviews-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/containers-listcolumnviews-dark.svg",
+      "sha256": "78371b4db32adc07a001aeca364a18516cd7f0200ca3359df0efd085c7785072"
+    },
+    {
+      "path": "img/tiles/containers-popovers-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/containers-popovers-dark.svg",
+      "sha256": "82f7a32bf57630f252ec4879c7b3f5e039b25a6eba752cce1c4ecb2373dd9f5c"
+    },
+    {
+      "path": "img/tiles/containers-selectionmode-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/containers-selectionmode-dark.svg",
+      "sha256": "535544921f9027b5f5e5f0a722f49454e28e39785001d15e2ba09b890c2345fd"
+    },
+    {
+      "path": "img/tiles/containers-utilitypanes-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/containers-utilitypanes-dark.svg",
+      "sha256": "3be46ebbac954cde35dc7318fdc72bba9ce012b6b4df9fedd585227ffc9688d5"
+    },
+    {
+      "path": "img/tiles/containers-windows-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/containers-windows-dark.svg",
+      "sha256": "114fd774128312b3b564ac3a2d89347e28bd075619966aabd6038d9fe1a31cd5"
+    },
+    {
+      "path": "img/tiles/controls-buttons-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-buttons-dark.svg",
+      "sha256": "aca3eb1381bdc3887e9c2246421ff301cc93d87f206880d755567f40358c0a0d"
+    },
+    {
+      "path": "img/tiles/controls-checkboxes-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-checkboxes-dark.svg",
+      "sha256": "613c47b733a067bbe83633a565b8b5ba8abe4b74e43574c90f55952589807147"
+    },
+    {
+      "path": "img/tiles/controls-dropdowns-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-dropdowns-dark.svg",
+      "sha256": "057a68ac8ede2177510e80f890a4012fcd5867017c734ce60f4aacef3178ccb8"
+    },
+    {
+      "path": "img/tiles/controls-menus-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-menus-dark.svg",
+      "sha256": "3bb4457852ccf98dc3e2dc5f5e82abc8beb8690d447227711358883c9e7aab46"
+    },
+    {
+      "path": "img/tiles/controls-overlaid-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-overlaid-dark.svg",
+      "sha256": "8e9607af69279f1ab00623e13f9b761fcb7b8211b6f93c83a4211755d3d7f1e1"
+    },
+    {
+      "path": "img/tiles/controls-radiobuttons-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-radiobuttons-dark.svg",
+      "sha256": "93a5be8372efb60bd56cbb48eaf431b479fed2186bdc59de3a42ab01bc64a1d5"
+    },
+    {
+      "path": "img/tiles/controls-sliders-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-sliders-dark.svg",
+      "sha256": "77ccced82054e660b29c27361a314d771472f3db0af4e36a76ce7d6763300fe4"
+    },
+    {
+      "path": "img/tiles/controls-spinbuttons-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-spinbuttons-dark.svg",
+      "sha256": "cc7148b8440b7319ce3b473551c930b58de1aed7b6bc8fe89cf68e9c3dceb76c"
+    },
+    {
+      "path": "img/tiles/controls-switches-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-switches-dark.svg",
+      "sha256": "48c33c924d80c1b21413e25f1a928e9aaf4affbe06a77df7875b004da8e6cb69"
+    },
+    {
+      "path": "img/tiles/controls-textfields-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/controls-textfields-dark.svg",
+      "sha256": "3a9d22a03284326b9d62e7363766eff3736448110c91768a5223d8769b009f2e"
+    },
+    {
+      "path": "img/tiles/feedback-banners-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/feedback-banners-dark.svg",
+      "sha256": "444e441a2bedee58ddaba4b84963000396c36314a9e474ab08a0bd5c542ff2ec"
+    },
+    {
+      "path": "img/tiles/feedback-dialogs-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/feedback-dialogs-dark.svg",
+      "sha256": "07df5798cb9dd8421e085e38248b47192872da3efa7fa95ce507c6cfbea89d9f"
+    },
+    {
+      "path": "img/tiles/feedback-notifications-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/feedback-notifications-dark.svg",
+      "sha256": "a9a1b9b651a581c8800b4bdb31a19364acf0759063ef4b62df158bf7d333aa26"
+    },
+    {
+      "path": "img/tiles/feedback-placeholders-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/feedback-placeholders-dark.svg",
+      "sha256": "85f682fe5b18b3036dd33a79b8b2ac08ec1c4b7410e3336ec17474b697083f5b"
+    },
+    {
+      "path": "img/tiles/feedback-progressbars-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/feedback-progressbars-dark.svg",
+      "sha256": "61ac784e8592dcd23d76fc89d87854d585b4408082b1b7453ebacf787fb1ca92"
+    },
+    {
+      "path": "img/tiles/feedback-spinners-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/feedback-spinners-dark.svg",
+      "sha256": "e719c05504df90a7b798c8107e59280944cad704983c91c48a69aa9698e152ea"
+    },
+    {
+      "path": "img/tiles/feedback-toasts-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/feedback-toasts-dark.svg",
+      "sha256": "d879881b2debbdb22cc0cc14be95be3b3b5448cbfcfa265f957b6d77bf83e864"
+    },
+    {
+      "path": "img/tiles/feedback-tooltips-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/feedback-tooltips-dark.svg",
+      "sha256": "974a64f5514ee9292959b18c3012010986f994649f2db844f24bc91e06cbe7c4"
+    },
+    {
+      "path": "img/tiles/guidelines-accessibility-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-accessibility-dark.svg",
+      "sha256": "52a329c8e24bbef1424a36d8edf6f08485d47089227c761f4ca71b2a029529c8"
+    },
+    {
+      "path": "img/tiles/guidelines-appicons-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-appicons-dark.svg",
+      "sha256": "e5a3e3ddd3f510d6ca71021ccab5786edc01fc0e2d585717e2288187cd653a16"
+    },
+    {
+      "path": "img/tiles/guidelines-appnaming-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-appnaming-dark.svg",
+      "sha256": "dd30c2c5e881fc2234b5135f4b2bfa915629ad23596e3d4db2758e788835f1a6"
+    },
+    {
+      "path": "img/tiles/guidelines-keyboard-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-keyboard-dark.svg",
+      "sha256": "05a9e467f1a34726d214a68e54d1ec712f79308a0afa39d6ff7d5f22d9d0c8d0"
+    },
+    {
+      "path": "img/tiles/guidelines-pointertouch-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-pointertouch-dark.svg",
+      "sha256": "cc87d675f9f304fabd6120bd8ab2af28b82e72838d96d6b82766c117043045bc"
+    },
+    {
+      "path": "img/tiles/guidelines-scalingandadaptiveness-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-scalingandadaptiveness-dark.svg",
+      "sha256": "7b91b1358e3d2fe3d215ff0adec62863f8c3d83da2f66d26a709e8fd337580ff"
+    },
+    {
+      "path": "img/tiles/guidelines-typography-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-typography-dark.svg",
+      "sha256": "e827f59859c0b127aeaa6748f9c37c7b23b18d31bf514378310e1a2bc1673415"
+    },
+    {
+      "path": "img/tiles/guidelines-uiicons-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-uiicons-dark.svg",
+      "sha256": "53ea214b6c6c23951051f2ad1da721ab6dcc6e9ab444739d10073aeddf64dcb8"
+    },
+    {
+      "path": "img/tiles/guidelines-uistyling-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-uistyling-dark.svg",
+      "sha256": "7c8dccd475a96ea4cd0e87425174474dfb42fac78f072e445130d7eca47b59ce"
+    },
+    {
+      "path": "img/tiles/guidelines-writingstyle-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/guidelines-writingstyle-dark.svg",
+      "sha256": "cbffcbe5f019094a5564606f4887a8eafab60ecf5708ee3c70c1dcdde75fe9c0"
+    },
+    {
+      "path": "img/tiles/nav-browsing-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/nav-browsing-dark.svg",
+      "sha256": "4d6e0953507549b723b90743a3a12e6d9c0b9596fff83cca86bac8806f7d0a79"
+    },
+    {
+      "path": "img/tiles/nav-search-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/nav-search-dark.svg",
+      "sha256": "21d189b406a0657823e975fa0298c8be30549983dda9f258a0e15c8ca4933901"
+    },
+    {
+      "path": "img/tiles/nav-sidebars-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/nav-sidebars-dark.svg",
+      "sha256": "280998dd26540e6b620d2435043ec96e59006fc59032b4d93e2da9fc188af060"
+    },
+    {
+      "path": "img/tiles/nav-tabs-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/nav-tabs-dark.svg",
+      "sha256": "d2f3ec851ced185e7e5424f6f13f933e3141d679174ec223e82945906db0f6d7"
+    },
+    {
+      "path": "img/tiles/nav-viewswitchers-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/nav-viewswitchers-dark.svg",
+      "sha256": "807f42a92249ff738a4aea36213fd64e8601731468d27c432bfce29b8d0d3250"
+    },
+    {
+      "path": "img/tiles/reference-backgrounds-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/reference-backgrounds-dark.svg",
+      "sha256": "ee3232db761f0dd071f742850a8765063efefc00a36367007b56c247b6d84bcc"
+    },
+    {
+      "path": "img/tiles/reference-keyboard-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/reference-keyboard-dark.svg",
+      "sha256": "59e86ce3bcc714b19f1e591ab7827a852dfa87ded30b5ebc0304323a970fb12b"
+    },
+    {
+      "path": "img/tiles/reference-palette-dark.svg",
+      "source_url": "https://developer.gnome.org/hig/_images/reference-palette-dark.svg",
+      "sha256": "bfaf715fa68b9c0b39d4f6e41d8fc5cd3814f2a13fe7e811b8745b053aeabece"
+    }
+  ]
+}

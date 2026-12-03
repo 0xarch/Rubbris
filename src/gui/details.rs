@@ -1,4 +1,6 @@
-use gtk::prelude::*;
+use adw::prelude::*;
+use std::{cell::RefCell,rc::Rc};
+type PluginActionCallback=Rc<RefCell<Option<Box<dyn Fn(LibraryGame,crate::plugin_api::Action)>>>>;
 use crate::types::LibraryGame;
 
 #[derive(Clone)]
@@ -12,12 +14,15 @@ pub struct GameDetails
   pub wine_button: gtk::MenuButton,
   pub wine_actions: gtk::Box,
   pub back: gtk::Button,
-  title: gtk::Label,
+  plugin_actions: gtk::Box,
+  plugin_callback: PluginActionCallback,
+  pub title: gtk::Label,
   info: gtk::Label,
   time: gtk::Label,
   banner: gtk::Picture,
   fallback: gtk::Box,
   scroll: gtk::ScrolledWindow,
+  artwork_request:Rc<std::cell::Cell<u64>>,
 }
 
 #[path = "details_layout.rs"] mod layout;
@@ -41,6 +46,7 @@ impl GameDetails
     let heading = gtk::Label::new(Some(crate::tr!("Play Time").as_str())); heading.set_xalign(0.0); heading.add_css_class("heading");
     let time = gtk::Label::new(Some(crate::tr!("Not played yet").as_str())); time.set_xalign(0.0); time.add_css_class("library-title"); statistics.append(&heading); statistics.append(&time);
     let info = gtk::Label::new(None); info.set_xalign(0.0); info.set_wrap(true); info.add_css_class("dim-label"); statistics.append(&info); body.append(&statistics);
+    let plugin_actions=gtk::Box::new(gtk::Orientation::Vertical,8);super::margins(&plugin_actions,24);body.append(&plugin_actions);
     for label in [crate::tr!("Game Activity").as_str(), crate::tr!("Game information").as_str(), crate::tr!("Other Content").as_str()]
     {
       let placeholder = gtk::Box::new(gtk::Orientation::Vertical, 16); super::margins(&placeholder, 24); placeholder.set_size_request(-1, 220); placeholder.add_css_class("detail-placeholder");
@@ -84,20 +90,38 @@ impl GameDetails
       let (opacity, top) = layout::banner_position(height, offset);
       fading.set_opacity(opacity); actions.set_margin_top(top);
     });
-    Self { widget, launch, stop, appearance, edit, wine_button, wine_actions, back, title, info, time, banner, fallback, scroll }
+    Self { plugin_actions,plugin_callback:Rc::new(RefCell::new(None)),widget, launch, stop, appearance, edit, wine_button, wine_actions, back, title, info, time, banner, fallback, scroll, artwork_request:Rc::new(std::cell::Cell::new(0)) }
   }
 
   pub fn load(&self, game: &LibraryGame)
   {
+    while let Some(child)=self.plugin_actions.first_child() {self.plugin_actions.remove(&child);}
+    if let Some(provider)=&game.settings.provider {
+      let group=super::widgets::group(&crate::plugin::type_name(&provider.type_id),"");
+      for action in crate::plugin::actions(&provider.type_id) {
+        let button=gtk::Button::builder().icon_name("go-next-symbolic").tooltip_text(crate::plugin::text(&provider.plugin_id,&action.title)).build();
+        group.add(&super::widgets::action(&crate::plugin::text(&provider.plugin_id,&action.title),"",&button));
+        let callback=self.plugin_callback.clone();let game=game.clone();button.connect_clicked(move |_| {if let Some(callback)=callback.borrow().as_ref() {callback(game.clone(),action.clone());}});
+      }
+      self.plugin_actions.set_visible(!crate::plugin::actions(&provider.type_id).is_empty());self.plugin_actions.append(&group);
+    } else {self.plugin_actions.set_visible(false);}
     self.title.set_text(&game.name);
-    let image = if game.settings.banner_path.is_empty() { None } else { gtk::gdk::Texture::from_file(&gtk::gio::File::for_path(&game.settings.banner_path)).ok() };
-    self.banner.set_paintable(image.as_ref()); self.fallback.set_visible(image.is_none());
+    let request=self.artwork_request.get().wrapping_add(1);self.artwork_request.set(request);
+    self.banner.set_paintable(None::<&gtk::gdk::Texture>);self.fallback.set_visible(true);
+    let (banner,fallback,generation)=(self.banner.downgrade(),self.fallback.downgrade(),self.artwork_request.clone());
+    super::images::load(game.settings.banner_path.clone(),1920,move |texture| {
+      if generation.get()!=request {return;}
+      if let (Some(banner),Some(fallback))=(banner.upgrade(),fallback.upgrade()) {banner.set_paintable(texture.as_ref());fallback.set_visible(texture.is_none());}
+    });
     self.update_time(game.settings.playtime_seconds);
-    self.info.set_text(game.error.as_deref().unwrap_or(""));
-    self.info.set_visible(game.error.is_some());
-    self.wine_button.set_visible(game.settings.runner == "wine" && game.settings.steam_app_id.is_empty());
+    let error=crate::plugin::unavailable(&game.settings).or_else(||game.error.clone());
+    self.info.set_text(error.as_deref().unwrap_or(""));
+    self.info.set_visible(error.is_some());
+    self.wine_button.set_visible(game.settings.runner == "wine" && game.settings.provider.is_none());
     self.scroll.vadjustment().set_value(0.0);
   }
+
+  pub fn connect_plugin_action(&self,callback:impl Fn(LibraryGame,crate::plugin_api::Action)+'static) {*self.plugin_callback.borrow_mut()=Some(Box::new(callback));}
 
   pub fn update_time(&self, seconds: u64) { self.time.set_text(&layout::format_playtime(seconds)); }
 }
