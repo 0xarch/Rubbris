@@ -1,0 +1,83 @@
+{
+  "id": "org.rubbris.msx",
+  "name": "MSX",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-msx",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.msx:openmsx",
+      "name": "MSX / MSX2 / turboR games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        }
+      ],
+      "settings_key": "openmsx"
+    }
+  ],
+  "resources": [
+    {
+      "id": "openmsx",
+      "title": "openMSX",
+      "source": "github",
+      "runner": "openmsx",
+      "types": [
+        "openmsx"
+      ],
+      "executables": [
+        "bin/openmsx",
+        "openmsx"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "repository": "openMSX/openMSX",
+      "asset_filters": [
+        "linux",
+        "x86_64",
+        "bin.zip"
+      ],
+      "website": "https://github.com/openMSX/openMSX"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_openmsx",
+      "title": "openMSX",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

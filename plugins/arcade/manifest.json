@@ -1,0 +1,760 @@
+{
+  "id": "org.rubbris.arcade",
+  "name": "MAME",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-arcade",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.arcade:mame",
+      "name": "Arcade games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "machine",
+          "title": "Machine identifier",
+          "kind": "text",
+          "placeholder": "Required for computer and console machines",
+          "scope": "game"
+        },
+        {
+          "id": "device",
+          "title": "Storage type",
+          "kind": "select",
+          "default": "cart",
+          "choices": [
+            {
+              "id": "flop",
+              "title": "Floppy disk"
+            },
+            {
+              "id": "flop1",
+              "title": "Floppy drive 1"
+            },
+            {
+              "id": "flop2",
+              "title": "Floppy drive 2"
+            },
+            {
+              "id": "flop3",
+              "title": "Floppy drive 3"
+            },
+            {
+              "id": "flop4",
+              "title": "Floppy drive 4"
+            },
+            {
+              "id": "cass",
+              "title": "Cassette (tape)"
+            },
+            {
+              "id": "cass1",
+              "title": "Cassette 1 (tape)"
+            },
+            {
+              "id": "cass2",
+              "title": "Cassette 2 (tape)"
+            },
+            {
+              "id": "cart",
+              "title": "Cartridge"
+            },
+            {
+              "id": "cart1",
+              "title": "Cartridge 1"
+            },
+            {
+              "id": "cart2",
+              "title": "Cartridge 2"
+            },
+            {
+              "id": "cart3",
+              "title": "Cartridge 3"
+            },
+            {
+              "id": "cart4",
+              "title": "Cartridge 4"
+            },
+            {
+              "id": "snapshot",
+              "title": "Snapshot"
+            },
+            {
+              "id": "hard",
+              "title": "Hard Disk"
+            },
+            {
+              "id": "hard1",
+              "title": "Hard Disk 1"
+            },
+            {
+              "id": "hard2",
+              "title": "Hard Disk 2"
+            },
+            {
+              "id": "cdrm",
+              "title": "CD-ROM"
+            },
+            {
+              "id": "cdrm1",
+              "title": "CD-ROM 1"
+            },
+            {
+              "id": "cdrm2",
+              "title": "CD-ROM 2"
+            },
+            {
+              "id": "dump",
+              "title": "Snapshot (dump)"
+            },
+            {
+              "id": "quickload",
+              "title": "Quickload"
+            },
+            {
+              "id": "memc",
+              "title": "Memory Card"
+            },
+            {
+              "id": "cyln",
+              "title": "Cylinder"
+            },
+            {
+              "id": "ptap1",
+              "title": "Punch Tape 1"
+            },
+            {
+              "id": "ptap2",
+              "title": "Punch Tape 2"
+            },
+            {
+              "id": "prin",
+              "title": "Print Out"
+            },
+            {
+              "id": "rom1",
+              "title": "romimage1"
+            },
+            {
+              "id": "rom2",
+              "title": "romimage2"
+            },
+            {
+              "id": "rom3",
+              "title": "romimage3"
+            },
+            {
+              "id": "rom4",
+              "title": "romimage4"
+            },
+            {
+              "id": "rom5",
+              "title": "romimage5"
+            },
+            {
+              "id": "min",
+              "title": "midiin"
+            },
+            {
+              "id": "mout",
+              "title": "midiout"
+            },
+            {
+              "id": "bitb",
+              "title": "bitbanger"
+            },
+            {
+              "id": "utap1",
+              "title": "microtape1"
+            },
+            {
+              "id": "utap2",
+              "title": "microtape2"
+            },
+            {
+              "id": "mtap1",
+              "title": "magtape1"
+            },
+            {
+              "id": "mtap2",
+              "title": "magtape2"
+            },
+            {
+              "id": "mtap3",
+              "title": "magtape3"
+            },
+            {
+              "id": "mtap4",
+              "title": "magtape4"
+            }
+          ],
+          "scope": "game"
+        },
+        {
+          "id": "rompath",
+          "title": "ROM and BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "slots",
+          "title": "Slot arguments",
+          "kind": "text",
+          "placeholder": "Example: -sl1 disk2",
+          "scope": "game"
+        },
+        {
+          "id": "args",
+          "title": "Additional arguments",
+          "kind": "text",
+          "scope": "shared"
+        },
+        {
+          "id": "autoboot_command",
+          "title": "Autoboot command",
+          "kind": "text",
+          "scope": "game"
+        },
+        {
+          "id": "autoboot_delay",
+          "title": "Autoboot delay in seconds",
+          "kind": "text",
+          "default": "0",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "crt",
+          "title": "CRT effect",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "shader_directory",
+          "title": "CRT shader directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "verbose",
+          "title": "Verbose logging",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "waitvsync",
+          "title": "Wait for VSync",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "video",
+          "title": "Video backend",
+          "kind": "select",
+          "default": "opengl",
+          "choices": [
+            {
+              "id": "",
+              "title": "Auto"
+            },
+            {
+              "id": "opengl",
+              "title": "OpenGL"
+            },
+            {
+              "id": "bgfx",
+              "title": "BGFX"
+            },
+            {
+              "id": "accel",
+              "title": "SDL2"
+            },
+            {
+              "id": "soft",
+              "title": "Software"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "uimodekey",
+          "title": "Menu mode key",
+          "kind": "text",
+          "default": "SCRLOCK",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mame"
+    },
+    {
+      "id": "org.rubbris.arcade:machine",
+      "name": "MAME computer and console games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "machine",
+          "title": "Machine identifier",
+          "kind": "text",
+          "placeholder": "Required for computer and console machines",
+          "scope": "game"
+        },
+        {
+          "id": "device",
+          "title": "Storage type",
+          "kind": "select",
+          "default": "cart",
+          "choices": [
+            {
+              "id": "flop",
+              "title": "Floppy disk"
+            },
+            {
+              "id": "flop1",
+              "title": "Floppy drive 1"
+            },
+            {
+              "id": "flop2",
+              "title": "Floppy drive 2"
+            },
+            {
+              "id": "flop3",
+              "title": "Floppy drive 3"
+            },
+            {
+              "id": "flop4",
+              "title": "Floppy drive 4"
+            },
+            {
+              "id": "cass",
+              "title": "Cassette (tape)"
+            },
+            {
+              "id": "cass1",
+              "title": "Cassette 1 (tape)"
+            },
+            {
+              "id": "cass2",
+              "title": "Cassette 2 (tape)"
+            },
+            {
+              "id": "cart",
+              "title": "Cartridge"
+            },
+            {
+              "id": "cart1",
+              "title": "Cartridge 1"
+            },
+            {
+              "id": "cart2",
+              "title": "Cartridge 2"
+            },
+            {
+              "id": "cart3",
+              "title": "Cartridge 3"
+            },
+            {
+              "id": "cart4",
+              "title": "Cartridge 4"
+            },
+            {
+              "id": "snapshot",
+              "title": "Snapshot"
+            },
+            {
+              "id": "hard",
+              "title": "Hard Disk"
+            },
+            {
+              "id": "hard1",
+              "title": "Hard Disk 1"
+            },
+            {
+              "id": "hard2",
+              "title": "Hard Disk 2"
+            },
+            {
+              "id": "cdrm",
+              "title": "CD-ROM"
+            },
+            {
+              "id": "cdrm1",
+              "title": "CD-ROM 1"
+            },
+            {
+              "id": "cdrm2",
+              "title": "CD-ROM 2"
+            },
+            {
+              "id": "dump",
+              "title": "Snapshot (dump)"
+            },
+            {
+              "id": "quickload",
+              "title": "Quickload"
+            },
+            {
+              "id": "memc",
+              "title": "Memory Card"
+            },
+            {
+              "id": "cyln",
+              "title": "Cylinder"
+            },
+            {
+              "id": "ptap1",
+              "title": "Punch Tape 1"
+            },
+            {
+              "id": "ptap2",
+              "title": "Punch Tape 2"
+            },
+            {
+              "id": "prin",
+              "title": "Print Out"
+            },
+            {
+              "id": "rom1",
+              "title": "romimage1"
+            },
+            {
+              "id": "rom2",
+              "title": "romimage2"
+            },
+            {
+              "id": "rom3",
+              "title": "romimage3"
+            },
+            {
+              "id": "rom4",
+              "title": "romimage4"
+            },
+            {
+              "id": "rom5",
+              "title": "romimage5"
+            },
+            {
+              "id": "min",
+              "title": "midiin"
+            },
+            {
+              "id": "mout",
+              "title": "midiout"
+            },
+            {
+              "id": "bitb",
+              "title": "bitbanger"
+            },
+            {
+              "id": "utap1",
+              "title": "microtape1"
+            },
+            {
+              "id": "utap2",
+              "title": "microtape2"
+            },
+            {
+              "id": "mtap1",
+              "title": "magtape1"
+            },
+            {
+              "id": "mtap2",
+              "title": "magtape2"
+            },
+            {
+              "id": "mtap3",
+              "title": "magtape3"
+            },
+            {
+              "id": "mtap4",
+              "title": "magtape4"
+            }
+          ],
+          "scope": "game"
+        },
+        {
+          "id": "rompath",
+          "title": "ROM and BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "slots",
+          "title": "Slot arguments",
+          "kind": "text",
+          "placeholder": "Example: -sl1 disk2",
+          "scope": "game"
+        },
+        {
+          "id": "args",
+          "title": "Additional arguments",
+          "kind": "text",
+          "scope": "shared"
+        },
+        {
+          "id": "autoboot_command",
+          "title": "Autoboot command",
+          "kind": "text",
+          "scope": "game"
+        },
+        {
+          "id": "autoboot_delay",
+          "title": "Autoboot delay in seconds",
+          "kind": "text",
+          "default": "0",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "crt",
+          "title": "CRT effect",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "shader_directory",
+          "title": "CRT shader directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "verbose",
+          "title": "Verbose logging",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "waitvsync",
+          "title": "Wait for VSync",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "video",
+          "title": "Video backend",
+          "kind": "select",
+          "default": "opengl",
+          "choices": [
+            {
+              "id": "",
+              "title": "Auto"
+            },
+            {
+              "id": "opengl",
+              "title": "OpenGL"
+            },
+            {
+              "id": "bgfx",
+              "title": "BGFX"
+            },
+            {
+              "id": "accel",
+              "title": "SDL2"
+            },
+            {
+              "id": "soft",
+              "title": "Software"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "uimodekey",
+          "title": "Menu mode key",
+          "kind": "text",
+          "default": "SCRLOCK",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mame"
+    }
+  ],
+  "services": [],
+  "resources": [
+    {
+      "id": "mame",
+      "title": "MAME",
+      "source": "lutris",
+      "runner": "mame",
+      "types": [
+        "mame",
+        "machine"
+      ],
+      "executables": [
+        "mame/mame",
+        "mame"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/mame/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_mame",
+      "title": "MAME",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "rompath",
+          "title": "ROM and BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "args",
+          "title": "Additional arguments",
+          "kind": "text",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "crt",
+          "title": "CRT effect",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "shader_directory",
+          "title": "CRT shader directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "verbose",
+          "title": "Verbose logging",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "waitvsync",
+          "title": "Wait for VSync",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "video",
+          "title": "Video backend",
+          "kind": "select",
+          "default": "opengl",
+          "choices": [
+            {
+              "id": "",
+              "title": "Auto"
+            },
+            {
+              "id": "opengl",
+              "title": "OpenGL"
+            },
+            {
+              "id": "bgfx",
+              "title": "BGFX"
+            },
+            {
+              "id": "accel",
+              "title": "SDL2"
+            },
+            {
+              "id": "soft",
+              "title": "Software"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "uimodekey",
+          "title": "Menu mode key",
+          "kind": "text",
+          "default": "SCRLOCK",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

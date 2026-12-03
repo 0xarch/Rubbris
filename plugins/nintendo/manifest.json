@@ -1,0 +1,670 @@
+{
+  "id": "org.rubbris.nintendo",
+  "name": "Nintendo",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-nintendo",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.nintendo:azahar",
+      "name": "Nintendo 3DS (Azahar)",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "azahar"
+    },
+    {
+      "id": "org.rubbris.nintendo:cemu",
+      "name": "Wii U (Cemu)",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "Game directory",
+          "kind": "directory",
+          "scope": "game"
+        },
+        {
+          "id": "wua_rom",
+          "title": "Compressed ROM",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "mlc",
+          "title": "Custom mlc directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "ud",
+          "title": "Render upside down",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "nsight",
+          "title": "NSight debugging",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "legacy",
+          "title": "Intel legacy graphics mode",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "cemu"
+    },
+    {
+      "id": "org.rubbris.nintendo:dolphin",
+      "name": "GameCube / Wii (Dolphin)",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "ISO file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "platform",
+          "title": "Platform",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "Nintendo GameCube"
+            },
+            {
+              "id": "1",
+              "title": "Nintendo Wii"
+            }
+          ],
+          "scope": "game"
+        },
+        {
+          "id": "batch",
+          "title": "Exit Dolphin with the game",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "user_directory",
+          "title": "Custom user directory",
+          "kind": "directory",
+          "scope": "game"
+        }
+      ],
+      "settings_key": "dolphin"
+    },
+    {
+      "id": "org.rubbris.nintendo:mupen64plus",
+      "name": "Nintendo 64 (Mupen64Plus)",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "hideosd",
+          "title": "Hide on-screen display",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mupen64plus"
+    },
+    {
+      "id": "org.rubbris.nintendo:snes9x",
+      "name": "Super Nintendo (Snes9x)",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "maintain_aspect_ratio",
+          "title": "Maintain aspect ratio (4:3)",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "sound_driver",
+          "title": "Sound driver",
+          "kind": "select",
+          "default": "1",
+          "choices": [
+            {
+              "id": "1",
+              "title": "SDL"
+            },
+            {
+              "id": "2",
+              "title": "ALSA"
+            },
+            {
+              "id": "0",
+              "title": "OSS"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "scope": "game",
+          "placeholder": "Leave blank to use the emulator’s normal configuration"
+        }
+      ],
+      "settings_key": "snes9x"
+    },
+    {
+      "id": "org.rubbris.nintendo:ryujinx",
+      "name": "Nintendo Switch (Ryujinx)",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "NSP / XCI file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "application_id",
+          "title": "Application ID",
+          "kind": "text",
+          "scope": "game"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "scope": "game",
+          "placeholder": "Leave blank to use the emulator’s normal configuration"
+        }
+      ],
+      "settings_key": "ryujinx"
+    },
+    {
+      "id": "org.rubbris.nintendo:yuzu",
+      "name": "Nintendo Switch (Yuzu)",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "scope": "game",
+          "placeholder": "Leave blank to use the emulator’s normal configuration"
+        }
+      ],
+      "settings_key": "yuzu"
+    }
+  ],
+  "resources": [
+    {
+      "id": "azahar",
+      "title": "Azahar",
+      "source": "github",
+      "runner": "azahar",
+      "types": [
+        "azahar"
+      ],
+      "executables": [
+        "azahar.AppImage"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "repository": "azahar-emu/azahar",
+      "asset_filters": [
+        "azahar.appimage"
+      ],
+      "website": "https://github.com/azahar-emu/azahar"
+    },
+    {
+      "id": "cemu",
+      "title": "Cemu",
+      "source": "lutris",
+      "runner": "cemu",
+      "types": [
+        "cemu"
+      ],
+      "executables": [
+        "cemu/Cemu",
+        "Cemu"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/cemu/"
+    },
+    {
+      "id": "dolphin",
+      "title": "Dolphin",
+      "source": "lutris",
+      "runner": "dolphin",
+      "types": [
+        "dolphin"
+      ],
+      "executables": [
+        "dolphin/dolphin-emu",
+        "bin/dolphin-emu",
+        "dolphin-emu"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/dolphin/"
+    },
+    {
+      "id": "mupen64plus",
+      "title": "Mupen64Plus",
+      "source": "lutris",
+      "runner": "mupen64plus",
+      "types": [
+        "mupen64plus"
+      ],
+      "executables": [
+        "mupen64plus/mupen64plus",
+        "mupen64plus"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/mupen64plus/"
+    },
+    {
+      "id": "snes9x",
+      "title": "Snes9x",
+      "source": "lutris",
+      "runner": "snes9x",
+      "types": [
+        "snes9x"
+      ],
+      "executables": [
+        "snes9x/bin/snes9x-gtk",
+        "bin/snes9x-gtk",
+        "snes9x-gtk"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/snes9x/"
+    },
+    {
+      "id": "ryujinx",
+      "title": "Ryujinx",
+      "source": "direct",
+      "runner": "ryujinx",
+      "types": [
+        "ryujinx"
+      ],
+      "executables": [
+        "ryujinx/publish/Ryujinx",
+        "publish/Ryujinx",
+        "Ryujinx"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "url": "https://lutris.nyc3.digitaloceanspaces.com/runners/ryujinx/ryujinx-1.0.7074-linux_x64.tar.gz",
+      "version": "1.0.7074",
+      "website": "https://lutris.net/runners/",
+      "description": "Archived Lutris build; upstream development has ended."
+    },
+    {
+      "id": "yuzu",
+      "title": "Yuzu",
+      "source": "lutris",
+      "runner": "yuzu",
+      "types": [
+        "yuzu"
+      ],
+      "executables": [
+        "yuzu/yuzu-mainline.AppImage",
+        "yuzu-mainline.AppImage",
+        "yuzu"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/yuzu/",
+      "description": "Archived Lutris build; upstream development has ended."
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_azahar",
+      "title": "Azahar",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_cemu",
+      "title": "Cemu",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "mlc",
+          "title": "Custom mlc directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "ud",
+          "title": "Render upside down",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "nsight",
+          "title": "NSight debugging",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "legacy",
+          "title": "Intel legacy graphics mode",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_dolphin",
+      "title": "Dolphin",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "batch",
+          "title": "Exit Dolphin with the game",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_mupen64plus",
+      "title": "Mupen64Plus",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "hideosd",
+          "title": "Hide on-screen display",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_snes9x",
+      "title": "Snes9x",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "maintain_aspect_ratio",
+          "title": "Maintain aspect ratio (4:3)",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "sound_driver",
+          "title": "Sound driver",
+          "kind": "select",
+          "default": "1",
+          "choices": [
+            {
+              "id": "1",
+              "title": "SDL"
+            },
+            {
+              "id": "2",
+              "title": "ALSA"
+            },
+            {
+              "id": "0",
+              "title": "OSS"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_ryujinx",
+      "title": "Ryujinx",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_yuzu",
+      "title": "Yuzu",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "id": "org.rubbris.sony",
+  "name": "Sony Consoles",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-sony",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.sony:duckstation",
+      "name": "Sony PlayStation · DuckStation",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "Game image or executable",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "duckstation"
+    },
+    {
+      "id": "org.rubbris.sony:pcsx2",
+      "name": "Sony PlayStation 2 · PCSX2",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "Game image or executable",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "full_boot",
+          "title": "Full boot",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "nogui",
+          "title": "No GUI",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "pcsx2"
+    },
+    {
+      "id": "org.rubbris.sony:rpcs3",
+      "name": "Sony PlayStation 3 · RPCS3",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "Path to EBOOT.BIN",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "nogui",
+          "title": "No GUI",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "rpcs3"
+    },
+    {
+      "id": "org.rubbris.sony:shadps4",
+      "name": "Sony PlayStation 4 · ShadPS4",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "Game folder",
+          "kind": "directory",
+          "scope": "game"
+        },
+        {
+          "id": "emulator_choice",
+          "title": "Emulator selection",
+          "kind": "select",
+          "default": "bundled",
+          "choices": [
+            {
+              "id": "bundled",
+              "title": "Bundled"
+            },
+            {
+              "id": "default",
+              "title": "Launcher default"
+            },
+            {
+              "id": "custom",
+              "title": "Custom"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "custom_emulator_path",
+          "title": "Custom SDL emulator executable",
+          "kind": "file",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "shadps4"
+    },
+    {
+      "id": "org.rubbris.sony:vita3k",
+      "name": "Sony PlayStation Vita · Vita3K",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "title_id",
+          "title": "Installed application title ID",
+          "kind": "text",
+          "placeholder": "PCSG00042",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "config",
+          "title": "Configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "load_config",
+          "title": "Load configuration file",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "vita3k"
+    }
+  ],
+  "resources": [
+    {
+      "id": "duckstation",
+      "title": "DuckStation",
+      "source": "github",
+      "runner": "duckstation",
+      "types": [
+        "duckstation"
+      ],
+      "executables": [
+        "DuckStation-x64.AppImage"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "repository": "stenzek/duckstation",
+      "asset_filters": [
+        "duckstation-x64.appimage"
+      ],
+      "website": "https://github.com/stenzek/duckstation"
+    },
+    {
+      "id": "pcsx2",
+      "title": "PCSX2",
+      "source": "lutris",
+      "runner": "pcsx2",
+      "types": [
+        "pcsx2"
+      ],
+      "executables": [
+        "pcsx2*.AppImage",
+        "pcsx2-v2.6.2-linux-appimage-x64-Qt.AppImage",
+        "pcsx2/PCSX2",
+        "PCSX2",
+        "pcsx2-qt",
+        "pcsx2.AppImage"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/pcsx2/"
+    },
+    {
+      "id": "rpcs3",
+      "title": "RPCS3",
+      "source": "lutris",
+      "runner": "rpcs3",
+      "types": [
+        "rpcs3"
+      ],
+      "executables": [
+        "rpcs3*.AppImage",
+        "rpcs3-v0.0.27-14945-47da39a2_linux64.AppImage",
+        "rpcs3/rpcs3",
+        "bin/rpcs3",
+        "rpcs3"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/rpcs3/"
+    },
+    {
+      "id": "shadps4",
+      "title": "shadPS4",
+      "source": "lutris",
+      "runner": "shadps4",
+      "types": [
+        "shadps4"
+      ],
+      "executables": [
+        "shadps4/shadPS4QtLauncher-qt.AppImage",
+        "shadPS4QtLauncher-qt.AppImage",
+        "shadps4"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/shadps4/"
+    },
+    {
+      "id": "vita3k",
+      "title": "Vita3K",
+      "source": "github",
+      "runner": "vita3k",
+      "types": [
+        "vita3k"
+      ],
+      "executables": [
+        "Vita3K-x86_64.AppImage"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "repository": "Vita3K/Vita3K",
+      "asset_filters": [
+        "vita3k-x86_64.appimage"
+      ],
+      "website": "https://github.com/Vita3K/Vita3K"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_duckstation",
+      "title": "DuckStation",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_pcsx2",
+      "title": "PCSX2",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "full_boot",
+          "title": "Full boot",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "nogui",
+          "title": "No GUI",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_rpcs3",
+      "title": "RPCS3",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "nogui",
+          "title": "No GUI",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_shadps4",
+      "title": "shadPS4",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "emulator_choice",
+          "title": "Emulator selection",
+          "kind": "select",
+          "default": "bundled",
+          "choices": [
+            {
+              "id": "bundled",
+              "title": "Bundled"
+            },
+            {
+              "id": "default",
+              "title": "Launcher default"
+            },
+            {
+              "id": "custom",
+              "title": "Custom"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "custom_emulator_path",
+          "title": "Custom SDL emulator executable",
+          "kind": "file",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_vita3k",
+      "title": "Vita3K",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "load_config",
+          "title": "Load configuration file",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

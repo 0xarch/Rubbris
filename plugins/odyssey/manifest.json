@@ -1,0 +1,242 @@
+{
+  "id": "org.rubbris.odyssey",
+  "name": "Odyssey / Videopac",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-odyssey",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.odyssey:o2em",
+      "name": "Odyssey 2 / Videopac games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_path",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "platform",
+          "title": "BIOS",
+          "kind": "select",
+          "default": "o2rom",
+          "choices": [
+            {
+              "id": "o2rom",
+              "title": "Odyssey 2"
+            },
+            {
+              "id": "c52",
+              "title": "Philips C52"
+            },
+            {
+              "id": "g7400",
+              "title": "Videopac+"
+            },
+            {
+              "id": "jopac",
+              "title": "Jopac"
+            }
+          ],
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "scanlines",
+          "title": "Scanlines",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "controller1",
+          "title": "Controller 1",
+          "kind": "select",
+          "default": "2",
+          "choices": [
+            {
+              "id": "0",
+              "title": "Disabled"
+            },
+            {
+              "id": "1",
+              "title": "Arrow keys and Right Shift"
+            },
+            {
+              "id": "2",
+              "title": "WASD and Space"
+            },
+            {
+              "id": "3",
+              "title": "Joystick"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "controller2",
+          "title": "Controller 2",
+          "kind": "select",
+          "default": "1",
+          "choices": [
+            {
+              "id": "0",
+              "title": "Disabled"
+            },
+            {
+              "id": "1",
+              "title": "Arrow keys and Right Shift"
+            },
+            {
+              "id": "2",
+              "title": "WASD and Space"
+            },
+            {
+              "id": "3",
+              "title": "Joystick"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "o2em"
+    }
+  ],
+  "resources": [
+    {
+      "id": "o2em",
+      "title": "O2EM",
+      "source": "lutris",
+      "runner": "o2em",
+      "types": [
+        "o2em"
+      ],
+      "executables": [
+        "o2em/o2em",
+        "o2em"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/o2em/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_o2em",
+      "title": "O2EM",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "bios_path",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "scanlines",
+          "title": "Scanlines",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "controller1",
+          "title": "Controller 1",
+          "kind": "select",
+          "default": "2",
+          "choices": [
+            {
+              "id": "0",
+              "title": "Disabled"
+            },
+            {
+              "id": "1",
+              "title": "Arrow keys and Right Shift"
+            },
+            {
+              "id": "2",
+              "title": "WASD and Space"
+            },
+            {
+              "id": "3",
+              "title": "Joystick"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "controller2",
+          "title": "Controller 2",
+          "kind": "select",
+          "default": "1",
+          "choices": [
+            {
+              "id": "0",
+              "title": "Disabled"
+            },
+            {
+              "id": "1",
+              "title": "Arrow keys and Right Shift"
+            },
+            {
+              "id": "2",
+              "title": "WASD and Space"
+            },
+            {
+              "id": "3",
+              "title": "Joystick"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

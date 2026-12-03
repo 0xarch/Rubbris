@@ -1,0 +1,533 @@
+{
+  "id": "org.rubbris.atari",
+  "name": "Atari",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-atari",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.atari:atari800",
+      "name": "Atari 8-bit / 5200 games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_path",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "machine",
+          "title": "Machine",
+          "kind": "select",
+          "default": "atari",
+          "choices": [
+            {
+              "id": "atari",
+              "title": "Atari 800"
+            },
+            {
+              "id": "xl",
+              "title": "Atari 800 XL"
+            },
+            {
+              "id": "320xe",
+              "title": "Atari 320 XE (Compy Shop)"
+            },
+            {
+              "id": "rambo",
+              "title": "Atari 320 XE (Rambo)"
+            },
+            {
+              "id": "5200",
+              "title": "Atari 5200"
+            }
+          ],
+          "scope": "game"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "default": "desktop",
+          "placeholder": "desktop or WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "xlxe_rom",
+          "title": "XL/XE OS ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        },
+        {
+          "id": "basic_rom",
+          "title": "BASIC ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        },
+        {
+          "id": "osa_rom",
+          "title": "OS-A ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        },
+        {
+          "id": "osb_rom",
+          "title": "OS-B ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        },
+        {
+          "id": "5200_rom",
+          "title": "Atari 5200 OS ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "atari800"
+    },
+    {
+      "id": "org.rubbris.atari:hatari",
+      "name": "Atari ST games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "disk_a",
+          "title": "Floppy Disk A",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "disk_b",
+          "title": "Floppy Disk B",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_file",
+          "title": "TOS BIOS file",
+          "kind": "file",
+          "scope": "shared"
+        },
+        {
+          "id": "zoom",
+          "title": "Double window size",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "borders",
+          "title": "Display borders",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "status",
+          "title": "Display status bar",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "joy0",
+          "title": "Joystick 0",
+          "kind": "select",
+          "default": "none",
+          "choices": [
+            {
+              "id": "none",
+              "title": "None"
+            },
+            {
+              "id": "keys",
+              "title": "Keyboard"
+            },
+            {
+              "id": "real",
+              "title": "Joystick"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "joy1",
+          "title": "Joystick 1",
+          "kind": "select",
+          "default": "real",
+          "choices": [
+            {
+              "id": "none",
+              "title": "None"
+            },
+            {
+              "id": "keys",
+              "title": "Keyboard"
+            },
+            {
+              "id": "real",
+              "title": "Joystick"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "hatari"
+    },
+    {
+      "id": "org.rubbris.atari:libretro_2600",
+      "name": "Atari 2600 games",
+      "icon": "input-gaming-symbolic",
+      "requires": [
+        "org.rubbris.retroarch"
+      ],
+      "fields": [
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "core",
+          "title": "Libretro core override",
+          "kind": "text",
+          "scope": "game"
+        }
+      ],
+      "settings_key": "libretro"
+    },
+    {
+      "id": "org.rubbris.atari:libretro_7800",
+      "name": "Atari 7800 games",
+      "icon": "input-gaming-symbolic",
+      "requires": [
+        "org.rubbris.retroarch"
+      ],
+      "fields": [
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "core",
+          "title": "Libretro core override",
+          "kind": "text",
+          "scope": "game"
+        }
+      ],
+      "settings_key": "libretro"
+    },
+    {
+      "id": "org.rubbris.atari:libretro_lynx",
+      "name": "Atari Lynx games",
+      "icon": "input-gaming-symbolic",
+      "requires": [
+        "org.rubbris.retroarch"
+      ],
+      "fields": [
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "core",
+          "title": "Libretro core override",
+          "kind": "text",
+          "scope": "game"
+        }
+      ],
+      "settings_key": "libretro"
+    },
+    {
+      "id": "org.rubbris.atari:libretro_jaguar",
+      "name": "Atari Jaguar games",
+      "icon": "input-gaming-symbolic",
+      "requires": [
+        "org.rubbris.retroarch"
+      ],
+      "fields": [
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "core",
+          "title": "Libretro core override",
+          "kind": "text",
+          "scope": "game"
+        }
+      ],
+      "settings_key": "libretro"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "org.rubbris.retroarch",
+      "version": "^1.0",
+      "optional": true,
+      "services": [
+        "services.libretro.prepare"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "atari800",
+      "title": "Atari800",
+      "source": "lutris",
+      "runner": "atari800",
+      "types": [
+        "atari800"
+      ],
+      "executables": [
+        "atari800/bin/atari800",
+        "bin/atari800",
+        "atari800"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/atari800/"
+    },
+    {
+      "id": "hatari",
+      "title": "Hatari",
+      "source": "lutris",
+      "runner": "hatari",
+      "types": [
+        "hatari"
+      ],
+      "executables": [
+        "hatari/bin/hatari",
+        "bin/hatari",
+        "hatari"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/hatari/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_atari800",
+      "title": "Atari800",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "bios_path",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "default": "desktop",
+          "placeholder": "desktop or WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "xlxe_rom",
+          "title": "XL/XE OS ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        },
+        {
+          "id": "basic_rom",
+          "title": "BASIC ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        },
+        {
+          "id": "osa_rom",
+          "title": "OS-A ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        },
+        {
+          "id": "osb_rom",
+          "title": "OS-B ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        },
+        {
+          "id": "5200_rom",
+          "title": "Atari 5200 OS ROM",
+          "kind": "file",
+          "placeholder": "Optional override; otherwise detect known BIOS checksums",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_hatari",
+      "title": "Hatari",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "bios_file",
+          "title": "TOS BIOS file",
+          "kind": "file",
+          "scope": "shared"
+        },
+        {
+          "id": "zoom",
+          "title": "Double window size",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "borders",
+          "title": "Display borders",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "status",
+          "title": "Display status bar",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "joy0",
+          "title": "Joystick 0",
+          "kind": "select",
+          "default": "none",
+          "choices": [
+            {
+              "id": "none",
+              "title": "None"
+            },
+            {
+              "id": "keys",
+              "title": "Keyboard"
+            },
+            {
+              "id": "real",
+              "title": "Joystick"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "joy1",
+          "title": "Joystick 1",
+          "kind": "select",
+          "default": "real",
+          "choices": [
+            {
+              "id": "none",
+              "title": "None"
+            },
+            {
+              "id": "keys",
+              "title": "Keyboard"
+            },
+            {
+              "id": "real",
+              "title": "Joystick"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

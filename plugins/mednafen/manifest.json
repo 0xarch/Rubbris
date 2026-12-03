@@ -1,0 +1,2742 @@
+{
+  "id": "org.rubbris.mednafen",
+  "name": "Mednafen",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-mednafen",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.mednafen:gb",
+      "name": "Nintendo Game Boy (Color) games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:gba",
+      "name": "Nintendo Game Boy Advance games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:gg",
+      "name": "Sega Game Gear games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:md",
+      "name": "Sega Genesis/Mega Drive games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:lynx",
+      "name": "Atari Lynx games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:sms",
+      "name": "Sega Master System games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:ngp",
+      "name": "SNK Neo Geo Pocket (Color) games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:nes",
+      "name": "Nintendo NES games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:pce_fast",
+      "name": "NEC PC Engine TurboGrafx-16 games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:pcfx",
+      "name": "NEC PC-FX games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:psx",
+      "name": "Sony PlayStation games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:ss",
+      "name": "Sega Saturn games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:snes",
+      "name": "Nintendo SNES games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:wswan",
+      "name": "Bandai WonderSwan games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    },
+    {
+      "id": "org.rubbris.mednafen:vb",
+      "name": "Nintendo Virtual Boy games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Additional configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "mednafen"
+    }
+  ],
+  "services": [],
+  "resources": [
+    {
+      "id": "mednafen",
+      "title": "Mednafen",
+      "source": "lutris",
+      "runner": "mednafen",
+      "types": [
+        "gb",
+        "gba",
+        "gg",
+        "md",
+        "lynx",
+        "sms",
+        "ngp",
+        "nes",
+        "pce_fast",
+        "pcfx",
+        "psx",
+        "ss",
+        "snes",
+        "wswan",
+        "vb"
+      ],
+      "executables": [
+        "mednafen/bin/mednafen",
+        "bin/mednafen",
+        "mednafen"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/mednafen/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_mednafen",
+      "title": "Mednafen",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "bios_directory",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "stretch",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "aspect_int",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "full",
+              "title": "full"
+            },
+            {
+              "id": "aspect",
+              "title": "aspect"
+            },
+            {
+              "id": "aspect_int",
+              "title": "aspect_int"
+            },
+            {
+              "id": "aspect_mult2",
+              "title": "aspect_mult2"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "scaler",
+          "title": "Video scaler",
+          "kind": "select",
+          "default": "nn4x",
+          "choices": [
+            {
+              "id": "none",
+              "title": "none"
+            },
+            {
+              "id": "hq2x",
+              "title": "hq2x"
+            },
+            {
+              "id": "hq3x",
+              "title": "hq3x"
+            },
+            {
+              "id": "hq4x",
+              "title": "hq4x"
+            },
+            {
+              "id": "scale2x",
+              "title": "scale2x"
+            },
+            {
+              "id": "scale3x",
+              "title": "scale3x"
+            },
+            {
+              "id": "scale4x",
+              "title": "scale4x"
+            },
+            {
+              "id": "2xsai",
+              "title": "2xsai"
+            },
+            {
+              "id": "super2xsai",
+              "title": "super2xsai"
+            },
+            {
+              "id": "supereagle",
+              "title": "supereagle"
+            },
+            {
+              "id": "nn2x",
+              "title": "nn2x"
+            },
+            {
+              "id": "nn3x",
+              "title": "nn3x"
+            },
+            {
+              "id": "nn4x",
+              "title": "nn4x"
+            },
+            {
+              "id": "nny2x",
+              "title": "nny2x"
+            },
+            {
+              "id": "nny3x",
+              "title": "nny3x"
+            },
+            {
+              "id": "nny4x",
+              "title": "nny4x"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "sound_device",
+          "title": "Sound device",
+          "kind": "text",
+          "default": "default",
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Fullscreen resolution",
+          "kind": "text",
+          "placeholder": "Optional WIDTHxHEIGHT",
+          "scope": "shared"
+        },
+        {
+          "id": "controller_config",
+          "title": "Controller configuration file",
+          "kind": "file",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

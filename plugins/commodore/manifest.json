@@ -1,0 +1,1066 @@
+{
+  "id": "org.rubbris.commodore",
+  "name": "Commodore / Amiga",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-commodore",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.commodore:vice",
+      "name": "Commodore games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "machine",
+          "title": "Machine",
+          "kind": "select",
+          "default": "c64",
+          "choices": [
+            {
+              "id": "c64",
+              "title": "Commodore 64"
+            },
+            {
+              "id": "c128",
+              "title": "Commodore 128"
+            },
+            {
+              "id": "vic20",
+              "title": "Commodore VIC20"
+            },
+            {
+              "id": "pet",
+              "title": "Commodore PET"
+            },
+            {
+              "id": "plus4",
+              "title": "Commodore Plus/4"
+            },
+            {
+              "id": "cbmii",
+              "title": "Commodore CBM II"
+            }
+          ],
+          "scope": "game"
+        },
+        {
+          "id": "joy",
+          "title": "Use joysticks",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "double",
+          "title": "Double window size",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "aspect_ratio",
+          "title": "Preserve aspect ratio",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "drivesound",
+          "title": "Emulate disk drive sound",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "renderer",
+          "title": "Graphics renderer",
+          "kind": "select",
+          "default": "opengl",
+          "choices": [
+            {
+              "id": "opengl",
+              "title": "OpenGL"
+            },
+            {
+              "id": "software",
+              "title": "Software"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "vice"
+    },
+    {
+      "id": "org.rubbris.commodore:fsuae",
+      "name": "Amiga / CD32 / CDTV games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "Boot disk",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "disks",
+          "title": "Additional floppies (one absolute path per line)",
+          "kind": "text",
+          "scope": "game"
+        },
+        {
+          "id": "cdrom_image",
+          "title": "CD-ROM image",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "platform",
+          "title": "Amiga model",
+          "kind": "select",
+          "default": "A500",
+          "choices": [
+            {
+              "id": "A500",
+              "title": "A500"
+            },
+            {
+              "id": "A500+",
+              "title": "A500+"
+            },
+            {
+              "id": "A600",
+              "title": "A600"
+            },
+            {
+              "id": "A1200",
+              "title": "A1200"
+            },
+            {
+              "id": "A3000",
+              "title": "A3000"
+            },
+            {
+              "id": "A4000",
+              "title": "A4000"
+            },
+            {
+              "id": "A1000",
+              "title": "A1000"
+            },
+            {
+              "id": "CD32",
+              "title": "CD32"
+            },
+            {
+              "id": "CDTV",
+              "title": "CDTV"
+            }
+          ],
+          "scope": "game"
+        },
+        {
+          "id": "kickstart_file",
+          "title": "Kickstart ROM",
+          "kind": "file",
+          "scope": "shared"
+        },
+        {
+          "id": "kickstart_ext_file",
+          "title": "Extended Kickstart ROM",
+          "kind": "file",
+          "scope": "shared"
+        },
+        {
+          "id": "gfx_fullscreen_amiga",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "scanlines",
+          "title": "Scanlines",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "jitcompiler",
+          "title": "JIT compiler",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "bsdsocket",
+          "title": "BSD socket library",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "gamemode",
+          "title": "Disable emulator GameMode",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "govwarning",
+          "title": "Disable CPU governor warning",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "cpumodel",
+          "title": "CPU",
+          "kind": "select",
+          "default": "auto",
+          "choices": [
+            {
+              "id": "auto",
+              "title": "auto"
+            },
+            {
+              "id": "68000",
+              "title": "68000"
+            },
+            {
+              "id": "68010",
+              "title": "68010"
+            },
+            {
+              "id": "68EC020",
+              "title": "68EC020"
+            },
+            {
+              "id": "68020",
+              "title": "68020"
+            },
+            {
+              "id": "68EC030",
+              "title": "68EC030"
+            },
+            {
+              "id": "68030",
+              "title": "68030"
+            },
+            {
+              "id": "68EC040",
+              "title": "68EC040"
+            },
+            {
+              "id": "68LC040",
+              "title": "68LC040"
+            },
+            {
+              "id": "68040-NOMMU",
+              "title": "68040-NOMMU"
+            },
+            {
+              "id": "68040",
+              "title": "68040"
+            },
+            {
+              "id": "68EC060",
+              "title": "68EC060"
+            },
+            {
+              "id": "68LC060",
+              "title": "68LC060"
+            },
+            {
+              "id": "68060-NOMMU",
+              "title": "68060-NOMMU"
+            },
+            {
+              "id": "68060",
+              "title": "68060"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "fmemory",
+          "title": "Fast memory (KiB)",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "1024",
+              "title": "1024"
+            },
+            {
+              "id": "2048",
+              "title": "2048"
+            },
+            {
+              "id": "4096",
+              "title": "4096"
+            },
+            {
+              "id": "8192",
+              "title": "8192"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "ziiimem",
+          "title": "Zorro III RAM (KiB)",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "1024",
+              "title": "1024"
+            },
+            {
+              "id": "2048",
+              "title": "2048"
+            },
+            {
+              "id": "4096",
+              "title": "4096"
+            },
+            {
+              "id": "8192",
+              "title": "8192"
+            },
+            {
+              "id": "16384",
+              "title": "16384"
+            },
+            {
+              "id": "32768",
+              "title": "32768"
+            },
+            {
+              "id": "65536",
+              "title": "65536"
+            },
+            {
+              "id": "131072",
+              "title": "131072"
+            },
+            {
+              "id": "262144",
+              "title": "262144"
+            },
+            {
+              "id": "393216",
+              "title": "393216"
+            },
+            {
+              "id": "524288",
+              "title": "524288"
+            },
+            {
+              "id": "786432",
+              "title": "786432"
+            },
+            {
+              "id": "1048576",
+              "title": "1048576"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "fdvolume",
+          "title": "Floppy drive volume",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "25",
+              "title": "25"
+            },
+            {
+              "id": "50",
+              "title": "50"
+            },
+            {
+              "id": "75",
+              "title": "75"
+            },
+            {
+              "id": "100",
+              "title": "100"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "fdspeed",
+          "title": "Floppy drive speed",
+          "kind": "select",
+          "default": "100",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "100",
+              "title": "100"
+            },
+            {
+              "id": "200",
+              "title": "200"
+            },
+            {
+              "id": "400",
+              "title": "400"
+            },
+            {
+              "id": "800",
+              "title": "800"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "grafixcard",
+          "title": "Graphics card",
+          "kind": "select",
+          "default": "None",
+          "choices": [
+            {
+              "id": "None",
+              "title": "None"
+            },
+            {
+              "id": "uaegfx",
+              "title": "uaegfx"
+            },
+            {
+              "id": "uaegfx-z2",
+              "title": "uaegfx-z2"
+            },
+            {
+              "id": "uaegfx-z3",
+              "title": "uaegfx-z3"
+            },
+            {
+              "id": "picasso-ii",
+              "title": "picasso-ii"
+            },
+            {
+              "id": "picasso-ii+",
+              "title": "picasso-ii+"
+            },
+            {
+              "id": "picasso-iv",
+              "title": "picasso-iv"
+            },
+            {
+              "id": "picasso-iv-z2",
+              "title": "picasso-iv-z2"
+            },
+            {
+              "id": "picasso-iv-z3",
+              "title": "picasso-iv-z3"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "grafixmemory",
+          "title": "Graphics RAM (KiB)",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "1024",
+              "title": "1024"
+            },
+            {
+              "id": "2048",
+              "title": "2048"
+            },
+            {
+              "id": "4096",
+              "title": "4096"
+            },
+            {
+              "id": "8192",
+              "title": "8192"
+            },
+            {
+              "id": "16384",
+              "title": "16384"
+            },
+            {
+              "id": "32768",
+              "title": "32768"
+            },
+            {
+              "id": "65536",
+              "title": "65536"
+            },
+            {
+              "id": "131072",
+              "title": "131072"
+            },
+            {
+              "id": "262144",
+              "title": "262144"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "fsuae"
+    }
+  ],
+  "resources": [
+    {
+      "id": "vice",
+      "title": "VICE",
+      "source": "lutris",
+      "runner": "vice",
+      "types": [
+        "vice"
+      ],
+      "executables": [
+        "vice/bin/x64",
+        "bin/x64",
+        "x64",
+        "x64sc"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/vice/"
+    },
+    {
+      "id": "fsuae",
+      "title": "FS-UAE",
+      "source": "lutris",
+      "runner": "fsuae",
+      "types": [
+        "fsuae"
+      ],
+      "executables": [
+        "fs-uae/fs-uae",
+        "fs-uae/bin/fs-uae",
+        "bin/fs-uae",
+        "fs-uae"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/fsuae/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_vice",
+      "title": "VICE",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "joy",
+          "title": "Use joysticks",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "double",
+          "title": "Double window size",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "aspect_ratio",
+          "title": "Preserve aspect ratio",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "drivesound",
+          "title": "Emulate disk drive sound",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "renderer",
+          "title": "Graphics renderer",
+          "kind": "select",
+          "default": "opengl",
+          "choices": [
+            {
+              "id": "opengl",
+              "title": "OpenGL"
+            },
+            {
+              "id": "software",
+              "title": "Software"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_fsuae",
+      "title": "FS-UAE",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "kickstart_file",
+          "title": "Kickstart ROM",
+          "kind": "file",
+          "scope": "shared"
+        },
+        {
+          "id": "kickstart_ext_file",
+          "title": "Extended Kickstart ROM",
+          "kind": "file",
+          "scope": "shared"
+        },
+        {
+          "id": "gfx_fullscreen_amiga",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "scanlines",
+          "title": "Scanlines",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "jitcompiler",
+          "title": "JIT compiler",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "bsdsocket",
+          "title": "BSD socket library",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "gamemode",
+          "title": "Disable emulator GameMode",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "govwarning",
+          "title": "Disable CPU governor warning",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "cpumodel",
+          "title": "CPU",
+          "kind": "select",
+          "default": "auto",
+          "choices": [
+            {
+              "id": "auto",
+              "title": "auto"
+            },
+            {
+              "id": "68000",
+              "title": "68000"
+            },
+            {
+              "id": "68010",
+              "title": "68010"
+            },
+            {
+              "id": "68EC020",
+              "title": "68EC020"
+            },
+            {
+              "id": "68020",
+              "title": "68020"
+            },
+            {
+              "id": "68EC030",
+              "title": "68EC030"
+            },
+            {
+              "id": "68030",
+              "title": "68030"
+            },
+            {
+              "id": "68EC040",
+              "title": "68EC040"
+            },
+            {
+              "id": "68LC040",
+              "title": "68LC040"
+            },
+            {
+              "id": "68040-NOMMU",
+              "title": "68040-NOMMU"
+            },
+            {
+              "id": "68040",
+              "title": "68040"
+            },
+            {
+              "id": "68EC060",
+              "title": "68EC060"
+            },
+            {
+              "id": "68LC060",
+              "title": "68LC060"
+            },
+            {
+              "id": "68060-NOMMU",
+              "title": "68060-NOMMU"
+            },
+            {
+              "id": "68060",
+              "title": "68060"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "fmemory",
+          "title": "Fast memory (KiB)",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "1024",
+              "title": "1024"
+            },
+            {
+              "id": "2048",
+              "title": "2048"
+            },
+            {
+              "id": "4096",
+              "title": "4096"
+            },
+            {
+              "id": "8192",
+              "title": "8192"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "ziiimem",
+          "title": "Zorro III RAM (KiB)",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "1024",
+              "title": "1024"
+            },
+            {
+              "id": "2048",
+              "title": "2048"
+            },
+            {
+              "id": "4096",
+              "title": "4096"
+            },
+            {
+              "id": "8192",
+              "title": "8192"
+            },
+            {
+              "id": "16384",
+              "title": "16384"
+            },
+            {
+              "id": "32768",
+              "title": "32768"
+            },
+            {
+              "id": "65536",
+              "title": "65536"
+            },
+            {
+              "id": "131072",
+              "title": "131072"
+            },
+            {
+              "id": "262144",
+              "title": "262144"
+            },
+            {
+              "id": "393216",
+              "title": "393216"
+            },
+            {
+              "id": "524288",
+              "title": "524288"
+            },
+            {
+              "id": "786432",
+              "title": "786432"
+            },
+            {
+              "id": "1048576",
+              "title": "1048576"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "fdvolume",
+          "title": "Floppy drive volume",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "25",
+              "title": "25"
+            },
+            {
+              "id": "50",
+              "title": "50"
+            },
+            {
+              "id": "75",
+              "title": "75"
+            },
+            {
+              "id": "100",
+              "title": "100"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "fdspeed",
+          "title": "Floppy drive speed",
+          "kind": "select",
+          "default": "100",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "100",
+              "title": "100"
+            },
+            {
+              "id": "200",
+              "title": "200"
+            },
+            {
+              "id": "400",
+              "title": "400"
+            },
+            {
+              "id": "800",
+              "title": "800"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "grafixcard",
+          "title": "Graphics card",
+          "kind": "select",
+          "default": "None",
+          "choices": [
+            {
+              "id": "None",
+              "title": "None"
+            },
+            {
+              "id": "uaegfx",
+              "title": "uaegfx"
+            },
+            {
+              "id": "uaegfx-z2",
+              "title": "uaegfx-z2"
+            },
+            {
+              "id": "uaegfx-z3",
+              "title": "uaegfx-z3"
+            },
+            {
+              "id": "picasso-ii",
+              "title": "picasso-ii"
+            },
+            {
+              "id": "picasso-ii+",
+              "title": "picasso-ii+"
+            },
+            {
+              "id": "picasso-iv",
+              "title": "picasso-iv"
+            },
+            {
+              "id": "picasso-iv-z2",
+              "title": "picasso-iv-z2"
+            },
+            {
+              "id": "picasso-iv-z3",
+              "title": "picasso-iv-z3"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "grafixmemory",
+          "title": "Graphics RAM (KiB)",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "0"
+            },
+            {
+              "id": "1024",
+              "title": "1024"
+            },
+            {
+              "id": "2048",
+              "title": "2048"
+            },
+            {
+              "id": "4096",
+              "title": "4096"
+            },
+            {
+              "id": "8192",
+              "title": "8192"
+            },
+            {
+              "id": "16384",
+              "title": "16384"
+            },
+            {
+              "id": "32768",
+              "title": "32768"
+            },
+            {
+              "id": "65536",
+              "title": "65536"
+            },
+            {
+              "id": "131072",
+              "title": "131072"
+            },
+            {
+              "id": "262144",
+              "title": "262144"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

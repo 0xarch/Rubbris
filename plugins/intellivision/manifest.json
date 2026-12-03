@@ -1,0 +1,178 @@
+{
+  "id": "org.rubbris.intellivision",
+  "name": "Intellivision",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-intellivision",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.intellivision:jzintv",
+      "name": "Intellivision games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "rom",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "bios_path",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Resolution",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "320 x 200"
+            },
+            {
+              "id": "1",
+              "title": "640 x 480"
+            },
+            {
+              "id": "5",
+              "title": "800 x 400"
+            },
+            {
+              "id": "2",
+              "title": "800 x 600"
+            },
+            {
+              "id": "3",
+              "title": "1024 x 768"
+            },
+            {
+              "id": "4",
+              "title": "1680 x 1050"
+            },
+            {
+              "id": "6",
+              "title": "1600 x 1200"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "jzintv"
+    }
+  ],
+  "resources": [
+    {
+      "id": "jzintv",
+      "title": "jzIntv",
+      "source": "lutris",
+      "runner": "jzintv",
+      "types": [
+        "jzintv"
+      ],
+      "executables": [
+        "jzintv/bin/jzintv",
+        "bin/jzintv",
+        "jzintv"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/jzintv/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_jzintv",
+      "title": "jzIntv",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "bios_path",
+          "title": "BIOS directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "resolution",
+          "title": "Resolution",
+          "kind": "select",
+          "default": "0",
+          "choices": [
+            {
+              "id": "0",
+              "title": "320 x 200"
+            },
+            {
+              "id": "1",
+              "title": "640 x 480"
+            },
+            {
+              "id": "5",
+              "title": "800 x 400"
+            },
+            {
+              "id": "2",
+              "title": "800 x 600"
+            },
+            {
+              "id": "3",
+              "title": "1024 x 768"
+            },
+            {
+              "id": "4",
+              "title": "1680 x 1050"
+            },
+            {
+              "id": "6",
+              "title": "1600 x 1200"
+            }
+          ],
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

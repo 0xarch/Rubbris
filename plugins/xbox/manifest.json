@@ -1,0 +1,301 @@
+{
+  "id": "org.rubbris.xbox",
+  "name": "Xbox Consoles",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-xbox",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.xbox:xemu",
+      "name": "Microsoft Xbox · xemu",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "DVD image file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "xemu"
+    },
+    {
+      "id": "org.rubbris.xbox:xenia",
+      "name": "Microsoft Xbox 360 · Xenia",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Xenia Windows executable",
+          "kind": "file",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "Game file (.xex or .iso)",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "wine_mode",
+          "title": "Compatibility mode",
+          "kind": "select",
+          "default": "wine",
+          "choices": [
+            {
+              "id": "wine",
+              "title": "Standard Wine"
+            },
+            {
+              "id": "umu",
+              "title": "Proton via UMU"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "wine",
+          "title": "Wine executable",
+          "kind": "text",
+          "default": "wine",
+          "scope": "shared"
+        },
+        {
+          "id": "prefix",
+          "title": "64-bit Wine prefix",
+          "kind": "directory",
+          "scope": "game"
+        },
+        {
+          "id": "proton_path",
+          "title": "Proton directory or GE-Proton selector",
+          "kind": "text",
+          "default": "GE-Proton",
+          "scope": "shared"
+        },
+        {
+          "id": "umu_program",
+          "title": "UMU executable",
+          "kind": "text",
+          "default": "umu-run",
+          "scope": "shared"
+        },
+        {
+          "id": "game_id",
+          "title": "UMU game ID",
+          "kind": "text",
+          "default": "umu-default",
+          "scope": "game"
+        },
+        {
+          "id": "store",
+          "title": "Source store",
+          "kind": "text",
+          "scope": "game"
+        },
+        {
+          "id": "allow_prefix_conversion",
+          "title": "Allow converting an existing Wine prefix",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "xenia"
+    }
+  ],
+  "resources": [
+    {
+      "id": "xemu",
+      "title": "xemu",
+      "source": "lutris",
+      "runner": "xemu",
+      "types": [
+        "xemu"
+      ],
+      "executables": [
+        "xemu*.AppImage",
+        "xemu-v0.7.111-x86_64.AppImage",
+        "xemu/xemu",
+        "xemu"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/xemu/"
+    },
+    {
+      "id": "xenia",
+      "title": "Xenia Canary (Wine)",
+      "source": "github",
+      "runner": "xenia",
+      "types": [
+        "xenia"
+      ],
+      "executables": [
+        "xenia_canary.exe"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "repository": "xenia-canary/xenia-canary",
+      "asset_filters": [
+        "xenia_canary_windows.7z"
+      ],
+      "website": "https://github.com/xenia-canary/xenia-canary",
+      "description": "Runs the Windows build through the configured Wine or Proton compatibility tool."
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_xemu",
+      "title": "xemu",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_xenia",
+      "title": "Xenia Canary (Wine)",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Xenia Windows executable",
+          "kind": "file",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "wine_mode",
+          "title": "Compatibility mode",
+          "kind": "select",
+          "default": "wine",
+          "choices": [
+            {
+              "id": "wine",
+              "title": "Standard Wine"
+            },
+            {
+              "id": "umu",
+              "title": "Proton via UMU"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "wine",
+          "title": "Wine executable",
+          "kind": "text",
+          "default": "wine",
+          "scope": "shared"
+        },
+        {
+          "id": "proton_path",
+          "title": "Proton directory or GE-Proton selector",
+          "kind": "text",
+          "default": "GE-Proton",
+          "scope": "shared"
+        },
+        {
+          "id": "umu_program",
+          "title": "UMU executable",
+          "kind": "text",
+          "default": "umu-run",
+          "scope": "shared"
+        },
+        {
+          "id": "allow_prefix_conversion",
+          "title": "Allow converting an existing Wine prefix",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

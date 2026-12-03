@@ -1,0 +1,48 @@
+{
+  "id": "org.rubbris.steam",
+  "name": "Steam",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-steam",
+  "capabilities": [
+    "games",
+    "imports",
+    "launch"
+  ],
+  "access": [
+    "local-files",
+    "processes"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.steam:steam",
+      "name": "Steam games",
+      "icon": "steam-symbolic",
+      "fields": [
+        {
+          "id": "external_id",
+          "title": "Steam App ID",
+          "kind": "text",
+          "placeholder": "Numeric Steam App ID"
+        }
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "id": "library",
+      "title": "Steam",
+      "description": "Read locally installed games and launch them using the Steam client in PATH. Steam manages game execution, stopping, and playtime.",
+      "action": "imports.scan",
+      "fields": [
+        {
+          "id": "root",
+          "title": "Steam directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to detect automatically, or specify a Steam root directory containing steamapps"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6162 @@
+{
+  "id": "org.rubbris.retroarch",
+  "name": "RetroArch",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-retroarch",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.retroarch:libretro",
+      "name": "Libretro games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "config_directory",
+          "title": "Custom Configuration Directory",
+          "kind": "directory",
+          "placeholder": "Leave blank to use the emulator’s normal configuration",
+          "scope": "game"
+        },
+        {
+          "id": "platform",
+          "title": "Platform",
+          "kind": "select",
+          "default": "2048 Game Clone",
+          "choices": [
+            {
+              "id": "2048 Game Clone",
+              "title": "2048 Game Clone"
+            },
+            {
+              "id": "3D Engine",
+              "title": "3D Engine"
+            },
+            {
+              "id": "3DO",
+              "title": "3DO"
+            },
+            {
+              "id": "3DS",
+              "title": "3DS"
+            },
+            {
+              "id": "Advanced Test Core",
+              "title": "Advanced Test Core"
+            },
+            {
+              "id": "Amiga",
+              "title": "Amiga"
+            },
+            {
+              "id": "Arcade (various)",
+              "title": "Arcade (various)"
+            },
+            {
+              "id": "Atari 2600",
+              "title": "Atari 2600"
+            },
+            {
+              "id": "Atari 5200",
+              "title": "Atari 5200"
+            },
+            {
+              "id": "Atari 7800",
+              "title": "Atari 7800"
+            },
+            {
+              "id": "Atari ST/STE/TT/Falcon",
+              "title": "Atari ST/STE/TT/Falcon"
+            },
+            {
+              "id": "BK-0010/BK-0011(M)",
+              "title": "BK-0010/BK-0011(M)"
+            },
+            {
+              "id": "C128",
+              "title": "C128"
+            },
+            {
+              "id": "C64",
+              "title": "C64"
+            },
+            {
+              "id": "C64 SuperCPU",
+              "title": "C64 SuperCPU"
+            },
+            {
+              "id": "Cave Story Game Engine",
+              "title": "Cave Story Game Engine"
+            },
+            {
+              "id": "CBM-5x0",
+              "title": "CBM-5x0"
+            },
+            {
+              "id": "CBM-II",
+              "title": "CBM-II"
+            },
+            {
+              "id": "ChaiLove",
+              "title": "ChaiLove"
+            },
+            {
+              "id": "CHIP-8",
+              "title": "CHIP-8"
+            },
+            {
+              "id": "Classic Tomb Raider engine",
+              "title": "Classic Tomb Raider engine"
+            },
+            {
+              "id": "ColecoVision",
+              "title": "ColecoVision"
+            },
+            {
+              "id": "Commodore Amiga",
+              "title": "Commodore Amiga"
+            },
+            {
+              "id": "CPC",
+              "title": "CPC"
+            },
+            {
+              "id": "CP System I",
+              "title": "CP System I"
+            },
+            {
+              "id": "CP System II",
+              "title": "CP System II"
+            },
+            {
+              "id": "CP System III",
+              "title": "CP System III"
+            },
+            {
+              "id": "Cruzes",
+              "title": "Cruzes"
+            },
+            {
+              "id": "Dinothawr Game Engine",
+              "title": "Dinothawr Game Engine"
+            },
+            {
+              "id": "Doom 3 Game Engine",
+              "title": "Doom 3 Game Engine"
+            },
+            {
+              "id": "Doom 3 XP Game Engine",
+              "title": "Doom 3 XP Game Engine"
+            },
+            {
+              "id": "DOOM Game Engine",
+              "title": "DOOM Game Engine"
+            },
+            {
+              "id": "DOS",
+              "title": "DOS"
+            },
+            {
+              "id": "DS",
+              "title": "DS"
+            },
+            {
+              "id": "FFmpeg",
+              "title": "FFmpeg"
+            },
+            {
+              "id": "Flashback Game Engine",
+              "title": "Flashback Game Engine"
+            },
+            {
+              "id": "FreeChaF",
+              "title": "FreeChaF"
+            },
+            {
+              "id": "Game Boy Advance",
+              "title": "Game Boy Advance"
+            },
+            {
+              "id": "Game Boy/Game Boy Color",
+              "title": "Game Boy/Game Boy Color"
+            },
+            {
+              "id": "Game Boy/Game Boy Color/Game Boy Advance",
+              "title": "Game Boy/Game Boy Color/Game Boy Advance"
+            },
+            {
+              "id": "GameCube / Wii",
+              "title": "GameCube / Wii"
+            },
+            {
+              "id": "Game engine",
+              "title": "Game engine"
+            },
+            {
+              "id": "Handheld Electronic",
+              "title": "Handheld Electronic"
+            },
+            {
+              "id": "Intellivision",
+              "title": "Intellivision"
+            },
+            {
+              "id": "J2ME",
+              "title": "J2ME"
+            },
+            {
+              "id": "Jaguar",
+              "title": "Jaguar"
+            },
+            {
+              "id": "Java ME",
+              "title": "Java ME"
+            },
+            {
+              "id": "LowRes NX",
+              "title": "LowRes NX"
+            },
+            {
+              "id": "Lutro",
+              "title": "Lutro"
+            },
+            {
+              "id": "Lynx",
+              "title": "Lynx"
+            },
+            {
+              "id": "Magnavox Odyssey2 / Phillips Videopac+",
+              "title": "Magnavox Odyssey2 / Phillips Videopac+"
+            },
+            {
+              "id": "Mega Duck",
+              "title": "Mega Duck"
+            },
+            {
+              "id": "Minecraft Game Clone",
+              "title": "Minecraft Game Clone"
+            },
+            {
+              "id": "Moonlight",
+              "title": "Moonlight"
+            },
+            {
+              "id": "MPV",
+              "title": "MPV"
+            },
+            {
+              "id": "Mr.Boom",
+              "title": "Mr.Boom"
+            },
+            {
+              "id": "MSX",
+              "title": "MSX"
+            },
+            {
+              "id": "MSX/SVI/ColecoVision/SG-1000",
+              "title": "MSX/SVI/ColecoVision/SG-1000"
+            },
+            {
+              "id": "Multi (various)",
+              "title": "Multi (various)"
+            },
+            {
+              "id": "Music",
+              "title": "Music"
+            },
+            {
+              "id": "Neo Geo",
+              "title": "Neo Geo"
+            },
+            {
+              "id": "Neo Geo Pocket (Color)",
+              "title": "Neo Geo Pocket (Color)"
+            },
+            {
+              "id": "Nintendo 64",
+              "title": "Nintendo 64"
+            },
+            {
+              "id": "Nintendo DS",
+              "title": "Nintendo DS"
+            },
+            {
+              "id": "Nintendo Entertainment System",
+              "title": "Nintendo Entertainment System"
+            },
+            {
+              "id": "Oberon RISC machine",
+              "title": "Oberon RISC machine"
+            },
+            {
+              "id": "Outrun Game Engine",
+              "title": "Outrun Game Engine"
+            },
+            {
+              "id": "Palm OS",
+              "title": "Palm OS"
+            },
+            {
+              "id": "PC",
+              "title": "PC"
+            },
+            {
+              "id": "PC-8000 / PC-8800 series",
+              "title": "PC-8000 / PC-8800 series"
+            },
+            {
+              "id": "PC-98",
+              "title": "PC-98"
+            },
+            {
+              "id": "PC Engine/PCE-CD",
+              "title": "PC Engine/PCE-CD"
+            },
+            {
+              "id": "PC Engine SuperGrafx",
+              "title": "PC Engine SuperGrafx"
+            },
+            {
+              "id": "PC Engine/SuperGrafx/CD",
+              "title": "PC Engine/SuperGrafx/CD"
+            },
+            {
+              "id": "PC-FX",
+              "title": "PC-FX"
+            },
+            {
+              "id": "PET",
+              "title": "PET"
+            },
+            {
+              "id": "Physics Toy",
+              "title": "Physics Toy"
+            },
+            {
+              "id": "PICO8",
+              "title": "PICO8"
+            },
+            {
+              "id": "PlayStation",
+              "title": "PlayStation"
+            },
+            {
+              "id": "PLUS/4",
+              "title": "PLUS/4"
+            },
+            {
+              "id": "Pokemon Mini",
+              "title": "Pokemon Mini"
+            },
+            {
+              "id": "Pong Game Clone",
+              "title": "Pong Game Clone"
+            },
+            {
+              "id": "PSP",
+              "title": "PSP"
+            },
+            {
+              "id": "Quake 3 Game Engine",
+              "title": "Quake 3 Game Engine"
+            },
+            {
+              "id": "Quake Game Engine",
+              "title": "Quake Game Engine"
+            },
+            {
+              "id": "Quake II Game Engine",
+              "title": "Quake II Game Engine"
+            },
+            {
+              "id": "Redbook",
+              "title": "Redbook"
+            },
+            {
+              "id": "Rick Dangerous Game Engine",
+              "title": "Rick Dangerous Game Engine"
+            },
+            {
+              "id": "RPG Maker 2000/2003 Game Engine",
+              "title": "RPG Maker 2000/2003 Game Engine"
+            },
+            {
+              "id": "SAM coupe",
+              "title": "SAM coupe"
+            },
+            {
+              "id": "Saturn",
+              "title": "Saturn"
+            },
+            {
+              "id": "Sega 8/16-bit + 32X (Various)",
+              "title": "Sega 8/16-bit + 32X (Various)"
+            },
+            {
+              "id": "Sega 8/16-bit (Various)",
+              "title": "Sega 8/16-bit (Various)"
+            },
+            {
+              "id": "Sega 8-bit",
+              "title": "Sega 8-bit"
+            },
+            {
+              "id": "Sega 8-bit (MS/GG/SG-1000)",
+              "title": "Sega 8-bit (MS/GG/SG-1000)"
+            },
+            {
+              "id": "Sega Dreamcast",
+              "title": "Sega Dreamcast"
+            },
+            {
+              "id": "Sega Genesis",
+              "title": "Sega Genesis"
+            },
+            {
+              "id": "Sega Master System",
+              "title": "Sega Master System"
+            },
+            {
+              "id": "SEGA Visual Memory Unit",
+              "title": "SEGA Visual Memory Unit"
+            },
+            {
+              "id": "Sharp X1",
+              "title": "Sharp X1"
+            },
+            {
+              "id": "Sharp X68000",
+              "title": "Sharp X68000"
+            },
+            {
+              "id": "SNK Neo Geo CD",
+              "title": "SNK Neo Geo CD"
+            },
+            {
+              "id": "Sony PlayStation 2",
+              "title": "Sony PlayStation 2"
+            },
+            {
+              "id": "Super Nintendo Entertainment System",
+              "title": "Super Nintendo Entertainment System"
+            },
+            {
+              "id": "Super Nintendo Entertainment System / Game Boy / Game Boy Color",
+              "title": "Super Nintendo Entertainment System / Game Boy / Game Boy Color"
+            },
+            {
+              "id": "Supervision",
+              "title": "Supervision"
+            },
+            {
+              "id": "Test for netplay",
+              "title": "Test for netplay"
+            },
+            {
+              "id": "Thomson MO/TO",
+              "title": "Thomson MO/TO"
+            },
+            {
+              "id": "TIC-80",
+              "title": "TIC-80"
+            },
+            {
+              "id": "Tyrian Game Engine",
+              "title": "Tyrian Game Engine"
+            },
+            {
+              "id": "Uzebox",
+              "title": "Uzebox"
+            },
+            {
+              "id": "Vectrex",
+              "title": "Vectrex"
+            },
+            {
+              "id": "VIC-20",
+              "title": "VIC-20"
+            },
+            {
+              "id": "Virtual Boy",
+              "title": "Virtual Boy"
+            },
+            {
+              "id": "Wolfenstein 3D Game Engine",
+              "title": "Wolfenstein 3D Game Engine"
+            },
+            {
+              "id": "WonderSwan/Color",
+              "title": "WonderSwan/Color"
+            },
+            {
+              "id": "Xbox",
+              "title": "Xbox"
+            },
+            {
+              "id": "ZX81",
+              "title": "ZX81"
+            },
+            {
+              "id": "ZX Spectrum (various)",
+              "title": "ZX Spectrum (various)"
+            }
+          ],
+          "scope": "game"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "core",
+          "title": "Libretro core library",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "core_directory",
+          "title": "Libretro core directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "config_file",
+          "title": "Base configuration file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "system_directory",
+          "title": "BIOS and firmware directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "verbose",
+          "title": "Verbose logging",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "retroarch"
+    }
+  ],
+  "services": [
+    "services.libretro.prepare"
+  ],
+  "resources": [
+    {
+      "id": "retroarch",
+      "title": "RetroArch",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage",
+        "RetroArch-Linux-x86_64.AppImage",
+        "retroarch"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://www.retroarch.com/",
+      "url": "https://buildbot.libretro.com/stable/1.22.2/linux/x86_64/RetroArch.7z",
+      "version": "1.22.2"
+    },
+    {
+      "id": "2048",
+      "title": "Libretro · 2048",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "2048_libretro.so",
+        "cores/2048_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/2048_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "3dengine",
+      "title": "Libretro · 3dengine",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "3dengine_libretro.so",
+        "cores/3dengine_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/3dengine_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "81",
+      "title": "Libretro · 81",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "81_libretro.so",
+        "cores/81_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/81_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "DoubleCherryGB",
+      "title": "Libretro · DoubleCherryGB",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "DoubleCherryGB_libretro.so",
+        "cores/DoubleCherryGB_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/DoubleCherryGB_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "a5200",
+      "title": "Libretro · a5200",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "a5200_libretro.so",
+        "cores/a5200_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/a5200_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "amiarcadia",
+      "title": "Libretro · amiarcadia",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "amiarcadia_libretro.so",
+        "cores/amiarcadia_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/amiarcadia_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "amiberry",
+      "title": "Libretro · amiberry",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "amiberry_libretro.so",
+        "cores/amiberry_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/amiberry_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "anarch",
+      "title": "Libretro · anarch",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "anarch_libretro.so",
+        "cores/anarch_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/anarch_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "applewin",
+      "title": "Libretro · applewin",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "applewin_libretro.so",
+        "cores/applewin_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/applewin_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "ardens",
+      "title": "Libretro · ardens",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "ardens_libretro.so",
+        "cores/ardens_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/ardens_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "arduous",
+      "title": "Libretro · arduous",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "arduous_libretro.so",
+        "cores/arduous_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/arduous_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "atari800",
+      "title": "Libretro · atari800",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "atari800_libretro.so",
+        "cores/atari800_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/atari800_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "azahar",
+      "title": "Libretro · azahar",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "azahar_libretro.so",
+        "cores/azahar_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/azahar_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "b2",
+      "title": "Libretro · b2",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "b2_libretro.so",
+        "cores/b2_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/b2_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bbkemu",
+      "title": "Libretro · bbkemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bbkemu_libretro.so",
+        "cores/bbkemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bbkemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bennugd",
+      "title": "Libretro · bennugd",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bennugd_libretro.so",
+        "cores/bennugd_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bennugd_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bk",
+      "title": "Libretro · bk",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bk_libretro.so",
+        "cores/bk_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bk_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "blastem",
+      "title": "Libretro · blastem",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "blastem_libretro.so",
+        "cores/blastem_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/blastem_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bluemsx",
+      "title": "Libretro · bluemsx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bluemsx_libretro.so",
+        "cores/bluemsx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bluemsx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "boom3",
+      "title": "Libretro · boom3",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "boom3_libretro.so",
+        "cores/boom3_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/boom3_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "boom3_xp",
+      "title": "Libretro · boom3_xp",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "boom3_xp_libretro.so",
+        "cores/boom3_xp_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/boom3_xp_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes",
+      "title": "Libretro · bsnes",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes_libretro.so",
+        "cores/bsnes_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes-jg",
+      "title": "Libretro · bsnes-jg",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes-jg_libretro.so",
+        "cores/bsnes-jg_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes-jg_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes2014_accuracy",
+      "title": "Libretro · bsnes2014_accuracy",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes2014_accuracy_libretro.so",
+        "cores/bsnes2014_accuracy_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes2014_accuracy_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes2014_balanced",
+      "title": "Libretro · bsnes2014_balanced",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes2014_balanced_libretro.so",
+        "cores/bsnes2014_balanced_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes2014_balanced_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes2014_performance",
+      "title": "Libretro · bsnes2014_performance",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes2014_performance_libretro.so",
+        "cores/bsnes2014_performance_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes2014_performance_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes_cplusplus98",
+      "title": "Libretro · bsnes_cplusplus98",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes_cplusplus98_libretro.so",
+        "cores/bsnes_cplusplus98_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes_cplusplus98_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes_hd_beta",
+      "title": "Libretro · bsnes_hd_beta",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes_hd_beta_libretro.so",
+        "cores/bsnes_hd_beta_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes_hd_beta_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes_mercury_accuracy",
+      "title": "Libretro · bsnes_mercury_accuracy",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes_mercury_accuracy_libretro.so",
+        "cores/bsnes_mercury_accuracy_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes_mercury_accuracy_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes_mercury_balanced",
+      "title": "Libretro · bsnes_mercury_balanced",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes_mercury_balanced_libretro.so",
+        "cores/bsnes_mercury_balanced_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes_mercury_balanced_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "bsnes_mercury_performance",
+      "title": "Libretro · bsnes_mercury_performance",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "bsnes_mercury_performance_libretro.so",
+        "cores/bsnes_mercury_performance_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/bsnes_mercury_performance_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "cannonball",
+      "title": "Libretro · cannonball",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "cannonball_libretro.so",
+        "cores/cannonball_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/cannonball_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "cap32",
+      "title": "Libretro · cap32",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "cap32_libretro.so",
+        "cores/cap32_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/cap32_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "cdi2015",
+      "title": "Libretro · cdi2015",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "cdi2015_libretro.so",
+        "cores/cdi2015_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/cdi2015_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "cemu",
+      "title": "Libretro · cemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "cemu_libretro.so",
+        "cores/cemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/cemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "chailove",
+      "title": "Libretro · chailove",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "chailove_libretro.so",
+        "cores/chailove_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/chailove_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "citra",
+      "title": "Libretro · citra",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "citra_libretro.so",
+        "cores/citra_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/citra_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "citra2018",
+      "title": "Libretro · citra2018",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "citra2018_libretro.so",
+        "cores/citra2018_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/citra2018_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "clownmdemu",
+      "title": "Libretro · clownmdemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "clownmdemu_libretro.so",
+        "cores/clownmdemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/clownmdemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "coolbaremu",
+      "title": "Libretro · coolbaremu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "coolbaremu_libretro.so",
+        "cores/coolbaremu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/coolbaremu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "craft",
+      "title": "Libretro · craft",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "craft_libretro.so",
+        "cores/craft_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/craft_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "crocods",
+      "title": "Libretro · crocods",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "crocods_libretro.so",
+        "cores/crocods_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/crocods_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "desmume",
+      "title": "Libretro · desmume",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "desmume_libretro.so",
+        "cores/desmume_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/desmume_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "desmume2015",
+      "title": "Libretro · desmume2015",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "desmume2015_libretro.so",
+        "cores/desmume2015_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/desmume2015_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dice",
+      "title": "Libretro · dice",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dice_libretro.so",
+        "cores/dice_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dice_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dingooemu",
+      "title": "Libretro · dingooemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dingooemu_libretro.so",
+        "cores/dingooemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dingooemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dinothawr",
+      "title": "Libretro · dinothawr",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dinothawr_libretro.so",
+        "cores/dinothawr_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dinothawr_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dirksimple",
+      "title": "Libretro · dirksimple",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dirksimple_libretro.so",
+        "cores/dirksimple_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dirksimple_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dolphin",
+      "title": "Libretro · dolphin",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dolphin_libretro.so",
+        "cores/dolphin_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dolphin_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dosbox",
+      "title": "Libretro · dosbox",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dosbox_libretro.so",
+        "cores/dosbox_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dosbox_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dosbox_core",
+      "title": "Libretro · dosbox_core",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dosbox_core_libretro.so",
+        "cores/dosbox_core_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dosbox_core_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dosbox_pure",
+      "title": "Libretro · dosbox_pure",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dosbox_pure_libretro.so",
+        "cores/dosbox_pure_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dosbox_pure_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "dosbox_svn",
+      "title": "Libretro · dosbox_svn",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "dosbox_svn_libretro.so",
+        "cores/dosbox_svn_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/dosbox_svn_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "doukutsu_rs",
+      "title": "Libretro · doukutsu_rs",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "doukutsu_rs_libretro.so",
+        "cores/doukutsu_rs_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/doukutsu_rs_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "easyrpg",
+      "title": "Libretro · easyrpg",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "easyrpg_libretro.so",
+        "cores/easyrpg_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/easyrpg_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "ecwolf",
+      "title": "Libretro · ecwolf",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "ecwolf_libretro.so",
+        "cores/ecwolf_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/ecwolf_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "eduke32",
+      "title": "Libretro · eduke32",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "eduke32_libretro.so",
+        "cores/eduke32_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/eduke32_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "emuscv",
+      "title": "Libretro · emuscv",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "emuscv_libretro.so",
+        "cores/emuscv_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/emuscv_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "ep128emu_core",
+      "title": "Libretro · ep128emu_core",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "ep128emu_core_libretro.so",
+        "cores/ep128emu_core_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/ep128emu_core_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fbalpha",
+      "title": "Libretro · fbalpha",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fbalpha_libretro.so",
+        "cores/fbalpha_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fbalpha_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fbalpha2012",
+      "title": "Libretro · fbalpha2012",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fbalpha2012_libretro.so",
+        "cores/fbalpha2012_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fbalpha2012_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fbalpha2012_cps1",
+      "title": "Libretro · fbalpha2012_cps1",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fbalpha2012_cps1_libretro.so",
+        "cores/fbalpha2012_cps1_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fbalpha2012_cps1_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fbalpha2012_cps2",
+      "title": "Libretro · fbalpha2012_cps2",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fbalpha2012_cps2_libretro.so",
+        "cores/fbalpha2012_cps2_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fbalpha2012_cps2_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fbalpha2012_cps3",
+      "title": "Libretro · fbalpha2012_cps3",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fbalpha2012_cps3_libretro.so",
+        "cores/fbalpha2012_cps3_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fbalpha2012_cps3_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fbalpha2012_neogeo",
+      "title": "Libretro · fbalpha2012_neogeo",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fbalpha2012_neogeo_libretro.so",
+        "cores/fbalpha2012_neogeo_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fbalpha2012_neogeo_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fbneo",
+      "title": "Libretro · fbneo",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fbneo_libretro.so",
+        "cores/fbneo_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fbneo_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fceumm",
+      "title": "Libretro · fceumm",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fceumm_libretro.so",
+        "cores/fceumm_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fceumm_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fixgb",
+      "title": "Libretro · fixgb",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fixgb_libretro.so",
+        "cores/fixgb_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fixgb_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fixnes",
+      "title": "Libretro · fixnes",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fixnes_libretro.so",
+        "cores/fixnes_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fixnes_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "flashem",
+      "title": "Libretro · flashem",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "flashem_libretro.so",
+        "cores/flashem_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/flashem_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "flycast",
+      "title": "Libretro · flycast",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "flycast_libretro.so",
+        "cores/flycast_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/flycast_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fmsx",
+      "title": "Libretro · fmsx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fmsx_libretro.so",
+        "cores/fmsx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fmsx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "freechaf",
+      "title": "Libretro · freechaf",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "freechaf_libretro.so",
+        "cores/freechaf_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/freechaf_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "freeintv",
+      "title": "Libretro · freeintv",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "freeintv_libretro.so",
+        "cores/freeintv_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/freeintv_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "frodo",
+      "title": "Libretro · frodo",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "frodo_libretro.so",
+        "cores/frodo_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/frodo_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fsuae",
+      "title": "Libretro · fsuae",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fsuae_libretro.so",
+        "cores/fsuae_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fsuae_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "fuse",
+      "title": "Libretro · fuse",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "fuse_libretro.so",
+        "cores/fuse_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/fuse_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "galaksija",
+      "title": "Libretro · galaksija",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "galaksija_libretro.so",
+        "cores/galaksija_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/galaksija_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gam4980",
+      "title": "Libretro · gam4980",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gam4980_libretro.so",
+        "cores/gam4980_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gam4980_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gambatte",
+      "title": "Libretro · gambatte",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gambatte_libretro.so",
+        "cores/gambatte_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gambatte_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gametank",
+      "title": "Libretro · gametank",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gametank_libretro.so",
+        "cores/gametank_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gametank_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gearboy",
+      "title": "Libretro · gearboy",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gearboy_libretro.so",
+        "cores/gearboy_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gearboy_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gearcoleco",
+      "title": "Libretro · gearcoleco",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gearcoleco_libretro.so",
+        "cores/gearcoleco_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gearcoleco_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "geargrafx",
+      "title": "Libretro · geargrafx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "geargrafx_libretro.so",
+        "cores/geargrafx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/geargrafx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gearlynx",
+      "title": "Libretro · gearlynx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gearlynx_libretro.so",
+        "cores/gearlynx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gearlynx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gearsystem",
+      "title": "Libretro · gearsystem",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gearsystem_libretro.so",
+        "cores/gearsystem_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gearsystem_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "geartowns",
+      "title": "Libretro · geartowns",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "geartowns_libretro.so",
+        "cores/geartowns_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/geartowns_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "genesis_plus_gx",
+      "title": "Libretro · genesis_plus_gx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "genesis_plus_gx_libretro.so",
+        "cores/genesis_plus_gx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/genesis_plus_gx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "genesis_plus_gx_wide",
+      "title": "Libretro · genesis_plus_gx_wide",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "genesis_plus_gx_wide_libretro.so",
+        "cores/genesis_plus_gx_wide_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/genesis_plus_gx_wide_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "geolith",
+      "title": "Libretro · geolith",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "geolith_libretro.so",
+        "cores/geolith_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/geolith_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gme",
+      "title": "Libretro · gme",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gme_libretro.so",
+        "cores/gme_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gme_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gong",
+      "title": "Libretro · gong",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gong_libretro.so",
+        "cores/gong_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gong_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gpsp",
+      "title": "Libretro · gpsp",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gpsp_libretro.so",
+        "cores/gpsp_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gpsp_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "gw",
+      "title": "Libretro · gw",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "gw_libretro.so",
+        "cores/gw_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/gw_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "handy",
+      "title": "Libretro · handy",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "handy_libretro.so",
+        "cores/handy_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/handy_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "hatari",
+      "title": "Libretro · hatari",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "hatari_libretro.so",
+        "cores/hatari_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/hatari_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "hatari2014",
+      "title": "Libretro · hatari2014",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "hatari2014_libretro.so",
+        "cores/hatari2014_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/hatari2014_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "hatarib",
+      "title": "Libretro · hatarib",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "hatarib_libretro.so",
+        "cores/hatarib_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/hatarib_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "hbmame",
+      "title": "Libretro · hbmame",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "hbmame_libretro.so",
+        "cores/hbmame_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/hbmame_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "holani",
+      "title": "Libretro · holani",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "holani_libretro.so",
+        "cores/holani_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/holani_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "hyperscanemu",
+      "title": "Libretro · hyperscanemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "hyperscanemu_libretro.so",
+        "cores/hyperscanemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/hyperscanemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "hypseushw",
+      "title": "Libretro · hypseushw",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "hypseushw_libretro.so",
+        "cores/hypseushw_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/hypseushw_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "irogb",
+      "title": "Libretro · irogb",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "irogb_libretro.so",
+        "cores/irogb_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/irogb_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "jaxe",
+      "title": "Libretro · jaxe",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "jaxe_libretro.so",
+        "cores/jaxe_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/jaxe_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "jollycv",
+      "title": "Libretro · jollycv",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "jollycv_libretro.so",
+        "cores/jollycv_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/jollycv_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "jumpnbump",
+      "title": "Libretro · jumpnbump",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "jumpnbump_libretro.so",
+        "cores/jumpnbump_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/jumpnbump_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "kronos",
+      "title": "Libretro · kronos",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "kronos_libretro.so",
+        "cores/kronos_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/kronos_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "linuxloader",
+      "title": "Libretro · linuxloader",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "linuxloader_libretro.so",
+        "cores/linuxloader_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/linuxloader_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "lowresnx",
+      "title": "Libretro · lowresnx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "lowresnx_libretro.so",
+        "cores/lowresnx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/lowresnx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "lutro",
+      "title": "Libretro · lutro",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "lutro_libretro.so",
+        "cores/lutro_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/lutro_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "m2000",
+      "title": "Libretro · m2000",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "m2000_libretro.so",
+        "cores/m2000_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/m2000_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mame",
+      "title": "Libretro · mame",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mame_libretro.so",
+        "cores/mame_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mame2000",
+      "title": "Libretro · mame2000",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mame2000_libretro.so",
+        "cores/mame2000_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame2000_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mame2003",
+      "title": "Libretro · mame2003",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mame2003_libretro.so",
+        "cores/mame2003_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame2003_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mame2003_midway",
+      "title": "Libretro · mame2003_midway",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mame2003_midway_libretro.so",
+        "cores/mame2003_midway_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame2003_midway_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mame2003_plus",
+      "title": "Libretro · mame2003_plus",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mame2003_plus_libretro.so",
+        "cores/mame2003_plus_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame2003_plus_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mame2010",
+      "title": "Libretro · mame2010",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mame2010_libretro.so",
+        "cores/mame2010_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame2010_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mame2015",
+      "title": "Libretro · mame2015",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mame2015_libretro.so",
+        "cores/mame2015_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame2015_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mame2016",
+      "title": "Libretro · mame2016",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mame2016_libretro.so",
+        "cores/mame2016_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mame2016_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mcsoftserve",
+      "title": "Libretro · mcsoftserve",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mcsoftserve_libretro.so",
+        "cores/mcsoftserve_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mcsoftserve_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_gba",
+      "title": "Libretro · mednafen_gba",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_gba_libretro.so",
+        "cores/mednafen_gba_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_gba_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_lynx",
+      "title": "Libretro · mednafen_lynx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_lynx_libretro.so",
+        "cores/mednafen_lynx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_lynx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_ngp",
+      "title": "Libretro · mednafen_ngp",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_ngp_libretro.so",
+        "cores/mednafen_ngp_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_ngp_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_pce",
+      "title": "Libretro · mednafen_pce",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_pce_libretro.so",
+        "cores/mednafen_pce_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_pce_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_pce_fast",
+      "title": "Libretro · mednafen_pce_fast",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_pce_fast_libretro.so",
+        "cores/mednafen_pce_fast_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_pce_fast_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_pcfx",
+      "title": "Libretro · mednafen_pcfx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_pcfx_libretro.so",
+        "cores/mednafen_pcfx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_pcfx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_psx",
+      "title": "Libretro · mednafen_psx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_psx_libretro.so",
+        "cores/mednafen_psx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_psx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_psx_hw",
+      "title": "Libretro · mednafen_psx_hw",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_psx_hw_libretro.so",
+        "cores/mednafen_psx_hw_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_psx_hw_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_saturn",
+      "title": "Libretro · mednafen_saturn",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_saturn_libretro.so",
+        "cores/mednafen_saturn_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_saturn_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_snes",
+      "title": "Libretro · mednafen_snes",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_snes_libretro.so",
+        "cores/mednafen_snes_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_snes_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_supafaust",
+      "title": "Libretro · mednafen_supafaust",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_supafaust_libretro.so",
+        "cores/mednafen_supafaust_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_supafaust_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_supergrafx",
+      "title": "Libretro · mednafen_supergrafx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_supergrafx_libretro.so",
+        "cores/mednafen_supergrafx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_supergrafx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_vb",
+      "title": "Libretro · mednafen_vb",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_vb_libretro.so",
+        "cores/mednafen_vb_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_vb_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mednafen_wswan",
+      "title": "Libretro · mednafen_wswan",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mednafen_wswan_libretro.so",
+        "cores/mednafen_wswan_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mednafen_wswan_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "melonds",
+      "title": "Libretro · melonds",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "melonds_libretro.so",
+        "cores/melonds_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/melonds_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "melondsds",
+      "title": "Libretro · melondsds",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "melondsds_libretro.so",
+        "cores/melondsds_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/melondsds_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mesen",
+      "title": "Libretro · mesen",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mesen_libretro.so",
+        "cores/mesen_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mesen_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mesen-s",
+      "title": "Libretro · mesen-s",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mesen-s_libretro.so",
+        "cores/mesen-s_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mesen-s_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mesen2",
+      "title": "Libretro · mesen2",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mesen2_libretro.so",
+        "cores/mesen2_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mesen2_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "meteor",
+      "title": "Libretro · meteor",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "meteor_libretro.so",
+        "cores/meteor_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/meteor_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mgba",
+      "title": "Libretro · mgba",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mgba_libretro.so",
+        "cores/mgba_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mgba_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "minivmac",
+      "title": "Libretro · minivmac",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "minivmac_libretro.so",
+        "cores/minivmac_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/minivmac_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mojozork",
+      "title": "Libretro · mojozork",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mojozork_libretro.so",
+        "cores/mojozork_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mojozork_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mrboom",
+      "title": "Libretro · mrboom",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mrboom_libretro.so",
+        "cores/mrboom_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mrboom_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mu",
+      "title": "Libretro · mu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mu_libretro.so",
+        "cores/mu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "mupen64plus_next",
+      "title": "Libretro · mupen64plus_next",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "mupen64plus_next_libretro.so",
+        "cores/mupen64plus_next_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/mupen64plus_next_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "n64emu",
+      "title": "Libretro · n64emu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "n64emu_libretro.so",
+        "cores/n64emu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/n64emu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "native32emu",
+      "title": "Libretro · native32emu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "native32emu_libretro.so",
+        "cores/native32emu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/native32emu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "nekop2",
+      "title": "Libretro · nekop2",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "nekop2_libretro.so",
+        "cores/nekop2_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/nekop2_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "neocd",
+      "title": "Libretro · neocd",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "neocd_libretro.so",
+        "cores/neocd_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/neocd_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "nestopia",
+      "title": "Libretro · nestopia",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "nestopia_libretro.so",
+        "cores/nestopia_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/nestopia_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "nicaiemu",
+      "title": "Libretro · nicaiemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "nicaiemu_libretro.so",
+        "cores/nicaiemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/nicaiemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "noods",
+      "title": "Libretro · noods",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "noods_libretro.so",
+        "cores/noods_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/noods_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "np2kai",
+      "title": "Libretro · np2kai",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "np2kai_libretro.so",
+        "cores/np2kai_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/np2kai_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "nside_sfc_balanced",
+      "title": "Libretro · nside_sfc_balanced",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "nside_sfc_balanced_libretro.so",
+        "cores/nside_sfc_balanced_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/nside_sfc_balanced_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "nuance",
+      "title": "Libretro · nuance",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "nuance_libretro.so",
+        "cores/nuance_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/nuance_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "numero",
+      "title": "Libretro · numero",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "numero_libretro.so",
+        "cores/numero_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/numero_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "nxengine",
+      "title": "Libretro · nxengine",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "nxengine_libretro.so",
+        "cores/nxengine_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/nxengine_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "o2em",
+      "title": "Libretro · o2em",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "o2em_libretro.so",
+        "cores/o2em_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/o2em_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "oberon",
+      "title": "Libretro · oberon",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "oberon_libretro.so",
+        "cores/oberon_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/oberon_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "odin",
+      "title": "Libretro · odin",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "odin_libretro.so",
+        "cores/odin_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/odin_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "omicron",
+      "title": "Libretro · omicron",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "omicron_libretro.so",
+        "cores/omicron_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/omicron_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "openlara",
+      "title": "Libretro · openlara",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "openlara_libretro.so",
+        "cores/openlara_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/openlara_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "openmsx",
+      "title": "Libretro · openmsx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "openmsx_libretro.so",
+        "cores/openmsx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/openmsx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "opera",
+      "title": "Libretro · opera",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "opera_libretro.so",
+        "cores/opera_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/opera_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "panda3ds",
+      "title": "Libretro · panda3ds",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "panda3ds_libretro.so",
+        "cores/panda3ds_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/panda3ds_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "parallel_dc",
+      "title": "Libretro · parallel_dc",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "parallel_dc_libretro.so",
+        "cores/parallel_dc_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/parallel_dc_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "parallel_n64",
+      "title": "Libretro · parallel_n64",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "parallel_n64_libretro.so",
+        "cores/parallel_n64_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/parallel_n64_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pcee2",
+      "title": "Libretro · pcee2",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pcee2_libretro.so",
+        "cores/pcee2_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pcee2_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pcem",
+      "title": "Libretro · pcem",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pcem_libretro.so",
+        "cores/pcem_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pcem_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pcsx2",
+      "title": "Libretro · pcsx2",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pcsx2_libretro.so",
+        "cores/pcsx2_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pcsx2_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pcsx_rearmed",
+      "title": "Libretro · pcsx_rearmed",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pcsx_rearmed_libretro.so",
+        "cores/pcsx_rearmed_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pcsx_rearmed_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pd777",
+      "title": "Libretro · pd777",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pd777_libretro.so",
+        "cores/pd777_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pd777_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "picodrive",
+      "title": "Libretro · picodrive",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "picodrive_libretro.so",
+        "cores/picodrive_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/picodrive_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "piece",
+      "title": "Libretro · piece",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "piece_libretro.so",
+        "cores/piece_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/piece_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "play",
+      "title": "Libretro · play",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "play_libretro.so",
+        "cores/play_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/play_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "playdiaemu",
+      "title": "Libretro · playdiaemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "playdiaemu_libretro.so",
+        "cores/playdiaemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/playdiaemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pocketcdg",
+      "title": "Libretro · pocketcdg",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pocketcdg_libretro.so",
+        "cores/pocketcdg_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pocketcdg_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pokemini",
+      "title": "Libretro · pokemini",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pokemini_libretro.so",
+        "cores/pokemini_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pokemini_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pokket",
+      "title": "Libretro · pokket",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pokket_libretro.so",
+        "cores/pokket_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pokket_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "pokketstation",
+      "title": "Libretro · pokketstation",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "pokketstation_libretro.so",
+        "cores/pokketstation_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/pokketstation_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "potator",
+      "title": "Libretro · potator",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "potator_libretro.so",
+        "cores/potator_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/potator_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "ppsspp",
+      "title": "Libretro · ppsspp",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "ppsspp_libretro.so",
+        "cores/ppsspp_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/ppsspp_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "prboom",
+      "title": "Libretro · prboom",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "prboom_libretro.so",
+        "cores/prboom_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/prboom_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "prosystem",
+      "title": "Libretro · prosystem",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "prosystem_libretro.so",
+        "cores/prosystem_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/prosystem_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "puae",
+      "title": "Libretro · puae",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "puae_libretro.so",
+        "cores/puae_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/puae_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "puae2021",
+      "title": "Libretro · puae2021",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "puae2021_libretro.so",
+        "cores/puae2021_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/puae2021_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "px68k",
+      "title": "Libretro · px68k",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "px68k_libretro.so",
+        "cores/px68k_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/px68k_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "qemu",
+      "title": "Libretro · qemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "qemu_libretro.so",
+        "cores/qemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/qemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "quasi88",
+      "title": "Libretro · quasi88",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "quasi88_libretro.so",
+        "cores/quasi88_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/quasi88_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "quicknes",
+      "title": "Libretro · quicknes",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "quicknes_libretro.so",
+        "cores/quicknes_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/quicknes_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "race",
+      "title": "Libretro · race",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "race_libretro.so",
+        "cores/race_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/race_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "radio",
+      "title": "Libretro · radio",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "radio_libretro.so",
+        "cores/radio_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/radio_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "reminiscence",
+      "title": "Libretro · reminiscence",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "reminiscence_libretro.so",
+        "cores/reminiscence_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/reminiscence_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "remotejoy",
+      "title": "Libretro · remotejoy",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "remotejoy_libretro.so",
+        "cores/remotejoy_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/remotejoy_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "retro8",
+      "title": "Libretro · retro8",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "retro8_libretro.so",
+        "cores/retro8_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/retro8_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "romcleaner",
+      "title": "Libretro · romcleaner",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "romcleaner_libretro.so",
+        "cores/romcleaner_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/romcleaner_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "rpcs3",
+      "title": "Libretro · rpcs3",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "rpcs3_libretro.so",
+        "cores/rpcs3_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/rpcs3_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "rust_dos",
+      "title": "Libretro · rust_dos",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "rust_dos_libretro.so",
+        "cores/rust_dos_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/rust_dos_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "rustynes",
+      "title": "Libretro · rustynes",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "rustynes_libretro.so",
+        "cores/rustynes_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/rustynes_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "same_cdi",
+      "title": "Libretro · same_cdi",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "same_cdi_libretro.so",
+        "cores/same_cdi_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/same_cdi_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "sameboy",
+      "title": "Libretro · sameboy",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "sameboy_libretro.so",
+        "cores/sameboy_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/sameboy_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "sameduck",
+      "title": "Libretro · sameduck",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "sameduck_libretro.so",
+        "cores/sameduck_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/sameduck_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "scummvm",
+      "title": "Libretro · scummvm",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "scummvm_libretro.so",
+        "cores/scummvm_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/scummvm_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "skyemu",
+      "title": "Libretro · skyemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "skyemu_libretro.so",
+        "cores/skyemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/skyemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "smsplus",
+      "title": "Libretro · smsplus",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "smsplus_libretro.so",
+        "cores/smsplus_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/smsplus_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "snes9x",
+      "title": "Libretro · snes9x",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "snes9x_libretro.so",
+        "cores/snes9x_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/snes9x_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "snes9x2002",
+      "title": "Libretro · snes9x2002",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "snes9x2002_libretro.so",
+        "cores/snes9x2002_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/snes9x2002_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "snes9x2005",
+      "title": "Libretro · snes9x2005",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "snes9x2005_libretro.so",
+        "cores/snes9x2005_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/snes9x2005_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "snes9x2005_plus",
+      "title": "Libretro · snes9x2005_plus",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "snes9x2005_plus_libretro.so",
+        "cores/snes9x2005_plus_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/snes9x2005_plus_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "snes9x2010",
+      "title": "Libretro · snes9x2010",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "snes9x2010_libretro.so",
+        "cores/snes9x2010_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/snes9x2010_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "spmp8000emu",
+      "title": "Libretro · spmp8000emu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "spmp8000emu_libretro.so",
+        "cores/spmp8000emu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/spmp8000emu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "squirreljme",
+      "title": "Libretro · squirreljme",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "squirreljme_libretro.so",
+        "cores/squirreljme_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/squirreljme_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "stella",
+      "title": "Libretro · stella",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "stella_libretro.so",
+        "cores/stella_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/stella_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "stella2014",
+      "title": "Libretro · stella2014",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "stella2014_libretro.so",
+        "cores/stella2014_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/stella2014_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "stella2023",
+      "title": "Libretro · stella2023",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "stella2023_libretro.so",
+        "cores/stella2023_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/stella2023_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "superbroswar",
+      "title": "Libretro · superbroswar",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "superbroswar_libretro.so",
+        "cores/superbroswar_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/superbroswar_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "supermodel",
+      "title": "Libretro · supermodel",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "supermodel_libretro.so",
+        "cores/supermodel_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/supermodel_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "swanstation",
+      "title": "Libretro · swanstation",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "swanstation_libretro.so",
+        "cores/swanstation_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/swanstation_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "tamalibretro",
+      "title": "Libretro · tamalibretro",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "tamalibretro_libretro.so",
+        "cores/tamalibretro_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/tamalibretro_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "tgbdual",
+      "title": "Libretro · tgbdual",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "tgbdual_libretro.so",
+        "cores/tgbdual_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/tgbdual_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "theodore",
+      "title": "Libretro · theodore",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "theodore_libretro.so",
+        "cores/theodore_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/theodore_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "thepowdertoy",
+      "title": "Libretro · thepowdertoy",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "thepowdertoy_libretro.so",
+        "cores/thepowdertoy_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/thepowdertoy_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "tia",
+      "title": "Libretro · tia",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "tia_libretro.so",
+        "cores/tia_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/tia_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "tic80",
+      "title": "Libretro · tic80",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "tic80_libretro.so",
+        "cores/tic80_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/tic80_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "tyrquake",
+      "title": "Libretro · tyrquake",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "tyrquake_libretro.so",
+        "cores/tyrquake_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/tyrquake_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "uw8",
+      "title": "Libretro · uw8",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "uw8_libretro.so",
+        "cores/uw8_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/uw8_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "uzdoom",
+      "title": "Libretro · uzdoom",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "uzdoom_libretro.so",
+        "cores/uzdoom_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/uzdoom_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "uzem",
+      "title": "Libretro · uzem",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "uzem_libretro.so",
+        "cores/uzem_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/uzem_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vaporspec",
+      "title": "Libretro · vaporspec",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vaporspec_libretro.so",
+        "cores/vaporspec_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vaporspec_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vba_next",
+      "title": "Libretro · vba_next",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vba_next_libretro.so",
+        "cores/vba_next_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vba_next_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vbam",
+      "title": "Libretro · vbam",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vbam_libretro.so",
+        "cores/vbam_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vbam_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vecx",
+      "title": "Libretro · vecx",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vecx_libretro.so",
+        "cores/vecx_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vecx_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vemulator",
+      "title": "Libretro · vemulator",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vemulator_libretro.so",
+        "cores/vemulator_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vemulator_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_x128",
+      "title": "Libretro · vice_x128",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_x128_libretro.so",
+        "cores/vice_x128_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_x128_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_x64",
+      "title": "Libretro · vice_x64",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_x64_libretro.so",
+        "cores/vice_x64_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_x64_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_x64sc",
+      "title": "Libretro · vice_x64sc",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_x64sc_libretro.so",
+        "cores/vice_x64sc_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_x64sc_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_xcbm2",
+      "title": "Libretro · vice_xcbm2",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_xcbm2_libretro.so",
+        "cores/vice_xcbm2_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_xcbm2_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_xcbm5x0",
+      "title": "Libretro · vice_xcbm5x0",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_xcbm5x0_libretro.so",
+        "cores/vice_xcbm5x0_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_xcbm5x0_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_xpet",
+      "title": "Libretro · vice_xpet",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_xpet_libretro.so",
+        "cores/vice_xpet_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_xpet_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_xplus4",
+      "title": "Libretro · vice_xplus4",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_xplus4_libretro.so",
+        "cores/vice_xplus4_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_xplus4_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_xscpu64",
+      "title": "Libretro · vice_xscpu64",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_xscpu64_libretro.so",
+        "cores/vice_xscpu64_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_xscpu64_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vice_xvic",
+      "title": "Libretro · vice_xvic",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vice_xvic_libretro.so",
+        "cores/vice_xvic_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vice_xvic_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "video_processor",
+      "title": "Libretro · video_processor",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "video_processor_libretro.so",
+        "cores/video_processor_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/video_processor_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vircon32",
+      "title": "Libretro · vircon32",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vircon32_libretro.so",
+        "cores/vircon32_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vircon32_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "virtualjaguar",
+      "title": "Libretro · virtualjaguar",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "virtualjaguar_libretro.so",
+        "cores/virtualjaguar_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/virtualjaguar_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "virtualxt",
+      "title": "Libretro · virtualxt",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "virtualxt_libretro.so",
+        "cores/virtualxt_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/virtualxt_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vita3k",
+      "title": "Libretro · vita3k",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vita3k_libretro.so",
+        "cores/vita3k_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vita3k_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vitaquake2",
+      "title": "Libretro · vitaquake2",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vitaquake2_libretro.so",
+        "cores/vitaquake2_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vitaquake2_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vitaquake2-rogue",
+      "title": "Libretro · vitaquake2-rogue",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vitaquake2-rogue_libretro.so",
+        "cores/vitaquake2-rogue_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vitaquake2-rogue_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vitaquake2-xatrix",
+      "title": "Libretro · vitaquake2-xatrix",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vitaquake2-xatrix_libretro.so",
+        "cores/vitaquake2-xatrix_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vitaquake2-xatrix_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vitaquake2-zaero",
+      "title": "Libretro · vitaquake2-zaero",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vitaquake2-zaero_libretro.so",
+        "cores/vitaquake2-zaero_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vitaquake2-zaero_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "vitaquake3",
+      "title": "Libretro · vitaquake3",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "vitaquake3_libretro.so",
+        "cores/vitaquake3_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/vitaquake3_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "wasm4",
+      "title": "Libretro · wasm4",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "wasm4_libretro.so",
+        "cores/wasm4_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/wasm4_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "wqxemu",
+      "title": "Libretro · wqxemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "wqxemu_libretro.so",
+        "cores/wqxemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/wqxemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "x1",
+      "title": "Libretro · x1",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "x1_libretro.so",
+        "cores/x1_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/x1_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "x16emu",
+      "title": "Libretro · x16emu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "x16emu_libretro.so",
+        "cores/x16emu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/x16emu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "xemu",
+      "title": "Libretro · xemu",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "xemu_libretro.so",
+        "cores/xemu_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/xemu_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "xenia_edge",
+      "title": "Libretro · xenia_edge",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "xenia_edge_libretro.so",
+        "cores/xenia_edge_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/xenia_edge_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "xrick",
+      "title": "Libretro · xrick",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "xrick_libretro.so",
+        "cores/xrick_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/xrick_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "yabasanshiro",
+      "title": "Libretro · yabasanshiro",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "yabasanshiro_libretro.so",
+        "cores/yabasanshiro_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/yabasanshiro_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "yabause",
+      "title": "Libretro · yabause",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "yabause_libretro.so",
+        "cores/yabause_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/yabause_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    },
+    {
+      "id": "ymir",
+      "title": "Libretro · ymir",
+      "source": "direct",
+      "runner": "",
+      "types": [
+        "libretro"
+      ],
+      "executables": [
+        "ymir_libretro.so",
+        "cores/ymir_libretro.so"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "field": "core",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/ymir_libretro.so.zip",
+      "version": "nightly",
+      "website": "https://docs.libretro.com/",
+      "description": "Libretro core for RetroArch. Required BIOS files are selected separately."
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_retroarch",
+      "title": "RetroArch",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "core_directory",
+          "title": "Libretro core directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "system_directory",
+          "title": "BIOS and firmware directory",
+          "kind": "directory",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "verbose",
+          "title": "Verbose logging",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

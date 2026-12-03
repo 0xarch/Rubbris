@@ -1,0 +1,133 @@
+{
+  "id": "org.rubbris.pico8",
+  "name": "PICO-8",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-pico8",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.pico8:pico8",
+      "name": "PICO-8 games",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "rom",
+          "title": "Cartridge file, HTTPS URL or BBS ID",
+          "kind": "text",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "window_size",
+          "title": "Window size",
+          "kind": "text",
+          "default": "640x512",
+          "scope": "shared"
+        },
+        {
+          "id": "splore",
+          "title": "Start in Splore",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "args",
+          "title": "Additional arguments",
+          "kind": "text",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "pico8"
+    }
+  ],
+  "resources": [
+    {
+      "id": "pico8",
+      "title": "PICO-8",
+      "source": "manual",
+      "runner": "pico8",
+      "types": [
+        "pico8"
+      ],
+      "executables": [
+        "pico-8/pico8",
+        "pico8/pico8",
+        "pico8"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://www.lexaloffle.com/pico-8.php",
+      "description": "PICO-8 is commercial software. Import the Linux archive from your purchase, or select an installed executable."
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_pico8",
+      "title": "PICO-8",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": true,
+          "scope": "shared"
+        },
+        {
+          "id": "window_size",
+          "title": "Window size",
+          "kind": "text",
+          "default": "640x512",
+          "scope": "shared"
+        },
+        {
+          "id": "splore",
+          "title": "Start in Splore",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "args",
+          "title": "Additional arguments",
+          "kind": "text",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

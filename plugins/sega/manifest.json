@@ -1,0 +1,659 @@
+{
+  "id": "org.rubbris.sega",
+  "name": "Sega Consoles",
+  "version": "1.0.0",
+  "protocol_major": 1,
+  "protocol_minor": 0,
+  "entry": "rubbris-plugin-sega",
+  "capabilities": [
+    "games",
+    "launch",
+    "resources"
+  ],
+  "access": [
+    "local-files",
+    "processes",
+    "network"
+  ],
+  "game_types": [
+    {
+      "id": "org.rubbris.sega:osmose",
+      "name": "Sega Master System / Game Gear · Osmose",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "ROM file",
+          "kind": "file",
+          "placeholder": "SMS, GG or ZIP",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "osmose"
+    },
+    {
+      "id": "org.rubbris.sega:redream",
+      "name": "Sega Dreamcast · Redream",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "main_file",
+          "title": "Disc image file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "ar",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "4:3",
+          "choices": [
+            {
+              "id": "4:3",
+              "title": "4:3"
+            },
+            {
+              "id": "stretch",
+              "title": "Stretch"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "region",
+          "title": "Region",
+          "kind": "select",
+          "default": "usa",
+          "choices": [
+            {
+              "id": "usa",
+              "title": "USA"
+            },
+            {
+              "id": "europe",
+              "title": "Europe"
+            },
+            {
+              "id": "japan",
+              "title": "Japan"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "language",
+          "title": "System language",
+          "kind": "select",
+          "default": "english",
+          "choices": [
+            {
+              "id": "english",
+              "title": "English"
+            },
+            {
+              "id": "german",
+              "title": "German"
+            },
+            {
+              "id": "french",
+              "title": "French"
+            },
+            {
+              "id": "spanish",
+              "title": "Spanish"
+            },
+            {
+              "id": "italian",
+              "title": "Italian"
+            },
+            {
+              "id": "japanese",
+              "title": "Japanese"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "broadcast",
+          "title": "Television system",
+          "kind": "select",
+          "default": "ntsc",
+          "choices": [
+            {
+              "id": "ntsc",
+              "title": "NTSC"
+            },
+            {
+              "id": "pal",
+              "title": "PAL"
+            },
+            {
+              "id": "pal_m",
+              "title": "PAL-M (Brazil)"
+            },
+            {
+              "id": "pal_n",
+              "title": "PAL-N (Argentina, Paraguay, Uruguay)"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "time_sync",
+          "title": "Time synchronization",
+          "kind": "select",
+          "default": "audio and video",
+          "choices": [
+            {
+              "id": "audio and video",
+              "title": "Audio and video"
+            },
+            {
+              "id": "audio",
+              "title": "Audio"
+            },
+            {
+              "id": "video",
+              "title": "Video"
+            },
+            {
+              "id": "none",
+              "title": "None"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "int_res",
+          "title": "Internal resolution scale (premium)",
+          "kind": "select",
+          "default": "2",
+          "choices": [
+            {
+              "id": "1",
+              "title": "×1"
+            },
+            {
+              "id": "2",
+              "title": "×2"
+            },
+            {
+              "id": "3",
+              "title": "×3"
+            },
+            {
+              "id": "4",
+              "title": "×4"
+            },
+            {
+              "id": "5",
+              "title": "×5"
+            },
+            {
+              "id": "6",
+              "title": "×6"
+            },
+            {
+              "id": "7",
+              "title": "×7"
+            },
+            {
+              "id": "8",
+              "title": "×8"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "redream"
+    },
+    {
+      "id": "org.rubbris.sega:reicast",
+      "name": "Sega Dreamcast · Reicast",
+      "icon": "input-gaming-symbolic",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "iso",
+          "title": "Disc image file",
+          "kind": "file",
+          "scope": "game"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "device_id_1",
+          "title": "Gamepad 1 device ID",
+          "kind": "text",
+          "default": "-1",
+          "placeholder": "-1 for no joystick; Linux event device index",
+          "scope": "shared"
+        },
+        {
+          "id": "device_id_2",
+          "title": "Gamepad 2 device ID",
+          "kind": "text",
+          "default": "-1",
+          "placeholder": "-1 for no joystick; Linux event device index",
+          "scope": "shared"
+        },
+        {
+          "id": "device_id_3",
+          "title": "Gamepad 3 device ID",
+          "kind": "text",
+          "default": "-1",
+          "placeholder": "-1 for no joystick; Linux event device index",
+          "scope": "shared"
+        },
+        {
+          "id": "device_id_4",
+          "title": "Gamepad 4 device ID",
+          "kind": "text",
+          "default": "-1",
+          "placeholder": "-1 for no joystick; Linux event device index",
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "settings_key": "reicast"
+    }
+  ],
+  "resources": [
+    {
+      "id": "osmose",
+      "title": "Osmose",
+      "source": "lutris",
+      "runner": "osmose",
+      "types": [
+        "osmose"
+      ],
+      "executables": [
+        "osmose/osmose",
+        "osmose"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/osmose/"
+    },
+    {
+      "id": "redream",
+      "title": "Redream",
+      "source": "direct",
+      "runner": "redream",
+      "types": [
+        "redream"
+      ],
+      "executables": [
+        "redream",
+        "redream/redream"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "url": "https://redream.io/download/redream.x86_64-linux-v1.5.0.tar.gz",
+      "version": "1.5.0",
+      "website": "https://redream.io/"
+    },
+    {
+      "id": "reicast",
+      "title": "Reicast",
+      "source": "lutris",
+      "runner": "reicast",
+      "types": [
+        "reicast"
+      ],
+      "executables": [
+        "reicast/reicast.elf",
+        "reicast.elf",
+        "reicast"
+      ],
+      "architectures": [
+        "x86_64"
+      ],
+      "website": "https://lutris.net/runners/reicast/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "type_osmose",
+      "title": "Osmose",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_redream",
+      "title": "Redream",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "ar",
+          "title": "Aspect ratio",
+          "kind": "select",
+          "default": "4:3",
+          "choices": [
+            {
+              "id": "4:3",
+              "title": "4:3"
+            },
+            {
+              "id": "stretch",
+              "title": "Stretch"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "region",
+          "title": "Region",
+          "kind": "select",
+          "default": "usa",
+          "choices": [
+            {
+              "id": "usa",
+              "title": "USA"
+            },
+            {
+              "id": "europe",
+              "title": "Europe"
+            },
+            {
+              "id": "japan",
+              "title": "Japan"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "language",
+          "title": "System language",
+          "kind": "select",
+          "default": "english",
+          "choices": [
+            {
+              "id": "english",
+              "title": "English"
+            },
+            {
+              "id": "german",
+              "title": "German"
+            },
+            {
+              "id": "french",
+              "title": "French"
+            },
+            {
+              "id": "spanish",
+              "title": "Spanish"
+            },
+            {
+              "id": "italian",
+              "title": "Italian"
+            },
+            {
+              "id": "japanese",
+              "title": "Japanese"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "broadcast",
+          "title": "Television system",
+          "kind": "select",
+          "default": "ntsc",
+          "choices": [
+            {
+              "id": "ntsc",
+              "title": "NTSC"
+            },
+            {
+              "id": "pal",
+              "title": "PAL"
+            },
+            {
+              "id": "pal_m",
+              "title": "PAL-M (Brazil)"
+            },
+            {
+              "id": "pal_n",
+              "title": "PAL-N (Argentina, Paraguay, Uruguay)"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "time_sync",
+          "title": "Time synchronization",
+          "kind": "select",
+          "default": "audio and video",
+          "choices": [
+            {
+              "id": "audio and video",
+              "title": "Audio and video"
+            },
+            {
+              "id": "audio",
+              "title": "Audio"
+            },
+            {
+              "id": "video",
+              "title": "Video"
+            },
+            {
+              "id": "none",
+              "title": "None"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "int_res",
+          "title": "Internal resolution scale (premium)",
+          "kind": "select",
+          "default": "2",
+          "choices": [
+            {
+              "id": "1",
+              "title": "×1"
+            },
+            {
+              "id": "2",
+              "title": "×2"
+            },
+            {
+              "id": "3",
+              "title": "×3"
+            },
+            {
+              "id": "4",
+              "title": "×4"
+            },
+            {
+              "id": "5",
+              "title": "×5"
+            },
+            {
+              "id": "6",
+              "title": "×6"
+            },
+            {
+              "id": "7",
+              "title": "×7"
+            },
+            {
+              "id": "8",
+              "title": "×8"
+            }
+          ],
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "type_reicast",
+      "title": "Reicast",
+      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
+      "fields": [
+        {
+          "id": "emulator",
+          "title": "Emulator executable",
+          "kind": "text",
+          "placeholder": "Leave blank to use the selected installation or search PATH",
+          "scope": "shared"
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen",
+          "kind": "switch",
+          "default": false,
+          "scope": "shared"
+        },
+        {
+          "id": "device_id_1",
+          "title": "Gamepad 1 device ID",
+          "kind": "text",
+          "default": "-1",
+          "placeholder": "-1 for no joystick; Linux event device index",
+          "scope": "shared"
+        },
+        {
+          "id": "device_id_2",
+          "title": "Gamepad 2 device ID",
+          "kind": "text",
+          "default": "-1",
+          "placeholder": "-1 for no joystick; Linux event device index",
+          "scope": "shared"
+        },
+        {
+          "id": "device_id_3",
+          "title": "Gamepad 3 device ID",
+          "kind": "text",
+          "default": "-1",
+          "placeholder": "-1 for no joystick; Linux event device index",
+          "scope": "shared"
+        },
+        {
+          "id": "device_id_4",
+          "title": "Gamepad 4 device ID",
+          "kind": "text",
+          "default": "-1",
+          "placeholder": "-1 for no joystick; Linux event device index",
+          "scope": "shared"
+        },
+        {
+          "id": "arguments",
+          "title": "Additional emulator arguments",
+          "kind": "text",
+          "placeholder": "Quotes are supported; no shell expansion",
+          "scope": "shared"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}
