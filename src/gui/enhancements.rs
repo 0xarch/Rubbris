@@ -29,37 +29,37 @@ impl ToolControls
   pub fn new() -> Self
   {
     let layout = gtk::Box::new(gtk::Orientation::Vertical, 8);
-    let mangohud = gtk::Switch::builder().tooltip_text(crate::tr!("MangoHud (uses MangoApp with Gamescope)").as_str()).build();
-    let dlsym = gtk::Switch::builder().tooltip_text(crate::tr!("MangoHud OpenGL DLSYM support (without Gamescope)").as_str()).build();
-    let config = super::entry(crate::tr!("MangoHud configuration (optional, e.g. fps,cpu_stats,gpu_stats)").as_str());
-    let gamescope = gtk::Switch::builder().tooltip_text(crate::tr!("Gamescope (must be installed)").as_str()).build();
-    let game_resolution = super::entry(crate::tr!("Game resolution (optional, e.g. 1280x720)").as_str());
-    let output_resolution = super::entry(crate::tr!("Output resolution (optional, e.g. 1920x1080)").as_str());
+    let mangohud = gtk::Switch::new();
+    let dlsym = gtk::Switch::new();
+    let config = super::entry("fps,cpu_stats,gpu_stats");
+    let gamescope = gtk::Switch::new();
+    let game_resolution = super::entry("1280x720");
+    let output_resolution = super::entry("1920x1080");
     let mode = gtk::ComboBoxText::new();
-    for (id, label) in [("", crate::tr!("Gamescope window mode: Windowed").as_str()), ("-f", crate::tr!("Gamescope window mode: Fullscreen").as_str()), ("-b", crate::tr!("Gamescope window mode: Borderless").as_str())]
+    for (id, label) in [("", crate::tr!("Windowed").as_str()), ("-f", crate::tr!("Fullscreen").as_str()), ("-b", crate::tr!("Borderless").as_str())]
     { mode.append(Some(id), label); }
     mode.set_active_id(Some(""));
-    let fps = super::entry(crate::tr!("Gamescope frame limit (optional, 0 for unlimited)").as_str());
-    let fsr = super::entry(crate::tr!("Gamescope FSR sharpness (blank to disable, 0–20; 0 is sharpest)").as_str());
-    let hdr = gtk::Switch::builder().tooltip_text(crate::tr!("Gamescope HDR (requires display and desktop support)").as_str()).build();
-    let grab = gtk::Switch::builder().tooltip_text(crate::tr!("Gamescope force mouse grab").as_str()).build();
-    let flags = super::entry(crate::tr!("Additional Gamescope arguments (quotes supported; omit the -- separator)").as_str());
-    let gamemode = gtk::Switch::builder().tooltip_text(crate::tr!("GameMode (requires gamemoderun and the service)").as_str()).build();
-    let mangohud_program = super::entry(crate::tr!("Custom mangohud executable (blank to search PATH)").as_str());
-    let mangoapp_program = super::entry(crate::tr!("Custom mangoapp executable (blank to search PATH; filename must be mangoapp)").as_str());
-    let gamescope_program = super::entry(crate::tr!("Custom gamescope executable (blank to search PATH)").as_str());
-    let gamemode_program = super::entry(crate::tr!("Custom gamemoderun executable (blank to search PATH)").as_str());
+    let fps = super::entry(crate::tr!("0 for unlimited").as_str());
+    let fsr = super::entry(crate::tr!("0–20, blank to disable").as_str());
+    let hdr = gtk::Switch::new();
+    let grab = gtk::Switch::new();
+    let flags = super::entry(crate::tr!("Omit the -- separator").as_str());
+    let gamemode = gtk::Switch::new();
+    let mangohud_program = super::entry("mangohud");
+    let mangoapp_program = super::entry("mangoapp");
+    let gamescope_program = super::entry("gamescope");
+    let gamemode_program = super::entry("gamemoderun");
     let mango = super::widgets::group(crate::tr!("MangoHud").as_str(), crate::tr!("Uses MangoApp when combined with Gamescope.").as_str());
     mango.add(&super::widgets::toggle(crate::tr!("Show performance overlay").as_str(), &mangohud));
-    mango.add(&super::widgets::toggle(crate::tr!("OpenGL DLSYM support").as_str(), &dlsym)); mango.add(&super::field(crate::tr!("Overlay configuration").as_str(), &config)); layout.append(&mango);
-    let scope = super::widgets::group(crate::tr!("Gamescope").as_str(), crate::tr!("Run games in a separate compositor. Requires Gamescope to be installed.").as_str());
+    mango.add(&super::widgets::toggle(crate::tr!("OpenGL DLSYM without Gamescope").as_str(), &dlsym)); mango.add(&super::field(crate::tr!("Overlay configuration").as_str(), &config)); layout.append(&mango);
+    let scope = super::widgets::group(crate::tr!("Gamescope").as_str(), "");
     scope.add(&super::widgets::toggle(crate::tr!("Enable Gamescope").as_str(), &gamescope));
     for (label, input) in [(crate::tr!("Game resolution").as_str(), game_resolution.upcast_ref::<gtk::Widget>()), (crate::tr!("Output resolution").as_str(), output_resolution.upcast_ref()),
       (crate::tr!("Window mode").as_str(), mode.upcast_ref()), (crate::tr!("Frame limit").as_str(), fps.upcast_ref()), (crate::tr!("FSR sharpness").as_str(), fsr.upcast_ref()), (crate::tr!("Additional arguments").as_str(), flags.upcast_ref())]
     { scope.add(&super::field(label, input)); }
     scope.add(&super::widgets::toggle(crate::tr!("HDR output").as_str(), &hdr)); scope.add(&super::widgets::toggle(crate::tr!("Force mouse grab").as_str(), &grab)); layout.append(&scope);
-    let performance = super::widgets::group(crate::tr!("Performance").as_str(), crate::tr!("GameMode requires its system service.").as_str()); performance.add(&super::widgets::toggle(crate::tr!("Enable GameMode").as_str(), &gamemode)); layout.append(&performance);
-    let paths = super::widgets::group(crate::tr!("Tool executables").as_str(), crate::tr!("Leave blank to search PATH. Applies only to this game.").as_str());
+    let performance = super::widgets::group(crate::tr!("Performance").as_str(), ""); performance.add(&super::widgets::toggle(crate::tr!("Enable GameMode").as_str(), &gamemode)); layout.append(&performance);
+    let paths = super::widgets::group(crate::tr!("Tool executables").as_str(), crate::tr!("Leave blank to search PATH.").as_str());
     for (label, entry) in [(crate::tr!("MangoHud").as_str(), &mangohud_program), (crate::tr!("MangoApp").as_str(), &mangoapp_program), (crate::tr!("Gamescope").as_str(), &gamescope_program), (crate::tr!("GameMode").as_str(), &gamemode_program)]
     { paths.add(&super::field(label, entry)); }
     layout.append(&paths);

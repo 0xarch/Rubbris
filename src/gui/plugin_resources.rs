@@ -67,7 +67,7 @@ impl PluginResources
     let feedback=adw::ActionRow::builder().visible(false).build();feedback.set_use_markup(false);selection.add(&feedback);
     page.add(&selection);
 
-    let installed = super::widgets::group(&crate::tr!("Selected Installation"), &crate::tr!("Games with an empty emulator path use the selected installation. A game-specific path overrides it."));
+    let installed = super::widgets::group(&crate::tr!("Selected Installation"), &crate::tr!("A game’s custom emulator path takes priority."));
     let configure = gtk::Button::builder().icon_name("preferences-system-symbolic").tooltip_text(crate::tr!("Open Emulator")).build(); configure.set_sensitive(false);
     let status = super::widgets::action(&crate::tr!("Not Installed"), "", &configure); status.set_use_markup(false); status.set_subtitle_lines(3); installed.add(&status);
     let installed_versions = gtk::ComboBoxText::new(); installed_versions.set_hexpand(true); compact_versions(&installed_versions);
@@ -77,7 +77,7 @@ impl PluginResources
     let remove = gtk::Button::builder().icon_name("user-trash-symbolic").tooltip_text(crate::tr!("Remove Installed Version…")).valign(gtk::Align::Center).build();
     version_row.add_suffix(&remove); installed.add(&version_row);
     page.add(&installed);
-    let local_group=super::widgets::group("","");let local_expander=adw::ExpanderRow::builder().title(crate::tr!("Use a Local Package")).subtitle(crate::tr!("For existing installations or licensed software")).build();
+    let local_group=super::widgets::group("","");let local_expander=adw::ExpanderRow::builder().title(crate::tr!("Use a Local Package")).build();
     let local=super::entry(&crate::tr!("Select a local package, executable or core library"));let local_row=super::widgets::entry_row(&crate::tr!("Local File"),&local);super::append_file_button(parent,&local_row,&local,false);local_expander.add_row(&local_row);
     let use_local=gtk::Button::with_label(&crate::tr!("Import"));local_expander.add_row(&super::widgets::action(&crate::tr!("Import Local Package"),"",&use_local));local_group.add(&local_expander);page.add(&local_group);
     let result = Self { window: parent.clone(),page,tabs:tabs.clone(), source, refresh, releases, install, cancel, feedback, configure, installed_versions, use_version, remove, local, use_local, progress,
@@ -163,8 +163,9 @@ impl PluginResources
   {
     self.installed_versions.remove_all(); self.installed.borrow_mut().clear();
     let Some((id, resource)) = self.selected() else {
-      self.status.set_title(&crate::tr!("No resource selected")); self.status.set_subtitle(""); self.configure.set_sensitive(false); self.refresh.set_sensitive(false); self.website.set_visible(false); return;
+      self.status.set_title(&crate::tr!("No resource selected")); self.status.set_subtitle(""); self.configure.set_sensitive(false); self.refresh.set_sensitive(false); self.description.set_visible(false); return;
     };
+    self.description.set_visible(!resource.description.is_empty() || !resource.website.is_empty());
     self.description.set_subtitle(&crate::plugin::text(&id, &resource.description));
     self.website.set_visible(!resource.website.is_empty());
     if !resource.website.is_empty() { self.website.set_uri(&resource.website); }

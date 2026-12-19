@@ -47,12 +47,6 @@ impl GameDetails
     let time = gtk::Label::new(Some(crate::tr!("Not played yet").as_str())); time.set_xalign(0.0); time.add_css_class("library-title"); statistics.append(&heading); statistics.append(&time);
     let info = gtk::Label::new(None); info.set_xalign(0.0); info.set_wrap(true); info.add_css_class("dim-label"); statistics.append(&info); body.append(&statistics);
     let plugin_actions=gtk::Box::new(gtk::Orientation::Vertical,8);super::margins(&plugin_actions,24);body.append(&plugin_actions);
-    for label in [crate::tr!("Game Activity").as_str(), crate::tr!("Game information").as_str(), crate::tr!("Other Content").as_str()]
-    {
-      let placeholder = gtk::Box::new(gtk::Orientation::Vertical, 16); super::margins(&placeholder, 24); placeholder.set_size_request(-1, 220); placeholder.add_css_class("detail-placeholder");
-      let heading = gtk::Label::new(Some(label)); heading.set_xalign(0.0); heading.add_css_class("heading"); placeholder.append(&heading);
-      let empty = gtk::Label::new(Some(crate::tr!("Reserved content area").as_str())); empty.set_vexpand(true); empty.add_css_class("dim-label"); placeholder.append(&empty); body.append(&placeholder);
-    }
     let scroll = gtk::ScrolledWindow::builder().child(&body).vexpand(true).hscrollbar_policy(gtk::PolicyType::Never).build();
     let overlay = gtk::Overlay::new(); overlay.set_child(Some(&scroll)); overlay.set_vexpand(true);
     let actions = gtk::Box::new(gtk::Orientation::Horizontal, 8); actions.add_css_class("detail-actions"); actions.set_size_request(-1, 84); actions.set_valign(gtk::Align::Start); actions.set_margin_top(280);

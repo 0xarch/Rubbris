@@ -22,7 +22,7 @@ pub(super) fn launcher(settings: &GameSettings) -> Result<Launcher, String>
   if program.file_name().is_some_and(|name| name == "umu-run" || name == "umu_run.py")
   { return Ok(Launcher::Umu { program: Some(program), root: None }); }
   if program.file_name().is_some_and(|name| name == "proton")
-  { return Err(crate::tr!("Select umu mode in Wine options")); }
+  { return Err(crate::tr!("Select Proton in Wine settings.")); }
   Ok(Launcher::Wine(program))
 }
 
@@ -43,7 +43,7 @@ fn proton_path(value: &str, components: &str) -> Result<String, String>
   let root = if path.is_absolute() { discovery::proton_root(&path) }
     else { discovery::find_proton(value, components) };
   root.map(|p| p.to_string_lossy().into_owned())
-    .ok_or_else(|| crate::tr!("Proton build {version} was not found. Select its installation directory.", version = value))
+    .ok_or_else(|| crate::tr!("Proton {version} was not found. Install it or select its directory.", version = value))
 }
 
 fn lookup_id(settings: &GameSettings, store: &str) -> Option<String>
@@ -93,7 +93,7 @@ pub(super) fn prepare(settings: &GameSettings, environment: &mut Environment, pr
 {
   let options = &settings.wine_options;
   if prefix.join("user.reg").exists() && !prefix.join("tracked_files").exists() && !prefix.join("version").exists() && !options.allow_prefix_conversion
-  { return Err(crate::tr!("This prefix may belong to standard Wine. Use a new prefix or explicitly set allow_prefix_conversion=true to allow Proton conversion")); }
+  { return Err(crate::tr!("Use a new prefix or allow Proton to convert this prefix in Wine settings.")); }
   let program = if let Some(program) = program { program }
     else if options.umu_program.is_empty() || options.umu_program == "umu-run" {
       discovery::find_umu(&options.component_root).ok_or_else(|| crate::tr!("Install UMU Launcher or select the umu-run executable"))?

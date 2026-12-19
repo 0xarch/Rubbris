@@ -17,8 +17,6 @@ impl ExecutionControls
   pub fn new(parent:&gtk::Window) -> Self
   {
     let widget = gtk::Box::new(gtk::Orientation::Vertical, 14);
-    let hint = gtk::Label::new(Some(crate::tr!("Commands support quotes and do not implicitly invoke a shell. Specify /bin/sh -c for shell syntax. X11 desktop options do not apply to Wayland.").as_str()));
-    hint.set_wrap(true); hint.set_xalign(0.0); hint.add_css_class("dim-label"); widget.append(&hint);
     let mut inputs = BTreeMap::new();
     for (heading, fields) in [
       (crate::tr!("Commands and Scripts").as_str(), vec![
@@ -57,7 +55,9 @@ impl ExecutionControls
             let control=adw::SpinRow::builder().title(label).subtitle(if sentinel==0 {crate::tr!("0 uses the default")}else{crate::tr!("−1 uses the default")}).adjustment(&gtk::Adjustment::new(sentinel as f64,sentinel as f64,if sentinel==0 {1024.0}else{64.0},1.0,10.0,0.0)).digits(0).build();
             section.add(&control);inputs.insert(key,Input::Number(control,sentinel));
           } else {
-            let control=super::entry(label);let row=super::widgets::entry_row(label,&control);
+            let control=gtk::Entry::new();let row=super::widgets::entry_row(label,&control);
+            if matches!(key,"prefix_command"|"manual_command"|"prelaunch_command"|"postexit_command")
+            { row.set_tooltip_text(Some(&crate::tr!("Use /bin/sh -c for shell commands."))); }
             if matches!(key,"antimicro_config"|"killswitch"|"sniper_program") {super::append_file_button(parent,&row,&control,false);}
             section.add(&row);inputs.insert(key,Input::Text(control));
           }

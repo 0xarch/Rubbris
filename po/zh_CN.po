@@ -44,17 +44,29 @@ msgstr ""
 msgid "-1 for no joystick; Linux event device index"
 msgstr "-1 为无手柄；填写 Linux event 设备序号"
 
+#: src/gui/wine_options.rs:93
+msgid "-all, +all, +seh"
+msgstr "-all、+all、+seh"
+
 #: plugins/commodore/manifest.json plugins/mednafen/manifest.json
 msgid "0"
 msgstr "0"
 
-#: src/gui/library.rs:282
+#: src/gui/enhancements.rs:42
+msgid "0 for unlimited"
+msgstr "0 表示不限帧率"
+
+#: src/gui/library.rs:279
 msgid "0 games"
 msgstr "0 个游戏"
 
-#: src/gui/execution_options.rs:57
+#: src/gui/execution_options.rs:55
 msgid "0 uses the default"
 msgstr "0 表示使用默认值"
+
+#: src/gui/enhancements.rs:43
+msgid "0–20, blank to disable"
+msgstr "0–20，留空关闭"
 
 #: plugins/commodore/manifest.json
 msgid "100"
@@ -158,7 +170,7 @@ msgstr "524288"
 
 #: plugins/xbox/manifest.json
 msgid "64-bit Wine prefix"
-msgstr "64 位 Wine prefix"
+msgstr "64 位 Wine 前缀"
 
 #: plugins/intellivision/manifest.json
 msgid "640 x 480"
@@ -255,11 +267,11 @@ msgstr "已有游戏运行，不能修改全局桌面配置"
 
 #: src/gui/mod.rs:556 src/gui/running.rs:50
 msgid "A game is using this Wine prefix. Stop that task first"
-msgstr "同一 Wine prefix 已有游戏运行，请先停止该任务"
+msgstr "同一 Wine 前缀已有游戏运行，请先停止该任务"
 
-#: src/gui/wine_options.rs:82
-msgid "A separate prefix is recommended for Proton."
-msgstr "Proton 建议使用独立 prefix。"
+#: src/gui/plugin_resources.rs:70
+msgid "A game’s custom emulator path takes priority."
+msgstr "优先使用游戏单独指定的模拟器路径。"
 
 #: plugins/commodore/manifest.json
 msgid "A1000"
@@ -303,15 +315,7 @@ msgstr "Wine 程序绝对路径或 PATH 命令名"
 
 #: src/gui/config.rs:97
 msgid "Absolute Wine prefix path"
-msgstr "Wine prefix 绝对路径"
-
-#: src/gui/mod.rs:108 src/gui/mod.rs:168 src/gui/mod.rs:443
-msgid "Add Game"
-msgstr "添加游戏"
-
-#: src/gui/add_game.rs:28
-msgid "Add Method"
-msgstr "添加方式"
+msgstr "Wine 前缀绝对路径"
 
 #: src/gui/add_game.rs:42
 msgid "Add a Local Game"
@@ -326,6 +330,7 @@ msgid "Add category"
 msgstr "添加分类"
 
 #: src/gui/add_game.rs:24 src/gui/add_game.rs:35 src/gui/add_game.rs:38
+#: src/gui/mod.rs:108 src/gui/mod.rs:168 src/gui/mod.rs:443
 msgid "Add game"
 msgstr "添加游戏"
 
@@ -333,22 +338,17 @@ msgstr "添加游戏"
 msgid "Add new category"
 msgstr "添加新分类"
 
-#: src/gui/library.rs:87
+#: src/gui/library.rs:85
 msgid "Add to Categories…"
 msgstr "添加至分类…"
 
-#: src/gui/library.rs:87
+#: src/gui/library.rs:85
 msgid "Add to Favorites"
 msgstr "添加至收藏"
 
 #: src/gui/categories.rs:88
 msgid "Add to categories"
 msgstr "添加至分类"
-
-#: src/gui/enhancements.rs:46
-msgid ""
-"Additional Gamescope arguments (quotes supported; omit the -- separator)"
-msgstr "Gamescope 附加参数（支持引号，不含 -- 分隔符）"
 
 #: src/game/enhancements.rs:58
 msgid "Additional Gamescope arguments cannot contain the -- command separator"
@@ -372,7 +372,7 @@ msgstr "模拟器附加参数"
 msgid "Additional floppies (one absolute path per line)"
 msgstr "附加软盘（每行一个绝对路径）"
 
-#: src/gui/execution_options.rs:32
+#: src/gui/execution_options.rs:30
 msgid "Additional library directories"
 msgstr "附加动态库目录"
 
@@ -384,27 +384,21 @@ msgstr "高级"
 msgid "Advanced Test Core"
 msgstr "Advanced Test Core"
 
-#: src/gui/library.rs:355
+#: src/gui/library.rs:352
 msgid "All categories"
 msgstr "所有分类"
 
-#: src/gui/library.rs:248 src/gui/library.rs:281 src/gui/library.rs:299
+#: src/gui/library.rs:245 src/gui/library.rs:278 src/gui/library.rs:296
 msgid "All games"
 msgstr "全部游戏"
 
-#: src/gui/wine_options.rs:86
-msgid ""
-"Allow Proton to convert an existing Wine prefix (a separate prefix is "
-"recommended)"
-msgstr "允许 Proton 转换已有普通 Wine prefix（建议使用独立 prefix）"
-
-#: src/gui/wine_options.rs:86
-msgid "Allow conversion of an existing Wine prefix"
-msgstr "允许转换已有 Wine prefix"
+#: src/gui/wine_options.rs:87
+msgid "Allow Proton to convert the Wine prefix"
+msgstr "允许 Proton 转换 Wine 前缀"
 
 #: plugins/xbox/manifest.json
 msgid "Allow converting an existing Wine prefix"
-msgstr "允许转换已有 Wine prefix"
+msgstr "允许转换已有 Wine 前缀"
 
 #: plugins/retroarch/manifest.json
 msgid "Amiga"
@@ -422,7 +416,7 @@ msgstr "Amiga 机型"
 msgid "Another task is using these resources; wait for it to finish"
 msgstr "其他任务正在使用这些资源，请等待其完成"
 
-#: src/gui/wine_options.rs:150
+#: src/gui/wine_options.rs:154
 msgid "Anti-Cheat Runtimes"
 msgstr "反作弊运行时"
 
@@ -430,7 +424,7 @@ msgstr "反作弊运行时"
 msgid "AntiMicroX configuration file does not exist"
 msgstr "AntiMicroX 配置文件不存在"
 
-#: src/gui/execution_options.rs:36
+#: src/gui/execution_options.rs:34
 msgid "AntiMicroX configuration path"
 msgstr "AntiMicroX 配置路径"
 
@@ -453,6 +447,10 @@ msgstr "Arcade (various)"
 #: plugins/arcade/manifest.json
 msgid "Arcade games"
 msgstr "街机游戏"
+
+#: src/gui/config.rs:102
+msgid "Architecture"
+msgstr "架构"
 
 #: src/storage/components.rs:76
 msgid "Archive contains an unresolvable link: {path}"
@@ -579,13 +577,17 @@ msgstr "音频"
 msgid "Audio and video"
 msgstr "音频与视频"
 
-#: src/gui/wine_options.rs:106
+#: src/gui/wine_options.rs:109
 msgid "Audio driver"
 msgstr "音频驱动"
 
-#: plugins/arcade/manifest.json src/gui/wine_options.rs:120
+#: plugins/arcade/manifest.json src/gui/wine_options.rs:123
 msgid "Auto"
 msgstr "自动"
+
+#: src/gui/wine_options.rs:104
+msgid "Auto restores the default driver."
+msgstr "选择“自动”可恢复默认驱动。"
 
 #: plugins/arcade/manifest.json
 msgid "Autoboot command"
@@ -599,7 +601,8 @@ msgstr "自动启动延时（秒）"
 msgid "Autoboot delay must be between 0 and 120 seconds"
 msgstr "自动启动延时必须在 0 至 120 秒之间"
 
-#: src/gui/wine_options.rs:143
+#: src/gui/wine_options.rs:147 src/gui/wine_options.rs:158
+#: src/gui/wine_options.rs:77 src/gui/wine_options.rs:78
 msgid "Automatic"
 msgstr "自动"
 
@@ -646,13 +649,10 @@ msgstr "BK-0010/BK-0011(M)"
 msgid "BSD socket library"
 msgstr "BSD 套接字库"
 
-#: src/gui/mod.rs:168 src/gui/preferences.rs:43 src/gui/widgets.rs:200
+#: src/gui/add_game.rs:31 src/gui/mod.rs:168 src/gui/preferences.rs:43
+#: src/gui/widgets.rs:207
 msgid "Back"
 msgstr "返回"
-
-#: src/gui/add_game.rs:31
-msgid "Back to add methods"
-msgstr "返回添加方式"
 
 #: src/gui/details.rs:35
 msgid "Back to library"
@@ -678,13 +678,17 @@ msgstr "Banner"
 msgid "Base configuration file"
 msgstr "基础配置文件"
 
-#: src/gui/wine_options.rs:155
-msgid "BattlEye"
-msgstr "BattlEye"
+#: src/gui/wine_options.rs:159
+msgid "BattlEye directory"
+msgstr "BattlEye 目录"
 
 #: plugins/commodore/manifest.json
 msgid "Boot disk"
 msgstr "启动盘"
+
+#: src/gui/enhancements.rs:39
+msgid "Borderless"
+msgstr "无边框"
 
 #: plugins/sony/manifest.json
 msgid "Bundled"
@@ -758,11 +762,11 @@ msgstr "CPC"
 msgid "CPU"
 msgstr "CPU"
 
-#: src/gui/execution_options.rs:28
+#: src/gui/execution_options.rs:26
 msgid "CPU and Runtime"
 msgstr "CPU 与运行时"
 
-#: src/gui/execution_options.rs:29
+#: src/gui/execution_options.rs:27
 msgid "CPU count (default: 1)"
 msgstr "CPU 数量（默认 1）"
 
@@ -802,7 +806,7 @@ msgstr "无法分配 SQLite 连接"
 
 #: src/game/prefix.rs:19
 msgid "Cannot create prefix {path}: {error}"
-msgstr "无法创建 Wine prefix {path}，原因是 {error}"
+msgstr "无法创建 Wine 前缀 {path}，原因是 {error}"
 
 #: src/storage/discovery.rs:14 src/util/mod.rs:8
 msgid "Cannot determine HOME"
@@ -818,7 +822,7 @@ msgstr "无法确定游戏数据目录"
 
 #: src/game/prefix.rs:80
 msgid "Cannot lock Wine prefix for setup: {error}"
-msgstr "设置时无法锁定 Wine prefix，原因是 {error}"
+msgstr "设置时无法锁定 Wine 前缀，原因是 {error}"
 
 #: src/process/desktop.rs:60
 msgid "Cannot parse monitor layout"
@@ -888,13 +892,9 @@ msgstr "ChaiLove"
 msgid "Changes take effect after restart"
 msgstr "更改在重启后生效"
 
-#: src/gui/library.rs:196
+#: src/gui/library.rs:194
 msgid "Check configuration"
 msgstr "配置需检查"
-
-#: src/gui/add_game.rs:60
-msgid "Choose Compatibility Tool"
-msgstr "选择兼容工具"
 
 #: src/gui/plugin_ui.rs:81
 msgid "Choose Core"
@@ -908,10 +908,6 @@ msgstr "选择可下载的核心，或输入自定义库路径"
 msgid "Choose core"
 msgstr "选择核心"
 
-#: src/gui/add_game.rs:67
-msgid "Choose the Script Compatibility Tool"
-msgstr "选择脚本使用的兼容工具"
-
 #: plugins/retroarch/manifest.json
 msgid "Classic Tomb Raider engine"
 msgstr "Classic Tomb Raider engine"
@@ -919,6 +915,10 @@ msgstr "Classic Tomb Raider engine"
 #: src/gui/mod.rs:179
 msgid "Clear displayed logs"
 msgstr "清空显示的日志"
+
+#: src/gui/wine_options.rs:98
+msgid "Client executable"
+msgstr "客户端程序"
 
 #: src/gui/mod.rs:168
 msgid "Close Window"
@@ -937,21 +937,13 @@ msgstr "ColecoVision"
 msgid "Command cannot be empty"
 msgstr "命令不能为空"
 
-#: src/gui/execution_options.rs:25
+#: src/gui/execution_options.rs:23
 msgid "Command prefix"
 msgstr "命令前缀"
 
-#: src/gui/execution_options.rs:24
+#: src/gui/execution_options.rs:22
 msgid "Commands and Scripts"
 msgstr "命令与脚本"
-
-#: src/gui/execution_options.rs:20
-msgid ""
-"Commands support quotes and do not implicitly invoke a shell. Specify /bin/"
-"sh -c for shell syntax. X11 desktop options do not apply to Wayland."
-msgstr ""
-"命令支持引号。需 shell 语法时显式指定 /bin/sh -c。X11 桌面选项不适用于 "
-"Wayland。"
 
 #: plugins/commodore/manifest.json
 msgid "Commodore / Amiga"
@@ -989,7 +981,7 @@ msgstr "Commodore VIC20"
 msgid "Commodore games"
 msgstr "Commodore 游戏"
 
-#: src/gui/wine_options.rs:89
+#: src/gui/wine_options.rs:92
 msgid "Compatibility and Display"
 msgstr "兼容与显示"
 
@@ -997,8 +989,8 @@ msgstr "兼容与显示"
 msgid "Compatibility mode"
 msgstr "兼容模式"
 
-#: src/gui/add_game.rs:38 src/gui/add_game.rs:60 src/gui/add_game.rs:67
-#: src/gui/wine_options.rs:65 src/gui/wine_options.rs:74
+#: src/gui/add_game.rs:38 src/gui/add_game.rs:60 src/gui/add_game.rs:68
+#: src/gui/wine_options.rs:65
 msgid "Compatibility tools"
 msgstr "兼容工具"
 
@@ -1018,7 +1010,7 @@ msgstr "组件来源"
 msgid "Component catalog exceeds 8 MiB"
 msgstr "组件目录超过 8 MiB"
 
-#: src/gui/components.rs:25 src/gui/components.rs:37
+#: src/gui/components.rs:25 src/gui/components.rs:39
 msgid "Components"
 msgstr "组件"
 
@@ -1026,17 +1018,13 @@ msgstr "组件"
 msgid "Components and Runtimes"
 msgstr "组件与运行时"
 
-#: src/gui/library.rs:273
+#: src/gui/library.rs:270
 msgid "Components and runtimes"
 msgstr "组件与运行时"
 
 #: plugins/nintendo/main.rs:77 plugins/nintendo/manifest.json
 msgid "Compressed ROM"
 msgstr "压缩 ROM"
-
-#: src/gui/mod.rs:522
-msgid "Configuration applied; waiting for autosave"
-msgstr "配置已应用，等待自动保存"
 
 #: src/gui/preferences.rs:66
 msgid "Configuration directory"
@@ -1084,19 +1072,19 @@ msgstr "配置未成功读取，拒绝覆盖"
 msgid "Configure a terminal application first"
 msgstr "请先配置终端应用"
 
-#: src/gui/add_game.rs:42
-msgid "Configure an installed native or Wine game"
-msgstr "配置已安装的原生或 Wine 游戏"
-
-#: src/gui/wine_options.rs:112
+#: src/gui/wine_options.rs:115
 msgid "Configure game controllers"
-msgstr "自动配置游戏手柄"
+msgstr "配置游戏手柄"
 
 #: src/gui/mod.rs:254
 msgid ""
 "Configure this Windows emulator from the game settings with Wine or Proton "
 "selected"
 msgstr "请在游戏设置中选择 Wine 或 Proton，配置此 Windows 模拟器"
+
+#: src/gui/add_game.rs:60 src/gui/add_game.rs:68
+msgid "Configure…"
+msgstr "配置…"
 
 #: src/gui/categories.rs:58
 msgid "Confirm rename"
@@ -1126,12 +1114,6 @@ msgstr "控制器 2"
 msgid "Controller configuration file"
 msgstr "控制器配置文件"
 
-#: src/gui/wine_options.rs:86
-msgid ""
-"Conversion may modify the prefix. Switching versions does not undo those "
-"changes."
-msgstr "转换可能修改 prefix 内容，不能靠切回版本撤销。"
-
 #: src/gui/mod.rs:178
 msgid "Copy all logs"
 msgstr "复制全部日志"
@@ -1156,7 +1138,8 @@ msgstr "正在创建游戏数据目录…"
 msgid "Cruzes"
 msgstr "Cruzes"
 
-#: plugins/sony/manifest.json
+#: plugins/sony/manifest.json src/gui/wine_options.rs:183
+#: src/gui/wine_options.rs:67
 msgid "Custom"
 msgstr "自定义"
 
@@ -1168,23 +1151,6 @@ msgstr "自定义配置目录"
 #: plugins/sony/manifest.json
 msgid "Custom SDL emulator executable"
 msgstr "自定义 SDL 模拟器程序"
-
-#: src/gui/enhancements.rs:51
-msgid "Custom gamemoderun executable (blank to search PATH)"
-msgstr "自定义 gamemoderun 程序（留空查找 PATH）"
-
-#: src/gui/enhancements.rs:50
-msgid "Custom gamescope executable (blank to search PATH)"
-msgstr "自定义 gamescope 程序（留空查找 PATH）"
-
-#: src/gui/enhancements.rs:49
-msgid ""
-"Custom mangoapp executable (blank to search PATH; filename must be mangoapp)"
-msgstr "自定义 mangoapp 程序（留空查找 PATH，文件名须为 mangoapp）"
-
-#: src/gui/enhancements.rs:48
-msgid "Custom mangohud executable (blank to search PATH)"
-msgstr "自定义 mangohud 程序（留空查找 PATH）"
 
 #: plugins/nintendo/manifest.json
 msgid "Custom mlc directory"
@@ -1198,7 +1164,7 @@ msgstr "自定义用户目录"
 msgid "Cylinder"
 msgstr "柱面"
 
-#: src/gui/wine_options.rs:149
+#: src/gui/wine_options.rs:153
 msgid "DLL overrides"
 msgstr "DLL 覆盖规则"
 
@@ -1210,11 +1176,11 @@ msgstr "DOOM Game Engine"
 msgid "DOS"
 msgstr "DOS"
 
-#: src/gui/wine_options.rs:133
+#: src/gui/wine_options.rs:137
 msgid "DPI"
 msgstr "DPI"
 
-#: src/gui/wine_options.rs:109
+#: src/gui/wine_options.rs:112
 msgid "DPI scaling"
 msgstr "DPI 缩放"
 
@@ -1234,9 +1200,13 @@ msgstr "数据库"
 msgid "Database and configuration directories must use absolute paths"
 msgstr "数据库与配置目录须为绝对路径"
 
+#: src/gui/wine_options.rs:45
+msgid "Default"
+msgstr "默认"
+
 #: src/gui/wine_options.rs:80
-msgid "Default (initialize, then launch)"
-msgstr "默认（初始化后启动）"
+msgid "Default (waitforexitandrun)"
+msgstr "默认（waitforexitandrun）"
 
 #: src/gui/config.rs:93
 msgid "Delete Data and Record…"
@@ -1265,7 +1235,7 @@ msgid ""
 msgstr ""
 "桌面显示/键盘/合成器操作仅支持 X11；Wayland 请使用 Gamescope 分辨率和窗口选项"
 
-#: src/gui/execution_options.rs:41
+#: src/gui/execution_options.rs:39
 msgid "Desktop resolution (off / widthxheight)"
 msgstr "桌面分辨率（off / 宽x高）"
 
@@ -1283,9 +1253,21 @@ msgstr "详情页 Banner（可选）"
 msgid "Dinothawr Game Engine"
 msgstr "Dinothawr Game Engine"
 
+#: src/gui/config.rs:101
+msgid "Directory"
+msgstr "目录"
+
 #: src/gui/preferences.rs:62
 msgid "Directory containing games and runners"
 msgstr "包含 games 与 runners 的目录"
+
+#: src/gui/config.rs:104
+msgid "Directory containing libraries, lib or lib64"
+msgstr "包含共享库或 lib、lib64 子目录的路径"
+
+#: plugins/steam/manifest.json
+msgid "Directory containing steamapps"
+msgstr "包含 steamapps 的目录"
 
 #: src/gui/preferences.rs:62
 msgid "Directory containing the wine subdirectory (optional)"
@@ -1303,12 +1285,12 @@ msgstr "禁用 CPU 调速器警告"
 msgid "Disable emulator GameMode"
 msgstr "禁用模拟器 GameMode"
 
-#: src/gui/execution_options.rs:30
+#: src/gui/execution_options.rs:28
 msgid "Disable library runtime"
 msgstr "禁用库运行时"
 
-#: plugins/odyssey/manifest.json src/gui/wine_options.rs:120
-#: src/gui/wine_options.rs:45
+#: plugins/odyssey/manifest.json src/gui/wine_options.rs:123
+#: src/gui/wine_options.rs:125 src/gui/wine_options.rs:45
 msgid "Disabled"
 msgstr "禁用"
 
@@ -1352,7 +1334,7 @@ msgstr "下载来源"
 msgid "Download URL must use HTTPS (HTTP is allowed for loopback tests)"
 msgstr "下载地址须为 HTTPS（本地回环测试可用 HTTP）"
 
-#: src/gui/components.rs:35 src/gui/plugin_resources.rs:65
+#: src/gui/components.rs:34 src/gui/plugin_resources.rs:65
 msgid "Download and Install"
 msgstr "下载与安装"
 
@@ -1376,10 +1358,6 @@ msgstr "下载失败，重新尝试（{attempt}/3）：{error}\n"
 msgid "Download size mismatch"
 msgstr "下载长度不符"
 
-#: src/gui/config.rs:81
-msgid "Download tools or configure this game’s emulator profile"
-msgstr "下载工具或配置此游戏的模拟器环境"
-
 #: src/gui/mod.rs:611
 msgid "Downloading and installing component…"
 msgstr "正在下载并安装组件…"
@@ -1400,9 +1378,13 @@ msgstr "重复的 Content-Length"
 msgid "Duplicate VDF key"
 msgstr "VDF 重复键"
 
-#: src/gui/wine_options.rs:155
-msgid "EAC"
-msgstr "EAC"
+#: src/gui/wine_options.rs:159
+msgid "EAC directory"
+msgstr "EAC 目录"
+
+#: src/gui/add_game.rs:56
+msgid "EXE or MSI file"
+msgstr "EXE 或 MSI 文件"
 
 #: src/game/script.rs:80
 msgid "Each files entry must be a mapping"
@@ -1411,10 +1393,6 @@ msgstr "files 条目须为映射"
 #: src/game/script.rs:50
 msgid "Each step must contain exactly one command"
 msgstr "每个步骤只能包含一个指令"
-
-#: src/gui/components.rs:32
-msgid "Each version has its own directory. Existing directories are preserved."
-msgstr "每个版本独立存放，已有目录不会覆盖。"
 
 #: src/game/script.rs:51
 msgid "Empty step"
@@ -1466,7 +1444,7 @@ msgstr "模拟器路径包含无效文本"
 msgid "Emulator selection"
 msgstr "模拟器选择"
 
-#: src/gui/components.rs:38
+#: src/gui/components.rs:40
 msgid "Emulators"
 msgstr "模拟器"
 
@@ -1486,11 +1464,12 @@ msgstr "启用 GameMode"
 msgid "Enable Gamescope"
 msgstr "启用 Gamescope"
 
-#: src/gui/execution_options.rs:41
+#: src/gui/execution_options.rs:39
 msgid "Enable only this display (off / primary / display name)"
 msgstr "仅启用指定显示器（off / primary / 显示器名称）"
 
-#: src/gui/wine_options.rs:120 src/gui/wine_options.rs:45
+#: src/gui/wine_options.rs:123 src/gui/wine_options.rs:125
+#: src/gui/wine_options.rs:45
 msgid "Enabled"
 msgstr "启用"
 
@@ -1502,7 +1481,7 @@ msgstr "已启用的 {name} 不可用：{error}"
 msgid "English"
 msgstr "英语"
 
-#: src/gui/config.rs:342
+#: src/gui/add_game.rs:87 src/gui/config.rs:342
 msgid "Enter a game name"
 msgstr "请填写游戏名称"
 
@@ -1518,11 +1497,7 @@ msgstr "请填写组件安装根目录绝对路径"
 msgid "Enter one KEY=VALUE environment variable per line"
 msgstr "环境变量请每行填写 KEY=VALUE"
 
-#: src/gui/add_game.rs:85
-msgid "Enter the game name, installer and Wine executable"
-msgstr "请填写游戏名称、安装程序和 Wine"
-
-#: src/gui/config.rs:123 src/gui/preferences.rs:237
+#: src/gui/config.rs:123 src/gui/preferences.rs:241
 msgid "Environment Variables"
 msgstr "环境变量"
 
@@ -1531,7 +1506,7 @@ msgid ""
 "Environment variables and DLL overrides must be strings, numbers or booleans"
 msgstr "环境变量或 DLL override 须为字符串、数字或布尔值"
 
-#: src/gui/wine_options.rs:92
+#: src/gui/wine_options.rs:95
 msgid "Esync"
 msgstr "Esync"
 
@@ -1549,7 +1524,7 @@ msgstr "欧洲"
 msgid "Example: -sl1 disk2"
 msgstr "例如：-sl1 disk2"
 
-#: src/gui/execution_options.rs:38
+#: src/gui/execution_options.rs:36
 msgid "Excluded process names (space-separated)"
 msgstr "排除监控的进程名（空格分隔）"
 
@@ -1571,7 +1546,7 @@ msgstr "游戏结束时退出 Dolphin"
 
 #: src/util/wine.rs:34
 msgid "Explicitly specify a Wine prefix"
-msgstr "请显式指定 Wine prefix"
+msgstr "请指定 Wine 前缀目录"
 
 #: plugins/commodore/manifest.json
 msgid "Extended Kickstart ROM"
@@ -1645,7 +1620,7 @@ msgstr "快速内存（KiB）"
 msgid "Favorite game"
 msgstr "收藏游戏"
 
-#: src/gui/library.rs:248 src/gui/library.rs:299
+#: src/gui/library.rs:245 src/gui/library.rs:296
 msgid "Favorites"
 msgstr "收藏"
 
@@ -1665,9 +1640,13 @@ msgstr "请先获取并选择组件版本"
 msgid "Fetching component catalog…"
 msgstr "正在获取组件目录…"
 
-#: src/gui/appearance.rs:26
-msgid "Fill the card with the game image and display the name over it."
-msgstr "全图标模式将图标铺满卡片，并在前景显示名称。"
+#: src/gui/appearance.rs:27
+msgid "Fill card with game icon"
+msgstr "用游戏图标铺满卡片"
+
+#: src/gui/mod.rs:85
+msgid "Finishing tasks before quitting…"
+msgstr "正在结束任务并退出…"
 
 #: plugins/retroarch/manifest.json
 msgid "Flashback Game Engine"
@@ -1709,9 +1688,9 @@ msgstr "软盘驱动器速度"
 msgid "Floppy drive volume"
 msgstr "软盘驱动器音量"
 
-#: src/gui/plugin_resources.rs:80
-msgid "For existing installations or licensed software"
-msgstr "适用于现有安装或商业软件"
+#: src/gui/wine_options.rs:125
+msgid "Force"
+msgstr "强制"
 
 #: src/gui/enhancements.rs:60
 msgid "Force mouse grab"
@@ -1733,7 +1712,7 @@ msgstr "FreeChaF"
 msgid "French"
 msgstr "法语"
 
-#: src/gui/wine_options.rs:92
+#: src/gui/wine_options.rs:95
 msgid "Fsync"
 msgstr "Fsync"
 
@@ -1745,16 +1724,13 @@ msgstr "当前内核不支持 Fsync，请为此游戏禁用 Fsync。"
 msgid "Full boot"
 msgstr "完整启动"
 
-#: src/gui/appearance.rs:27
-msgid "Full-image cards"
-msgstr "全图标模式"
-
 #: plugins/arcade/manifest.json plugins/atari/manifest.json
 #: plugins/commodore/manifest.json plugins/intellivision/manifest.json
 #: plugins/mednafen/manifest.json plugins/nintendo/manifest.json
 #: plugins/odyssey/manifest.json plugins/pico8/manifest.json
 #: plugins/retroarch/manifest.json plugins/sega/manifest.json
 #: plugins/sony/manifest.json plugins/xbox/manifest.json
+#: src/gui/enhancements.rs:39
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -1762,21 +1738,17 @@ msgstr "全屏"
 msgid "Fullscreen resolution"
 msgstr "全屏分辨率"
 
-#: src/gui/components.rs:27
+#: src/gui/components.rs:27 src/gui/wine_options.rs:76
 msgid "GE-Proton"
 msgstr "GE-Proton"
 
-#: src/gui/wine_options.rs:180
+#: src/gui/wine_options.rs:184
 msgid "GE-Proton (Latest)"
 msgstr "GE-Proton（最新版）"
 
-#: src/gui/execution_options.rs:32
+#: src/gui/execution_options.rs:30
 msgid "GPU (Mesa DRI_PRIME value or nvidia)"
 msgstr "GPU（Mesa DRI_PRIME 值或 nvidia）"
-
-#: src/gui/details.rs:50
-msgid "Game Activity"
-msgstr "游戏动态"
 
 #: plugins/retroarch/manifest.json
 msgid "Game Boy Advance"
@@ -1798,11 +1770,12 @@ msgstr "游戏信息"
 msgid "Game Properties"
 msgstr "游戏属性"
 
-#: src/gui/config.rs:64 src/gui/config.rs:68 src/gui/details.rs:65
+#: src/gui/config.rs:64 src/gui/config.rs:68 src/gui/details.rs:59
+#: src/gui/mod.rs:451
 msgid "Game Settings"
 msgstr "游戏设置"
 
-#: src/gui/appearance.rs:19 src/gui/details.rs:67
+#: src/gui/appearance.rs:19 src/gui/details.rs:61
 msgid "Game appearance"
 msgstr "游戏外观"
 
@@ -1813,10 +1786,6 @@ msgstr "游戏属于其他提供者"
 #: src/gui/appearance.rs:26
 msgid "Game cards"
 msgstr "游戏卡片"
-
-#: src/gui/mod.rs:451
-msgid "Game configuration"
-msgstr "游戏配置"
 
 #: src/gui/config.rs:92
 msgid "Game data directory"
@@ -1864,10 +1833,6 @@ msgstr "游戏图标（可选）"
 msgid "Game image or executable"
 msgstr "游戏镜像或程序"
 
-#: src/gui/details.rs:50
-msgid "Game information"
-msgstr "游戏信息"
-
 #: src/gui/running.rs:61
 msgid "Game is running"
 msgstr "游戏正在运行"
@@ -1881,16 +1846,12 @@ msgid "Game name is empty"
 msgstr "游戏名称为空"
 
 #: src/gui/mod.rs:505
-msgid "Game removed from library; waiting for autosave"
-msgstr "游戏已从游戏库移除，等待自动保存"
+msgid "Game removed from library"
+msgstr "已从游戏库移除"
 
 #: src/gui/enhancements.rs:57
 msgid "Game resolution"
 msgstr "游戏分辨率"
-
-#: src/gui/enhancements.rs:36
-msgid "Game resolution (optional, e.g. 1280x720)"
-msgstr "游戏分辨率（可选，例如 1280x720）"
 
 #: plugins/retroarch/manifest.json
 msgid "GameCube / Wii"
@@ -1903,14 +1864,6 @@ msgstr "GameCube / Wii（Dolphin）"
 #: src/gui/enhancements.rs:63
 msgid "GameMode"
 msgstr "GameMode"
-
-#: src/gui/enhancements.rs:47
-msgid "GameMode (requires gamemoderun and the service)"
-msgstr "GameMode（需系统已安装 gamemoderun 与服务）"
-
-#: src/gui/enhancements.rs:61
-msgid "GameMode requires its system service."
-msgstr "GameMode 需要系统服务支持。"
 
 #: plugins/sega/manifest.json
 msgid "Gamepad 1 device ID"
@@ -1932,47 +1885,9 @@ msgstr "手柄 4 设备序号"
 msgid "Gamepad device ID must be -1 or an integer from 0 to 255"
 msgstr "手柄设备序号必须为 -1 或 0 至 255 之间的整数"
 
-#: src/gui/plugin_resources.rs:70
-msgid ""
-"Games with an empty emulator path use the selected installation. A game-"
-"specific path overrides it."
-msgstr "模拟器路径留空的游戏使用选中的安装；游戏专用路径优先。"
-
 #: src/gui/enhancements.rs:55 src/gui/enhancements.rs:63
 msgid "Gamescope"
 msgstr "Gamescope"
-
-#: src/gui/enhancements.rs:35
-msgid "Gamescope (must be installed)"
-msgstr "Gamescope（需系统已安装）"
-
-#: src/gui/enhancements.rs:43
-msgid "Gamescope FSR sharpness (blank to disable, 0–20; 0 is sharpest)"
-msgstr "Gamescope FSR 锐度（留空关闭，0–20；0 最锐利）"
-
-#: src/gui/enhancements.rs:44
-msgid "Gamescope HDR (requires display and desktop support)"
-msgstr "Gamescope HDR（需显示器与桌面支持）"
-
-#: src/gui/enhancements.rs:45
-msgid "Gamescope force mouse grab"
-msgstr "Gamescope 强制捕获鼠标"
-
-#: src/gui/enhancements.rs:42
-msgid "Gamescope frame limit (optional, 0 for unlimited)"
-msgstr "Gamescope 帧率上限（可选，0 为不限）"
-
-#: src/gui/enhancements.rs:39
-msgid "Gamescope window mode: Borderless"
-msgstr "Gamescope 窗口模式：无边框"
-
-#: src/gui/enhancements.rs:39
-msgid "Gamescope window mode: Fullscreen"
-msgstr "Gamescope 窗口模式：全屏"
-
-#: src/gui/enhancements.rs:39
-msgid "Gamescope window mode: Windowed"
-msgstr "Gamescope 窗口模式：窗口"
 
 #: src/gui/mod.rs:167 src/gui/preferences.rs:59
 msgid "General"
@@ -1990,11 +1905,11 @@ msgstr "显存（KiB）"
 msgid "Graphics card"
 msgstr "显卡"
 
-#: src/gui/wine_options.rs:135
+#: src/gui/wine_options.rs:139
 msgid "Graphics components"
 msgstr "图形组件"
 
-#: src/gui/wine_options.rs:105
+#: src/gui/wine_options.rs:108
 msgid "Graphics driver"
 msgstr "图形驱动"
 
@@ -2002,7 +1917,7 @@ msgstr "图形驱动"
 msgid "Graphics renderer"
 msgstr "图形渲染器"
 
-#: src/gui/library.rs:284
+#: src/gui/library.rs:281
 msgid "Grid view"
 msgstr "网格视图"
 
@@ -2050,8 +1965,7 @@ msgstr "ISO 文件"
 msgid "Images"
 msgstr "图片"
 
-#: src/gui/plugin_resources.rs:82 src/gui/preferences.rs:188
-#: src/gui/preferences.rs:68
+#: src/gui/plugin_resources.rs:82
 msgid "Import"
 msgstr "导入"
 
@@ -2063,20 +1977,9 @@ msgstr "导入本地安装包"
 msgid "Import a Game Library"
 msgstr "导入游戏库"
 
-#: src/gui/preferences.rs:189 src/gui/preferences.rs:68
+#: src/gui/preferences.rs:192 src/gui/preferences.rs:68
 msgid "Import games"
 msgstr "导入游戏"
-
-#: src/gui/preferences.rs:61
-msgid ""
-"Import installed games, preserve local changes, and fill in missing images "
-"and playtime."
-msgstr "导入已安装游戏，保留本地修改并补全空图片与时长。"
-
-#: src/gui/library.rs:240 src/gui/library.rs:48
-msgid ""
-"Import your Lutris library or add a game using the button at the top left"
-msgstr "读取 Lutris 游戏库，或点击左上角添加游戏"
 
 #: src/plugin/mod.rs:328
 msgid "Imported {count} games"
@@ -2090,11 +1993,7 @@ msgstr "VDF 转义不完整"
 msgid "Incomplete quote or escape sequence in arguments"
 msgstr "参数的引号或转义不完整"
 
-#: src/gui/wine_options.rs:45
-msgid "Inherit / Default"
-msgstr "继承 / 默认"
-
-#: src/gui/execution_options.rs:36
+#: src/gui/execution_options.rs:34
 msgid "Inhibit screen saver while running"
 msgstr "游戏运行时抑制屏保"
 
@@ -2108,9 +2007,9 @@ msgstr "调用接口前请初始化插件"
 
 #: src/game/prefix.rs:32
 msgid "Initializing Wine prefix: {path}\n"
-msgstr "正在初始化 Wine prefix {path}\n"
+msgstr "正在初始化 Wine 前缀 {path}\n"
 
-#: src/gui/components.rs:35 src/gui/plugin_resources.rs:66
+#: src/gui/plugin_resources.rs:66
 msgid "Install Selected Version"
 msgstr "安装所选版本"
 
@@ -2118,7 +2017,7 @@ msgstr "安装所选版本"
 msgid "Install UMU Launcher or select the umu-run executable"
 msgstr "请安装 UMU Launcher 或选择 umu-run 可执行文件"
 
-#: src/gui/add_game.rs:66
+#: src/gui/add_game.rs:67
 msgid "Install Using Script"
 msgstr "使用脚本安装"
 
@@ -2130,17 +2029,13 @@ msgstr "安装 Wine 游戏"
 msgid "Install bsdtar (libarchive) to unpack this emulator package: {error}"
 msgstr "请安装 bsdtar（libarchive）以解包此模拟器安装包：{error}"
 
-#: src/gui/add_game.rs:55
-msgid "Install from a Windows Installer"
-msgstr "从 Windows 安装程序安装"
-
-#: src/gui/add_game.rs:58
-msgid "Install with the selected compatibility tool"
-msgstr "使用所选兼容工具安装"
-
 #: src/gui/components.rs:32
 msgid "Installation Location"
 msgstr "安装位置"
+
+#: src/gui/components.rs:37
+msgid "Installation applies to the selected game."
+msgstr "安装后应用到所选游戏。"
 
 #: src/game/managed.rs:30
 msgid ""
@@ -2148,7 +2043,7 @@ msgid ""
 "Wine prefix: {prefix}\n"
 msgstr ""
 "安装数据目录：{directory}\n"
-"Wine prefix：{prefix}\n"
+"Wine 前缀：{prefix}\n"
 
 #: src/storage/components.rs:29
 msgid "Installation destination is a symbolic link; refusing to overwrite"
@@ -2168,7 +2063,7 @@ msgstr "此目录的安装记录与所选组件不符，未覆盖"
 msgid "Installation root must be an absolute path"
 msgstr "安装根目录须为绝对路径"
 
-#: src/gui/add_game.rs:65
+#: src/gui/add_game.rs:66
 msgid "Installation script"
 msgstr "安装脚本"
 
@@ -2180,17 +2075,9 @@ msgstr "安装脚本超过 8 MiB"
 msgid "Installation steps must be single-command mappings"
 msgstr "安装步骤须为单指令映射"
 
-#: src/gui/plugin_resources.rs:182
+#: src/gui/plugin_resources.rs:183
 msgid "Installation unavailable"
 msgstr "安装不可用"
-
-#: src/gui/wine_options.rs:154
-msgid "Installed BattlEye runtime directory (optional)"
-msgstr "已安装的 BattlEye 运行时目录（可选）"
-
-#: src/gui/wine_options.rs:154
-msgid "Installed EAC runtime directory (optional)"
-msgstr "已安装的 EAC 运行时目录（可选）"
 
 #: src/gui/plugin_resources.rs:74
 msgid "Installed Version"
@@ -2200,12 +2087,9 @@ msgstr "已安装版本"
 msgid "Installed application title ID"
 msgstr "已安装应用的标题标识"
 
-#: src/gui/components.rs:34
-msgid ""
-"Installed components apply to the game selected when installation starts. "
-"Configure DLL deployment in the game’s Wine settings."
-msgstr ""
-"安装的组件会应用到开始安装时选中的游戏。可在游戏的 Wine 设置中配置 DLL 部署。"
+#: src/game/mod.rs:42
+msgid "Installed games found: {count}"
+msgstr "找到 {count} 个已安装的游戏"
 
 #: src/runtime/mod.rs:204
 msgid "Installed {name} {version}: {destination}"
@@ -2306,7 +2190,7 @@ msgstr "任天堂平台选项无效"
 
 #: src/util/wine/proton.rs:109
 msgid "Invalid Proton verb"
-msgstr "Proton verb 无效"
+msgstr "Proton 启动方式无效"
 
 #: src/plugin_api/mod.rs:165
 msgid "Invalid RPC frame length"
@@ -2562,7 +2446,7 @@ msgstr "手柄 0"
 msgid "Joystick 1"
 msgstr "手柄 1"
 
-#: src/gui/wine_options.rs:116
+#: src/gui/wine_options.rs:119
 msgid "Keep existing"
 msgstr "保留现有设置"
 
@@ -2582,11 +2466,11 @@ msgstr "键盘快捷键"
 msgid "Kickstart ROM"
 msgstr "Kickstart ROM"
 
-#: src/gui/execution_options.rs:33
+#: src/gui/execution_options.rs:31
 msgid "Language, Audio and Input"
 msgstr "语言、音频与输入"
 
-#: src/gui/wine_options.rs:92
+#: src/gui/wine_options.rs:95
 msgid "Large address awareness"
 msgstr "大地址感知"
 
@@ -2598,7 +2482,7 @@ msgstr "启动游戏"
 msgid "Launch Mode"
 msgstr "启动模式"
 
-#: src/gui/preferences.rs:162
+#: src/gui/preferences.rs:163
 msgid "Launch Settings · {name}"
 msgstr "启动设置 · {name}"
 
@@ -2622,23 +2506,9 @@ msgstr "启动器默认"
 msgid "Launching: {program} {arguments}\n"
 msgstr "启动：{program} {arguments}\n"
 
-#: plugins/steam/manifest.json
-msgid ""
-"Leave blank to detect automatically, or specify a Steam root directory "
-"containing steamapps"
-msgstr "留空自动查找，或指定包含 steamapps 的 Steam 根目录"
-
-#: src/gui/wine_options.rs:78
-msgid "Leave blank to detect the UMU game ID"
-msgstr "留空以自动检测 UMU 游戏 ID"
-
-#: src/gui/wine_options.rs:77
-msgid "Leave blank to find UMU automatically"
-msgstr "留空以自动查找 UMU"
-
 #: src/gui/enhancements.rs:62
-msgid "Leave blank to search PATH. Applies only to this game."
-msgstr "留空时从 PATH 查找；仅影响当前游戏。"
+msgid "Leave blank to search PATH."
+msgstr "留空时从 PATH 查找。"
 
 #: plugins/arcade/manifest.json plugins/mednafen/manifest.json
 #: plugins/nintendo/manifest.json plugins/retroarch/manifest.json
@@ -2659,7 +2529,7 @@ msgstr "留空使用可执行文件所在目录"
 msgid "Leave blank to use the selected installation or search PATH"
 msgstr "留空以使用选中的安装或搜索 PATH"
 
-#: src/gui/library.rs:246 src/gui/preferences.rs:52 src/gui/preferences.rs:70
+#: src/gui/library.rs:243 src/gui/preferences.rs:52 src/gui/preferences.rs:70
 msgid "Library"
 msgstr "游戏库"
 
@@ -2667,7 +2537,7 @@ msgstr "游戏库"
 msgid "Library Management"
 msgstr "游戏库管理"
 
-#: src/gui/config.rs:105 src/gui/preferences.rs:229
+#: src/gui/config.rs:105 src/gui/preferences.rs:233
 msgid "Library Runtime"
 msgstr "库运行时"
 
@@ -2679,7 +2549,7 @@ msgstr "游戏库与设置已加载"
 msgid "Library and settings saved"
 msgstr "游戏库与设置已保存"
 
-#: src/gui/library.rs:247
+#: src/gui/library.rs:244
 msgid "Library filters"
 msgstr "游戏库筛选"
 
@@ -2690,11 +2560,6 @@ msgstr "Libretro 核心"
 #: plugins/retroarch/manifest.json
 msgid "Libretro core directory"
 msgstr "Libretro 核心目录"
-
-#: plugins/retroarch/manifest.json
-msgid ""
-"Libretro core for RetroArch. Required BIOS files are selected separately."
-msgstr "RetroArch 的 Libretro 核心；所需 BIOS 文件另行选择。"
 
 #: plugins/retroarch/manifest.json
 msgid "Libretro core library"
@@ -3764,11 +3629,11 @@ msgstr "Libretro · yabause"
 msgid "Libretro · ymir"
 msgstr "Libretro · ymir"
 
-#: src/gui/execution_options.rs:29
+#: src/gui/execution_options.rs:27
 msgid "Limit CPU count"
 msgstr "限制 CPU 数量"
 
-#: src/gui/wine_options.rs:111
+#: src/gui/wine_options.rs:114
 msgid "Link desktop folders"
 msgstr "链接桌面文件夹"
 
@@ -3780,18 +3645,13 @@ msgstr "链接缺少父目录"
 msgid "Link parent directory escapes the destination"
 msgstr "链接父目录越界"
 
-#: src/gui/library.rs:285
+#: src/gui/library.rs:282
 msgid "List view"
 msgstr "列表视图"
 
 #: plugins/sony/manifest.json
 msgid "Load configuration file"
 msgstr "载入配置文件"
-
-#: src/game/mod.rs:42
-msgid ""
-"Loaded {count} installed games; select an entry to load its configuration"
-msgstr "已读取 {count} 个已安装游戏；选择条目可载入配置"
 
 #: src/storage/mod.rs:232
 msgid "Loading cancelled"
@@ -3801,7 +3661,7 @@ msgstr "读取已取消"
 msgid "Local File"
 msgstr "本地文件"
 
-#: src/gui/execution_options.rs:34
+#: src/gui/execution_options.rs:32
 msgid "Locale (e.g. zh_CN.UTF-8)"
 msgstr "语言环境（例如 zh_CN.UTF-8）"
 
@@ -3817,7 +3677,7 @@ msgstr "LowRes NX"
 msgid "Lutris"
 msgstr "Lutris"
 
-#: src/gui/add_game.rs:65
+#: src/gui/add_game.rs:66
 msgid "Lutris JSON or YAML file"
 msgstr "Lutris JSON 或 YAML 文件"
 
@@ -3825,13 +3685,17 @@ msgstr "Lutris JSON 或 YAML 文件"
 msgid "Lutris Runtime"
 msgstr "Lutris 运行时"
 
-#: src/gui/add_game.rs:64
+#: src/gui/add_game.rs:65
 msgid "Lutris Script Installation"
 msgstr "Lutris 脚本安装"
 
 #: src/gui/components.rs:27
 msgid "Lutris Wine runners"
 msgstr "Lutris Wine 运行器"
+
+#: src/gui/add_game.rs:42
+msgid "Lutris or Steam"
+msgstr "Lutris 或 Steam"
 
 #: src/storage/discovery.rs:310
 msgid "Lutris runners"
@@ -3925,27 +3789,11 @@ msgstr "MangoApp"
 msgid "MangoHud"
 msgstr "MangoHud"
 
-#: src/gui/enhancements.rs:32
-msgid "MangoHud (uses MangoApp with Gamescope)"
-msgstr "MangoHud（与 Gamescope 同用时采用 MangoApp）"
-
-#: src/gui/enhancements.rs:33
-msgid "MangoHud OpenGL DLSYM support (without Gamescope)"
-msgstr "MangoHud OpenGL DLSYM 支持（单独使用 MangoHud 时）"
-
-#: src/gui/enhancements.rs:34
-msgid "MangoHud configuration (optional, e.g. fps,cpu_stats,gpu_stats)"
-msgstr "MangoHud 配置（可选，例如 fps,cpu_stats,gpu_stats）"
-
 #: src/game/enhancements.rs:44
 msgid "MangoHud configuration contains invalid characters"
 msgstr "MangoHud 配置包含无效字符"
 
-#: src/gui/wine_options.rs:179 src/gui/wine_options.rs:67
-msgid "Manual path / Current configuration"
-msgstr "手动指定路径 / 当前配置"
-
-#: src/gui/execution_options.rs:25
+#: src/gui/execution_options.rs:23
 msgid "Manual script"
 msgstr "手动脚本"
 
@@ -3981,6 +3829,10 @@ msgstr "微软 Xbox · xemu"
 msgid "Minecraft Game Clone"
 msgstr "Minecraft Game Clone"
 
+#: src/gui/preferences.rs:57
+msgid "Minimize to tray on close"
+msgstr "关闭窗口时最小化到托盘"
+
 #: plugins/steam/library.rs:182
 msgid "Missing AppState"
 msgstr "缺少 AppState"
@@ -4009,7 +3861,7 @@ msgstr "VDF 缺少值"
 
 #: src/game/prefix.rs:74
 msgid "Missing Wine prefix"
-msgstr "缺少 Wine prefix"
+msgstr "缺少 Wine 前缀"
 
 #: src/plugin/mod.rs:298
 msgid "Missing cache directory"
@@ -4053,9 +3905,9 @@ msgstr "脚本目录缺失"
 
 #: src/game/prefix/dll.rs:137
 msgid "Missing {component} installation, keeping the existing prefix DLLs.\n"
-msgstr "未找到已安装的 {component}，保留 prefix 中已有的 DLL。\n"
+msgstr "未找到已安装的 {component}，保留前缀中已有的 DLL。\n"
 
-#: src/gui/execution_options.rs:38
+#: src/gui/execution_options.rs:36
 msgid "Monitored process names (space-separated)"
 msgstr "纳入监控的进程名（空格分隔）"
 
@@ -4063,15 +3915,15 @@ msgstr "纳入监控的进程名（空格分隔）"
 msgid "Moonlight"
 msgstr "Moonlight"
 
-#: src/gui/wine_options.rs:107
+#: src/gui/wine_options.rs:110
 msgid "Mouse warp override"
 msgstr "鼠标指针归位方式"
 
-#: src/gui/library.rs:87
+#: src/gui/library.rs:85
 msgid "Move Down"
 msgstr "下移"
 
-#: src/gui/library.rs:87
+#: src/gui/library.rs:85
 msgid "Move Up"
 msgstr "上移"
 
@@ -4087,7 +3939,7 @@ msgid ""
 msgstr ""
 "将“{name}”的数据目录移至回收站并删除记录：\n"
 "{directory}\n"
-"目录中包含的游戏文件、prefix 和存档都会一并移动。"
+"目录中包含的游戏文件、Wine 前缀和存档都会一并移动。"
 
 #: src/gui/mod.rs:471
 msgid "Move to Trash and delete record"
@@ -4133,7 +3985,7 @@ msgstr "NTSC"
 msgid "Name"
 msgstr "名称"
 
-#: src/gui/library.rs:195 src/types/mod.rs:105
+#: src/gui/library.rs:193 src/types/mod.rs:105
 msgid "Native application"
 msgstr "原生程序"
 
@@ -4141,13 +3993,13 @@ msgstr "原生程序"
 msgid "Native application linux"
 msgstr "原生程序 linux"
 
-#: src/gui/config.rs:105
-msgid "Native applications and Wine can both use a shared-library runtime."
-msgstr "原生程序和 Wine 均可使用共享库运行时。"
-
-#: src/gui/library.rs:248 src/gui/library.rs:299
+#: src/gui/library.rs:245 src/gui/library.rs:296
 msgid "Native games"
 msgstr "原生游戏"
+
+#: src/gui/add_game.rs:42
+msgid "Native or Windows executable"
+msgstr "Linux 或 Windows 可执行文件"
 
 #: plugins/retroarch/manifest.json
 msgid "Neo Geo"
@@ -4243,7 +4095,7 @@ msgstr "没有可用的兼容下载；请选择本地安装包或访问项目网
 msgid "No executable specified"
 msgstr "未指定可执行文件"
 
-#: src/gui/library.rs:47
+#: src/gui/library.rs:46
 msgid "No games found"
 msgstr "没有找到游戏"
 
@@ -4268,7 +4120,7 @@ msgstr "上游无摘要"
 msgid "None"
 msgstr "无"
 
-#: src/gui/plugin_resources.rs:181 src/gui/plugin_resources.rs:72
+#: src/gui/plugin_resources.rs:182 src/gui/plugin_resources.rs:72
 msgid "Not Installed"
 msgstr "未安装"
 
@@ -4320,18 +4172,21 @@ msgstr "Odyssey 2"
 msgid "Odyssey 2 / Videopac games"
 msgstr "Odyssey 2 / Videopac 游戏"
 
-#: src/gui/wine_options.rs:149
+#: src/gui/enhancements.rs:46
+msgid "Omit the -- separator"
+msgstr "无需填写 -- 分隔符"
+
+#: src/gui/wine_options.rs:153
 msgid "One DLL=load-order per line, e.g. d3d11=n,b."
 msgstr "每行 DLL=加载顺序，例如 d3d11=n,b。"
 
-#: src/gui/preferences.rs:237
+#: src/gui/preferences.rs:241
 msgid "One KEY=VALUE per line"
 msgstr "每行填写一个 KEY=VALUE"
 
 #: src/gui/config.rs:123
-msgid ""
-"One KEY=VALUE per line. Applies only to this game and its child processes."
-msgstr "每行 KEY=VALUE。仅应用于该游戏及其子进程。"
+msgid "One KEY=VALUE per line."
+msgstr "每行填写一个 KEY=VALUE。"
 
 #: src/gui/preferences.rs:53
 msgid "Open Details"
@@ -4356,8 +4211,8 @@ msgid "OpenGL"
 msgstr "OpenGL"
 
 #: src/gui/enhancements.rs:54
-msgid "OpenGL DLSYM support"
-msgstr "OpenGL DLSYM 支持"
+msgid "OpenGL DLSYM without Gamescope"
+msgstr "未启用 Gamescope 时使用 OpenGL DLSYM"
 
 #: src/gui/plugin_resources.rs:157
 msgid "Operation Canceled"
@@ -4367,7 +4222,7 @@ msgstr "操作已取消"
 msgid "Operation Completed"
 msgstr "操作已完成"
 
-#: src/gui/components.rs:36 src/gui/plugin_resources.rs:157
+#: src/gui/components.rs:38 src/gui/plugin_resources.rs:157
 msgid "Operation Failed"
 msgstr "操作失败"
 
@@ -4379,42 +4234,17 @@ msgstr "操作完成"
 msgid "Optional WIDTHxHEIGHT"
 msgstr "可选：宽x高"
 
-#: src/gui/wine_options.rs:90
-msgid "Optional WINEDEBUG value, e.g. -all, +all or +seh"
-msgstr "可选：-all、+all、+seh 等 WINEDEBUG 值"
-
-#: src/gui/wine_options.rs:95
-msgid "Optional client executable"
-msgstr "客户端可执行文件（可选）"
-
 #: plugins/atari/manifest.json
 msgid "Optional override; otherwise detect known BIOS checksums"
 msgstr "可选手动指定，否则按已知校验值识别 BIOS"
-
-#: src/gui/config.rs:104
-msgid ""
-"Optional: a shared-library directory or a directory containing lib / lib64"
-msgstr "可选：共享库目录，或包含 lib / lib64 的目录"
-
-#: src/gui/wine_options.rs:78
-msgid "Optional: steam, etc."
-msgstr "可选：steam 等"
 
 #: plugins/sega/manifest.json
 msgid "Osmose"
 msgstr "Osmose"
 
-#: src/gui/details.rs:50
-msgid "Other Content"
-msgstr "其他内容"
-
 #: src/gui/enhancements.rs:57
 msgid "Output resolution"
 msgstr "输出分辨率"
-
-#: src/gui/enhancements.rs:37
-msgid "Output resolution (optional, e.g. 1920x1080)"
-msgstr "输出分辨率（可选，例如 1920x1080）"
 
 #: plugins/retroarch/manifest.json
 msgid "Outrun Game Engine"
@@ -4542,7 +4372,7 @@ msgstr "Physics Toy"
 msgid "Platform"
 msgstr "平台"
 
-#: src/gui/details.rs:59
+#: src/gui/details.rs:53
 msgid "Play"
 msgstr "启动游戏"
 
@@ -4554,7 +4384,7 @@ msgstr "游戏时长"
 msgid "PlayStation"
 msgstr "PlayStation"
 
-#: src/gui/preferences.rs:175
+#: src/gui/preferences.rs:178
 msgid "Plugin Settings"
 msgstr "插件设置"
 
@@ -4630,15 +4460,15 @@ msgstr "Pokemon Mini"
 msgid "Pong Game Clone"
 msgstr "Pong Game Clone"
 
-#: src/gui/execution_options.rs:27
+#: src/gui/execution_options.rs:25
 msgid "Post-exit command"
 msgstr "退出后命令"
 
-#: src/gui/execution_options.rs:26
+#: src/gui/execution_options.rs:24
 msgid "Pre-launch command"
 msgstr "启动前命令"
 
-#: src/gui/execution_options.rs:30
+#: src/gui/execution_options.rs:28
 msgid "Prefer system libraries"
 msgstr "优先使用系统库"
 
@@ -4646,15 +4476,11 @@ msgstr "优先使用系统库"
 msgid "Preferences"
 msgstr "偏好设置"
 
-#: src/gui/config.rs:102
-msgid "Prefix architecture"
-msgstr "Prefix 架构"
-
 #: src/game/prefix.rs:56
 msgid "Prefix initialization did not create the registry in {path}"
-msgstr "初始化 Wine prefix 后未在 {path} 找到注册表"
+msgstr "初始化 Wine 前缀后未在 {path} 找到注册表"
 
-#: src/gui/execution_options.rs:32
+#: src/gui/execution_options.rs:30
 msgid "Preloaded libraries (LD_PRELOAD)"
 msgstr "预加载库（LD_PRELOAD）"
 
@@ -4674,7 +4500,7 @@ msgstr "保留已有 DLL {path}\n"
 msgid "Print Out"
 msgstr "打印输出"
 
-#: src/gui/execution_options.rs:37
+#: src/gui/execution_options.rs:35
 msgid "Process Management"
 msgstr "进程管理"
 
@@ -4690,7 +4516,7 @@ msgstr "进程组已退出：{status}"
 msgid "Process group stopped"
 msgstr "已停止进程组"
 
-#: src/gui/wine_options.rs:94
+#: src/gui/wine_options.rs:97
 msgid "Proton HDR"
 msgstr "Proton HDR"
 
@@ -4706,11 +4532,6 @@ msgstr "Proton 与 UMU"
 msgid "Proton archive is missing the proton file"
 msgstr "Proton 归档缺少 proton 文件"
 
-#: src/util/wine/proton.rs:46
-msgid ""
-"Proton build {version} was not found. Select its installation directory."
-msgstr "未找到 Proton 版本 {version}，请选择其安装目录。"
-
 #: plugins/xbox/manifest.json
 msgid "Proton directory or GE-Proton selector"
 msgstr "Proton 目录或 GE-Proton 自动选择器"
@@ -4719,21 +4540,25 @@ msgstr "Proton 目录或 GE-Proton 自动选择器"
 msgid "Proton directory or version"
 msgstr "Proton 目录或版本"
 
-#: src/gui/wine_options.rs:76
-msgid "Proton directory, installed version or GE-Proton"
-msgstr "Proton 目录、已安装的版本或 GE-Proton"
-
 #: src/gui/wine_options.rs:85
 msgid "Proton launch method"
 msgstr "Proton 启动方式"
+
+#: src/gui/wine_options.rs:140
+msgid "Proton manages DXVK, VKD3D and NVAPI."
+msgstr "Proton 自行管理 DXVK、VKD3D 和 NVAPI。"
 
 #: plugins/xbox/manifest.json
 msgid "Proton via UMU"
 msgstr "通过 UMU 使用 Proton"
 
+#: src/util/wine/proton.rs:46
+msgid "Proton {version} was not found. Install it or select its directory."
+msgstr "找不到 Proton 版本 {version}，请安装该版本或选择其目录。"
+
 #: src/util/wine.rs:59
 msgid "Proton/UMU does not support win32 prefixes"
-msgstr "Proton/UMU 不支持 win32 prefix"
+msgstr "Proton/UMU 不支持 win32 前缀"
 
 #: src/game/script.rs:40
 msgid "Provide a script containing exactly one installation version"
@@ -4775,9 +4600,9 @@ msgstr "退出 Rubbris"
 msgid "Quit Rubbris (Ctrl+Q)"
 msgstr "退出 Rubbris（Ctrl+Q）"
 
-#: src/gui/mod.rs:85
-msgid "Quitting; waiting for task cleanup…"
-msgstr "正在退出，等待当前任务清理…"
+#: src/gui/config.rs:73
+msgid "Quote arguments that contain spaces"
+msgstr "含空格的参数请加引号"
 
 #: plugins/sega/manifest.json plugins/sony/manifest.json
 #: plugins/xbox/manifest.json
@@ -4805,7 +4630,7 @@ msgstr "ROM 文件"
 msgid "ROM has no parent directory"
 msgstr "ROM 缺少父目录"
 
-#: plugins/sega/main.rs:19
+#: plugins/sega/main.rs:19 src/gui/add_game.rs:47
 msgid "ROM or disc image"
 msgstr "ROM 或光盘镜像"
 
@@ -4821,26 +4646,6 @@ msgstr "RPCS3"
 msgid "RPG Maker 2000/2003 Game Engine"
 msgstr "RPG Maker 2000/2003 Game Engine"
 
-#: src/gui/add_game.rs:42
-msgid "Read local Lutris or Steam games"
-msgstr "读取本机 Lutris 或 Steam 游戏"
-
-#: plugins/steam/manifest.json
-msgid ""
-"Read locally installed games and launch them using the Steam client in PATH. "
-"Steam manages game execution, stopping, and playtime."
-msgstr ""
-"读取本机已安装条目，通过 PATH 中的 Steam 客户端启动。游戏的运行、停止和时长"
-"由 Steam 管理。"
-
-#: src/gui/preferences.rs:68
-msgid "Read the local Lutris library"
-msgstr "读取本地 Lutris 游戏库"
-
-#: src/gui/preferences.rs:189
-msgid "Read the local game library"
-msgstr "读取本地游戏库"
-
 #: src/gui/mod.rs:589
 msgid "Reading Lutris library…"
 msgstr "正在读取 Lutris 游戏库…"
@@ -4853,7 +4658,7 @@ msgstr "Redbook"
 msgid "Redream"
 msgstr "Redream"
 
-#: src/gui/execution_options.rs:34
+#: src/gui/execution_options.rs:32
 msgid "Reduce PulseAudio latency"
 msgstr "降低 PulseAudio 延迟"
 
@@ -4897,7 +4702,7 @@ msgstr "移除托管游戏"
 msgid "Remove Version"
 msgstr "删除版本"
 
-#: src/gui/library.rs:87
+#: src/gui/library.rs:85
 msgid "Remove from Favorites"
 msgstr "取消收藏"
 
@@ -4947,9 +4752,9 @@ msgstr "未安装所需插件：{id}"
 msgid "Required plugin is unavailable: {error}"
 msgstr "所需插件不可用：{error}"
 
-#: src/gui/details.rs:54
-msgid "Reserved content area"
-msgstr "预留内容区域"
+#: src/gui/wine_options.rs:72
+msgid "Rescan compatibility tools"
+msgstr "重新扫描兼容工具"
 
 #: plugins/intellivision/manifest.json
 msgid "Resolution"
@@ -4987,7 +4792,7 @@ msgstr "资源缺少 url"
 msgid "Resources"
 msgstr "资源"
 
-#: src/gui/execution_options.rs:42
+#: src/gui/execution_options.rs:40
 msgid "Restore desktop display settings on exit"
 msgstr "退出后恢复桌面显示设置"
 
@@ -5020,41 +4825,17 @@ msgstr "Rubbris"
 msgid "Rubbris components"
 msgstr "Rubbris 组件"
 
-#: src/gui/add_game.rs:55
-msgid ""
-"Run an .exe or .msi in a separate data directory and Wine prefix. Select the "
-"game executable after installation."
-msgstr ""
-"在独立数据目录与 Wine prefix 中运行 .exe 或 .msi。安装结束后选择实际游戏程"
-"序。"
-
-#: src/gui/enhancements.rs:55
-msgid "Run games in a separate compositor. Requires Gamescope to be installed."
-msgstr "在独立合成器中运行游戏，需系统已安装工具。"
-
 #: src/gui/preferences.rs:55
 msgid "Run in Background"
 msgstr "后台运行"
 
-#: src/gui/execution_options.rs:27
+#: src/gui/execution_options.rs:25
 msgid "Run in a terminal"
 msgstr "在终端中运行"
-
-#: src/gui/add_game.rs:66
-msgid "Run installation script"
-msgstr "运行安装脚本"
-
-#: src/gui/add_game.rs:58
-msgid "Run installer"
-msgstr "运行安装程序"
 
 #: src/gui/plugin_ui.rs:8
 msgid "Run plugin action?"
 msgstr "运行插件操作？"
-
-#: src/gui/add_game.rs:66
-msgid "Run the selected JSON or YAML script"
-msgstr "执行所选 JSON 或 YAML 脚本"
 
 #: src/gui/config.rs:76
 msgid "Runner"
@@ -5083,12 +4864,6 @@ msgstr "执行安装脚本"
 #: src/gui/mod.rs:277 src/gui/mod.rs:712
 msgid "Running plugin task…"
 msgstr "正在执行插件任务…"
-
-#: plugins/xbox/manifest.json
-msgid ""
-"Runs the Windows build through the configured Wine or Proton compatibility "
-"tool."
-msgstr "通过配置的 Wine 或 Proton 兼容工具运行 Windows 构建。"
 
 #: src/gui/config.rs:106
 msgid "Runtime directory"
@@ -5120,11 +4895,11 @@ msgstr "SAM coupe"
 msgid "SDL"
 msgstr "SDL"
 
-#: src/gui/execution_options.rs:35
+#: src/gui/execution_options.rs:33
 msgid "SDL controller mapping or mapping file path"
 msgstr "SDL 手柄映射或映射文件路径"
 
-#: src/gui/execution_options.rs:35
+#: src/gui/execution_options.rs:33
 msgid "SDL fullscreen display index"
 msgstr "SDL 全屏显示器序号"
 
@@ -5228,15 +5003,7 @@ msgstr "脚本路径经过符号链接"
 msgid "Search"
 msgstr "搜索"
 
-#: src/gui/wine_options.rs:72
-msgid ""
-"Search Steam libraries, compatibilitytools.d, Lutris runners, Rubbris "
-"components and PATH without running discovered executables"
-msgstr ""
-"检查 Steam 库、compatibilitytools.d、Lutris runners、Rubbris 组件和 PATH，不"
-"执行发现的程序"
-
-#: src/gui/library.rs:283
+#: src/gui/library.rs:280
 msgid "Search games"
 msgstr "搜索游戏"
 
@@ -5316,9 +5083,9 @@ msgstr "选择文件"
 msgid "Select Installed Version"
 msgstr "选择已安装版本"
 
-#: src/gui/add_game.rs:60
-msgid "Select Wine or Proton/UMU"
-msgstr "选择 Wine 或 Proton/UMU"
+#: src/util/wine/proton.rs:25
+msgid "Select Proton in Wine settings."
+msgstr "请在 Wine 设置中选择 Proton。"
 
 #: plugins/retroarch/main.rs:33
 msgid "Select a Libretro core"
@@ -5336,13 +5103,13 @@ msgstr "请选择包含 steamapps 的 Steam 根目录"
 msgid "Select a Vita3K configuration before enabling configuration loading"
 msgstr "启用载入配置前请选择 Vita3K 配置文件"
 
+#: src/gui/add_game.rs:89
+msgid "Select a Wine executable"
+msgstr "请选择 Wine 程序"
+
 #: src/gui/plugin_resources.rs:81
 msgid "Select a local package, executable or core library"
 msgstr "选择本地安装包、程序或核心库"
-
-#: src/gui/add_game.rs:28
-msgid "Select a method to continue"
-msgstr "选择一种方式继续"
 
 #: src/gui/config.rs:340
 msgid "Select a native application or Wine"
@@ -5381,13 +5148,13 @@ msgstr "请选择有效的{label}文件"
 msgid "Select a version"
 msgstr "选择版本"
 
-#: src/gui/add_game.rs:47
-msgid "Select an emulator and a game ROM or image"
-msgstr "选择模拟器和游戏 ROM 或镜像"
+#: src/gui/add_game.rs:88
+msgid "Select an EXE or MSI installer"
+msgstr "请选择 EXE 或 MSI 安装程序"
 
-#: src/gui/wine_options.rs:65
-msgid "Select an installed version or enter an executable path."
-msgstr "选择已安装版本，或手动填写程序路径。"
+#: plugins/retroarch/manifest.json
+msgid "Select any required BIOS files separately."
+msgstr "如需 BIOS，请单独选择文件。"
 
 #: src/gui/appearance.rs:23
 msgid "Select banner image"
@@ -5429,9 +5196,9 @@ msgstr "选择组件安装根目录"
 msgid "Select the game executable"
 msgstr "请选择游戏可执行文件"
 
-#: src/util/wine/proton.rs:25
-msgid "Select umu mode in Wine options"
-msgstr "请在 Wine 选项中选择 umu 模式"
+#: src/gui/add_game.rs:55
+msgid "Select the game executable after installation."
+msgstr "安装完成后，请选择游戏启动程序。"
 
 #: src/util/wine/proton.rs:102
 msgid "Select umu-run as the UMU executable"
@@ -5445,36 +5212,14 @@ msgstr "选中的安装"
 msgid "Selected monitor is not connected"
 msgstr "所选显示器不在连接列表中"
 
-#: src/gui/config.rs:84
-msgid ""
-"Separate category names with commas or newlines. A game can belong to "
-"multiple categories."
-msgstr "分类名称以逗号或换行分隔，一个游戏可属于多个分类。"
-
-#: src/gui/library.rs:273 src/gui/preferences.rs:34 src/gui/preferences.rs:37
+#: src/gui/library.rs:270 src/gui/preferences.rs:34 src/gui/preferences.rs:37
 #: src/gui/preferences.rs:39
 msgid "Settings"
 msgstr "设置"
 
-#: src/gui/config.rs:115
-msgid "Shared emulator and launch settings are managed in plugin preferences"
-msgstr "共用的模拟器和启动选项在全局插件设置中管理"
-
-#: src/gui/preferences.rs:131
-msgid "Shared paths are used when a game leaves the corresponding field empty"
-msgstr "游戏对应字段留空时使用公共路径"
-
-#: plugins/arcade/manifest.json plugins/atari/manifest.json
-#: plugins/commodore/manifest.json plugins/intellivision/manifest.json
-#: plugins/mednafen/manifest.json plugins/msx/manifest.json
-#: plugins/nintendo/manifest.json plugins/odyssey/manifest.json
-#: plugins/pico8/manifest.json plugins/retroarch/manifest.json
-#: plugins/sega/manifest.json plugins/sony/manifest.json
-#: plugins/xbox/manifest.json
-msgid ""
-"Shared settings for this emulator. Game-specific paths and configuration "
-"files are set on each game."
-msgstr "此模拟器的全局设置。游戏专属路径和配置文件在各游戏中设置。"
+#: src/gui/mod.rs:522
+msgid "Settings applied"
+msgstr "已应用设置"
 
 #: plugins/retroarch/manifest.json
 msgid "Sharp X1"
@@ -5492,7 +5237,7 @@ msgstr "显示游戏类型"
 msgid "Show Window"
 msgstr "显示窗口"
 
-#: src/gui/wine_options.rs:110
+#: src/gui/wine_options.rs:113
 msgid "Show crash dialogs"
 msgstr "显示崩溃对话框"
 
@@ -5592,15 +5337,9 @@ msgstr "来源商店"
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: src/gui/wine_options.rs:271
+#: src/gui/wine_options.rs:275
 msgid "Specify an installed version or an absolute component directory"
 msgstr "请指定已安装的版本或组件目录的绝对路径"
-
-#: src/gui/wine_options.rs:136
-msgid ""
-"Specify an installed version or directory. Proton manages its own DXVK, "
-"VKD3D and NVAPI libraries."
-msgstr "指定已安装的版本或目录。Proton 自行管理 DXVK、VKD3D 和 NVAPI 库。"
 
 #: plugins/xbox/manifest.json
 msgid "Standard Wine"
@@ -5610,7 +5349,7 @@ msgstr "标准 Wine"
 msgid "Start Installation"
 msgstr "开始安装"
 
-#: src/gui/wine_options.rs:96
+#: src/gui/wine_options.rs:99
 msgid "Start client before game"
 msgstr "在游戏前启动客户端"
 
@@ -5666,6 +5405,10 @@ msgstr "Steam 库数量超过 512"
 msgid "Steam library directory exceeds the entry limit"
 msgstr "Steam 库目录条目超过限制"
 
+#: plugins/steam/manifest.json
+msgid "Steam manages game sessions and playtime."
+msgstr "游戏的启动、停止和时长统计由 Steam 管理。"
+
 #: plugins/steam/library.rs:29
 msgid "Steam manifest contains unsupported unquoted content"
 msgstr "Steam 清单包含不支持的未加引号内容"
@@ -5678,11 +5421,11 @@ msgstr "步骤 {number}：{command}\n"
 msgid "Stop Current Tasks"
 msgstr "停止当前任务"
 
-#: src/gui/details.rs:59
+#: src/gui/details.rs:53
 msgid "Stop Game"
 msgstr "停止游戏"
 
-#: src/gui/execution_options.rs:39
+#: src/gui/execution_options.rs:37
 msgid "Stop game when this file is removed"
 msgstr "删除后停止游戏的文件路径"
 
@@ -5726,21 +5469,13 @@ msgstr "Supervision"
 msgid "Supported archives: tar, tar.gz, tar.xz and tar.zst"
 msgstr "支持 tar、tar.gz、tar.xz、tar.zst 归档"
 
-#: src/gui/add_game.rs:64
-msgid ""
-"Supports JSON / YAML. Resources, files and prefixes are stored in Rubbris-"
-"managed directories. Unsupported instructions are rejected."
-msgstr ""
-"支持 JSON / YAML；资源、文件与 prefix 存放在 Rubbris 托管目录。未支持指令将拒"
-"绝执行。"
-
-#: src/gui/config.rs:73
-msgid "Supports quotes; shell expansion is not performed"
-msgstr "支持引号，不执行 shell 展开"
-
-#: src/gui/execution_options.rs:43
+#: src/gui/execution_options.rs:41
 msgid "Suspend KWin compositor while running"
 msgstr "运行时暂停 KWin 合成器"
+
+#: src/gui/wine_options.rs:88
+msgid "Switching back to Wine won’t undo the conversion."
+msgstr "切回 Wine 也无法撤销转换。"
 
 #: src/storage/discovery.rs:304
 msgid "System Wine"
@@ -5811,13 +5546,17 @@ msgstr "任务 · {status}"
 msgid "Television system"
 msgstr "电视制式"
 
-#: src/gui/execution_options.rs:27
+#: src/gui/execution_options.rs:25
 msgid "Terminal executable and arguments"
 msgstr "终端程序和参数"
 
 #: plugins/retroarch/manifest.json
 msgid "Test for netplay"
 msgstr "Test for netplay"
+
+#: plugins/xbox/manifest.json
+msgid "The Windows build requires Wine or Proton."
+msgstr "Windows 版需要 Wine 或 Proton。"
 
 #: src/game/enhancements.rs:87
 msgid "The custom MangoApp executable must be named mangoapp"
@@ -5861,13 +5600,13 @@ msgstr "mangoapp 程序缺少父目录"
 
 #: src/game/prefix.rs:27
 msgid "The prefix filesystem must support symbolic links: {error}"
-msgstr "Wine prefix 所在的文件系统必须支持符号链接，错误为 {error}"
+msgstr "Wine 前缀所在的文件系统必须支持符号链接，错误为 {error}"
 
 #: src/game/prefix.rs:23
 msgid ""
 "The prefix must be a directory you own with read, write and search "
 "permissions"
-msgstr "Wine prefix 必须是你拥有且具有读、写和进入权限的目录"
+msgstr "Wine 前缀必须是你拥有且具有读、写和进入权限的目录"
 
 #: src/game/prefix/registry.rs:18
 msgid ""
@@ -5877,7 +5616,7 @@ msgstr "所选 Wine 版本缺少 Wayland 驱动，保留现有图形驱动。\n"
 
 #: src/util/wine.rs:55
 msgid "The selected architecture does not match the existing prefix"
-msgstr "所选架构与已有 prefix 不符"
+msgstr "所选架构与已有前缀不符"
 
 #: src/game/script.rs:108
 msgid "The source file has no name"
@@ -5906,14 +5645,6 @@ msgstr "此游戏已不在游戏库中"
 #: src/plugin_sdk/configuration.rs:47
 msgid "This plugin does not provide an emulator configuration window"
 msgstr "此插件不提供模拟器配置窗口"
-
-#: src/util/wine/proton.rs:96
-msgid ""
-"This prefix may belong to standard Wine. Use a new prefix or explicitly set "
-"allow_prefix_conversion=true to allow Proton conversion"
-msgstr ""
-"此 prefix 可能属于普通 Wine。请使用新 prefix，或显式设置 "
-"allow_prefix_conversion=true 允许 Proton 转换"
 
 #: src/game/execution.rs:117
 msgid ""
@@ -5954,14 +5685,6 @@ msgstr "插件扩展项过多"
 #: src/gui/enhancements.rs:62
 msgid "Tool executables"
 msgstr "工具程序"
-
-#: src/gui/preferences.rs:57
-msgid "Tray Icon"
-msgstr "托盘图标"
-
-#: src/gui/library.rs:48
-msgid "Try different keywords or select another category in the sidebar"
-msgstr "试试其他关键词，或切换左侧分类"
 
 #: plugins/retroarch/manifest.json
 msgid "Tyrian Game Engine"
@@ -6041,16 +5764,6 @@ msgstr "未注册的插件游戏类型"
 msgid "Unsafe DLL backup directory"
 msgstr "DLL 备份目录不安全"
 
-#: src/gui/wine_options.rs:101
-msgid ""
-"Unset options leave the prefix unchanged. Select Auto to restore the default "
-"driver."
-msgstr "未设置的选项会保留 prefix 中的原有配置。选择“自动”可恢复默认驱动。"
-
-#: src/gui/wine_options.rs:89
-msgid "Unspecified options use runner defaults."
-msgstr "未指定的选项使用运行器默认值。"
-
 #: src/plugin/mod.rs:140
 msgid "Unsupported UI action"
 msgstr "不支持此界面操作"
@@ -6085,20 +5798,13 @@ msgstr "不支持的插件方法"
 msgid "Unsupported plugin protocol"
 msgstr "不支持此插件协议"
 
-#: src/game/mod.rs:69
-msgid ""
-"Unsupported runner: {runner}; select a native application or standard Wine"
-msgstr "不支持 runner：{runner}；请选择原生程序或标准 Wine"
-
-#: src/storage/mod.rs:152
-msgid ""
-"Unsupported runner: {runner}; this entry requires a native application or "
-"standard Wine configuration"
-msgstr "不支持 runner：{runner}；此条目需要原生程序或标准 Wine 配置"
+#: src/game/mod.rs:69 src/storage/mod.rs:152
+msgid "Unsupported runner: {runner}"
+msgstr "不支持的运行器：{runner}"
 
 #: src/game/script.rs:43
 msgid "Unsupported script runner: {runner}"
-msgstr "不支持脚本运行器：{runner}"
+msgstr "不支持的脚本运行器：{runner}"
 
 #: src/game/script.rs:19
 msgid "Unsupported script variable: {value}"
@@ -6118,7 +5824,11 @@ msgid ""
 "digest\n"
 msgstr "上游未提供 SHA-256；通过 HTTPS 下载并记录本地摘要\n"
 
-#: src/gui/execution_options.rs:31
+#: src/gui/execution_options.rs:60
+msgid "Use /bin/sh -c for shell commands."
+msgstr "执行 Shell 命令时请使用 /bin/sh -c。"
+
+#: src/gui/execution_options.rs:29
 msgid "Use Steam Sniper runtime"
 msgstr "使用 Steam Sniper 运行时"
 
@@ -6126,7 +5836,7 @@ msgstr "使用 Steam Sniper 运行时"
 msgid "Use This Version"
 msgstr "使用此版本"
 
-#: src/gui/execution_options.rs:42
+#: src/gui/execution_options.rs:40
 msgid "Use US keyboard layout while running"
 msgstr "运行时切换 US 键盘布局"
 
@@ -6134,25 +5844,22 @@ msgstr "运行时切换 US 键盘布局"
 msgid "Use a Local Package"
 msgstr "使用本地安装包"
 
+#: src/util/wine/proton.rs:96
+msgid ""
+"Use a new prefix or allow Proton to convert this prefix in Wine settings."
+msgstr "请使用新前缀，或在 Wine 设置中允许 Proton 转换此前缀。"
+
 #: src/gui/add_game.rs:38 src/gui/add_game.rs:48
 msgid "Use an Installation Script"
 msgstr "使用安装脚本"
-
-#: src/gui/wine_options.rs:150
-msgid "Use installed runtime directories."
-msgstr "使用已安装的运行时目录。"
 
 #: plugins/commodore/manifest.json
 msgid "Use joysticks"
 msgstr "使用手柄"
 
-#: src/gui/wine_options.rs:98
+#: src/gui/wine_options.rs:101
 msgid "Use system Winetricks"
 msgstr "使用系统 Winetricks"
-
-#: src/gui/add_game.rs:67
-msgid "Used for Wine installation tasks in the script"
-msgstr "用于脚本中的 Wine 安装任务"
 
 #: src/gui/enhancements.rs:52
 msgid "Uses MangoApp when combined with Gamescope."
@@ -6183,10 +5890,11 @@ msgid "Verbose logging"
 msgstr "详细日志"
 
 #: src/gui/components.rs:31 src/gui/plugin_resources.rs:62
+#: src/gui/wine_options.rs:74
 msgid "Version"
 msgstr "版本"
 
-#: src/gui/wine_options.rs:145
+#: src/gui/wine_options.rs:149
 msgid "Version or directory"
 msgstr "版本或目录"
 
@@ -6206,7 +5914,7 @@ msgstr "视频缩放器"
 msgid "Videopac+"
 msgstr "Videopac+"
 
-#: src/gui/library.rs:87
+#: src/gui/library.rs:85
 msgid "View Game Details"
 msgstr "查看游戏详情"
 
@@ -6234,11 +5942,11 @@ msgstr "查看历史任务记录"
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/gui/wine_options.rs:108
+#: src/gui/wine_options.rs:111
 msgid "Virtual desktop"
 msgstr "虚拟桌面"
 
-#: src/gui/wine_options.rs:132
+#: src/gui/wine_options.rs:136
 msgid "Virtual desktop size"
 msgstr "虚拟桌面大小"
 
@@ -6258,7 +5966,7 @@ msgstr "WASD 与空格"
 msgid "Wait for VSync"
 msgstr "等待垂直同步"
 
-#: src/gui/execution_options.rs:26
+#: src/gui/execution_options.rs:24
 msgid "Wait for pre-launch command"
 msgstr "等待启动前命令完成"
 
@@ -6286,11 +5994,15 @@ msgstr "窗口模式"
 msgid "Window size"
 msgstr "窗口大小"
 
-#: src/gui/add_game.rs:56
-msgid "Windows installer path"
-msgstr "Windows 安装程序路径"
+#: src/gui/enhancements.rs:39
+msgid "Windowed"
+msgstr "窗口"
 
-#: src/gui/config.rs:127 src/gui/library.rs:195
+#: src/gui/add_game.rs:55
+msgid "Windows installer"
+msgstr "Windows 安装程序"
+
+#: src/gui/config.rs:127 src/gui/library.rs:193
 msgid "Wine"
 msgstr "Wine"
 
@@ -6298,15 +6010,15 @@ msgstr "Wine"
 msgid "Wine DPI must be a positive integer"
 msgstr "Wine DPI 必须为正整数"
 
-#: src/gui/wine_options.rs:92
+#: src/gui/wine_options.rs:95
 msgid "Wine FSR"
 msgstr "Wine FSR"
 
-#: src/gui/config.rs:101 src/gui/config.rs:99
+#: src/gui/config.rs:99
 msgid "Wine Prefix"
-msgstr "Wine prefix"
+msgstr "Wine 前缀"
 
-#: src/gui/details.rs:61
+#: src/gui/details.rs:55
 msgid "Wine Tools"
 msgstr "Wine 工具"
 
@@ -6330,41 +6042,41 @@ msgstr "Wine 配置"
 msgid "Wine console"
 msgstr "Wine 控制台"
 
-#: src/gui/wine_options.rs:90
+#: src/gui/wine_options.rs:93
 msgid "Wine debug output"
 msgstr "Wine 调试输出"
 
 #: plugins/xbox/manifest.json src/gui/wine_options.rs:75
 msgid "Wine executable"
-msgstr "Wine 程序"
+msgstr "Wine 可执行文件"
 
 #: src/gui/add_game.rs:56
 msgid "Wine executable path or command"
 msgstr "Wine 程序路径或命令名"
 
-#: src/gui/library.rs:248 src/gui/library.rs:299 src/types/mod.rs:105
+#: src/gui/library.rs:245 src/gui/library.rs:296 src/types/mod.rs:105
 msgid "Wine games"
 msgstr "Wine 游戏"
 
 #: src/util/wine/proton.rs:17
 msgid "Wine mode must be wine or umu"
-msgstr "Wine 模式须为 wine 或 umu"
+msgstr "请选择 Wine 或 Proton 启动模式"
 
 #: src/game/prefix.rs:15
 msgid "Wine prefix is a broken symbolic link: {path}"
-msgstr "Wine prefix 是失效的符号链接 {path}"
+msgstr "Wine 前缀是失效的符号链接 {path}"
 
 #: src/game/prefix.rs:89
 msgid "Wine prefix is missing a local drive_c directory"
-msgstr "Wine prefix 缺少本地 drive_c 目录"
+msgstr "Wine 前缀缺少本地 drive_c 目录"
 
 #: src/game/prefix.rs:75 src/util/wine.rs:23
 msgid "Wine prefix must be an absolute directory path"
-msgstr "Wine prefix 须为目录绝对路径"
+msgstr "Wine 前缀须为目录绝对路径"
 
-#: src/gui/wine_options.rs:100
+#: src/gui/wine_options.rs:103
 msgid "Wine prefix settings"
-msgstr "Wine prefix 设置"
+msgstr "前缀设置"
 
 #: src/process/mod.rs:76
 msgid "Wine setup timed out"
@@ -6410,7 +6122,7 @@ msgstr "工作目录须为有效的绝对路径"
 msgid "X11 DISPLAY was not found"
 msgstr "未找到 X11 DISPLAY"
 
-#: src/gui/execution_options.rs:40
+#: src/gui/execution_options.rs:38
 msgid "X11 Desktop"
 msgstr "X11 桌面"
 
@@ -6442,7 +6154,7 @@ msgstr "Xenia Canary (Wine)"
 msgid "Xenia Windows executable"
 msgstr "Xenia Windows 程序"
 
-#: src/gui/library.rs:239 src/gui/library.rs:47
+#: src/gui/library.rs:237 src/gui/library.rs:46
 msgid "Your library is empty"
 msgstr "你的游戏库为空"
 
@@ -6646,7 +6358,7 @@ msgstr "ROM 镜像4"
 msgid "romimage5"
 msgstr "ROM 镜像5"
 
-#: src/gui/execution_options.rs:31
+#: src/gui/execution_options.rs:29
 msgid "run-in-sniper executable path"
 msgstr "run-in-sniper 程序路径"
 
@@ -6665,6 +6377,10 @@ msgstr "scale4x"
 #: plugins/sony/manifest.json
 msgid "shadPS4"
 msgstr "shadPS4"
+
+#: src/gui/wine_options.rs:78
+msgid "steam, gog, …"
+msgstr "steam、gog 等"
 
 #: plugins/mednafen/manifest.json
 msgid "super2xsai"
@@ -6706,11 +6422,11 @@ msgstr "{hours} 小时 {minutes} 分钟"
 msgid "{key} must point to an installed runtime directory"
 msgstr "{key} 须为已安装运行时目录"
 
-#: src/gui/library.rs:196
+#: src/gui/library.rs:194
 msgid "{kind} · Check configuration"
 msgstr "{kind} · 配置需检查"
 
-#: src/gui/wine_options.rs:182
+#: src/gui/wine_options.rs:186
 msgid "{kind} · {name} · {source}"
 msgstr "{kind} · {name} · {source}"
 
@@ -6758,7 +6474,7 @@ msgstr "{program} 已取消或超时"
 msgid "{seconds} seconds"
 msgstr "{seconds} 秒"
 
-#: src/gui/library.rs:45
+#: src/gui/library.rs:44
 msgid "{shown} / {total} games"
 msgstr "{shown} / {total} 个游戏"
 
@@ -6794,336 +6510,6 @@ msgstr "×7"
 msgid "×8"
 msgstr "×8"
 
-#: src/gui/execution_options.rs:57
+#: src/gui/execution_options.rs:55
 msgid "−1 uses the default"
 msgstr "−1 表示使用默认值"
-
-#~ msgid ""
-#~ "Compatibility tools apply to the game selected when installation starts. "
-#~ "Deploy DLL packages to the prefix separately."
-#~ msgstr "兼容工具应用到开始安装时选中的游戏。DLL 包需要另行部署到 prefix。"
-
-#~ msgid ""
-#~ "Launch uses existing prefix components without automatically installing "
-#~ "DXVK/VKD3D DLLs or changing the registry; UMU/Proton requires its "
-#~ "corresponding mode and runtime configuration."
-#~ msgstr ""
-#~ "启动使用 prefix 已有组件，不自动部署 DXVK/VKD3D DLL 或修改注册表；UMU/"
-#~ "Proton 需要配置对应模式和运行时。"
-
-#~ msgid "Leave blank to use umu-default"
-#~ msgstr "留空使用 umu-default"
-
-#~ msgid "Leave blank to use umu-run from PATH"
-#~ msgstr "留空使用 PATH 中的 umu-run"
-
-#~ msgid ""
-#~ "Lutris did not specify a Wine version; select one in the Wine executable "
-#~ "field to avoid implicitly switching the prefix"
-#~ msgstr ""
-#~ "Lutris 未显式指定 Wine 版本，请在 Wine 程序栏选择版本，避免隐式切换 prefix"
-
-#~ msgid ""
-#~ "PROTONPATH must be an absolute Proton directory path or the GE-Proton "
-#~ "automatic selector"
-#~ msgstr "PROTONPATH 须为 Proton 目录绝对路径，或 GE-Proton 自动选择器"
-
-#~ msgid "Proton Wayland/HDR options require UMU mode"
-#~ msgstr "Proton Wayland/HDR 选项需要 UMU 模式"
-
-#~ msgid "Proton directory or GE-Proton automatic selector"
-#~ msgstr "Proton 目录，或 GE-Proton 自动选择器"
-
-#~ msgid "Proton installation directory"
-#~ msgstr "Proton 安装目录"
-
-#~ msgid "Proton native Wayland"
-#~ msgstr "Proton 原生 Wayland"
-
-#~ msgid "The Proton directory is missing the proton launcher"
-#~ msgstr "Proton 目录缺少 proton 启动文件"
-
-#~ msgid ""
-#~ "This entry uses Proton/UMU; version 0.2.0 supports standard Wine. Select "
-#~ "a compatible Wine executable and prefix manually"
-#~ msgstr ""
-#~ "此条目使用 Proton/UMU；0.2.0 支持标准 Wine，请手动选择兼容的 Wine 与 "
-#~ "prefix"
-
-#~ msgid ""
-#~ "UMU initializes Proton prefixes on first launch; standalone create_prefix "
-#~ "steps are unsupported"
-#~ msgstr "Proton prefix 由 UMU 首次运行初始化，不支持独立 create_prefix 步骤"
-
-#~ msgid ""
-#~ "UMU selected for this Proton entry; specify its Proton installation "
-#~ "directory to avoid silently switching to the latest version"
-#~ msgstr ""
-#~ "Proton 条目已选择 UMU；具体版本须填写 Proton 安装目录，禁止静默切换为最新"
-#~ "版本"
-
-#~ msgid "Unsupported runner: {other}"
-#~ msgstr "尚未支持 runner：{other}"
-
-#~ msgid "Wine · Lutris"
-#~ msgstr "Wine · Lutris"
-
-#~ msgid ""
-#~ "Winetricks with UMU requires a supported external entry point and cannot "
-#~ "be launched automatically"
-#~ msgstr "UMU 的 Winetricks 需使用其支持的外部入口，暂不自动调用"
-
-#~ msgid "RetroArch executable"
-#~ msgstr "RetroArch 程序"
-
-#~ msgid "Independent configuration directory"
-#~ msgstr "独立配置目录"
-
-#~ msgid "Leave blank to use Rubbris game data"
-#~ msgstr "留空时使用 Rubbris 游戏数据目录"
-
-#~ msgid "Additional arguments cannot override managed MAME directories"
-#~ msgstr "附加参数不能覆盖托管的 MAME 目录"
-
-#~ msgid "Cannot determine emulator data directory"
-#~ msgstr "无法确定模拟器数据目录"
-
-#~ msgid "Display and Performance"
-#~ msgstr "显示与性能"
-
-#~ msgid "Emulator configuration exceeds 4 MiB"
-#~ msgstr "模拟器配置超过 4 MiB"
-
-#~ msgid "Emulator data root must be absolute"
-#~ msgstr "模拟器数据根目录必须为绝对路径"
-
-#~ msgid "Encryption keys"
-#~ msgstr "加密密钥"
-
-#~ msgid "Launch Options"
-#~ msgstr "启动选项"
-
-#~ msgid ""
-#~ "Leave blank to use shared settings, the selected installation, or PATH"
-#~ msgstr "留空以使用公共设置、选中的安装或 PATH"
-
-#~ msgid ""
-#~ "Shared paths are used when the corresponding game field is empty. "
-#~ "Configure controllers and firmware in the emulator."
-#~ msgstr "游戏对应字段留空时使用公共路径。手柄和固件在模拟器中配置。"
-
-#~ msgid "Title keys"
-#~ msgstr "游戏密钥"
-
-#~ msgid "Component source"
-#~ msgstr "组件源"
-
-#~ msgid "DXVK"
-#~ msgstr "DXVK"
-
-#~ msgid "Download and configure tools provided by enabled plugins"
-#~ msgstr "下载并配置已启用插件提供的工具"
-
-#~ msgid "Download and install into the selected directory"
-#~ msgstr "下载并安装到指定目录"
-
-#~ msgid "Fetch available versions from official release sources."
-#~ msgstr "从官方发布源获取可用版本。"
-
-#~ msgid "Fetching component catalog"
-#~ msgstr "正在获取组件目录"
-
-#~ msgid "Found {count} entries. Select a version to apply it to this game."
-#~ msgstr "发现 {count} 个入口；选择版本后应用到当前游戏。"
-
-#~ msgid "Install selected version"
-#~ msgstr "安装所选版本"
-
-#~ msgid "Launch game directly"
-#~ msgstr "直接启动游戏"
-
-#~ msgid "Loading tray settings"
-#~ msgstr "正在加载托盘设置"
-
-#~ msgid "Lutris runtime"
-#~ msgstr "Lutris 运行时"
-
-#~ msgid "Manage emulator downloads"
-#~ msgstr "管理模拟器下载"
-
-#~ msgid "Open game details"
-#~ msgstr "进入游戏详情"
-
-#~ msgid "Operation not completed"
-#~ msgstr "操作未完成"
-
-#~ msgid "Preparing download"
-#~ msgstr "准备下载"
-
-#~ msgid "Proton (via UMU)"
-#~ msgstr "Proton（通过 UMU）"
-
-#~ msgid "Root directory"
-#~ msgstr "根目录"
-
-#~ msgid ""
-#~ "Scan automatically when opening settings, or refresh manually. Scanning "
-#~ "keeps the selected version."
-#~ msgstr "打开配置时自动扫描；也可手动刷新。扫描不切换当前版本。"
-
-#~ msgid "Select Component"
-#~ msgstr "选择组件"
-
-#~ msgid "Show the window, stop current tasks or quit Rubbris"
-#~ msgstr "显示窗口、停止当前任务或退出 Rubbris"
-
-#~ msgid "Tray connected"
-#~ msgstr "托盘已连接"
-
-#~ msgid "Tray disabled; closing the window quits"
-#~ msgstr "托盘已禁用，关闭窗口会退出"
-
-#~ msgid "Tray unavailable; closing the window quits"
-#~ msgstr "托盘不可用，关闭窗口会退出"
-
-#~ msgid "VKD3D-Proton"
-#~ msgstr "VKD3D-Proton"
-
-#~ msgid "View Tasks and History"
-#~ msgstr "查看任务与历史"
-
-#~ msgid "Delete data and record"
-#~ msgstr "删除数据和记录"
-
-#~ msgid "Delete record"
-#~ msgstr "删除记录"
-
-#~ msgid "Display and performance"
-#~ msgstr "显示与性能"
-
-#~ msgid "Double-click a game"
-#~ msgstr "双击游戏"
-
-#~ msgid "Download an emulator, select a version, or open its settings"
-#~ msgstr "下载模拟器、选择版本或打开设置"
-
-#~ msgid "Download source"
-#~ msgstr "下载来源"
-
-#~ msgid "Emulator or core"
-#~ msgstr "模拟器或核心"
-
-#~ msgid "Enable the tray and hide the window when closed"
-#~ msgstr "启用托盘并在关闭窗口时隐藏"
-
-#~ msgid "Environment variables"
-#~ msgstr "环境变量"
-
-#~ msgid "Failed or canceled"
-#~ msgstr "失败或取消"
-
-#~ msgid "Favorites and categories"
-#~ msgstr "收藏与分类"
-
-#~ msgid "Fetch available versions"
-#~ msgstr "获取可用版本"
-
-#~ msgid "Game properties"
-#~ msgstr "游戏属性"
-
-#~ msgid "Installation location"
-#~ msgstr "安装位置"
-
-#~ msgid "Installed version"
-#~ msgstr "已安装版本"
-
-#~ msgid "Launch mode"
-#~ msgstr "启动模式"
-
-#~ msgid "Launch options"
-#~ msgstr "启动选项"
-
-#~ msgid "Library management"
-#~ msgstr "游戏库管理"
-
-#~ msgid "Library runtime"
-#~ msgstr "库运行时"
-
-#~ msgid "Local file"
-#~ msgstr "本地文件"
-
-#~ msgid "Main menu"
-#~ msgstr "主菜单"
-
-#~ msgid "No running tasks"
-#~ msgstr "暂无运行中的任务"
-
-#~ msgid "Open emulator"
-#~ msgstr "打开模拟器"
-
-#~ msgid "Remove from favorites"
-#~ msgstr "取消收藏"
-
-#~ msgid "Remove game"
-#~ msgstr "移除游戏"
-
-#~ msgid "Remove installed version"
-#~ msgstr "删除已安装版本"
-
-#~ msgid "Remove managed game"
-#~ msgstr "移除托管游戏"
-
-#~ msgid "Run in background"
-#~ msgstr "后台运行"
-
-#~ msgid ""
-#~ "Select a local file when a download is unavailable or a licensed "
-#~ "installation is required."
-#~ msgstr "没有可用下载或需要授权安装时，请选择本地文件。"
-
-#~ msgid "Select component"
-#~ msgstr "选择组件"
-
-#~ msgid "Select installed version"
-#~ msgstr "选择已安装版本"
-
-#~ msgid "Selected installation"
-#~ msgstr "选中的安装"
-
-#~ msgid "Show game type"
-#~ msgstr "显示游戏类型"
-
-#~ msgid "Show or hide sidebar"
-#~ msgstr "显示或隐藏侧栏"
-
-#~ msgid ""
-#~ "Trusted plugin with access to local files, network and programs. Changes "
-#~ "take effect after restart."
-#~ msgstr "可信插件可访问本机文件、网络和程序。更改在重新启动后生效。"
-
-#~ msgid "Use an existing installation"
-#~ msgstr "使用现有安装"
-
-#~ msgid "Use local file"
-#~ msgstr "使用本地文件"
-
-#~ msgid "Use this version"
-#~ msgstr "使用此版本"
-
-#~ msgid "View game details"
-#~ msgstr "查看游戏详情"
-
-#~ msgid "View task log"
-#~ msgstr "查看任务日志"
-
-#~ msgid "View tasks"
-#~ msgstr "查看任务"
-
-#~ msgid "View tasks and history"
-#~ msgstr "查看任务与历史"
-
-#~ msgid "Wine prefix"
-#~ msgstr "Wine prefix"
-
-#~ msgid "Leave blank to search PATH"
-#~ msgstr "留空时从 PATH 查找"

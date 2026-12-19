@@ -37,13 +37,14 @@ fn restore_runners(data: &mut AppData, context: &crate::context::TaskContext)
     // These generated tips were serialized in the interface language.
     s.notes.retain(|note| !["Launch uses existing prefix components without automatically installing",
       "启动使用 prefix 已有组件，", "UMU selected for this Proton entry;", "Proton 条目已选择 UMU；",
+      "This entry uses Proton/UMU; version ", "此条目使用 Proton/UMU；",
       "Lutris did not specify a Wine version;", "Lutris 未显式指定 Wine 版本，"]
       .iter().any(|prefix| note.starts_with(prefix)));
     let options = &s.wine_options;
     let path = std::path::Path::new(&s.wine);
     let version = if options.mode == "umu" && !path.is_absolute() && !s.wine.is_empty()
       && s.wine == options.proton_path && !s.wine.contains('/') { s.wine.clone() }
-    else if options.mode.is_empty() && s.wine.is_empty() { String::new() }
+    else if options.mode.is_empty() && matches!(s.wine.as_str(), "" | "umu-run" | "umu_run.py") { s.wine.clone() }
     else if options.mode.is_empty() && path.is_absolute() && path.ends_with("bin/wine") && !path.exists()
       && let Some(dir) = path.parent().and_then(std::path::Path::parent)
       && dir.parent().is_some_and(|p| p.ends_with("wine"))

@@ -29,10 +29,12 @@ impl Components
     let refresh=gtk::Button::builder().icon_name("view-refresh-symbolic").tooltip_text(crate::tr!("Fetch Available Versions")).valign(gtk::Align::Center).build();refresh.add_css_class("flat");
     let source_row=super::widgets::combo_row(&crate::tr!("Component Source"),&source);source_row.add_suffix(&refresh);versions.add(&source_row);
     let releases=gtk::ComboBoxText::new();versions.add(&super::widgets::combo_row(&crate::tr!("Version"),&releases));page.add(&versions);
-    let location=super::widgets::group(&crate::tr!("Installation Location"),&crate::tr!("Each version has its own directory. Existing directories are preserved."));
+    let location=super::widgets::group(&crate::tr!("Installation Location"),"");
     let root=super::entry(&crate::tr!("Select the component installation root"));let path=super::widgets::entry_row(&crate::tr!("Root Directory"),&root);super::append_file_button(&window,&path,&root,true);location.add(&path);page.add(&location);
-    let download=super::widgets::group("",&crate::tr!("Installed components apply to the game selected when installation starts. Configure DLL deployment in the game’s Wine settings."));
-    let install=gtk::Button::with_label(&crate::tr!("Download and Install"));install.add_css_class("suggested-action");install.set_sensitive(false);download.add(&super::widgets::action(&crate::tr!("Install Selected Version"),"",&install));
+    let install=gtk::Button::with_label(&crate::tr!("Download and Install"));install.add_css_class("suggested-action");install.set_sensitive(false);
+    install.set_halign(gtk::Align::End);
+    let download=super::widgets::button_group(&install);
+    download.set_description(Some(&crate::tr!("Installation applies to the selected game.")));
     let feedback=adw::ActionRow::builder().title(crate::tr!("Operation Failed")).visible(false).build();feedback.set_use_markup(false);download.add(&feedback);page.add(&download);
     tabs.add_titled(&page,Some("components"),&crate::tr!("Components")).set_icon_name(Some("application-x-addon-symbolic"));
     let emulators=super::plugin_resources::PluginResources::new(&window,&tabs);tabs.add_titled(&emulators.page,Some("emulators"),&crate::tr!("Emulators")).set_icon_name(Some("input-gaming-symbolic"));

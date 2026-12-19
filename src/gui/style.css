@@ -20,7 +20,6 @@
 .task-failure { color: @error_color; }
 .rubbris-window .detail-actions { padding: 14px 16px; background: @theme_bg_color; border-bottom: 1px solid alpha(@theme_fg_color, 0.12); }
 .rubbris-window .game-banner { background: linear-gradient(120deg, alpha(@accent_color, 0.3), alpha(@theme_fg_color, 0.06)); }
-.rubbris-window .detail-placeholder { border-radius: 12px; background: alpha(@theme_fg_color, 0.035); }
 .rubbris-window .task-button { margin: 0; }
 .rubbris-window .task-button > button { padding: 10px; font-weight: normal; }
 .operation-panel { background: transparent; }

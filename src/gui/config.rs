@@ -70,7 +70,7 @@ impl GameForm
     let name = super::entry(&crate::tr!("Game name"));
     let runner = gtk::ComboBoxText::new(); for (id, label) in crate::types::RUNNERS { runner.append(Some(id), &crate::tr!(label)); } runner.set_active_id(Some("linux"));
     let executable = super::entry(&crate::tr!("Select game executable"));
-    let arguments = super::entry(&crate::tr!("Supports quotes; shell expansion is not performed"));
+    let arguments = super::entry(&crate::tr!("Quote arguments that contain spaces"));
     let directory = super::entry(&crate::tr!("Leave blank to use the executable's directory"));
     let icon = super::entry(&crate::tr!("Game icon (optional)")); let banner = super::entry(&crate::tr!("Details banner (optional)"));
     info.append(&super::field(&crate::tr!("Name"), &name)); info.append(&super::field(&crate::tr!("Runner"), &runner));
@@ -78,10 +78,10 @@ impl GameForm
     for row in &core_rows {info.append(row);}
     let resources = gtk::Button::builder().icon_name("folder-download-symbolic").tooltip_text(crate::tr!("Emulators and cores")).build();
     let configure_emulator=gtk::Button::builder().icon_name("preferences-system-symbolic").tooltip_text(crate::tr!("Open emulator for this game")).build();
-    let resource_row=super::widgets::action(&crate::tr!("Emulators and cores"), &crate::tr!("Download tools or configure this game’s emulator profile"), &resources);
+    let resource_row=super::widgets::action(&crate::tr!("Emulators and cores"), "", &resources);
     resource_row.add_suffix(&configure_emulator); info.append(&resource_row);
     let plugin_fields = super::widgets::group("",""); plugin_fields.set_visible(false); info.append(&plugin_fields);
-    let collection = super::widgets::group(&crate::tr!("Favorites and Categories"), &crate::tr!("Separate category names with commas or newlines. A game can belong to multiple categories."));
+    let collection = super::widgets::group(&crate::tr!("Favorites and Categories"), "");
     let favorite = gtk::CheckButton::new(); collection.add(&super::widgets::check(&crate::tr!("Favorite game"), &favorite));
     let categories = super::categories::Picker::new(); collection.add(&super::field(&crate::tr!("Categories"), &categories.button)); info.append(&collection);
     let management = super::widgets::group(&crate::tr!("Library Management"), "");
@@ -98,11 +98,11 @@ impl GameForm
     let arch = gtk::ComboBoxText::new(); for id in ["auto", "win32", "win64"] { arch.append(Some(id), id); } arch.set_active_id(Some("auto"));
     let wine_fields = super::widgets::group(&crate::tr!("Wine Prefix"), "");
 
-    wine_fields.add(&super::field(&crate::tr!("Wine Prefix"), &super::path_input(&window, &prefix, true)));
-    wine_fields.add(&super::field(&crate::tr!("Prefix architecture"), &arch));
+    wine_fields.add(&super::field(&crate::tr!("Directory"), &super::path_input(&window, &prefix, true)));
+    wine_fields.add(&super::field(&crate::tr!("Architecture"), &arch));
     runtime_page.append(&wine_fields);
-    let runtime = super::entry(&crate::tr!("Optional: a shared-library directory or a directory containing lib / lib64"));
-    let runtime_group = super::widgets::group(&crate::tr!("Library Runtime"), &crate::tr!("Native applications and Wine can both use a shared-library runtime."));
+    let runtime = super::entry(&crate::tr!("Directory containing libraries, lib or lib64"));
+    let runtime_group = super::widgets::group(&crate::tr!("Library Runtime"), "");
     runtime_group.add(&super::field(&crate::tr!("Runtime directory"), &super::path_input(&window, &runtime, true)));
     let wine_options = WineControls::new(&window, &wine);
     while let Some(section) = wine_options.widget.first_child()
@@ -112,7 +112,7 @@ impl GameForm
     let advanced = gtk::Box::new(gtk::Orientation::Vertical, 16);
     let override_shared=gtk::Switch::new();let shared_override_row=super::widgets::toggle(&crate::tr!("Override Shared Emulator Settings"),&override_shared);
     let override_launch=gtk::Switch::new();let launch_override_row=super::widgets::toggle(&crate::tr!("Override Plugin Launch Settings"),&override_launch);
-    let overrides=super::widgets::group(&crate::tr!("Per-Game Overrides"),&crate::tr!("Shared emulator and launch settings are managed in plugin preferences"));overrides.add(&shared_override_row);overrides.add(&launch_override_row);advanced.append(&overrides);
+    let overrides=super::widgets::group(&crate::tr!("Per-Game Overrides"),"");overrides.add(&shared_override_row);overrides.add(&launch_override_row);advanced.append(&overrides);
     let shared_fields=super::widgets::group(&crate::tr!("Emulator Overrides"),"");shared_fields.set_visible(false);advanced.append(&shared_fields);
     override_shared.bind_property("active",&shared_fields,"sensitive").sync_create().build();
     let launch_fields=gtk::Box::new(gtk::Orientation::Vertical,16);launch_fields.append(&runtime_group);
@@ -120,7 +120,7 @@ impl GameForm
     let execution = ExecutionControls::new(&window);
     while let Some(section)=execution.widget.first_child() {execution.widget.remove(&section);launch_fields.append(&section);}
     while let Some(section)=tools.widget.first_child() {tools.widget.remove(&section);launch_fields.append(&section);}
-    launch_fields.append(&super::widgets::text_group(&crate::tr!("Environment Variables"),&crate::tr!("One KEY=VALUE per line. Applies only to this game and its child processes."),&environment));
+    launch_fields.append(&super::widgets::text_group(&crate::tr!("Environment Variables"),&crate::tr!("One KEY=VALUE per line."),&environment));
     // Put groups directly in the page; an unparented controller preserves
     // collective sensitivity without flattening row styling.
     while let Some(section)=launch_fields.first_child() {launch_fields.remove(&section);launch_fields.bind_property("sensitive",&section,"sensitive").sync_create().build();advanced.append(&section);}

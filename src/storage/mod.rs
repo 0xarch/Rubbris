@@ -149,7 +149,7 @@ fn settings(config: &Path, runner: &str, config_id: &str, directory: &str, fallb
 {
   if !crate::types::supports_runner(runner)
   {
-    return Err(crate::tr!("Unsupported runner: {runner}; this entry requires a native application or standard Wine configuration", runner = runner));
+    return Err(crate::tr!("Unsupported runner: {runner}", runner = runner));
   }
   for value in [runner, config_id]
   {

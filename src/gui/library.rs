@@ -35,7 +35,6 @@ struct ViewStatus
   count: gtk::Label,
   display: gtk::Stack,
   title: gtk::Label,
-  hint: gtk::Label,
 }
 
 impl ViewStatus
@@ -45,7 +44,6 @@ impl ViewStatus
     self.count.set_text(&crate::tr!("{shown} / {total} games", shown = shown, total = total));
     self.display.set_visible_child_name(if shown == 0 { "empty" } else { "games" });
     self.title.set_text(&if total == 0 { crate::tr!("Your library is empty") } else { crate::tr!("No games found") });
-    self.hint.set_text(&if total == 0 { crate::tr!("Import your Lutris library or add a game using the button at the top left") } else { crate::tr!("Try different keywords or select another category in the sidebar") });
   }
 }
 
@@ -237,8 +235,7 @@ impl LibraryView
     empty.set_halign(gtk::Align::Center); empty.set_valign(gtk::Align::Center);
     let image = gtk::Image::from_icon_name("applications-games-symbolic"); image.set_pixel_size(72); image.add_css_class("dim-label");
     let empty_title = gtk::Label::new(Some(&crate::tr!("Your library is empty"))); empty_title.add_css_class("empty-title");
-    let empty_hint = gtk::Label::new(Some(&crate::tr!("Import your Lutris library or add a game using the button at the top left"))); empty_hint.add_css_class("dim-label"); empty_hint.set_wrap(true);
-    empty.append(&image); empty.append(&empty_title); empty.append(&empty_hint);
+    empty.append(&image); empty.append(&empty_title);
     let display = gtk::Stack::new(); display.set_vexpand(true);
     display.add_named(&views, Some("games")); display.add_named(&empty, Some("empty")); display.set_visible_child_name("empty");
     let sidebar = gtk::Box::new(gtk::Orientation::Vertical, 0); sidebar.set_size_request(190, -1); sidebar.add_css_class("library-sidebar");
@@ -306,7 +303,7 @@ impl LibraryView
       let index = active_category.get();
       if row.map(|row| row.index()) != Some(index) { list.select_row(list.row_at_index(index).as_ref()); }
     });
-    let status = ViewStatus { count, display: display.clone(), title: empty_title, hint: empty_hint };
+    let status = ViewStatus { count, display: display.clone(), title: empty_title };
     let source = store.clone();
     let changed_status = status.clone();
     filtered.connect_items_changed(move |model, _, _, _| changed_status.update(model.n_items(), source.n_items()));

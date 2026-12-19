@@ -50,6 +50,7 @@ pub fn init() -> Result<Catalogs, String>
 
 pub fn gettext(message: &str) -> String
 {
+  if message.is_empty() { return String::new(); }
   let Ok(input) = CString::new(message) else { return message.into(); };
   let translated = unsafe { dgettext(c"rubbris".as_ptr(), input.as_ptr()) };
   if translated.is_null() { message.into() }
@@ -104,6 +105,7 @@ pub fn bind_plugin(id: &str, directory: &std::path::Path) -> Result<(), String>
 
 pub fn plugin_gettext(id: &str, message: &str) -> String
 {
+  if message.is_empty() { return String::new(); }
   let Ok(domain)=CString::new(format!("rubbris-plugin.{id}")) else {return message.into();};
   let Ok(input)=CString::new(message) else {return message.into();};
   let translated=unsafe {dgettext(domain.as_ptr(),input.as_ptr())};

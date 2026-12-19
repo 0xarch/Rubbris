@@ -460,7 +460,6 @@
     {
       "id": "type_azahar",
       "title": "Azahar",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -482,7 +481,6 @@
     {
       "id": "type_cemu",
       "title": "Cemu",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -531,7 +529,6 @@
     {
       "id": "type_dolphin",
       "title": "Dolphin",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -553,7 +550,6 @@
     {
       "id": "type_mupen64plus",
       "title": "Mupen64Plus",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -582,7 +578,6 @@
     {
       "id": "type_snes9x",
       "title": "Snes9x",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -632,7 +627,6 @@
     {
       "id": "type_ryujinx",
       "title": "Ryujinx",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -647,7 +641,6 @@
     {
       "id": "type_yuzu",
       "title": "Yuzu",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",

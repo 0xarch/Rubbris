@@ -42,7 +42,7 @@ pub struct WineControls
 fn toggle() -> gtk::ComboBoxText
 {
   let combo = gtk::ComboBoxText::new();
-  for (id, text) in [("auto", crate::tr!("Inherit / Default").as_str()), ("on", crate::tr!("Enabled").as_str()), ("off", crate::tr!("Disabled").as_str())]
+  for (id, text) in [("auto", crate::tr!("Default").as_str()), ("on", crate::tr!("Enabled").as_str()), ("off", crate::tr!("Disabled").as_str())]
   { combo.append(Some(id), text); }
   combo.set_active_id(Some("auto")); combo
 }
@@ -62,43 +62,46 @@ impl WineControls
   pub fn new(parent: &gtk::Window, wine: &gtk::Entry) -> Self
   {
     let widget = gtk::Box::new(gtk::Orientation::Vertical, 14);
-    let compatibility = super::widgets::group(crate::tr!("Compatibility tools").as_str(), crate::tr!("Select an installed version or enter an executable path.").as_str()); widget.append(&compatibility);
+    let compatibility = super::widgets::group(crate::tr!("Compatibility tools").as_str(), ""); widget.append(&compatibility);
     let mode = gtk::ComboBoxText::new(); mode.append(Some("wine"), "Wine"); mode.append(Some("umu"), "Proton"); mode.set_active_id(Some("wine"));
-    let versions = gtk::ComboBoxText::new(); versions.set_hexpand(true); versions.append(Some("manual"), crate::tr!("Manual path / Current configuration").as_str()); versions.set_active_id(Some("manual"));
+    let versions = gtk::ComboBoxText::new(); versions.set_hexpand(true); versions.append(Some("manual"), crate::tr!("Custom").as_str()); versions.set_active_id(Some("manual"));
     for cell in versions.cells()
     {
       if let Ok(text) = cell.downcast::<gtk::CellRendererText>() { text.set_max_width_chars(28); text.set_ellipsize(gtk::pango::EllipsizeMode::Middle); }
     }
-    let scan = gtk::Button::builder().icon_name("view-refresh-symbolic").build(); scan.set_tooltip_text(Some(crate::tr!("Search Steam libraries, compatibilitytools.d, Lutris runners, Rubbris components and PATH without running discovered executables").as_str()));
+    let scan = gtk::Button::builder().icon_name("view-refresh-symbolic").build(); scan.set_tooltip_text(Some(crate::tr!("Rescan compatibility tools").as_str()));
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 8); row.append(&versions); row.append(&scan);
-    compatibility.add(&super::field(crate::tr!("Compatibility tools").as_str(), &row)); compatibility.add(&super::widgets::choice_row(crate::tr!("Launch Mode").as_str(), &mode));
+    compatibility.add(&super::field(crate::tr!("Version").as_str(), &row)); compatibility.add(&super::widgets::choice_row(crate::tr!("Launch Mode").as_str(), &mode));
     compatibility.add(&super::field(crate::tr!("Wine executable").as_str(), &super::path_input(parent, wine, false)));
-    let proton = super::entry(crate::tr!("Proton directory, installed version or GE-Proton").as_str());
-    let umu = super::entry(crate::tr!("Leave blank to find UMU automatically").as_str());
-    let game_id = super::entry(crate::tr!("Leave blank to detect the UMU game ID").as_str()); let store = super::entry(crate::tr!("Optional: steam, etc.").as_str());
+    let proton = super::entry(crate::tr!("GE-Proton").as_str());
+    let umu = super::entry(crate::tr!("Automatic").as_str());
+    let game_id = super::entry(crate::tr!("Automatic").as_str()); let store = super::entry(crate::tr!("steam, gog, …").as_str());
     let verb = gtk::ComboBoxText::new();
-    for (id, label) in [("", crate::tr!("Default (initialize, then launch)").as_str()), ("waitforexitandrun", "waitforexitandrun"), ("run", "run"), ("runinprefix", "runinprefix")]
+    for (id, label) in [("", crate::tr!("Default (waitforexitandrun)").as_str()), ("waitforexitandrun", "waitforexitandrun"), ("run", "run"), ("runinprefix", "runinprefix")]
     { verb.append(Some(id), label); } verb.set_active_id(Some(""));
-    let umu_fields = super::widgets::group(crate::tr!("Proton and UMU").as_str(), crate::tr!("A separate prefix is recommended for Proton.").as_str());
+    let umu_fields = super::widgets::group(crate::tr!("Proton and UMU").as_str(), "");
     umu_fields.add(&super::field(crate::tr!("Proton directory or version").as_str(), &super::path_input(parent, &proton, true)));
     umu_fields.add(&super::field(crate::tr!("UMU executable").as_str(), &super::path_input(parent, &umu, false)));
     umu_fields.add(&super::field(crate::tr!("UMU game ID").as_str(), &game_id)); umu_fields.add(&super::field(crate::tr!("Source store").as_str(), &store)); umu_fields.add(&super::field(crate::tr!("Proton launch method").as_str(), &verb));
-    let conversion = gtk::CheckButton::with_label(crate::tr!("Allow Proton to convert an existing Wine prefix (a separate prefix is recommended)").as_str()); conversion.set_tooltip_text(Some(crate::tr!("Conversion may modify the prefix. Switching versions does not undo those changes.").as_str())); umu_fields.add(&super::widgets::check(crate::tr!("Allow conversion of an existing Wine prefix").as_str(), &conversion));
+    let conversion = gtk::CheckButton::new();
+    let conversion_row = super::widgets::check(&crate::tr!("Allow Proton to convert the Wine prefix"), &conversion);
+    conversion_row.set_subtitle(&crate::tr!("Switching back to Wine won’t undo the conversion."));
+    umu_fields.add(&conversion_row);
     widget.append(&umu_fields); umu_fields.set_sensitive(false);
     let wine_entry = wine.clone(); mode.connect_changed(move |mode| { let umu = mode.active_id().as_deref() == Some("umu"); umu_fields.set_sensitive(umu); wine_entry.set_sensitive(!umu); });
-    let tuning = super::widgets::group(crate::tr!("Compatibility and Display").as_str(), crate::tr!("Unspecified options use runner defaults.").as_str()); widget.append(&tuning);
-    let debug = super::entry(crate::tr!("Optional WINEDEBUG value, e.g. -all, +all or +seh").as_str()); tuning.add(&super::field(crate::tr!("Wine debug output").as_str(), &debug));
+    let tuning = super::widgets::group(crate::tr!("Compatibility and Display").as_str(), ""); widget.append(&tuning);
+    let debug = super::entry(crate::tr!("-all, +all, +seh").as_str()); tuning.add(&super::field(crate::tr!("Wine debug output").as_str(), &debug));
     let (esync, fsync, fsr, large) = (toggle(), toggle(), toggle(), toggle());
     for (label, combo) in [(crate::tr!("Esync").as_str(), &esync), (crate::tr!("Fsync").as_str(), &fsync), (crate::tr!("Wine FSR").as_str(), &fsr), (crate::tr!("Large address awareness").as_str(), &large)] { tuning.add(&super::field(label, combo)); }
     let hdr = gtk::Switch::new();
     tuning.add(&super::widgets::toggle(&crate::tr!("Proton HDR"), &hdr));
-    let client = super::entry(&crate::tr!("Optional client executable"));
+    let client = super::entry(&crate::tr!("Client executable"));
     tuning.add(&super::field(&crate::tr!("Start client before game"), &super::path_input(parent, &client, false)));
     let system_winetricks = gtk::Switch::new();
     tuning.add(&super::widgets::toggle(&crate::tr!("Use system Winetricks"), &system_winetricks));
 
     let drivers = super::widgets::group(&crate::tr!("Wine prefix settings"),
-      &crate::tr!("Unset options leave the prefix unchanged. Select Auto to restore the default driver."));
+      &crate::tr!("Auto restores the default driver."));
     widget.append(&drivers);
     let mut registry = Vec::new();
     for (key, label, choices) in [
@@ -119,6 +122,7 @@ impl WineControls
         let text = match choice {
           "true" => crate::tr!("Enabled"), "false" => crate::tr!("Disabled"), "auto" => crate::tr!("Auto"),
           "wayland" => "Wayland".into(), "x11" => "X11".into(), "pulse" => "PulseAudio".into(),
+          "enable" => crate::tr!("Enabled"), "disable" => crate::tr!("Disabled"), "force" => crate::tr!("Force"),
           "alsa" => "ALSA".into(), "oss" => "OSS".into(), other => other.into(),
         };
         combo.append(Some(choice), &text);
@@ -133,7 +137,7 @@ impl WineControls
     drivers.add(&super::field(&crate::tr!("DPI"), &dpi));
 
     let components = super::widgets::group(&crate::tr!("Graphics components"),
-      &crate::tr!("Specify an installed version or directory. Proton manages its own DXVK, VKD3D and NVAPI libraries."));
+      &crate::tr!("Proton manages DXVK, VKD3D and NVAPI."));
     widget.append(&components);
     let mut dlls = Vec::new();
     for (key, label) in [("dxvk", "DXVK"), ("vkd3d", "VKD3D-Proton"), ("dxvk-nvapi", "DXVK-NVAPI"),
@@ -147,12 +151,12 @@ impl WineControls
     }
     let overrides = gtk::TextView::builder().monospace(true).build();
     widget.append(&super::widgets::text_group(crate::tr!("DLL overrides").as_str(), crate::tr!("One DLL=load-order per line, e.g. d3d11=n,b.").as_str(), &overrides));
-    let anticheat = super::widgets::group(crate::tr!("Anti-Cheat Runtimes").as_str(), crate::tr!("Use installed runtime directories.").as_str()); widget.append(&anticheat);
+    let anticheat = super::widgets::group(crate::tr!("Anti-Cheat Runtimes").as_str(), ""); widget.append(&anticheat);
     let (battleye_enabled, eac_enabled) = (toggle(), toggle());
     anticheat.add(&super::widgets::choice_row("BattlEye", &battleye_enabled));
     anticheat.add(&super::widgets::choice_row("Easy Anti-Cheat", &eac_enabled));
-    let battleye = super::entry(crate::tr!("Installed BattlEye runtime directory (optional)").as_str()); let eac = super::entry(crate::tr!("Installed EAC runtime directory (optional)").as_str());
-    anticheat.add(&super::field(crate::tr!("BattlEye").as_str(), &super::path_input(parent, &battleye, true))); anticheat.add(&super::field(crate::tr!("EAC").as_str(), &super::path_input(parent, &eac, true)));
+    let battleye = super::entry(crate::tr!("Automatic").as_str()); let eac = super::entry(crate::tr!("Automatic").as_str());
+    anticheat.add(&super::field(crate::tr!("BattlEye directory").as_str(), &super::path_input(parent, &battleye, true))); anticheat.add(&super::field(crate::tr!("EAC directory").as_str(), &super::path_input(parent, &eac, true)));
     let controls = Self { widget, scan, mode, versions, discovered: Rc::new(RefCell::new(vec![])), loading: Rc::new(Cell::new(false)), wine: wine.clone(),
       umu, proton, game_id, store, verb, conversion, debug, esync, fsync, fsr, large, overrides, hdr, battleye, eac,
       loaded: Rc::new(RefCell::new(WineOptions::default())), registry, desktop_size, dpi, dlls, client,
@@ -176,10 +180,10 @@ impl WineControls
 
   pub fn found(&self, runners: Vec<LocalRunner>)
   {
-    self.loading.set(true); self.versions.remove_all(); self.versions.append(Some("manual"), crate::tr!("Manual path / Current configuration").as_str());
+    self.loading.set(true); self.versions.remove_all(); self.versions.append(Some("manual"), crate::tr!("Custom").as_str());
     self.versions.append(Some("latest"), &crate::tr!("GE-Proton (Latest)"));
     for (index, runner) in runners.iter().enumerate()
-    { self.versions.append(Some(&index.to_string()), &crate::tr!("{kind} · {name} · {source}", kind = runner.kind, name = runner.name, source = runner.source)); }
+    { self.versions.append(Some(&index.to_string()), &crate::tr!("{kind} · {name} · {source}", kind = match runner.kind.as_str() { "wine" => "Wine", "proton" => "Proton", "umu" => "UMU", other => other }, name = runner.name, source = runner.source)); }
     if self.umu.text().is_empty() && let Some(umu) = runners.iter().find(|r| r.kind == "umu") { self.umu.set_text(&umu.path.to_string_lossy()); }
     *self.discovered.borrow_mut() = runners;
     self.match_current(); self.loading.set(false);

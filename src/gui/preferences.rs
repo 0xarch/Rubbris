@@ -54,18 +54,18 @@ impl Preferences
     behavior.add(&super::widgets::choice_row(&crate::tr!("Double-Click a Game"), &double_click)); let show_game_type = gtk::Switch::new(); behavior.add(&super::widgets::toggle(&crate::tr!("Show Game Type"), &show_game_type)); general.add(&behavior);
     let background = super::widgets::group(&crate::tr!("Run in Background"), &crate::tr!("Closing the main window quits the application when the tray is unavailable."));
     let close_to_tray = gtk::Switch::new(); close_to_tray.set_active(true);
-    background.add(&super::widgets::toggle(&crate::tr!("Tray Icon"), &close_to_tray));
+    background.add(&super::widgets::toggle(&crate::tr!("Minimize to tray on close"), &close_to_tray));
     general.add(&background);
     pages.add_titled(&general, Some("general"), &crate::tr!("General")).set_icon_name(Some("preferences-system-symbolic"));
     let library = adw::PreferencesPage::new();
-    let paths = super::widgets::group(&crate::tr!("Lutris"), &crate::tr!("Import installed games, preserve local changes, and fill in missing images and playtime."));
+    let paths = super::widgets::group(&crate::tr!("Lutris"), "");
     let database = super::entry(&crate::tr!("Path to pga.db")); let config = super::entry(&crate::tr!("Directory containing games and runners")); let runners = super::entry(&crate::tr!("Directory containing the wine subdirectory (optional)"));
     let base = crate::util::expand_home("~/.local/share/lutris").unwrap_or_else(|_| std::path::PathBuf::from("~/.local/share/lutris"));
     database.set_text(&base.join("pga.db").to_string_lossy()); config.set_text(&base.to_string_lossy()); runners.set_text(&base.join("runners").to_string_lossy());
     paths.add(&super::field(&crate::tr!("Database"), &super::path_input(&window, &database, false)));
     paths.add(&super::field(&crate::tr!("Configuration directory"), &super::path_input(&window, &config, true)));
     paths.add(&super::field(&crate::tr!("Runner directory"), &super::path_input(&window, &runners, true)));
-    let read = gtk::Button::with_label(&crate::tr!("Import")); read.add_css_class("suggested-action"); paths.add(&super::widgets::action(&crate::tr!("Import games"), &crate::tr!("Read the local Lutris library"), &read));
+    let read = gtk::Button::with_label(&crate::tr!("Import games")); read.add_css_class("suggested-action"); read.set_halign(gtk::Align::End); paths.add(&read);
     let error = gtk::Label::new(None); error.set_wrap(true); error.set_xalign(0.0); error.add_css_class("error"); error.set_visible(false); paths.add(&error); library.add(&paths);
     pages.add_titled(&library, Some("library"), &crate::tr!("Library")).set_icon_name(Some("applications-games-symbolic"));
     let plugin_page=adw::PreferencesPage::new();
@@ -128,15 +128,16 @@ impl Preferences
       for error in registration.dependency_errors.values() {let row=adw::ActionRow::builder().title(crate::tr!("Dependency Unavailable")).subtitle(error).build();row.set_use_markup(false);group.add(&row);}
       self.plugin_page.add(&group);
       let details=adw::PreferencesPage::new();
-      let activation=super::widgets::group("",&crate::tr!("Shared paths are used when a game leaves the corresponding field empty"));
       if !manifest.resources.is_empty() {
+        let activation=super::widgets::group("","");
         let button=gtk::Button::builder().icon_name("go-next-symbolic").build();
         activation.add(&super::widgets::action(&crate::tr!("Emulators and Cores"),"",&button));
         self.resource_buttons.borrow_mut().push((manifest.id.clone(),button));
+        details.add(&activation);
       }
-      details.add(&activation);
       for page in &manifest.pages {
-        let expander=adw::ExpanderRow::builder().title(crate::plugin::text(&manifest.id,&page.title)).subtitle(crate::plugin::text(&manifest.id,&page.description)).build();
+        let expander=adw::ExpanderRow::builder().title(crate::plugin::text(&manifest.id,&page.title)).build();
+        if !page.description.is_empty() { expander.set_subtitle(&crate::plugin::text(&manifest.id,&page.description)); }
         expander.set_use_markup(false);
         let section=super::widgets::group("","");section.add(&expander);details.add(&section);
         let inputs=if page.actions.is_empty() {
@@ -170,11 +171,14 @@ impl Preferences
           }
         });
       }
-      let plugin_page=adw::NavigationPage::with_tag(&details,&manifest.name,&manifest.id);self.navigation.add(&plugin_page);
-      let settings=gtk::Button::builder().icon_name("go-next-symbolic").build();
-      group.add(&super::widgets::action(&crate::tr!("Plugin Settings"),"",&settings));
-      let (nav,id)=(self.navigation.clone(),manifest.id.clone());settings.connect_clicked(move |_|nav.push_by_tag(&id));
-      enabled.bind_property("active",&details,"sensitive").sync_create().build();
+      if !manifest.resources.is_empty() || !manifest.pages.is_empty() || !launch_keys.is_empty()
+      {
+        let plugin_page=adw::NavigationPage::with_tag(&details,&manifest.name,&manifest.id);self.navigation.add(&plugin_page);
+        let settings=gtk::Button::builder().icon_name("go-next-symbolic").build();
+        group.add(&super::widgets::action(&crate::tr!("Plugin Settings"),"",&settings));
+        let (nav,id)=(self.navigation.clone(),manifest.id.clone());settings.connect_clicked(move |_|nav.push_by_tag(&id));
+        enabled.bind_property("active",&details,"sensitive").sync_create().build();
+      }
       if !registration.enabled || registration.error.is_some() {continue;}
       for view in &manifest.imports {
         let group=super::widgets::group(&crate::plugin::text(&manifest.id,&view.title),&crate::plugin::text(&manifest.id,&view.description));
@@ -185,8 +189,8 @@ impl Preferences
           group.add(&row);
           inputs.push((field.id.clone(),input));
         }
-        let action=gtk::Button::with_label(&crate::tr!("Import"));action.add_css_class("suggested-action");
-        group.add(&super::widgets::action(&crate::tr!("Import games"),&crate::tr!("Read the local game library"),&action));
+        let action=gtk::Button::with_label(&crate::tr!("Import games"));action.add_css_class("suggested-action");
+        action.set_halign(gtk::Align::End);group.add(&action);
         self.import_page.add(&group);
         self.imports.borrow_mut().push(PluginImport {plugin_id:manifest.id.clone(),action,inputs,view_id:None,action_id:None,destructive:false});
       }

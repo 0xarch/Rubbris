@@ -190,14 +190,13 @@
         "xenia_canary_windows.7z"
       ],
       "website": "https://github.com/xenia-canary/xenia-canary",
-      "description": "Runs the Windows build through the configured Wine or Proton compatibility tool."
+      "description": "The Windows build requires Wine or Proton."
     }
   ],
   "pages": [
     {
       "id": "type_xemu",
       "title": "xemu",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -226,7 +225,6 @@
     {
       "id": "type_xenia",
       "title": "Xenia Canary (Wine)",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",

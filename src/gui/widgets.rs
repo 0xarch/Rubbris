@@ -37,6 +37,13 @@ pub fn group(title: &str, description: &str) -> adw::PreferencesGroup
   adw::PreferencesGroup::builder().title(title).description(description).build()
 }
 
+pub fn button_group(button: &gtk::Button) -> adw::PreferencesGroup
+{
+  let group = adw::PreferencesGroup::new();
+  group.add(button);
+  group
+}
+
 pub fn check(label: &str, control: &gtk::CheckButton) -> adw::ActionRow
 {
   accessible_label(control,label);

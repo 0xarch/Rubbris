@@ -82,7 +82,7 @@ fn request_exit(quitting: &Cell<bool>, active: &RefCell<Option<TaskHandle>>, sta
 {
   if quitting.replace(true) { return; }
   window.set_sensitive(false); for dialog in dialogs { dialog.set_sensitive(false); }
-  status.set_text(&crate::tr!("Quitting; waiting for task cleanup…"));
+  status.set_text(&crate::tr!("Finishing tasks before quitting…"));
   if let Some(handle) = active.borrow().as_ref() { handle.cancel(); }
 }
 
@@ -105,7 +105,7 @@ pub fn build(application: &gtk::Application)
   let styled=window.downgrade();style.connect_high_contrast_notify(move |style| {if let Some(window)=styled.upgrade(){if style.is_high_contrast(){window.add_css_class("high-contrast");}else{window.remove_css_class("high-contrast");}}});
   let header = adw::HeaderBar::new();
 
-  let add = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text(crate::tr!("Add Game")).build();
+  let add = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text(crate::tr!("Add game")).build();
   let logs_button = gtk::Button::builder().icon_name("utilities-terminal-symbolic").tooltip_text(crate::tr!("View Logs")).build();
   let exit = gtk::Button::builder().icon_name("application-exit-symbolic").tooltip_text(crate::tr!("Quit Rubbris (Ctrl+Q)")).build(); let menu = gtk::MenuButton::builder().icon_name("open-menu-symbolic").tooltip_text(crate::tr!("Main Menu")).build();
   let preferences_command=gtk::Button::with_label(&crate::tr!("Preferences"));
@@ -165,7 +165,7 @@ pub fn build(application: &gtk::Application)
     });
     let parent=window.clone();shortcuts_command.connect_clicked(move |_| {
       let shell=widgets::WindowShell::new(&parent,&crate::tr!("Keyboard Shortcuts"),520,440);let page=adw::PreferencesPage::new();let group=widgets::group(&crate::tr!("General"),"");
-      for (title,shortcut) in [(crate::tr!("Add Game"),"<Primary>n"),(crate::tr!("Search"),"<Primary>f"),(crate::tr!("Close Window"),"<Primary>w"),(crate::tr!("Back"),"<Alt>Left"),(crate::tr!("Context Menu"),"<Shift>F10"),(crate::tr!("Quit"),"<Primary>q")] {let row=adw::ActionRow::builder().title(title).build();row.add_suffix(&gtk::ShortcutLabel::new(shortcut));group.add(&row);}page.add(&group);shell.content(&page);shell.window.present();
+      for (title,shortcut) in [(crate::tr!("Add game"),"<Primary>n"),(crate::tr!("Search"),"<Primary>f"),(crate::tr!("Close Window"),"<Primary>w"),(crate::tr!("Back"),"<Alt>Left"),(crate::tr!("Context Menu"),"<Shift>F10"),(crate::tr!("Quit"),"<Primary>q")] {let row=adw::ActionRow::builder().title(title).build();row.add_suffix(&gtk::ShortcutLabel::new(shortcut));group.add(&row);}page.add(&group);shell.content(&page);shell.window.present();
     });
     let close=gtk::gio::SimpleAction::new("close-window",None);let app=application.clone();close.connect_activate(move |_,_| {if let Some(window)=app.active_window() {window.close();}});application.add_action(&close);application.set_accels_for_action("app.close-window",&["<Primary>w"]);
   }
@@ -440,7 +440,7 @@ pub fn build(application: &gtk::Application)
     add_game.local.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       editing.set(None); form.load_draft(&LibraryGame { name: String::new(), settings: defaults.borrow().clone(), error: None });
-      form.category_choices(&names.borrow()); form.window.set_title(Some(&crate::tr!("Add Game"))); form.window.present(); form.wine_options.scan.emit_clicked();
+      form.category_choices(&names.borrow()); form.window.set_title(Some(&crate::tr!("Add game"))); form.window.present(); form.wine_options.scan.emit_clicked();
     });
   }
   {
@@ -448,7 +448,7 @@ pub fn build(application: &gtk::Application)
     edit.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       if let Some(index) = view.selected() && let Some(game) = games.borrow().get(index)
-      { editing.set(Some(index)); form.load(game); form.category_choices(&names.borrow()); form.window.set_title(Some(&crate::tr!("Game configuration"))); form.window.present(); form.wine_options.scan.emit_clicked(); }
+      { editing.set(Some(index)); form.load(game); form.category_choices(&names.borrow()); form.window.set_title(Some(&crate::tr!("Game Settings"))); form.window.present(); form.wine_options.scan.emit_clicked(); }
     });
   }
   {
@@ -502,7 +502,7 @@ pub fn build(application: &gtk::Application)
           library.remove(index);
         }
         editing.set(None); form.dismiss();
-        view.clear_selection(); view.refresh(&games.borrow()); view.show_library(); status.set_text(&crate::tr!("Game removed from library; waiting for autosave"));
+        view.clear_selection(); view.refresh(&games.borrow()); view.show_library(); status.set_text(&crate::tr!("Game removed from library"));
       });
       dialog.present();
     });
@@ -519,7 +519,7 @@ pub fn build(application: &gtk::Application)
         else { index = games.len(); games.push(game); }
       }
       editing.set(Some(index));
-      view.refresh(&games.borrow()); view.reveal(index); view.show_details(); status.set_text(&crate::tr!("Configuration applied; waiting for autosave"));
+      view.refresh(&games.borrow()); view.reveal(index); view.show_details(); status.set_text(&crate::tr!("Settings applied"));
     });
   }
   {

@@ -39,7 +39,7 @@ pub fn read_library(database: PathBuf, config: PathBuf, runners: PathBuf, compon
     }
     let count = games.len();
     context.events.send(TaskEvent::Library(games)).map_err(|e| e.to_string())?;
-    Ok(crate::tr!("Loaded {count} installed games; select an entry to load its configuration", count = count))
+    Ok(crate::tr!("Installed games found: {count}", count = count))
   })
 }
 
@@ -66,7 +66,7 @@ pub fn prepare(settings: &GameSettings, context: &crate::context::TaskContext) -
 {
   if !crate::types::supports_runner(&settings.runner)
   {
-    return Err(crate::tr!("Unsupported runner: {runner}; select a native application or standard Wine", runner = settings.runner));
+    return Err(crate::tr!("Unsupported runner: {runner}", runner = settings.runner));
   }
   let sniper = execution::sniper(&settings.execution)?;
   let mut fallback;

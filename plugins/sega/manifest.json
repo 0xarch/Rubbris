@@ -377,7 +377,6 @@
     {
       "id": "type_osmose",
       "title": "Osmose",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -406,7 +405,6 @@
     {
       "id": "type_redream",
       "title": "Redream",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",
@@ -597,7 +595,6 @@
     {
       "id": "type_reicast",
       "title": "Reicast",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",

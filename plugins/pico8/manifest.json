@@ -90,7 +90,6 @@
     {
       "id": "type_pico8",
       "title": "PICO-8",
-      "description": "Shared settings for this emulator. Game-specific paths and configuration files are set on each game.",
       "fields": [
         {
           "id": "emulator",

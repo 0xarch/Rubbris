@@ -33,14 +33,14 @@
     {
       "id": "library",
       "title": "Steam",
-      "description": "Read locally installed games and launch them using the Steam client in PATH. Steam manages game execution, stopping, and playtime.",
+      "description": "Steam manages game sessions and playtime.",
       "action": "imports.scan",
       "fields": [
         {
           "id": "root",
           "title": "Steam directory",
           "kind": "directory",
-          "placeholder": "Leave blank to detect automatically, or specify a Steam root directory containing steamapps"
+          "placeholder": "Directory containing steamapps"
         }
       ]
     }
