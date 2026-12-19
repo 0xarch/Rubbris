@@ -24,14 +24,14 @@ impl Components
     let page=adw::PreferencesPage::new();
     let versions=super::widgets::group(&crate::tr!("Components"),"");
     let source=gtk::ComboBoxText::new();
-    for (id,title) in [("wine",crate::tr!("Wine · Lutris")),("proton",crate::tr!("GE-Proton")),("umu",crate::tr!("UMU Launcher")),("dxvk","DXVK".into()),("vkd3d","VKD3D-Proton".into()),("lutris-runtime",crate::tr!("Lutris Runtime"))] {source.append(Some(id),&title);}
+    for (id,title) in [("wine",crate::tr!("Wine · Lutris")),("wine-ge","Wine-GE".into()),("proton",crate::tr!("GE-Proton")),("umu",crate::tr!("UMU Launcher")),("dxvk","DXVK".into()),("vkd3d","VKD3D-Proton".into()),("lutris-runtime",crate::tr!("Lutris Runtime"))] {source.append(Some(id),&title);}
     source.set_active_id(Some("dxvk"));
     let refresh=gtk::Button::builder().icon_name("view-refresh-symbolic").tooltip_text(crate::tr!("Fetch Available Versions")).valign(gtk::Align::Center).build();refresh.add_css_class("flat");
     let source_row=super::widgets::combo_row(&crate::tr!("Component Source"),&source);source_row.add_suffix(&refresh);versions.add(&source_row);
     let releases=gtk::ComboBoxText::new();versions.add(&super::widgets::combo_row(&crate::tr!("Version"),&releases));page.add(&versions);
     let location=super::widgets::group(&crate::tr!("Installation Location"),&crate::tr!("Each version has its own directory. Existing directories are preserved."));
     let root=super::entry(&crate::tr!("Select the component installation root"));let path=super::widgets::entry_row(&crate::tr!("Root Directory"),&root);super::append_file_button(&window,&path,&root,true);location.add(&path);page.add(&location);
-    let download=super::widgets::group("",&crate::tr!("Compatibility tools apply to the game selected when installation starts. Deploy DLL packages to the prefix separately."));
+    let download=super::widgets::group("",&crate::tr!("Installed components apply to the game selected when installation starts. Configure DLL deployment in the game’s Wine settings."));
     let install=gtk::Button::with_label(&crate::tr!("Download and Install"));install.add_css_class("suggested-action");install.set_sensitive(false);download.add(&super::widgets::action(&crate::tr!("Install Selected Version"),"",&install));
     let feedback=adw::ActionRow::builder().title(crate::tr!("Operation Failed")).visible(false).build();feedback.set_use_markup(false);download.add(&feedback);page.add(&download);
     tabs.add_titled(&page,Some("components"),&crate::tr!("Components")).set_icon_name(Some("application-x-addon-symbolic"));

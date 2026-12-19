@@ -1,44 +1,105 @@
-use std::path::{Component, Path};
+use std::path::{Path, PathBuf};
+use crate::{context::TaskContext, net, storage::{self, discovery}, task::{self, TaskHandle}, types::{ComponentRelease, GameSettings, TaskEvent}};
 
-pub fn wine_path(version: &str, custom: &str, runners: &Path) -> Result<String, String>
+pub fn resolve_wine(settings: &mut GameSettings, runners: &Path, context: &TaskContext) -> Result<(), String>
 {
-  let lower = version.to_ascii_lowercase();
-  if lower.contains("proton") || lower.contains("umu")
+  let locations = discovery::locations(&runners.to_string_lossy(), &settings.wine_options.component_root)?;
+  let installed = discovery::RunnerDirectories::new(locations, None, Some(context))?;
+  resolve_installed(settings, &installed)
+}
+
+pub fn resolve_installed(settings: &mut GameSettings, installed: &discovery::RunnerDirectories) -> Result<(), String>
+{
+  let version = settings.wine.as_str();
+  let options = &mut settings.wine_options;
+  if let Some(runtime) = &installed.runtime
+  { options.components.insert("lutris-runtime".into(), runtime.to_string_lossy().into_owned()); }
+  let mut proton = None;
+  let mut wine = None;
+  if let Some(path) = discovery::system_wine(version) { wine = Some(path); }
+  else if matches!(version, "" | "ge-proton" | "GE-Proton" | "GE-Proton (Latest)" | "umu-run" | "umu_run.py")
+  { proton = Some("GE-Proton".to_string()); }
+  else if version == "custom" || Path::new(version).is_absolute()
   {
-    return Err(crate::tr!("This entry uses Proton/UMU; version 0.2.0 supports standard Wine. Select a compatible Wine executable and prefix manually"));
-  }
-  match version
-  {
-    "" => Err(crate::tr!("Lutris did not specify a Wine version; select one in the Wine executable field to avoid implicitly switching the prefix")),
-    "system" | "System" | "System wine" => Ok("wine".into()),
-    "System wine64" => Ok("wine64".into()),
-    "custom" => if custom.is_empty() { Err(crate::tr!("Missing custom_wine_path")) } else { Ok(custom.into()) },
-    _ =>
+    let path = if version == "custom" { &settings.custom_wine } else { version };
+    if path.is_empty() { return Err(crate::tr!("Missing custom_wine_path")); }
+    let path = crate::util::expand_home(path)?;
+    if let Some(root) = discovery::proton_root(&path) { proton = Some(root.to_string_lossy().into_owned()); }
+    else if path.file_name().is_some_and(|name| name == "umu-run" || name == "umu_run.py")
     {
-      if Path::new(version).components().count() != 1 || !matches!(Path::new(version).components().next(), Some(Component::Normal(_)))
-      {
-        return Err(crate::tr!("Invalid Wine version name"));
-      }
-      Ok(runners.join("wine").join(version).join("bin/wine").to_string_lossy().into_owned())
+      options.umu_program = path.to_string_lossy().into_owned();
+      proton = Some("GE-Proton".into());
     }
+    else { wine = Some(path); }
+  }
+  else if version.contains('/') || matches!(version, "." | "..")
+  { settings.wine.clear(); return Err(crate::tr!("Invalid Wine version name")); }
+  else if let Some(path) = installed.proton(version) { proton = Some(path.to_string_lossy().into_owned()); }
+  else
+  {
+    // Wine-GE archives can be named wine-lutris-GE-Proton... despite containing ordinary Wine.
+    let path = |root: &PathBuf| root.join(version).join("bin/wine");
+    let found = installed.wine.iter().map(path).find(|p| p.is_file());
+    if found.is_none() && !version.starts_with("wine-") && !version.starts_with("lutris-")
+      && version.to_ascii_lowercase().contains("proton")
+    { proton = Some(version.to_string()); }
+    else { wine = found.or_else(|| installed.wine.first().map(path)); }
+  }
+  if let Some(path) = wine
+  {
+    settings.wine = path.to_string_lossy().into_owned();
+    options.mode = "wine".into();
+  }
+  else if let Some(path) = proton
+  {
+    options.mode = "umu".into();
+    options.proton_path = path;
+    if options.umu_program.is_empty() && let Some(program) = &installed.umu
+    { options.umu_program = program.to_string_lossy().into_owned(); }
+    if let Some(value) = settings.environment.get_mut("PROTONPATH") && let Some(root) = installed.proton(value)
+    { *value = root.to_string_lossy().into_owned(); }
+  }
+  Ok(())
+}
+
+pub fn is_library_runtime(path: &Path) -> bool
+{
+  path.parent().and_then(Path::file_name).is_some_and(|name| name.to_string_lossy().starts_with("Ubuntu-"))
+}
+
+pub fn apply_component(settings: &mut GameSettings, kind: &str, path: &Path)
+{
+  let options = &mut settings.wine_options;
+  let directory = path.to_string_lossy().into_owned();
+  let name = if kind == "runtime" { path.parent().and_then(Path::file_name).and_then(|s| s.to_str()).unwrap_or("") } else { kind };
+  match name
+  {
+    "wine" => { settings.wine = path.join("bin/wine").to_string_lossy().into_owned(); options.mode = "wine".into(); }
+    "proton" => { options.mode = "umu".into(); options.proton_path = directory; }
+    "umu" => options.umu_program = path.join("umu-run").to_string_lossy().into_owned(),
+    "battleye_runtime" => { options.battleye = Some(true); options.battleye_runtime = directory; }
+    "eac_runtime" => { options.eac = Some(true); options.eac_runtime = directory; }
+    "dxvk" | "vkd3d" | "dxvk-nvapi" | "d3d_extras" | "dgvoodoo2" => {
+      options.versions.remove(name);
+      options.components.insert(name.to_string(), directory);
+    }
+    _ if kind == "runtime" && is_library_runtime(path) => settings.runtime_directory = directory,
+    _ => {},
   }
 }
 
-use crate::{context::TaskContext, net, storage, task::{self, TaskHandle}, types::{ComponentRelease, TaskEvent}};
-use std::path::PathBuf;
-
-pub fn refresh(source: String) -> TaskHandle
+pub fn refresh(source: String, pin: Option<String>) -> TaskHandle
 {
   task::spawn(move |context|
   {
-    let releases = catalog(&source, &context)?;
+    let releases = catalog(&source, pin.as_deref(), &context)?;
     let count = releases.len();
     context.events.send(TaskEvent::Catalog(releases)).map_err(|e| e.to_string())?;
     Ok(crate::tr!("Retrieved {count} component versions", count = count))
   })
 }
 
-pub fn catalog(source: &str, context: &TaskContext) -> Result<Vec<ComponentRelease>, String>
+fn catalog(source: &str, pin: Option<&str>, context: &TaskContext) -> Result<Vec<ComponentRelease>, String>
 {
   context.check()?;
   if source == "lutris-runtime"
@@ -48,8 +109,8 @@ pub fn catalog(source: &str, context: &TaskContext) -> Result<Vec<ComponentRelea
     let mut result = vec![];
     for (name, data) in runtimes
     {
-      // Platform integrations, Proton and launch helpers are outside this milestone.
-      if !["Ubuntu-18.04-i686", "Ubuntu-18.04-x86_64", "d3d_extras", "dxvk-nvapi", "gamecontrollerdb"].contains(&name.as_str()) { continue; }
+      if !["Ubuntu-18.04-i686", "Ubuntu-18.04-x86_64", "d3d_extras", "dxvk-nvapi", "gamecontrollerdb",
+        "umu-games", "winetricks", "battleye_runtime", "eac_runtime", "dgvoodoo2"].contains(&name.as_str()) { continue; }
       let Some(url) = data["url"].as_str().filter(|s| !s.is_empty()) else { continue; };
       result.push(ComponentRelease { name: name.clone(), version: data["created_at"].as_str().unwrap_or("unknown").replace(':', "-"),
         url: url.into(), sha256: None, kind: "runtime".into() });
@@ -61,12 +122,30 @@ pub fn catalog(source: &str, context: &TaskContext) -> Result<Vec<ComponentRelea
     "dxvk" => ("doitsujin/dxvk", "dxvk"),
     "vkd3d" => ("HansKristian-Work/vkd3d-proton", "vkd3d"),
     "wine" => ("lutris/wine", "wine"),
+    "wine-ge" => ("GloriousEggroll/wine-ge-custom", "wine"),
     "proton" => ("GloriousEggroll/proton-ge-custom", "proton"),
     "umu" => ("Open-Wine-Components/umu-launcher", "umu"),
     _ => return Err(crate::tr!("Unknown component source")),
   };
-  let metadata = net::json(&format!("https://api.github.com/repos/{repository}/releases?per_page=5"), context)?;
-  let releases = metadata.as_array().ok_or_else(|| crate::tr!("Invalid GitHub release catalog format"))?;
+  let endpoint = format!("https://api.github.com/repos/{repository}/releases");
+  let metadata = net::json(&format!("{endpoint}?per_page=30"), context)?;
+  let mut releases = metadata.as_array().ok_or_else(|| crate::tr!("Invalid GitHub release catalog format"))?.clone();
+  let arch = std::env::consts::ARCH;
+  if source == "proton" && let Some(version) = pin.and_then(|s| Path::new(s).file_name()?.to_str())
+  {
+    let tag = version.strip_suffix(&format!("-{arch}")).unwrap_or(version);
+    if tag.strip_prefix("GE-Proton").and_then(|s| s.split_once('-')).is_some_and(|(major,minor)|
+      major.parse::<u32>().is_ok() && minor.parse::<u32>().is_ok())
+    {
+      if let Some(index) = releases.iter().position(|release| release["tag_name"] == tag) { releases.swap(0, index); }
+      else {
+        match net::json(&format!("{endpoint}/tags/{tag}"), context) {
+          Ok(release) => releases.insert(0, release),
+          Err(error) => { context.check()?; context.log(format!("{tag}: {error}\n")); }
+        }
+      }
+    }
+  }
   let mut result = vec![];
   for release in releases
   {
@@ -76,12 +155,19 @@ pub fn catalog(source: &str, context: &TaskContext) -> Result<Vec<ComponentRelea
     {
       let filename = asset["name"].as_str().unwrap_or("");
       if ![".tar.gz", ".tar.xz", ".tar.zst", ".tar"].iter().any(|suffix| filename.ends_with(suffix)) { continue; }
-      if source == "proton" && (!filename.contains("x86_64") || !filename.ends_with(".tar.gz")) { continue; }
+      if source == "proton"
+      {
+        let Some(tag) = release["tag_name"].as_str() else { continue; };
+        let native = format!("{tag}-{arch}.tar.gz");
+        let legacy = arch == "x86_64" && filename == format!("{tag}.tar.gz")
+          && !assets.iter().any(|asset| asset["name"] == native);
+        if filename != native && !legacy { continue; }
+      }
       if source == "umu" && !filename.contains("zipapp") { continue; }
-      if source == "wine" && !filename.ends_with("x86_64.tar.xz") { continue; }
+      if name == "wine" && !filename.ends_with(&format!("{arch}.tar.xz")) { continue; }
       let Some(url) = asset["browser_download_url"].as_str() else { continue; };
       // Assets in the same release can be distinct Wine variants.
-      let version = if source == "wine" { filename.trim_end_matches(".tar.xz").to_string() }
+      let version = if name == "wine" { filename.trim_end_matches(".tar.xz").to_string() }
         else { release["tag_name"].as_str().unwrap_or(filename).into() };
       let sha256 = asset["digest"].as_str().and_then(|s| s.strip_prefix("sha256:")).map(str::to_string);
       result.push(ComponentRelease { name: name.into(), version, url: url.into(), sha256, kind: name.into() });
@@ -133,7 +219,17 @@ pub fn install_release(release: &ComponentRelease, root: &Path, context: &TaskCo
   context.check()?;
   let content = work.path().join("content");
   std::fs::create_dir(&content).map_err(|e| e.to_string())?;
-  storage::archive::extract(&archive, &release.url, &content, context)?;
+  if release.kind == "runtime" && release.name == "umu-games" && release.url.ends_with(".json.xz")
+  {
+    use std::io::Read;
+    let file = std::fs::File::open(&archive).map_err(|e| e.to_string())?;
+    let mut data = Vec::new();
+    xz2::read::XzDecoder::new(file).take(16 * 1024 * 1024 + 1).read_to_end(&mut data).map_err(|e| e.to_string())?;
+    if data.len() > 16 * 1024 * 1024 || !serde_json::from_slice::<serde_json::Value>(&data).is_ok_and(|value| value.is_array())
+    { return Err(crate::tr!("Invalid UMU game database")); }
+    std::fs::write(content.join("umu-games.json"), data).map_err(|e| e.to_string())?;
+  }
+  else { storage::archive::extract(&archive, &release.url, &content, context)?; }
   context.check()?;
   installation.commit(&content, release, &digest, context)?;
   Ok(installation.destination.clone())

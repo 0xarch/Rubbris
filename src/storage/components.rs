@@ -47,6 +47,7 @@ impl Installation
     validate_links(&payload, &payload, context)?;
     if release.kind == "wine" && !payload.join("bin/wine").is_file() { return Err(crate::tr!("Wine archive is missing bin/wine")); }
     if release.kind == "proton" && !payload.join("proton").is_file() { return Err(crate::tr!("Proton archive is missing the proton file")); }
+    if release.kind == "umu" && !payload.join("umu-run").is_file() { return Err(crate::tr!("UMU archive is missing umu-run")); }
     let marker = payload.join(".rubbris-install.json");
     let mut file = fs::File::options().write(true).create_new(true).open(marker).map_err(|e| e.to_string())?;
     use std::io::Write;

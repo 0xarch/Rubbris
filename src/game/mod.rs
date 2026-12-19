@@ -19,34 +19,20 @@ pub fn launch(settings: GameSettings) -> TaskHandle
   })
 }
 
-pub fn read_library(database: PathBuf, config: PathBuf, runners: PathBuf) -> TaskHandle
+pub fn read_library(database: PathBuf, config: PathBuf, runners: PathBuf, components: String) -> TaskHandle
 {
   task::spawn(move |context|
   {
     let mut games = storage::read_library(&database, &config, &context)?;
-    for game in &mut games
+    if games.iter().any(|g| g.settings.runner == "wine")
     {
-      if game.settings.runner == "wine"
+      let locations = storage::discovery::locations(&runners.to_string_lossy(), &components)?;
+      let installed = storage::discovery::RunnerDirectories::new(locations, Some(&config), Some(&context))?;
+      for game in games.iter_mut().filter(|g| g.settings.runner == "wine" && g.error.is_none())
       {
-        if game.settings.wine.to_ascii_lowercase().contains("proton") || game.settings.wine == "ge-proton"
-        {
-          game.settings.wine_options.mode = "umu".into();
-          game.settings.wine_options.proton_path = if game.settings.wine == "ge-proton" { "GE-Proton".into() }
-            else { game.settings.wine.clone() };
-          game.settings.notes.push(crate::tr!("UMU selected for this Proton entry; specify its Proton installation directory to avoid silently switching to the latest version"));
-          continue;
-        }
-        match crate::runtime::wine_path(&game.settings.wine, &game.settings.custom_wine, &runners)
-        {
-          Ok(path) => {
-            if std::path::Path::new(&path).file_name().is_some_and(|name| name == "umu-run" || name == "umu_run.py")
-            {
-              game.settings.wine_options.mode = "umu".into(); game.settings.wine_options.umu_program = path.clone();
-            }
-            game.settings.wine = path;
-          },
-          Err(error) => game.settings.notes.push(error),
-        }
+        context.check()?;
+        if let Err(error) = crate::runtime::resolve_installed(&mut game.settings, &installed)
+        { game.settings.notes.push(error); }
       }
     }
     let count = games.len();

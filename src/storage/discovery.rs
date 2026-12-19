@@ -13,12 +13,14 @@ pub fn locations(runners: &str, components: &str) -> Result<Locations, String>
 {
   let home = std::env::var_os("HOME").map(PathBuf::from).ok_or_else(|| crate::tr!("Cannot determine HOME"))?;
   let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|p| p.is_absolute()).unwrap_or_else(|| home.join(".local/share"));
-  let steam = [".steam/root", ".steam/steam", ".steam/debian-installation", ".steam", ".local/share/Steam", ".local/share/steam",
+  let mut steam: Vec<PathBuf> = [".steam/root", ".steam/steam", ".steam/debian-installation", ".steam", ".local/share/Steam", ".local/share/steam",
     ".var/app/com.valvesoftware.Steam/.local/share/Steam", ".var/app/com.valvesoftware.Steam/.local/share/steam",
     ".var/app/com.valvesoftware.Steam/data/Steam", ".var/app/com.valvesoftware.Steam/data/steam", "snap/steam/common/.local/share/Steam"]
     .into_iter().map(|p| home.join(p)).chain([data.join("Steam"), data.join("steam"), PathBuf::from("/usr/share/steam"), PathBuf::from("/usr/local/share/steam")]).collect();
+  if let Some(host) = std::env::var_os("HOST_XDG_DATA_HOME").map(PathBuf::from).filter(|p| p.is_absolute())
+  { steam.insert(0, host.join("Steam")); }
   let mut wine = vec![data.join("lutris/runners/wine"), home.join(".var/app/net.lutris.Lutris/data/lutris/runners/wine")];
-  if !runners.is_empty() { wine.push(crate::util::expand_home(runners)?.join("wine")); }
+  if !runners.is_empty() { wine.insert(0, crate::util::expand_home(runners)?.join("wine")); }
   let programs = std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).filter(|p| p.is_absolute()).collect();
   Ok(Locations { steam, wine, components: if components.is_empty() { None } else { Some(crate::util::expand_home(components)?) }, programs })
 }
@@ -80,40 +82,205 @@ pub fn library_paths(text: &str) -> Result<Vec<PathBuf>, String>
   let mut out = vec![]; entries(&tokens, &mut 0, 0, false, &mut out)?; Ok(out)
 }
 
-pub fn scan(locations: Locations, context: &TaskContext) -> Result<Vec<LocalRunner>, String>
+/// One directory search per import. Exact names win across all roots before
+/// considering the architecture suffix used by recent GE-Proton releases.
+pub struct RunnerDirectories
 {
-  let mut roots = locations.steam;
+  pub wine: Vec<PathBuf>,
+  proton: Vec<(PathBuf, String)>,
+  pub umu: Option<PathBuf>,
+  pub runtime: Option<PathBuf>,
+}
+
+fn executable(path: &Path) -> bool
+{
+  use std::os::unix::fs::PermissionsExt;
+  path.metadata().is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+}
+
+pub fn proton_root(path: &Path) -> Option<PathBuf>
+{
+  fn root(path: &Path) -> Option<PathBuf>
+  {
+    let candidate = if path.is_dir() { path }
+      else if path.file_name()? == "proton" { path.parent()? }
+      else {
+        let bin = path.parent()?;
+        let files = bin.parent()?;
+        if bin.file_name()? != "bin" || !matches!(files.file_name()?.to_str()?, "files" | "dist") { return None; }
+        files.parent()?
+      };
+    candidate.join("proton").is_file().then(|| candidate.to_owned())
+  }
+  root(path).or_else(|| root(&path.canonicalize().ok()?))
+}
+
+pub fn system_wine(version: &str) -> Option<PathBuf>
+{
+  match version
+  {
+    "system" | "System" | "System wine" => Some("wine".into()),
+    "System wine64" => Some("wine64".into()),
+    "winehq-devel" => Some("/opt/wine-devel/bin/wine".into()),
+    "winehq-staging" => Some("/opt/wine-staging/bin/wine".into()),
+    "wine-development" => Some("/usr/lib/wine-development/wine".into()),
+    _ => {
+      let name = version.strip_prefix("System ")?;
+      (name.starts_with("wine-") && !name.contains('/')).then(|| Path::new("/usr/lib").join(name).join("bin/wine"))
+    }
+  }
+}
+
+#[derive(Default)]
+struct LutrisPaths
+{
+  umu: Option<PathBuf>,
+  runtime: Option<PathBuf>,
+  runners: Option<PathBuf>,
+}
+
+fn lutris_paths(config: &Path) -> LutrisPaths
+{
+  let mut result = LutrisPaths::default();
+  let Ok(file) = fs::File::open(config.join("lutris.conf")) else { return result; };
+  let mut text = String::new();
+  if file.take(1024 * 1024).read_to_string(&mut text).is_err() { return result; }
+  let mut section = false;
+  for line in text.lines().map(str::trim)
+  {
+    if line.starts_with('[') { section = line == "[lutris]"; continue; }
+    if !section { continue; }
+    let Some((key, value)) = line.split_once(['=', ':']) else { continue; };
+    let Ok(path) = crate::util::expand_home(value.trim()) else { continue; };
+    if !path.is_absolute() { continue; }
+    match key.trim() {
+      "umu_path" => result.umu = Some(path),
+      "runtime_dir" => result.runtime = Some(path),
+      "runner_dir" => result.runners = Some(path),
+      _ => {},
+    }
+  }
+  result
+}
+
+fn umu_programs(locations: &Locations, config: &LutrisPaths) -> Vec<PathBuf>
+{
+  let launchers = |path: &Path| [path.join("umu-run"), path.join("umu_run.py")];
+  let mut paths = Vec::new();
+  if let Some(path) = &config.umu { paths.extend(launchers(path)); }
+  paths.extend(locations.programs.iter().map(|p| p.join("umu-run")));
+  for root in ["/app/share/umu", "/usr/local/share/umu", "/usr/share/umu", "/opt/umu"]
+  { paths.extend(launchers(Path::new(root))); }
+  if let Some(runtime) = &config.runtime { paths.extend(launchers(&runtime.join("umu"))); }
+  for root in locations.wine.iter().filter_map(|p| p.parent()?.parent())
+  { paths.extend(launchers(&root.join("runtime/umu"))); }
+  paths
+}
+
+pub fn find_umu(components: &str) -> Option<PathBuf>
+{
+  let Ok(locations) = locations("", components) else { return crate::util::executable("umu-run").ok(); };
+  umu_programs(&locations, &LutrisPaths::default()).into_iter().find(|path| executable(path))
+    .or_else(|| component_umu(locations.components.as_deref()?).into_iter().next())
+}
+
+fn proton_directories(locations: &Locations, context: Option<&TaskContext>) -> Result<Vec<(PathBuf, String)>, String>
+{
+  let log = |message| { if let Some(context) = context { context.log(message); } };
+  let mut roots = locations.steam.clone();
   let mut known = BTreeSet::new();
   roots.retain(|path| path.canonicalize().is_ok_and(|p| known.insert(p)));
   let mut libraries = roots.clone();
   for root in &roots
   {
-    context.check()?;
+    if let Some(context) = context { context.check()?; }
     for file in [root.join("steamapps/libraryfolders.vdf"), root.join("config/libraryfolders.vdf")]
     {
       match fs::File::open(&file)
       {
         Ok(file) => {
           let mut text = String::new();
-          if let Err(error) = file.take(2 * 1024 * 1024 + 1).read_to_string(&mut text) { context.log(crate::tr!("Failed to read Steam library directories: {error}\n", error = error)); continue; }
-          if text.len() > 2 * 1024 * 1024 { context.log(crate::tr!("Steam library configuration exceeds 2 MiB; skipping\n")); continue; }
-          match library_paths(&text) { Ok(paths) => libraries.extend(paths), Err(error) => context.log(crate::tr!("Skipping Steam library configuration: {error}\n", error = error)) }
+          if let Err(error) = file.take(2 * 1024 * 1024 + 1).read_to_string(&mut text) { log(crate::tr!("Failed to read Steam library directories: {error}\n", error = error)); continue; }
+          if text.len() > 2 * 1024 * 1024 { log(crate::tr!("Steam library configuration exceeds 2 MiB; skipping\n")); continue; }
+          match library_paths(&text) { Ok(paths) => libraries.extend(paths), Err(error) => log(crate::tr!("Skipping Steam library configuration: {error}\n", error = error)) }
         }
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {},
-        Err(error) => context.log(crate::tr!("Failed to read Steam library directories: {error}\n", error = error)),
+        Err(error) => log(crate::tr!("Failed to read Steam library directories: {error}\n", error = error)),
       }
     }
   }
   if libraries.len() > 512 { return Err(crate::tr!("Steam library count exceeds 512")); }
+  let mut directories = Vec::new();
+  for root in roots { directories.push((root.join("compatibilitytools.d"), crate::tr!("Steam custom tools"))); }
+  for library in libraries
+  {
+    directories.push((library.join("steamapps/common"), crate::tr!("Steam library")));
+    directories.push((library.join("steamapps"), crate::tr!("Steam library")));
+  }
+  if let Some(root) = &locations.components
+  { directories.push((root.join("proton/proton"), crate::tr!("Rubbris components"))); }
+  Ok(directories)
+}
+
+impl RunnerDirectories
+{
+  pub fn new(mut locations: Locations, config: Option<&Path>, context: Option<&TaskContext>) -> Result<Self, String>
+  {
+    let paths = config.map(lutris_paths).unwrap_or_default();
+    if let Some(runners) = &paths.runners { locations.wine.insert(0, runners.join("wine")); }
+    let mut umu = umu_programs(&locations, &paths).into_iter().find(|path| executable(path));
+    let proton = proton_directories(&locations, context)?;
+    if let Some(root) = locations.components
+    {
+      locations.wine.push(root.join("wine/wine"));
+      if umu.is_none() { umu = component_umu(&root).into_iter().next(); }
+    }
+    let runtime = paths.runtime.or_else(|| locations.wine.iter().filter_map(|p| Some(p.parent()?.parent()?.join("runtime"))).find(|p| p.is_dir()));
+    Ok(Self { wine: locations.wine, proton, umu, runtime })
+  }
+
+  pub fn proton(&self, version: &str) -> Option<PathBuf>
+  {
+    if version.is_empty() || version.contains('/') || matches!(version, "." | "..") { return None; }
+    let arch = std::env::consts::ARCH;
+    let mut names = vec![version.to_string(), format!("{version}-{arch}")];
+    if let Some(tag) = version.strip_suffix(&format!("-{arch}")) && tag.starts_with("GE-Proton")
+    { names.push(tag.to_string()); }
+    for name in names
+    {
+      for root in self.wine.iter().chain(self.proton.iter().map(|(p,_)| p))
+      {
+        let candidate = root.join(&name);
+        if candidate.join("proton").is_file() { return Some(candidate); }
+      }
+    }
+    None
+  }
+}
+
+pub fn find_proton(version: &str, components: &str) -> Option<PathBuf>
+{
+  RunnerDirectories::new(locations("", components).ok()?, None, None).ok()?.proton(version)
+}
+
+fn component_umu(root: &Path) -> Vec<PathBuf>
+{
+  let Ok(entries) = fs::read_dir(root.join("umu/umu")) else { return Vec::new(); };
+  let mut paths: Vec<_> = entries.flatten().take(10_000).map(|entry| entry.path().join("umu-run"))
+    .filter(|path| executable(path)).collect();
+  paths.sort_by_cached_key(|path| std::cmp::Reverse(path.parent().and_then(Path::file_name)
+    .and_then(|v| v.to_str()).and_then(|v| semver::Version::parse(v.trim_start_matches('v')).ok())));
+  paths
+}
+
+pub fn scan(locations: Locations, context: &TaskContext) -> Result<Vec<LocalRunner>, String>
+{
   let mut found = vec![];
   let mut visited = BTreeSet::new();
   let mut seen = BTreeSet::new();
   fn add(path: PathBuf, kind: &str, source: &str, found: &mut Vec<LocalRunner>, seen: &mut BTreeSet<(String, PathBuf)>)
   {
-    let valid = if kind == "proton" { path.join("proton").is_file() } else {
-      use std::os::unix::fs::PermissionsExt;
-      path.is_file() && path.metadata().is_ok_and(|m| m.permissions().mode() & 0o111 != 0)
-    };
+    let valid = if kind == "proton" { path.join("proton").is_file() } else { executable(&path) };
     if !valid { return; }
     let Ok(canonical) = path.canonicalize() else { return; };
     if seen.insert((kind.into(), canonical.clone()))
@@ -123,15 +290,21 @@ pub fn scan(locations: Locations, context: &TaskContext) -> Result<Vec<LocalRunn
       found.push(LocalRunner { name, kind: kind.into(), path: canonical, source: source.into() });
     }
   }
-  let mut directories: Vec<(PathBuf, String)> = vec![];
-  for root in roots { directories.push((root.join("compatibilitytools.d"), crate::tr!("Steam custom tools"))); }
-  for library in libraries { directories.push((library.join("steamapps/common"), crate::tr!("Steam library"))); directories.push((library.join("steamapps"), crate::tr!("Steam library"))); }
-  for root in locations.wine { directories.push((root, crate::tr!("Lutris runners"))); }
+  let mut directories = proton_directories(&locations, Some(context))?;
+  for root in &locations.wine { directories.push((root.clone(), crate::tr!("Lutris runners"))); }
+  for path in umu_programs(&locations, &LutrisPaths::default())
+  { add(path, "umu", "UMU", &mut found, &mut seen); }
   if let Some(root) = locations.components
   {
-    directories.push((root.join("proton/proton"), crate::tr!("Rubbris components")));
     directories.push((root.join("wine/wine"), crate::tr!("Rubbris components")));
-    directories.push((root.join("umu/umu"), crate::tr!("Rubbris components")));
+    for path in component_umu(&root) { add(path, "umu", &crate::tr!("Rubbris components"), &mut found, &mut seen); }
+  }
+  let mut system = vec!["winehq-devel".to_string(), "winehq-staging".into(), "wine-development".into()];
+  if let Ok(entries) = fs::read_dir("/usr/lib")
+  { system.extend(entries.flatten().map(|e| format!("System {}", e.file_name().to_string_lossy()))); }
+  for version in system
+  {
+    if let Some(path) = system_wine(&version) { add(path, "wine", &version, &mut found, &mut seen); }
   }
   for (directory, source) in directories
   {
@@ -147,15 +320,15 @@ pub fn scan(locations: Locations, context: &TaskContext) -> Result<Vec<LocalRunn
       let path = entry.path();
       add(path.clone(), "proton", &source, &mut found, &mut seen);
       add(path.join("bin/wine"), "wine", &source, &mut found, &mut seen);
-      add(path.join("umu-run"), "umu", &source, &mut found, &mut seen);
     }
   }
   for directory in locations.programs
   {
     context.check()?;
-    for (file, kind) in [("wine", "wine"), ("wine64", "wine"), ("umu-run", "umu")]
+    for (file, kind) in [("wine", "wine"), ("wine64", "wine")]
     { add(directory.join(file), kind, "PATH", &mut found, &mut seen); }
   }
-  found.sort_by(|a,b| (&a.kind, a.name.to_lowercase(), &a.path).cmp(&(&b.kind, b.name.to_lowercase(), &b.path)));
+  // Preserve UMU lookup priority for the configuration form's default selection.
+  found.sort_by_cached_key(|r| if r.kind == "umu" { String::new() } else { format!("{} {}", r.kind, r.name.to_lowercase()) });
   Ok(found)
 }

@@ -416,18 +416,23 @@ pub fn build(application: &gtk::Application)
     let (dialog, preferences) = (add_game.window.clone(), preferences.clone());
     add_game.import.connect_clicked(move |_| { dialog.close(); preferences.library(); preferences.window.present(); });
     let (active, dialog, status) = (active.clone(), add_game.clone(), status.clone());
+    let root = components.root.clone();
     add_game.install.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
-      if let Some((name, setup, settings)) = dialog.request() {
+      if let Some((name, setup, mut settings)) = dialog.request() {
+        settings.wine_options.component_root = root.text().into();
         *active.borrow_mut() = Some(game::managed::install(name, setup, settings)); dialog.window.close(); status.set_text(&crate::tr!("Running Windows installer…"));
       }
     });
   }
   {
     let (active, dialog, status) = (active.clone(), add_game.clone(), status.clone());
+    let root = components.root.clone();
     add_game.script_install.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
-      if let Some(settings) = dialog.settings() { *active.borrow_mut() = Some(game::script::install(dialog.script_path(), settings)); dialog.window.close(); status.set_text(&crate::tr!("Installing from Lutris script…")); }
+      if let Some(mut settings) = dialog.settings() {
+        settings.wine_options.component_root = root.text().into();
+        *active.borrow_mut() = Some(game::script::install(dialog.script_path(), settings)); dialog.window.close(); status.set_text(&crate::tr!("Installing from Lutris script…")); }
     });
   }
   {
@@ -519,11 +524,13 @@ pub fn build(application: &gtk::Application)
   }
   {
     let (running, games, view, status, parent, list, quitting,preferences) = (running.clone(), games.clone(), view.clone(), status.clone(), window.clone(), task_panel.list.clone(), quitting.clone(),preferences.clone());
+    let root = components.root.clone();
     launch.connect_clicked(move |_| {
       preferences.settings();
       if quitting.get() { return; }
       let Some(index) = view.selected() else { return; };
-      let Some(game) = games.borrow().get(index).cloned() else { return; };
+      let Some(mut game) = games.borrow().get(index).cloned() else { return; };
+      game.settings.wine_options.component_root = root.text().into();
       if let Some(error) = &game.error { status.set_text(error); return; }
       if let Err(error) = running.start(index, game, &parent, &list) { status.set_text(&error); }
     });
@@ -536,10 +543,12 @@ pub fn build(application: &gtk::Application)
   {
     let button = gtk::Button::with_label(&label); wine_actions.append(&button); wine_commands.push((label, button.clone()));
     let (active, games, view, status, menu) = (active.clone(), games.clone(), view.clone(), status.clone(), wine_button.clone());
+    let root = components.root.clone();
     button.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
-      if let Some(game) = view.selected().and_then(|index| games.borrow().get(index).cloned())
+      if let Some(mut game) = view.selected().and_then(|index| games.borrow().get(index).cloned())
       {
+        game.settings.wine_options.component_root = root.text().into();
         menu.popdown(); status.set_text(&crate::tr!("Running Wine tool…")); *active.borrow_mut() = Some(game::wine::utility(game.settings, id.to_string()));
       }
     });
@@ -564,21 +573,25 @@ pub fn build(application: &gtk::Application)
   }
   {
     let (active, preferences, status) = (active.clone(), preferences.clone(), status.clone());
+    let root = components.root.clone();
     let read = preferences.read.clone(); read.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       let db = std::path::PathBuf::from(preferences.database.text().as_str()); let cfg = std::path::PathBuf::from(preferences.config.text().as_str()); let runners = std::path::PathBuf::from(preferences.runners.text().as_str());
       if !db.is_absolute() || !cfg.is_absolute() || (!preferences.runners.text().is_empty() && !runners.is_absolute())
       { preferences.error.set_text(&crate::tr!("Database and configuration directories must use absolute paths")); preferences.error.set_visible(true); return; }
-      preferences.error.set_visible(false); *active.borrow_mut() = Some(game::read_library(db, cfg, runners)); preferences.window.set_visible(false); status.set_text(&crate::tr!("Reading Lutris library…"));
+      preferences.error.set_visible(false); *active.borrow_mut() = Some(game::read_library(db, cfg, runners, root.text().into())); preferences.window.set_visible(false); status.set_text(&crate::tr!("Reading Lutris library…"));
     });
   }
 
   {
     let (active, available, components, status,component_task) = (active.clone(), available.clone(), components.clone(), status.clone(),component_task.clone());
+    let (games, view) = (games.clone(), view.clone());
     let refresh = components.refresh.clone(); refresh.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       available.borrow_mut().clear(); components.releases.remove_all(); components.install.set_sensitive(false);
-      *active.borrow_mut() = Some(runtime::refresh(components.source.active_id().map(|s| s.to_string()).unwrap_or_default()));
+      let source = components.source.active_id().map(|s| s.to_string()).unwrap_or_default();
+      let pin = view.selected().and_then(|index| games.borrow().get(index).map(|game| game.settings.wine_options.proton_path.clone()));
+      *active.borrow_mut() = Some(runtime::refresh(source, pin));
       component_task.set(true);components.clear_feedback(); status.set_text(&crate::tr!("Fetching component catalog…"));
     });
   }
@@ -631,6 +644,7 @@ pub fn build(application: &gtk::Application)
           if removing_resource.get() {status.set_text(&crate::tr!("Wait for the resource removal to finish before launching a game"));main_window.present();continue;}
           let game={games.borrow().iter().enumerate().find(|(_,game)|game.settings.game_id==id).map(|(index,game)|(index,game.clone()))};
           if let Some((index,mut game))=game {
+            game.settings.wine_options.component_root = components.root.text().into();
             if let Some(token)=token {game.settings.environment.insert("XDG_ACTIVATION_TOKEN".into(),token);}
             if let Err(error)=running.start(index,game,&main_window,&task_panel.list) {status.set_text(&error);main_window.present();}
           } else {status.set_text(&crate::tr!("This game is no longer in the library"));main_window.present();}
@@ -724,25 +738,10 @@ pub fn build(application: &gtk::Application)
           Ok(TaskEvent::Catalog(result)) if resource_task.get() => emulator_resources.set_catalog(result),
           Ok(TaskEvent::Catalog(result)) => { components.releases.remove_all(); for release in &result { components.releases.append_text(&crate::tr!("{name} {version} · {checksum}", name = release.name, version = release.version, checksum = if release.sha256.is_some() { crate::tr!("SHA-256") } else { crate::tr!("No upstream checksum") })); } *available.borrow_mut() = result; if !available.borrow().is_empty() { components.releases.set_active(Some(0)); } }
           Ok(TaskEvent::Installed { kind, path }) => {
-            let wine = kind == "wine"; let runtime = kind == "runtime" && path.components().any(|part| part.as_os_str().to_string_lossy().starts_with("Ubuntu-"));
-            if kind == "umu"
-            {
-              let program = path.join("umu-run");
-              if program.is_file() { defaults.borrow_mut().wine_options.umu_program = program.to_string_lossy().into_owned(); }
-            }
-            if kind == "proton" { defaults.borrow_mut().wine_options.mode = "umu".into(); defaults.borrow_mut().wine_options.proton_path = path.to_string_lossy().into_owned(); }
-            if wine { defaults.borrow_mut().wine = path.join("bin/wine").to_string_lossy().into_owned(); form.wine.set_text(&defaults.borrow().wine); }
-            if runtime { defaults.borrow_mut().runtime_directory = path.to_string_lossy().into_owned(); form.runtime.set_text(&defaults.borrow().runtime_directory); }
-            {
-              let mut games = games.borrow_mut();
-              if let Some(game) = install_target.get().and_then(|index| games.get_mut(index))
-              {
-                if wine && game.settings.runner == "wine" { game.settings.wine = defaults.borrow().wine.clone(); }
-                if kind == "umu" && game.settings.runner == "wine" { game.settings.wine_options.umu_program = defaults.borrow().wine_options.umu_program.clone(); }
-                if kind == "proton" && game.settings.runner == "wine" { game.settings.wine_options.mode = "umu".into(); game.settings.wine_options.proton_path = path.to_string_lossy().into_owned(); }
-                if runtime { game.settings.runtime_directory = defaults.borrow().runtime_directory.clone(); }
-              }
-            }
+            runtime::apply_component(&mut defaults.borrow_mut(), &kind, &path);
+            if let Some(index) = install_target.take() && let Some(game) = games.borrow_mut().get_mut(index)
+              && (game.settings.runner == "wine" || kind == "runtime" && runtime::is_library_runtime(&path))
+            { runtime::apply_component(&mut game.settings, &kind, &path); }
             view.refresh(&games.borrow()); logs.buffer().insert(&mut logs.buffer().end_iter(), &crate::tr!("Installation directory: {directory}\n", directory = path.display()));
           }
           Ok(TaskEvent::Progress { label, current, total }) => {
