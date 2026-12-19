@@ -1,5 +1,6 @@
 mod desktop;
 mod hooks;
+mod session;
 pub use hooks::Hook;
 
 pub fn client_running(client: &std::path::Path) -> bool
@@ -20,12 +21,29 @@ fn forward(output: impl Read + Send + 'static, context: TaskContext)
   {
     let mut reader = BufReader::new(output);
     let mut buffer = [0; 4096];
+    let mut pending = String::new();
     loop
     {
       match reader.read(&mut buffer)
       {
         Ok(0) | Err(_) => break,
-        Ok(count) => context.log(String::from_utf8_lossy(&buffer[..count]).into_owned()),
+        Ok(count) => {
+          let chunk = String::from_utf8_lossy(&buffer[..count]);
+          pending.push_str(&chunk);
+          if let Some(end) = pending.rfind('\n')
+          {
+            for line in pending[..end].lines().filter(|line| line.contains("[umu."))
+            {
+              let Some((_, message)) = line.split_once("INFO: ") else { continue; };
+              if ["Downloading ", "Extracting ", "Checking updates"].iter().any(|prefix| message.starts_with(prefix))
+              { context.progress(&message.chars().take(180).collect::<String>(), 0, None); }
+              else if message.starts_with("Using ") { context.progress("", 0, None); }
+            }
+            pending.drain(..=end);
+          }
+          if pending.len() > 8192 { pending.clear(); }
+          context.log(chunk.into_owned());
+        }
       }
     }
   });
@@ -93,6 +111,7 @@ fn run_game(spec: &LaunchSpec, context: TaskContext) -> Result<String, String>
   command.process_group(0).envs(&spec.environment);
   command.args(&spec.arguments).stdout(Stdio::piped()).stderr(Stdio::piped()).stdin(Stdio::null());
   if let Some(directory) = &spec.working_directory { command.current_dir(directory); }
+  let session = session::Session::tag(&mut command, spec);
   let mut child = command.spawn().map_err(|error| crate::tr!("Launch failed: {error}", error = error))?;
   let _ = context.events.send(crate::types::TaskEvent::ProcessStarted);
   if let Some(output) = child.stdout.take() { forward(output, context.clone()); }
@@ -104,6 +123,7 @@ fn run_game(spec: &LaunchSpec, context: TaskContext) -> Result<String, String>
     if context.is_cancelled() || (!spec.execution.killswitch.is_empty() && !std::path::Path::new(&spec.execution.killswitch).exists())
     {
       terminate_group(group, &mut child);
+      if let Some(session) = &session { session.stop(group); }
       let _ = child.wait();
       return Ok(crate::tr!("Process group stopped"));
     }
@@ -122,12 +142,13 @@ fn run_game(spec: &LaunchSpec, context: TaskContext) -> Result<String, String>
     }
     if let Some(status) = exit_status
       && !group_monitored(group, &spec.execution)
+      && !session.as_ref().is_some_and(|session| session.active(group))
     {
         terminate_group(group, &mut child);
         return if status.success() { Ok(crate::tr!("Process group exited: {status}", status = status)) }
           else { Err(crate::tr!("Process exited abnormally: {status}", status = status)) };
     }
-    thread::sleep(Duration::from_millis(100));
+    thread::sleep(Duration::from_millis(if exit_status.is_some() { 400 } else { 100 }));
   }
 }
 

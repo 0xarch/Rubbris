@@ -12,6 +12,7 @@ pub struct Running
   started: Option<Instant>,
   cookie: Option<u32>,
   row: gtk::ListBoxRow,
+  title: gtk::Label,
   output: gtk::TextBuffer,
   log: gtk::Window,
 }
@@ -60,7 +61,7 @@ impl Games
     let cookie = if game.settings.execution.disable_screen_saver { parent.application().map(|app| app.inhibit(Some(parent), gtk::ApplicationInhibitFlags::IDLE, Some(crate::tr!("Game is running").as_str()))) } else { None };
     buffer.set_text(&crate::tr!("Starting: {name}\n", name = game.name));
     let handle = crate::game::launch(game.settings);
-    self.0.borrow_mut().push(Running { index, name: game.name, prefix, desktop, handle, started: None, cookie, row, output: buffer, log: shell.window }); Ok(())
+    self.0.borrow_mut().push(Running { index, name: game.name, prefix, desktop, handle, started: None, cookie, row, title, output: buffer, log: shell.window }); Ok(())
   }
   pub fn poll(&self, games: &Rc<RefCell<Vec<LibraryGame>>>, list: &gtk::ListBox, app: &gtk::Application, mut record: impl FnMut(&str), mut completed: impl FnMut(Option<bool>))
   {
@@ -72,7 +73,11 @@ impl Games
       {
         match task.handle.events.try_recv()
         {
-          Ok(TaskEvent::ProcessStarted) => task.started = Some(Instant::now()),
+          Ok(TaskEvent::ProcessStarted) => { task.started = Some(Instant::now()); task.title.set_text(&task.name); }
+          Ok(TaskEvent::Progress { label, .. }) => {
+            if label.is_empty() { task.title.set_text(&task.name); }
+            else { task.title.set_text(&format!("{} · {label}", task.name)); }
+          }
           Ok(TaskEvent::ProcessStopped) => {
             if let Some(start) = task.started.take() && let Some(game) = games.borrow_mut().get_mut(task.index) { game.settings.playtime_seconds = game.settings.playtime_seconds.saturating_add(start.elapsed().as_secs()); }
           }
