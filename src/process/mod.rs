@@ -21,6 +21,38 @@ fn forward(output: impl Read + Send + 'static, context: TaskContext)
   });
 }
 
+// Prefix initialization and registry imports must finish before starting the
+// game clock. A persistent wineserver may keep the output pipes open.
+pub fn run_helper(spec: LaunchSpec, context: &TaskContext) -> Result<(), String>
+{
+  context.check()?;
+  let mut command = Command::new(&spec.executable);
+  command.process_group(0).envs(&spec.environment).args(&spec.arguments)
+    .stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+  if let Some(path) = &spec.working_directory { command.current_dir(path); }
+  let mut child = command.spawn().map_err(|e| format!("{}: {e}", spec.executable.display()))?;
+  if let Some(output) = child.stdout.take() { forward(output, context.clone()); }
+  if let Some(output) = child.stderr.take() { forward(output, context.clone()); }
+  let deadline = Instant::now() + Duration::from_secs(600);
+  loop
+  {
+    let result = child.try_wait();
+    if result.is_err() || context.is_cancelled() || Instant::now() >= deadline
+    {
+      terminate_group(child.id() as i32, &mut child);
+      context.check()?;
+      result.map_err(|e| e.to_string())?;
+      return Err(crate::tr!("Wine setup timed out"));
+    }
+    if let Ok(Some(status)) = result
+    {
+      if status.success() { return Ok(()); }
+      return Err(crate::tr!("{program} failed during Wine setup ({status})", program = spec.executable.display(), status = status));
+    }
+    thread::sleep(Duration::from_millis(50));
+  }
+}
+
 pub fn run(spec: LaunchSpec, context: TaskContext) -> Result<String, String>
 {
   context.check()?;
