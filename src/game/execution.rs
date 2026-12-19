@@ -49,6 +49,26 @@ fn prepend(spec: &mut LaunchSpec, program: PathBuf, mut arguments: Vec<String>)
   spec.executable = program; spec.arguments = arguments;
 }
 
+pub fn sniper(options: &ExecutionOptions) -> Result<Option<PathBuf>, String>
+{
+  if !options.use_sniper_runtime { return Ok(None); }
+  if !options.sniper_program.is_empty() { return util::executable(&options.sniper_program).map(Some); }
+  Ok(["~/.local/share/umu/run-in-sniper", "~/.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/run-in-sniper",
+    "run-in-sniper"].into_iter().find_map(|name| util::executable(name).ok()))
+}
+
+pub fn with_sniper(mut spec: LaunchSpec, program: Option<PathBuf>) -> LaunchSpec
+{
+  if let Some(program) = program
+  {
+    // pressure-vessel rewrites library paths. The fixed script restores
+    // fallbacks inside the container. User arguments stay separate argv entries.
+    const LOAD_LIBS: &str = r#"export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:/usr/lib/i386-linux-gnu:/lib/i386-linux-gnu:/run/host/usr/lib64:/run/host/usr/lib:/run/host/lib64:/run/host/lib"; exec "$@""#;
+    prepend(&mut spec, program, vec!["--".into(), "sh".into(), "-c".into(), LOAD_LIBS.into(), "sh".into()]);
+  }
+  spec
+}
+
 pub fn wrap(mut spec: LaunchSpec) -> Result<LaunchSpec, String>
 {
   let options = spec.execution.clone();
@@ -87,11 +107,6 @@ pub fn wrap(mut spec: LaunchSpec) -> Result<LaunchSpec, String>
     let cpus = available[..count].iter().map(u32::to_string).collect::<Vec<_>>().join(",");
     prepend(&mut spec, util::executable("taskset")?, vec!["-c".into(), cpus]);
   }
-  if options.use_sniper_runtime
-  {
-    let program = util::executable(if options.sniper_program.is_empty() { "run-in-sniper" } else { &options.sniper_program })?;
-    prepend(&mut spec, program, vec!["--".into()]);
-  }
   if options.terminal
   {
     let (terminal, mut args) = command(if options.terminal_app.is_empty() { "xterm" } else { &options.terminal_app })?;
@@ -110,7 +125,8 @@ pub fn prefer_system_libraries(env: &mut BTreeMap<String, String>) -> Result<(),
 {
   let mut paths: Vec<PathBuf> = ["/usr/lib/x86_64-linux-gnu", "/usr/lib/i386-linux-gnu", "/usr/lib64", "/usr/lib", "/lib64", "/lib"]
     .into_iter().map(PathBuf::from).filter(|p| p.is_dir()).collect();
-  if let Some(current) = env.get("LD_LIBRARY_PATH") { paths.extend(std::env::split_paths(current)); }
+  if let Some(current) = env.get("LD_LIBRARY_PATH").cloned().or_else(|| std::env::var("LD_LIBRARY_PATH").ok())
+  { paths.extend(std::env::split_paths(&current)); }
   env.insert("LD_LIBRARY_PATH".into(), std::env::join_paths(paths).map_err(|e| e.to_string())?.to_string_lossy().into_owned());
   Ok(())
 }

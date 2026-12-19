@@ -1,11 +1,20 @@
 use std::{collections::BTreeMap, path::{Path, PathBuf}};
 use crate::{context::TaskContext, process, types::{GameSettings, LaunchSpec}, util};
 
-pub fn environment(settings: &GameSettings) -> Result<(PathBuf, BTreeMap<String, String>), String>
+pub fn launch_environment(settings: &GameSettings) -> Result<(PathBuf, BTreeMap<String, String>), String>
 {
   let mut env = super::base_environment(settings)?;
   let program = util::wine::prepare(settings, &mut env)?;
   Ok((program, env))
+}
+
+// Helper programs run on the host, outside the game's Sniper wrapper.
+pub fn environment(settings: &GameSettings) -> Result<(PathBuf, BTreeMap<String, String>), String>
+{
+  if !settings.execution.use_sniper_runtime { return launch_environment(settings); }
+  let mut host = settings.clone();
+  host.execution.use_sniper_runtime = false;
+  launch_environment(&host)
 }
 
 // Windows paths in Lutris configurations may use different casing or separators.

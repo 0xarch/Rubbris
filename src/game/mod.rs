@@ -46,8 +46,11 @@ pub fn read_library(database: PathBuf, config: PathBuf, runners: PathBuf, compon
 fn base_environment(settings: &GameSettings) -> Result<BTreeMap<String, String>, String>
 {
   let mut environment = settings.environment.clone();
-  if !settings.execution.disable_runtime { crate::runtime::apply_environment(&settings.runtime_directory, &mut environment)?;
-    if settings.execution.prefer_system_libs { execution::prefer_system_libraries(&mut environment)?; } }
+  if !settings.execution.disable_runtime && !settings.execution.use_sniper_runtime
+  {
+    crate::runtime::apply_environment(&settings.runtime_directory, &mut environment)?;
+    if settings.execution.prefer_system_libs { execution::prefer_system_libraries(&mut environment)?; }
+  }
   execution::environment(&settings.execution, &mut environment)?;
   for (key, value) in &environment
   {
@@ -65,6 +68,16 @@ pub fn prepare(settings: &GameSettings, context: &crate::context::TaskContext) -
   {
     return Err(crate::tr!("Unsupported runner: {runner}; select a native application or standard Wine", runner = settings.runner));
   }
+  let sniper = execution::sniper(&settings.execution)?;
+  let mut fallback;
+  let settings = if settings.execution.use_sniper_runtime && sniper.is_none()
+  {
+    context.log(crate::tr!("Sniper is unavailable. Using the regular runtime.\n"));
+    fallback = settings.clone();
+    fallback.execution.use_sniper_runtime = false;
+    &fallback
+  }
+  else { settings };
   let wine_game = settings.runner == "wine";
   let resolve = if wine_game { wine::path } else { util::expand_home };
   let target = resolve(&settings.executable)?;
@@ -78,10 +91,11 @@ pub fn prepare(settings: &GameSettings, context: &crate::context::TaskContext) -
   let (executable, environment) = if wine_game
   {
     arguments = wine::arguments(&target, working_directory.as_deref(), arguments);
-    wine::environment(settings)?
+    wine::launch_environment(settings)?
   }
   else { (util::executable(&target.to_string_lossy())?, base_environment(settings)?) };
-  let spec = enhancements::apply(LaunchSpec { executable, arguments, working_directory, environment, execution: settings.execution.clone() }, &settings.tools)?;
+  let spec = LaunchSpec { executable, arguments, working_directory, environment, execution: settings.execution.clone() };
+  let spec = enhancements::apply(execution::with_sniper(spec, sniper), &settings.tools)?;
   let mut spec = execution::wrap(spec)?;
   if wine_game { prefix::prepare(settings, context, &mut spec.environment)?; }
   Ok(spec)
@@ -121,9 +135,10 @@ pub fn categories(text: &str) -> Vec<String>
 pub fn prepare_plugin(mut spec: LaunchSpec, settings: &GameSettings) -> Result<LaunchSpec, String>
 {
   let mut environment=settings.environment.clone();environment.extend(spec.environment);
-  if !settings.execution.disable_runtime {crate::runtime::apply_environment(&settings.runtime_directory,&mut environment)?;}
+  let sniper = execution::sniper(&settings.execution)?;
+  if !settings.execution.disable_runtime && sniper.is_none() {crate::runtime::apply_environment(&settings.runtime_directory,&mut environment)?;}
   spec.environment=environment;
-  execution::wrap(enhancements::apply(spec,&settings.tools)?)
+  execution::wrap(enhancements::apply(execution::with_sniper(spec, sniper),&settings.tools)?)
 }
 
 /// Move to a stable target position. The persisted library vector is the order;
