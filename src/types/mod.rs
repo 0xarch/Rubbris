@@ -196,6 +196,25 @@ pub struct WineOptions
   pub hdr: bool,
   pub battleye_runtime: String,
   pub eac_runtime: String,
+  pub service: String,
+  pub appid: String,
+  pub client_exe: String,
+  pub system_winetricks: bool,
+  pub debug_inherit: bool,
+  pub debug_enabled: bool,
+  pub battleye: Option<bool>,
+  pub eac: Option<bool>,
+  pub dxvk: Option<bool>,
+  pub vkd3d: Option<bool>,
+  pub dxvk_nvapi: Option<bool>,
+  pub d3d_extras: Option<bool>,
+  pub dgvoodoo2: Option<bool>,
+  pub registry: BTreeMap<String, String>,
+  pub versions: BTreeMap<String, String>,
+  pub components: BTreeMap<String, String>,
+  // Taken from the current application preferences for each launch.
+  #[serde(skip)]
+  pub component_root: String,
 }
 
 #[derive(Clone, Debug)]

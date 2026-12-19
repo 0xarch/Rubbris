@@ -96,6 +96,55 @@ fn launch_tools(map: &Mapping) -> Result<LaunchTools, String>
   })
 }
 
+// Used by both the library importer and the Wine installer. Keep structured
+// settings separate from explicit system.env overrides so edits take effect.
+pub fn apply_wine_options(output: &mut crate::types::WineOptions, options: &Mapping, game: &Mapping) -> Result<(), String>
+{
+  for (key, setting) in [
+    ("esync", &mut output.esync), ("fsync", &mut output.fsync), ("fsr", &mut output.fsr),
+    ("dxvk", &mut output.dxvk), ("vkd3d", &mut output.vkd3d), ("dxvk_nvapi", &mut output.dxvk_nvapi),
+    ("d3d_extras", &mut output.d3d_extras), ("dgvoodoo2", &mut output.dgvoodoo2),
+    ("battleye", &mut output.battleye), ("eac", &mut output.eac),
+  ]
+  {
+    if let Some(value) = options.get(key).and_then(Value::as_bool) { *setting = Some(value); }
+  }
+  for name in ["dxvk", "vkd3d", "dxvk_nvapi", "d3d_extras", "dgvoodoo2"]
+  {
+    let version = option_text(options, &format!("{name}_version"))?;
+    if !version.is_empty() && version != "auto"
+    {
+      let name = if name == "dxvk_nvapi" { "dxvk-nvapi" } else { name };
+      output.versions.insert(name.into(), version);
+    }
+  }
+  if let Some(overrides) = options.get("overrides").and_then(Value::as_mapping)
+  {
+    for (dll, order) in overrides
+    {
+      let order = if order.is_null() { String::new() } else { scalar(order)? };
+      output.dll_overrides.insert(scalar(dll)?, order);
+    }
+  }
+  for key in ["Graphics", "Audio", "MouseWarpOverride", "Desktop", "WineDesktop", "ShowCrashDialog",
+    "Dpi", "ExplicitDpi", "autoconf_joypad", "desktop_integration"]
+  {
+    let map = if key == "desktop_integration" { game } else { options };
+    if let Some(value) = map.get(key).filter(|v| !v.is_null()) { output.registry.insert(key.into(), scalar(value)?); }
+  }
+  if let Some(value) = options.get("show_debug").and_then(Value::as_str)
+  {
+    output.debug_inherit = value == "inherit";
+    output.debug_enabled = value.is_empty();
+    output.debug = if output.debug_inherit { String::new() } else { value.into() };
+  }
+  if let Some(value) = options.get("Graphics").and_then(Value::as_str) { output.wayland = value == "wayland"; }
+  output.hdr = boolean(options, "proton_hdr", output.hdr)?;
+  output.system_winetricks = boolean(options, "system_winetricks", output.system_winetricks)?;
+  if let Some(path) = game.get("client_exe").and_then(Value::as_str) { output.client_exe = path.into(); }
+  Ok(())
+}
+
 fn settings(config: &Path, runner: &str, config_id: &str, directory: &str, fallback_exe: &str) -> Result<GameSettings, String>
 {
   if !crate::types::supports_runner(runner)
@@ -140,20 +189,6 @@ fn settings(config: &Path, runner: &str, config_id: &str, directory: &str, fallb
     let p = util::expand_home(&prefix)?;
     prefix = if p.is_absolute() { p } else { base.join(p) }.to_string_lossy().into_owned();
   }
-  if runner == "wine"
-  {
-    for (option, variable) in [("esync", "WINEESYNC"), ("fsync", "WINEFSYNC"), ("fsr", "WINE_FULLSCREEN_FSR")]
-    {
-      if let Some(value) = options.get(Value::String(option.into())).and_then(Value::as_bool)
-      { env.entry(variable.into()).or_insert_with(|| if value { "1" } else { "0" }.into()); }
-    }
-    let overrides = options.get(Value::String("overrides".into()));
-    if let Some(Value::Mapping(overrides)) = overrides
-    {
-      let values: Result<Vec<_>, String> = overrides.iter().map(|(k,v)| Ok(format!("{}={}", scalar(k)?, scalar(v)?))).collect();
-      env.entry("WINEDLLOVERRIDES".into()).or_insert(values?.join(";"));
-    }
-  }
   let execution = crate::types::ExecutionOptions {
     prefix_command: option_text(&merged, "prefix_command")?, terminal: boolean(&merged, "terminal", false)?, terminal_app: option_text(&merged, "terminal_app")?,
     single_cpu: boolean(&merged, "single_cpu", false)?, limit_cpu_count: option_text(&merged, "limit_cpu_count")?,
@@ -177,14 +212,8 @@ fn settings(config: &Path, runner: &str, config_id: &str, directory: &str, fallb
     "sdl_gamecontrollerconfig", "sdl_video_fullscreen", "prelaunch_command", "prelaunch_wait", "postexit_command", "include_processes", "exclude_processes", "killswitch", "disable_runtime", "prefer_system_libs", "use_sniper_runtime", "gpu", "manual_command", "disable_screen_saver", "antimicro_config", "display", "resolution", "reset_desktop", "use_us_layout", "disable_compositor"];
   let extra: Vec<_> = merged.keys().filter_map(Value::as_str).filter(|k| !supported.contains(k)).collect();
   if !extra.is_empty() { notes.push(crate::tr!("Unapplied system options: {options}", options = extra.join(", "))); }
-  if runner == "wine" { notes.push(crate::tr!("Launch uses existing prefix components without automatically installing DXVK/VKD3D DLLs or changing the registry; UMU/Proton requires its corresponding mode and runtime configuration.")); }
-  let wine_options = crate::types::WineOptions {
-    esync: options.get(Value::String("esync".into())).and_then(Value::as_bool),
-    fsync: options.get(Value::String("fsync".into())).and_then(Value::as_bool),
-    fsr: options.get(Value::String("fsr".into())).and_then(Value::as_bool),
-    debug: text(&options, "show_debug"), wayland: text(&options, "Graphics") == "wayland",
-    hdr: boolean(&options, "proton_hdr", false)?, ..Default::default()
-  };
+  let mut wine_options = crate::types::WineOptions::default();
+  if runner == "wine" { apply_wine_options(&mut wine_options, &options, &data)?; }
   Ok(GameSettings
   {
     game_id: String::new(), provider: None,
@@ -201,13 +230,18 @@ pub fn read_library(database: &Path, config: &Path, context: &TaskContext) -> Re
   for row in rows
   {
     if context.is_cancelled() { return Err(crate::tr!("Loading cancelled")); }
-    let [name, runner, id, directory, exe, slug, playtime] = row;
+    let [name, runner, id, directory, exe, slug, playtime, service, appid] = row;
     let result = settings(config, &runner, &id, &directory, &exe);
     let (mut settings, error) = match result
     {
       Ok(settings) => (settings, None),
       Err(error) => (GameSettings { runner, source: "lutris".into(), ..Default::default() }, Some(error)),
     };
+    if settings.runner == "wine"
+    {
+      settings.wine_options.service = service;
+      settings.wine_options.appid = appid;
+    }
     settings.playtime_seconds = playtime.parse::<f64>().ok().filter(|n| n.is_finite() && *n >= 0.0).map(|hours| (hours * 3600.0) as u64).unwrap_or(0);
     if !slug.is_empty() && !slug.contains(['/', '\\']) && slug != "." && slug != ".."
       && let Some(data) = database.parent()

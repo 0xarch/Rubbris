@@ -22,7 +22,7 @@ impl Database
   fn error(&self) -> String { unsafe { CStr::from_ptr(sqlite3_errmsg(self.0)).to_string_lossy().into_owned() } }
 }
 
-pub fn read_games(path: &Path) -> Result<Vec<[String; 7]>, String>
+pub fn read_games(path: &Path) -> Result<Vec<[String; 9]>, String>
 {
   let path = CString::new(path.as_os_str().as_bytes()).map_err(|e| e.to_string())?;
   let mut pointer = std::ptr::null_mut();
@@ -32,14 +32,20 @@ pub fn read_games(path: &Path) -> Result<Vec<[String; 7]>, String>
   let db = Database(pointer);
   if result != 0 { return Err(db.error()); }
   unsafe { sqlite3_busy_timeout(db.0, 2000); }
-  let query = c"SELECT name, runner, configpath, directory, executable, slug, playtime FROM games WHERE installed = 1 ORDER BY name COLLATE NOCASE";
+  // Lutris renamed appid to service_id. Keep older databases readable even
+  // when their schema predates playtime and platform metadata.
   let mut pointer = std::ptr::null_mut();
-  let mut result = unsafe { sqlite3_prepare_v2(db.0, query.as_ptr(), -1, &mut pointer, std::ptr::null_mut()) };
-  if result != 0
+  let mut result = 1;
+  for query in [
+    c"SELECT name, runner, configpath, directory, executable, slug, playtime, service, service_id FROM games WHERE installed = 1 ORDER BY name COLLATE NOCASE",
+    c"SELECT name, runner, configpath, directory, executable, slug, playtime, service, appid FROM games WHERE installed = 1 ORDER BY name COLLATE NOCASE",
+    c"SELECT name, runner, configpath, directory, executable, slug, playtime, '', '' FROM games WHERE installed = 1 ORDER BY name COLLATE NOCASE",
+    c"SELECT name, runner, configpath, directory, executable, '', 0, '', '' FROM games WHERE installed = 1 ORDER BY name COLLATE NOCASE",
+  ]
   {
+    result = unsafe { sqlite3_prepare_v2(db.0, query.as_ptr(), -1, &mut pointer, std::ptr::null_mut()) };
+    if result == 0 { break; }
     if !pointer.is_null() { unsafe { sqlite3_finalize(pointer); } pointer = std::ptr::null_mut(); }
-    let fallback = c"SELECT name, runner, configpath, directory, executable, '', 0 FROM games WHERE installed = 1 ORDER BY name COLLATE NOCASE";
-    result = unsafe { sqlite3_prepare_v2(db.0, fallback.as_ptr(), -1, &mut pointer, std::ptr::null_mut()) };
   }
   if result != 0 { return Err(db.error()); }
   let statement = Statement(pointer);
