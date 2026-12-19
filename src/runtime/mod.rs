@@ -39,7 +39,7 @@ pub fn resolve_installed(settings: &mut GameSettings, installed: &discovery::Run
   {
     // Wine-GE archives can be named wine-lutris-GE-Proton... despite containing ordinary Wine.
     let path = |root: &PathBuf| root.join(version).join("bin/wine");
-    let found = installed.wine.iter().map(path).find(|p| p.is_file());
+    let found = installed.wine(version);
     if found.is_none() && !version.starts_with("wine-") && !version.starts_with("lutris-")
       && version.to_ascii_lowercase().contains("proton")
     { proton = Some(version.to_string()); }
@@ -117,6 +117,18 @@ fn catalog(source: &str, pin: Option<&str>, context: &TaskContext) -> Result<Vec
     }
     return Ok(result);
   }
+  if source == "lutris-runners"
+  {
+    let metadata = net::json("https://lutris.net/api/runners/wine", context)?;
+    let versions = metadata["versions"].as_array().ok_or_else(|| crate::tr!("Invalid Lutris runner catalog format"))?;
+    return Ok(versions.iter().filter_map(|entry| {
+      let arch = entry["architecture"].as_str()?;
+      if arch != std::env::consts::ARCH { return None; }
+      let name = entry["version"].as_str()?;
+      Some(ComponentRelease { name: "wine".into(), version: format!("{name}-{arch}"),
+        url: entry["url"].as_str()?.into(), sha256: None, kind: "wine".into() })
+    }).collect());
+  }
   let (repository, name) = match source
   {
     "dxvk" => ("doitsujin/dxvk", "dxvk"),
@@ -181,7 +193,9 @@ pub fn install(release: ComponentRelease, root: PathBuf) -> TaskHandle
   task::spawn(move |context|
   {
     let destination = install_release(&release, &root, &context)?;
-    context.events.send(TaskEvent::Installed { kind: release.kind.clone(), path: destination.clone() }).map_err(|e| e.to_string())?;
+    // Lutris's Wine catalog can include Proton builds. Inspect the actual payload.
+    let kind = if release.kind == "wine" && destination.join("proton").is_file() { "proton".into() } else { release.kind.clone() };
+    context.events.send(TaskEvent::Installed { kind, path: destination.clone() }).map_err(|e| e.to_string())?;
     Ok(crate::tr!("Installed {name} {version}: {destination}", name = release.name, version = release.version, destination = destination.display()))
   })
 }

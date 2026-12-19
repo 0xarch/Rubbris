@@ -24,7 +24,7 @@ impl Components
     let page=adw::PreferencesPage::new();
     let versions=super::widgets::group(&crate::tr!("Components"),"");
     let source=gtk::ComboBoxText::new();
-    for (id,title) in [("wine",crate::tr!("Wine · Lutris")),("wine-ge","Wine-GE".into()),("proton",crate::tr!("GE-Proton")),("umu",crate::tr!("UMU Launcher")),("dxvk","DXVK".into()),("vkd3d","VKD3D-Proton".into()),("lutris-runtime",crate::tr!("Lutris Runtime"))] {source.append(Some(id),&title);}
+    for (id,title) in [("lutris-runners",crate::tr!("Lutris Wine runners")),("wine",crate::tr!("Wine · Lutris (GitHub)")),("wine-ge","Wine-GE".into()),("proton",crate::tr!("GE-Proton")),("umu",crate::tr!("UMU Launcher")),("dxvk","DXVK".into()),("vkd3d","VKD3D-Proton".into()),("lutris-runtime",crate::tr!("Lutris Runtime"))] {source.append(Some(id),&title);}
     source.set_active_id(Some("dxvk"));
     let refresh=gtk::Button::builder().icon_name("view-refresh-symbolic").tooltip_text(crate::tr!("Fetch Available Versions")).valign(gtk::Align::Center).build();refresh.add_css_class("flat");
     let source_row=super::widgets::combo_row(&crate::tr!("Component Source"),&source);source_row.add_suffix(&refresh);versions.add(&source_row);

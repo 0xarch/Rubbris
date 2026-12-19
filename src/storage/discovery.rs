@@ -22,7 +22,8 @@ pub fn locations(runners: &str, components: &str) -> Result<Locations, String>
   let mut wine = vec![data.join("lutris/runners/wine"), home.join(".var/app/net.lutris.Lutris/data/lutris/runners/wine")];
   if !runners.is_empty() { wine.insert(0, crate::util::expand_home(runners)?.join("wine")); }
   let programs = std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).filter(|p| p.is_absolute()).collect();
-  Ok(Locations { steam, wine, components: if components.is_empty() { None } else { Some(crate::util::expand_home(components)?) }, programs })
+  let components = if components.is_empty() { None } else { Some(crate::util::expand_home(components)?) };
+  Ok(Locations { steam, wine, components: components.filter(|p| p.is_absolute()), programs })
 }
 
 /// Parse bounded Valve KeyValues, preserving hierarchy and ignoring comments.
@@ -239,6 +240,21 @@ impl RunnerDirectories
     Ok(Self { wine: locations.wine, proton, umu, runtime })
   }
 
+  pub fn wine(&self, version: &str) -> Option<PathBuf>
+  {
+    if version.is_empty() || version.contains('/') || matches!(version, "." | "..") { return None; }
+    let arch = std::env::consts::ARCH;
+    let mut names = vec![version.to_owned()];
+    if !version.ends_with(&format!("-{arch}")) { names.push(format!("{version}-{arch}")); }
+    // Lutris's Wine-GE alias and the upstream archive have different names.
+    let bare = version.strip_suffix(&format!("-{arch}")).unwrap_or(version);
+    if let Some(tag) = bare.strip_prefix("wine-ge-")
+    { names.push(format!("wine-lutris-GE-Proton{tag}-{arch}")); }
+    if let Some(tag) = bare.strip_prefix("wine-lutris-GE-Proton")
+    { names.push(format!("wine-ge-{tag}-{arch}")); }
+    names.iter().find_map(|name| self.wine.iter().map(|root| root.join(name).join("bin/wine")).find(|p| p.is_file()))
+  }
+
   pub fn proton(&self, version: &str) -> Option<PathBuf>
   {
     if version.is_empty() || version.contains('/') || matches!(version, "." | "..") { return None; }
@@ -301,7 +317,10 @@ pub fn scan(locations: Locations, context: &TaskContext) -> Result<Vec<LocalRunn
   }
   let mut system = vec!["winehq-devel".to_string(), "winehq-staging".into(), "wine-development".into()];
   if let Ok(entries) = fs::read_dir("/usr/lib")
-  { system.extend(entries.flatten().map(|e| format!("System {}", e.file_name().to_string_lossy()))); }
+  {
+    system.extend(entries.flatten().filter(|e| e.file_name().as_encoded_bytes().starts_with(b"wine-"))
+      .map(|e| format!("System {}", e.file_name().to_string_lossy())));
+  }
   for version in system
   {
     if let Some(path) = system_wine(&version) { add(path, "wine", &version, &mut found, &mut seen); }
@@ -318,15 +337,14 @@ pub fn scan(locations: Locations, context: &TaskContext) -> Result<Vec<LocalRunn
       if index >= 10_000 { return Err(crate::tr!("Scanned directory exceeds 10000 entries")); }
       let Ok(entry) = entry else { continue; };
       let path = entry.path();
-      add(path.clone(), "proton", &source, &mut found, &mut seen);
-      add(path.join("bin/wine"), "wine", &source, &mut found, &mut seen);
+      if path.join("proton").is_file() { add(path, "proton", &source, &mut found, &mut seen); }
+      else { add(path.join("bin/wine"), "wine", &source, &mut found, &mut seen); }
     }
   }
   for directory in locations.programs
   {
     context.check()?;
-    for (file, kind) in [("wine", "wine"), ("wine64", "wine")]
-    { add(directory.join(file), kind, "PATH", &mut found, &mut seen); }
+    for file in ["wine", "wine64"] { add(directory.join(file), "wine", "PATH", &mut found, &mut seen); }
   }
   // Preserve UMU lookup priority for the configuration form's default selection.
   found.sort_by_cached_key(|r| if r.kind == "umu" { String::new() } else { format!("{} {}", r.kind, r.name.to_lowercase()) });

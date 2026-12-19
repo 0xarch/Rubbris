@@ -45,7 +45,7 @@ impl Installation
     let payload = if children.len() == 1 && children[0].file_type().map_err(|e| e.to_string())?.is_dir()
     { children[0].path() } else { content.to_path_buf() };
     validate_links(&payload, &payload, context)?;
-    if release.kind == "wine" && !payload.join("bin/wine").is_file() { return Err(crate::tr!("Wine archive is missing bin/wine")); }
+    if release.kind == "wine" && !payload.join("bin/wine").is_file() && !payload.join("proton").is_file() { return Err(crate::tr!("Wine archive is missing bin/wine")); }
     if release.kind == "proton" && !payload.join("proton").is_file() { return Err(crate::tr!("Proton archive is missing the proton file")); }
     if release.kind == "umu" && !payload.join("umu-run").is_file() { return Err(crate::tr!("UMU archive is missing umu-run")); }
     let marker = payload.join(".rubbris-install.json");
