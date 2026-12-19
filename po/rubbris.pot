@@ -228,7 +228,7 @@ msgstr ""
 msgid "A game is running. Global desktop settings cannot be changed concurrently"
 msgstr ""
 
-#: src/gui/running.rs:50
+#: src/gui/mod.rs:556 src/gui/running.rs:50
 msgid "A game is using this Wine prefix. Stop that task first"
 msgstr ""
 
@@ -396,7 +396,7 @@ msgstr ""
 msgid "Anti-Cheat Runtimes"
 msgstr ""
 
-#: src/process/mod.rs:90
+#: src/process/mod.rs:93
 msgid "AntiMicroX configuration file does not exist"
 msgstr ""
 
@@ -572,7 +572,7 @@ msgstr ""
 msgid "Automatic"
 msgstr ""
 
-#: src/gui/mod.rs:760
+#: src/gui/mod.rs:775
 msgid "Autosave unavailable: {error}. Changes have not been saved. Fix the configuration file and restart."
 msgstr ""
 
@@ -624,7 +624,7 @@ msgstr ""
 msgid "Back to library"
 msgstr ""
 
-#: src/gui/mod.rs:767
+#: src/gui/mod.rs:782
 msgid "Background task disconnected"
 msgstr ""
 
@@ -732,11 +732,11 @@ msgstr ""
 msgid "CPU count (default: 1)"
 msgstr ""
 
-#: src/game/execution.rs:86
+#: src/game/execution.rs:106
 msgid "CPU count exceeds the {count} available CPUs"
 msgstr ""
 
-#: src/game/execution.rs:73 src/game/execution.rs:74
+#: src/game/execution.rs:93 src/game/execution.rs:94
 msgid "CPU count must be a positive integer"
 msgstr ""
 
@@ -756,7 +756,7 @@ msgstr ""
 msgid "Cancel Operation"
 msgstr ""
 
-#: src/process/mod.rs:109
+#: src/process/mod.rs:112
 msgid "Cancelled"
 msgstr ""
 
@@ -788,7 +788,7 @@ msgstr ""
 msgid "Cannot parse monitor layout"
 msgstr ""
 
-#: src/game/execution.rs:77
+#: src/game/execution.rs:97
 msgid "Cannot read available CPUs"
 msgstr ""
 
@@ -960,7 +960,7 @@ msgstr ""
 msgid "Compatibility tools"
 msgstr ""
 
-#: src/gui/mod.rs:680
+#: src/gui/mod.rs:686
 msgid "Complete installation · Select executable"
 msgstr ""
 
@@ -972,7 +972,7 @@ msgstr ""
 msgid "Component Source"
 msgstr ""
 
-#: src/net/mod.rs:36
+#: src/net/mod.rs:26
 msgid "Component catalog exceeds 8 MiB"
 msgstr ""
 
@@ -1036,7 +1036,7 @@ msgstr ""
 msgid "Configuration was not successfully loaded; refusing to overwrite"
 msgstr ""
 
-#: src/game/wine.rs:66
+#: src/game/wine.rs:75
 msgid "Configure a terminal application first"
 msgstr ""
 
@@ -1180,7 +1180,7 @@ msgstr ""
 msgid "Database"
 msgstr ""
 
-#: src/gui/mod.rs:582
+#: src/gui/mod.rs:588
 msgid "Database and configuration directories must use absolute paths"
 msgstr ""
 
@@ -1300,23 +1300,23 @@ msgstr ""
 msgid "Download and Install"
 msgstr ""
 
-#: src/net/mod.rs:85
+#: src/net/mod.rs:110
 msgid "Download complete"
 msgstr ""
 
-#: src/runtime/mod.rs:232
+#: src/runtime/mod.rs:246
 msgid "Download did not complete"
 msgstr ""
 
-#: src/net/mod.rs:72 src/plugin/resources.rs:139
+#: src/net/mod.rs:93 src/plugin/resources.rs:139
 msgid "Download exceeds the 8 GiB limit"
 msgstr ""
 
-#: src/runtime/mod.rs:227
+#: src/runtime/mod.rs:241
 msgid "Download failed; retrying ({attempt}/3): {error}\n"
 msgstr ""
 
-#: src/net/mod.rs:81
+#: src/net/mod.rs:103
 msgid "Download size mismatch"
 msgstr ""
 
@@ -1324,11 +1324,11 @@ msgstr ""
 msgid "Download tools or configure this game’s emulator profile"
 msgstr ""
 
-#: src/gui/mod.rs:605
+#: src/gui/mod.rs:611
 msgid "Downloading and installing component…"
 msgstr ""
 
-#: src/net/mod.rs:77
+#: src/net/mod.rs:99
 msgid "Downloading component"
 msgstr ""
 
@@ -1440,7 +1440,7 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: src/gui/config.rs:343
+#: src/gui/config.rs:342
 msgid "Enter a game name"
 msgstr ""
 
@@ -1448,11 +1448,11 @@ msgstr ""
 msgid "Enter a valid installed Vita application title ID"
 msgstr ""
 
-#: src/gui/mod.rs:604
+#: src/gui/mod.rs:610
 msgid "Enter an absolute path for the component installation root"
 msgstr ""
 
-#: src/game/mod.rs:94
+#: src/game/mod.rs:108
 msgid "Enter one KEY=VALUE environment variable per line"
 msgstr ""
 
@@ -1564,7 +1564,7 @@ msgstr ""
 msgid "Failed to restore desktop settings: {error}"
 msgstr ""
 
-#: src/gui/mod.rs:810
+#: src/gui/mod.rs:825
 msgid "Failed to serialize configuration: {error}"
 msgstr ""
 
@@ -1592,11 +1592,11 @@ msgstr ""
 msgid "Fetch Available Versions"
 msgstr ""
 
-#: src/gui/mod.rs:603
+#: src/gui/mod.rs:609
 msgid "Fetch and select a component version first"
 msgstr ""
 
-#: src/gui/mod.rs:596
+#: src/gui/mod.rs:602
 msgid "Fetching component catalog…"
 msgstr ""
 
@@ -1652,7 +1652,7 @@ msgstr ""
 msgid "Force mouse grab"
 msgstr ""
 
-#: src/game/mod.rs:107
+#: src/game/mod.rs:121
 msgid "Found {count} local Wine, Proton or UMU launchers"
 msgstr ""
 
@@ -1768,7 +1768,7 @@ msgstr ""
 msgid "Game engine"
 msgstr ""
 
-#: src/game/mod.rs:72
+#: src/game/mod.rs:85
 msgid "Game executable must be a valid absolute file path"
 msgstr ""
 
@@ -2072,7 +2072,7 @@ msgstr ""
 msgid "Installation destination is a symbolic link; refusing to overwrite"
 msgstr ""
 
-#: src/gui/mod.rs:746
+#: src/gui/mod.rs:761
 msgid "Installation directory: {directory}\n"
 msgstr ""
 
@@ -2120,7 +2120,7 @@ msgstr ""
 msgid "Installed components apply to the game selected when installation starts. Configure DLL deployment in the game’s Wine settings."
 msgstr ""
 
-#: src/runtime/mod.rs:199
+#: src/runtime/mod.rs:204
 msgid "Installed {name} {version}: {destination}"
 msgstr ""
 
@@ -2228,6 +2228,10 @@ msgstr ""
 msgid "Invalid RPC header"
 msgstr ""
 
+#: src/net/mod.rs:32 src/net/mod.rs:35 src/runtime/mod.rs:223
+msgid "Invalid SHA-512 checksum"
+msgstr ""
+
 #: plugins/nintendo/main.rs:42 plugins/nintendo/main.rs:51 plugins/nintendo/main.rs:54 plugins/nintendo/main.rs:55 plugins/nintendo/main.rs:61
 msgid "Invalid SNES configuration file"
 msgstr ""
@@ -2248,7 +2252,7 @@ msgstr ""
 msgid "Invalid Steam App ID"
 msgstr ""
 
-#: src/runtime/mod.rs:243
+#: src/runtime/mod.rs:257
 msgid "Invalid UMU game database"
 msgstr ""
 
@@ -2284,7 +2288,7 @@ msgstr ""
 msgid "Invalid component name or version"
 msgstr ""
 
-#: src/process/mod.rs:91
+#: src/process/mod.rs:94
 msgid "Invalid configuration path encoding"
 msgstr ""
 
@@ -2320,11 +2324,11 @@ msgstr ""
 msgid "Invalid environment variable name"
 msgstr ""
 
-#: src/game/mod.rs:95
+#: src/game/mod.rs:109
 msgid "Invalid environment variable name or value"
 msgstr ""
 
-#: src/game/mod.rs:56
+#: src/game/mod.rs:59
 msgid "Invalid environment variable: {key}"
 msgstr ""
 
@@ -2364,7 +2368,7 @@ msgstr ""
 msgid "Invalid plugin field"
 msgstr ""
 
-#: plugins/arcade/main.rs:70 plugins/atari/main.rs:59 plugins/mednafen/main.rs:42 plugins/nintendo/main.rs:70 plugins/retroarch/main.rs:76 src/gui/config.rs:350 src/plugin/mod.rs:39 src/plugin_sdk/mod.rs:31
+#: plugins/arcade/main.rs:70 plugins/atari/main.rs:59 plugins/mednafen/main.rs:42 plugins/nintendo/main.rs:70 plugins/retroarch/main.rs:76 src/gui/config.rs:349 src/plugin/mod.rs:39 src/plugin_sdk/mod.rs:31
 msgid "Invalid plugin game data"
 msgstr ""
 
@@ -2504,7 +2508,7 @@ msgstr ""
 msgid "Launch arguments"
 msgstr ""
 
-#: src/process/mod.rs:115
+#: src/process/mod.rs:118
 msgid "Launch failed: {error}"
 msgstr ""
 
@@ -2560,11 +2564,11 @@ msgstr ""
 msgid "Library Runtime"
 msgstr ""
 
-#: src/game/persistence.rs:11
+#: src/game/persistence.rs:12
 msgid "Library and settings loaded"
 msgstr ""
 
-#: src/game/persistence.rs:21
+#: src/game/persistence.rs:22
 msgid "Library and settings saved"
 msgstr ""
 
@@ -4136,7 +4140,7 @@ msgstr ""
 msgid "No resource selected"
 msgstr ""
 
-#: src/gui/mod.rs:740
+#: src/gui/mod.rs:755
 msgid "No upstream checksum"
 msgstr ""
 
@@ -4548,15 +4552,15 @@ msgstr ""
 msgid "Process Management"
 msgstr ""
 
-#: src/process/mod.rs:149
+#: src/process/mod.rs:152
 msgid "Process exited abnormally: {status}"
 msgstr ""
 
-#: src/process/mod.rs:148
+#: src/process/mod.rs:151
 msgid "Process group exited: {status}"
 msgstr ""
 
-#: src/process/mod.rs:128
+#: src/process/mod.rs:131
 msgid "Process group stopped"
 msgstr ""
 
@@ -4700,7 +4704,7 @@ msgstr ""
 msgid "Read the local game library"
 msgstr ""
 
-#: src/gui/mod.rs:583
+#: src/gui/mod.rs:589
 msgid "Reading Lutris library…"
 msgstr ""
 
@@ -4912,11 +4916,11 @@ msgstr ""
 msgid "Running Windows installer…"
 msgstr ""
 
-#: src/gui/mod.rs:553
+#: src/gui/mod.rs:559
 msgid "Running Wine tool…"
 msgstr ""
 
-#: src/process/hooks.rs:16
+#: src/process/hooks.rs:17
 msgid "Running command: {program} {arguments}\n"
 msgstr ""
 
@@ -4924,7 +4928,7 @@ msgstr ""
 msgid "Running installation script"
 msgstr ""
 
-#: src/gui/mod.rs:277 src/gui/mod.rs:706
+#: src/gui/mod.rs:277 src/gui/mod.rs:712
 msgid "Running plugin task…"
 msgstr ""
 
@@ -4936,11 +4940,11 @@ msgstr ""
 msgid "Runtime directory"
 msgstr ""
 
-#: src/runtime/mod.rs:267
+#: src/runtime/mod.rs:281
 msgid "Runtime directory contains no shared libraries or supported library directories (lib, lib64, usr/lib, etc.)"
 msgstr ""
 
-#: src/runtime/mod.rs:256
+#: src/runtime/mod.rs:270
 msgid "Runtime directory must be a valid absolute path"
 msgstr ""
 
@@ -4976,16 +4980,20 @@ msgstr ""
 msgid "SEGA Visual Memory Unit"
 msgstr ""
 
-#: src/gui/mod.rs:740
+#: src/gui/mod.rs:755
 msgid "SHA-256"
 msgstr ""
 
-#: src/net/mod.rs:84 src/plugin/resources.rs:169
+#: src/net/mod.rs:106 src/plugin/resources.rs:169
 msgid "SHA-256 verification failed; the component was not installed"
 msgstr ""
 
-#: src/net/mod.rs:86
+#: src/net/mod.rs:111
 msgid "SHA-256: {digest}\n"
+msgstr ""
+
+#: src/net/mod.rs:109
+msgid "SHA-512 verification failed. The component was not installed."
 msgstr ""
 
 #: plugins/sega/manifest.json
@@ -5008,7 +5016,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: src/gui/mod.rs:807
+#: src/gui/mod.rs:822
 msgid "Saving library and settings…"
 msgstr ""
 
@@ -5020,11 +5028,11 @@ msgstr ""
 msgid "Scanned directory exceeds 10000 entries"
 msgstr ""
 
-#: src/gui/mod.rs:564
+#: src/gui/mod.rs:570
 msgid "Scanning local Wine and Proton installations…"
 msgstr ""
 
-#: src/process/hooks.rs:14
+#: src/process/hooks.rs:15
 msgid "Script command is empty"
 msgstr ""
 
@@ -5032,7 +5040,7 @@ msgstr ""
 msgid "Script exceeds the step limit"
 msgstr ""
 
-#: src/process/hooks.rs:37
+#: src/process/hooks.rs:39
 msgid "Script exited abnormally: {status}"
 msgstr ""
 
@@ -5176,7 +5184,7 @@ msgstr ""
 msgid "Select a method to continue"
 msgstr ""
 
-#: src/gui/config.rs:341
+#: src/gui/config.rs:340
 msgid "Select a native application or Wine"
 msgstr ""
 
@@ -5256,7 +5264,7 @@ msgstr ""
 msgid "Select the component installation root"
 msgstr ""
 
-#: src/gui/config.rs:344
+#: src/gui/config.rs:343
 msgid "Select the game executable"
 msgstr ""
 
@@ -5356,6 +5364,10 @@ msgstr ""
 msgid "Snes9x"
 msgstr ""
 
+#: src/game/mod.rs:75
+msgid "Sniper is unavailable. Using the regular runtime.\n"
+msgstr ""
+
 #: plugins/arcade/manifest.json plugins/commodore/manifest.json
 msgid "Software"
 msgstr ""
@@ -5432,7 +5444,7 @@ msgstr ""
 msgid "Start in Splore"
 msgstr ""
 
-#: src/game/wine.rs:143
+#: src/game/wine.rs:152
 msgid "Starting Wine client: {path}\n"
 msgstr ""
 
@@ -5508,7 +5520,7 @@ msgstr ""
 msgid "Stop task"
 msgstr ""
 
-#: src/gui/mod.rs:653
+#: src/gui/mod.rs:659
 msgid "Stopping current task…"
 msgstr ""
 
@@ -5592,7 +5604,7 @@ msgstr ""
 msgid "Task Manager"
 msgstr ""
 
-#: src/context/mod.rs:20 src/net/mod.rs:44 src/net/mod.rs:92 src/plugin_io/mod.rs:59 src/plugin_sdk/mod.rs:87
+#: src/context/mod.rs:20 src/net/mod.rs:117 src/net/mod.rs:59 src/plugin_io/mod.rs:59 src/plugin_sdk/mod.rs:87
 msgid "Task cancelled"
 msgstr ""
 
@@ -5660,7 +5672,7 @@ msgstr ""
 msgid "The extract nested option is unsupported"
 msgstr ""
 
-#: src/game/execution.rs:64
+#: src/game/execution.rs:84
 msgid "The killswitch must be an existing absolute path"
 msgstr ""
 
@@ -5700,7 +5712,7 @@ msgstr ""
 msgid "This game is already running"
 msgstr ""
 
-#: src/gui/mod.rs:651
+#: src/gui/mod.rs:657
 msgid "This game is no longer in the library"
 msgstr ""
 
@@ -5712,11 +5724,11 @@ msgstr ""
 msgid "This prefix may belong to standard Wine. Use a new prefix or explicitly set allow_prefix_conversion=true to allow Proton conversion"
 msgstr ""
 
-#: src/game/execution.rs:102
+#: src/game/execution.rs:117
 msgid "This terminal launches through a background service and cannot be reliably monitored; use xterm, foot, kitty or konsole --separate"
 msgstr ""
 
-#: src/plugin/resources.rs:157 src/runtime/mod.rs:209
+#: src/plugin/resources.rs:157 src/runtime/mod.rs:214
 msgid "This version is installed; skipping download\n"
 msgstr ""
 
@@ -5780,7 +5792,7 @@ msgstr ""
 msgid "USA"
 msgstr ""
 
-#: src/game/prefix/dll.rs:162
+#: src/game/prefix/dll.rs:162 src/game/prefix/dll.rs:199
 msgid "Unable to configure {path}: {error}"
 msgstr ""
 
@@ -5808,7 +5820,7 @@ msgstr ""
 msgid "Unexpected file in DLL backup directory"
 msgstr ""
 
-#: src/game/wine.rs:109
+#: src/game/wine.rs:118
 msgid "Unknown Wine tool"
 msgstr ""
 
@@ -5868,7 +5880,7 @@ msgstr ""
 msgid "Unsupported plugin protocol"
 msgstr ""
 
-#: src/game/mod.rs:66
+#: src/game/mod.rs:69
 msgid "Unsupported runner: {runner}; select a native application or standard Wine"
 msgstr ""
 
@@ -5892,7 +5904,7 @@ msgstr ""
 msgid "Unterminated VDF quote"
 msgstr ""
 
-#: src/runtime/mod.rs:214
+#: src/runtime/mod.rs:228
 msgid "Upstream provides no SHA-256; downloading over HTTPS and recording the local digest\n"
 msgstr ""
 
@@ -6044,7 +6056,7 @@ msgstr ""
 msgid "Wait for the current task to finish"
 msgstr ""
 
-#: src/gui/mod.rs:645
+#: src/gui/mod.rs:651
 msgid "Wait for the resource removal to finish before launching a game"
 msgstr ""
 
@@ -6096,7 +6108,7 @@ msgstr ""
 msgid "Wine archive is missing bin/wine"
 msgstr ""
 
-#: src/game/wine.rs:134
+#: src/game/wine.rs:143
 msgid "Wine client not found: {path}\n"
 msgstr ""
 
@@ -6132,7 +6144,7 @@ msgstr ""
 msgid "Wine prefix is a broken symbolic link: {path}"
 msgstr ""
 
-#: src/game/prefix.rs:88
+#: src/game/prefix.rs:89
 msgid "Wine prefix is missing a local drive_c directory"
 msgstr ""
 
@@ -6144,7 +6156,7 @@ msgstr ""
 msgid "Wine prefix settings"
 msgstr ""
 
-#: src/process/mod.rs:73
+#: src/process/mod.rs:76
 msgid "Wine setup timed out"
 msgstr ""
 
@@ -6180,7 +6192,7 @@ msgstr ""
 msgid "Working directory"
 msgstr ""
 
-#: src/game/mod.rs:76
+#: src/game/mod.rs:89
 msgid "Working directory must be a valid absolute path"
 msgstr ""
 
@@ -6500,11 +6512,11 @@ msgstr ""
 msgid "{label} must be between {minimum} and {maximum}"
 msgstr ""
 
-#: src/gui/mod.rs:753
+#: src/gui/mod.rs:768
 msgid "{label} · {current}"
 msgstr ""
 
-#: src/gui/mod.rs:752
+#: src/gui/mod.rs:767
 msgid "{label} · {current} / {total} MiB"
 msgstr ""
 
@@ -6512,7 +6524,7 @@ msgstr ""
 msgid "{minutes} minutes"
 msgstr ""
 
-#: src/gui/mod.rs:740
+#: src/gui/mod.rs:755
 msgid "{name} {version} · {checksum}"
 msgstr ""
 
@@ -6520,7 +6532,7 @@ msgstr ""
 msgid "{path}: configuration must be a mapping"
 msgstr ""
 
-#: src/process/mod.rs:78
+#: src/process/mod.rs:81
 msgid "{program} failed during Wine setup ({status})"
 msgstr ""
 

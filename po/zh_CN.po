@@ -253,7 +253,7 @@ msgid ""
 "A game is running. Global desktop settings cannot be changed concurrently"
 msgstr "已有游戏运行，不能修改全局桌面配置"
 
-#: src/gui/running.rs:50
+#: src/gui/mod.rs:556 src/gui/running.rs:50
 msgid "A game is using this Wine prefix. Stop that task first"
 msgstr "同一 Wine prefix 已有游戏运行，请先停止该任务"
 
@@ -426,7 +426,7 @@ msgstr "其他任务正在使用这些资源，请等待其完成"
 msgid "Anti-Cheat Runtimes"
 msgstr "反作弊运行时"
 
-#: src/process/mod.rs:90
+#: src/process/mod.rs:93
 msgid "AntiMicroX configuration file does not exist"
 msgstr "AntiMicroX 配置文件不存在"
 
@@ -603,7 +603,7 @@ msgstr "自动启动延时必须在 0 至 120 秒之间"
 msgid "Automatic"
 msgstr "自动"
 
-#: src/gui/mod.rs:760
+#: src/gui/mod.rs:775
 msgid ""
 "Autosave unavailable: {error}. Changes have not been saved. Fix the "
 "configuration file and restart."
@@ -658,7 +658,7 @@ msgstr "返回添加方式"
 msgid "Back to library"
 msgstr "返回游戏库"
 
-#: src/gui/mod.rs:767
+#: src/gui/mod.rs:782
 msgid "Background task disconnected"
 msgstr "后台任务已断开"
 
@@ -766,11 +766,11 @@ msgstr "CPU 与运行时"
 msgid "CPU count (default: 1)"
 msgstr "CPU 数量（默认 1）"
 
-#: src/game/execution.rs:86
+#: src/game/execution.rs:106
 msgid "CPU count exceeds the {count} available CPUs"
 msgstr "CPU 数量超过可用的 {count} 个"
 
-#: src/game/execution.rs:73 src/game/execution.rs:74
+#: src/game/execution.rs:93 src/game/execution.rs:94
 msgid "CPU count must be a positive integer"
 msgstr "CPU 数量须为正整数"
 
@@ -792,7 +792,7 @@ msgstr "取消"
 msgid "Cancel Operation"
 msgstr "取消操作"
 
-#: src/process/mod.rs:109
+#: src/process/mod.rs:112
 msgid "Cancelled"
 msgstr "已取消"
 
@@ -824,7 +824,7 @@ msgstr "设置时无法锁定 Wine prefix，原因是 {error}"
 msgid "Cannot parse monitor layout"
 msgstr "无法解析显示器布局"
 
-#: src/game/execution.rs:77
+#: src/game/execution.rs:97
 msgid "Cannot read available CPUs"
 msgstr "无法读取可用 CPU"
 
@@ -1002,7 +1002,7 @@ msgstr "兼容模式"
 msgid "Compatibility tools"
 msgstr "兼容工具"
 
-#: src/gui/mod.rs:680
+#: src/gui/mod.rs:686
 msgid "Complete installation · Select executable"
 msgstr "完成游戏安装 · 选择启动程序"
 
@@ -1014,7 +1014,7 @@ msgstr "完成"
 msgid "Component Source"
 msgstr "组件来源"
 
-#: src/net/mod.rs:36
+#: src/net/mod.rs:26
 msgid "Component catalog exceeds 8 MiB"
 msgstr "组件目录超过 8 MiB"
 
@@ -1080,7 +1080,7 @@ msgstr "配置被外部修改，请重启加载后再保存；原文件保留"
 msgid "Configuration was not successfully loaded; refusing to overwrite"
 msgstr "配置未成功读取，拒绝覆盖"
 
-#: src/game/wine.rs:66
+#: src/game/wine.rs:75
 msgid "Configure a terminal application first"
 msgstr "请先配置终端应用"
 
@@ -1230,7 +1230,7 @@ msgstr "DVD 镜像文件"
 msgid "Database"
 msgstr "数据库"
 
-#: src/gui/mod.rs:582
+#: src/gui/mod.rs:588
 msgid "Database and configuration directories must use absolute paths"
 msgstr "数据库与配置目录须为绝对路径"
 
@@ -1356,23 +1356,23 @@ msgstr "下载地址须为 HTTPS（本地回环测试可用 HTTP）"
 msgid "Download and Install"
 msgstr "下载与安装"
 
-#: src/net/mod.rs:85
+#: src/net/mod.rs:110
 msgid "Download complete"
 msgstr "下载完成"
 
-#: src/runtime/mod.rs:232
+#: src/runtime/mod.rs:246
 msgid "Download did not complete"
 msgstr "下载未完成"
 
-#: src/net/mod.rs:72 src/plugin/resources.rs:139
+#: src/net/mod.rs:93 src/plugin/resources.rs:139
 msgid "Download exceeds the 8 GiB limit"
 msgstr "下载超过 8 GiB 限制"
 
-#: src/runtime/mod.rs:227
+#: src/runtime/mod.rs:241
 msgid "Download failed; retrying ({attempt}/3): {error}\n"
 msgstr "下载失败，重新尝试（{attempt}/3）：{error}\n"
 
-#: src/net/mod.rs:81
+#: src/net/mod.rs:103
 msgid "Download size mismatch"
 msgstr "下载长度不符"
 
@@ -1380,11 +1380,11 @@ msgstr "下载长度不符"
 msgid "Download tools or configure this game’s emulator profile"
 msgstr "下载工具或配置此游戏的模拟器环境"
 
-#: src/gui/mod.rs:605
+#: src/gui/mod.rs:611
 msgid "Downloading and installing component…"
 msgstr "正在下载并安装组件…"
 
-#: src/net/mod.rs:77
+#: src/net/mod.rs:99
 msgid "Downloading component"
 msgstr "下载组件"
 
@@ -1502,7 +1502,7 @@ msgstr "已启用的 {name} 不可用：{error}"
 msgid "English"
 msgstr "英语"
 
-#: src/gui/config.rs:343
+#: src/gui/config.rs:342
 msgid "Enter a game name"
 msgstr "请填写游戏名称"
 
@@ -1510,11 +1510,11 @@ msgstr "请填写游戏名称"
 msgid "Enter a valid installed Vita application title ID"
 msgstr "请输入有效的已安装 Vita 应用标题标识"
 
-#: src/gui/mod.rs:604
+#: src/gui/mod.rs:610
 msgid "Enter an absolute path for the component installation root"
 msgstr "请填写组件安装根目录绝对路径"
 
-#: src/game/mod.rs:94
+#: src/game/mod.rs:108
 msgid "Enter one KEY=VALUE environment variable per line"
 msgstr "环境变量请每行填写 KEY=VALUE"
 
@@ -1629,7 +1629,7 @@ msgstr "读取 {path} 失败：{error}"
 msgid "Failed to restore desktop settings: {error}"
 msgstr "恢复桌面设置失败：{error}"
 
-#: src/gui/mod.rs:810
+#: src/gui/mod.rs:825
 msgid "Failed to serialize configuration: {error}"
 msgstr "配置序列化失败：{error}"
 
@@ -1657,11 +1657,11 @@ msgstr "收藏与分类"
 msgid "Fetch Available Versions"
 msgstr "获取可用版本"
 
-#: src/gui/mod.rs:603
+#: src/gui/mod.rs:609
 msgid "Fetch and select a component version first"
 msgstr "请先获取并选择组件版本"
 
-#: src/gui/mod.rs:596
+#: src/gui/mod.rs:602
 msgid "Fetching component catalog…"
 msgstr "正在获取组件目录…"
 
@@ -1717,7 +1717,7 @@ msgstr "适用于现有安装或商业软件"
 msgid "Force mouse grab"
 msgstr "强制捕获鼠标"
 
-#: src/game/mod.rs:107
+#: src/game/mod.rs:121
 msgid "Found {count} local Wine, Proton or UMU launchers"
 msgstr "发现 {count} 个本机 Wine、Proton 或 UMU 入口"
 
@@ -1840,7 +1840,7 @@ msgstr "游戏目录"
 msgid "Game engine"
 msgstr "Game engine"
 
-#: src/game/mod.rs:72
+#: src/game/mod.rs:85
 msgid "Game executable must be a valid absolute file path"
 msgstr "游戏程序须为有效的文件绝对路径"
 
@@ -2154,7 +2154,7 @@ msgstr ""
 msgid "Installation destination is a symbolic link; refusing to overwrite"
 msgstr "安装位置是符号链接，拒绝覆盖"
 
-#: src/gui/mod.rs:746
+#: src/gui/mod.rs:761
 msgid "Installation directory: {directory}\n"
 msgstr "安装目录：{directory}\n"
 
@@ -2204,9 +2204,10 @@ msgstr "已安装应用的标题标识"
 msgid ""
 "Installed components apply to the game selected when installation starts. "
 "Configure DLL deployment in the game’s Wine settings."
-msgstr "安装的组件会应用到开始安装时选中的游戏。可在游戏的 Wine 设置中配置 DLL 部署。"
+msgstr ""
+"安装的组件会应用到开始安装时选中的游戏。可在游戏的 Wine 设置中配置 DLL 部署。"
 
-#: src/runtime/mod.rs:199
+#: src/runtime/mod.rs:204
 msgid "Installed {name} {version}: {destination}"
 msgstr "已安装 {name} {version}：{destination}"
 
@@ -2315,6 +2316,10 @@ msgstr "无效的 RPC 消息长度"
 msgid "Invalid RPC header"
 msgstr "无效的 RPC 消息头"
 
+#: src/net/mod.rs:32 src/net/mod.rs:35 src/runtime/mod.rs:223
+msgid "Invalid SHA-512 checksum"
+msgstr "SHA-512 校验值无效"
+
 #: plugins/nintendo/main.rs:42 plugins/nintendo/main.rs:51
 #: plugins/nintendo/main.rs:54 plugins/nintendo/main.rs:55
 #: plugins/nintendo/main.rs:61
@@ -2337,7 +2342,7 @@ msgstr "ShadPS4 模拟器选择无效"
 msgid "Invalid Steam App ID"
 msgstr "Steam App ID 无效"
 
-#: src/runtime/mod.rs:243
+#: src/runtime/mod.rs:257
 msgid "Invalid UMU game database"
 msgstr "UMU 游戏数据库无效"
 
@@ -2373,7 +2378,7 @@ msgstr "宽高比模式无效"
 msgid "Invalid component name or version"
 msgstr "组件名称或版本无效"
 
-#: src/process/mod.rs:91
+#: src/process/mod.rs:94
 msgid "Invalid configuration path encoding"
 msgstr "配置路径编码无效"
 
@@ -2412,11 +2417,11 @@ msgstr "无效的模拟器分辨率"
 msgid "Invalid environment variable name"
 msgstr "环境变量名称无效"
 
-#: src/game/mod.rs:95
+#: src/game/mod.rs:109
 msgid "Invalid environment variable name or value"
 msgstr "环境变量名称或值无效"
 
-#: src/game/mod.rs:56
+#: src/game/mod.rs:59
 msgid "Invalid environment variable: {key}"
 msgstr "环境变量无效：{key}"
 
@@ -2459,7 +2464,7 @@ msgstr "无效的插件字段"
 
 #: plugins/arcade/main.rs:70 plugins/atari/main.rs:59
 #: plugins/mednafen/main.rs:42 plugins/nintendo/main.rs:70
-#: plugins/retroarch/main.rs:76 src/gui/config.rs:350 src/plugin/mod.rs:39
+#: plugins/retroarch/main.rs:76 src/gui/config.rs:349 src/plugin/mod.rs:39
 #: src/plugin_sdk/mod.rs:31
 msgid "Invalid plugin game data"
 msgstr "插件游戏数据无效"
@@ -2601,7 +2606,7 @@ msgstr "启动设置 · {name}"
 msgid "Launch arguments"
 msgstr "启动参数"
 
-#: src/process/mod.rs:115
+#: src/process/mod.rs:118
 msgid "Launch failed: {error}"
 msgstr "启动失败：{error}"
 
@@ -2666,11 +2671,11 @@ msgstr "游戏库管理"
 msgid "Library Runtime"
 msgstr "库运行时"
 
-#: src/game/persistence.rs:11
+#: src/game/persistence.rs:12
 msgid "Library and settings loaded"
 msgstr "游戏库与设置已加载"
 
-#: src/game/persistence.rs:21
+#: src/game/persistence.rs:22
 msgid "Library and settings saved"
 msgstr "游戏库与设置已保存"
 
@@ -4254,7 +4259,7 @@ msgstr "未找到与所选 Atari 机型匹配的系统 BIOS"
 msgid "No resource selected"
 msgstr "未选择资源"
 
-#: src/gui/mod.rs:740
+#: src/gui/mod.rs:755
 msgid "No upstream checksum"
 msgstr "上游无摘要"
 
@@ -4673,15 +4678,15 @@ msgstr "打印输出"
 msgid "Process Management"
 msgstr "进程管理"
 
-#: src/process/mod.rs:149
+#: src/process/mod.rs:152
 msgid "Process exited abnormally: {status}"
 msgstr "进程退出异常：{status}"
 
-#: src/process/mod.rs:148
+#: src/process/mod.rs:151
 msgid "Process group exited: {status}"
 msgstr "进程组已退出：{status}"
 
-#: src/process/mod.rs:128
+#: src/process/mod.rs:131
 msgid "Process group stopped"
 msgstr "已停止进程组"
 
@@ -4836,7 +4841,7 @@ msgstr "读取本地 Lutris 游戏库"
 msgid "Read the local game library"
 msgstr "读取本地游戏库"
 
-#: src/gui/mod.rs:583
+#: src/gui/mod.rs:589
 msgid "Reading Lutris library…"
 msgstr "正在读取 Lutris 游戏库…"
 
@@ -5063,11 +5068,11 @@ msgstr "运行器目录"
 msgid "Running Windows installer…"
 msgstr "正在运行 Windows 安装程序…"
 
-#: src/gui/mod.rs:553
+#: src/gui/mod.rs:559
 msgid "Running Wine tool…"
 msgstr "执行 Wine 工具…"
 
-#: src/process/hooks.rs:16
+#: src/process/hooks.rs:17
 msgid "Running command: {program} {arguments}\n"
 msgstr "执行命令：{program} {arguments}\n"
 
@@ -5075,7 +5080,7 @@ msgstr "执行命令：{program} {arguments}\n"
 msgid "Running installation script"
 msgstr "执行安装脚本"
 
-#: src/gui/mod.rs:277 src/gui/mod.rs:706
+#: src/gui/mod.rs:277 src/gui/mod.rs:712
 msgid "Running plugin task…"
 msgstr "正在执行插件任务…"
 
@@ -5089,13 +5094,13 @@ msgstr "通过配置的 Wine 或 Proton 兼容工具运行 Windows 构建。"
 msgid "Runtime directory"
 msgstr "运行时目录"
 
-#: src/runtime/mod.rs:267
+#: src/runtime/mod.rs:281
 msgid ""
 "Runtime directory contains no shared libraries or supported library "
 "directories (lib, lib64, usr/lib, etc.)"
 msgstr "运行时目录中没有共享库或受支持的库目录（lib、lib64、usr/lib 等）"
 
-#: src/runtime/mod.rs:256
+#: src/runtime/mod.rs:270
 msgid "Runtime directory must be a valid absolute path"
 msgstr "运行时目录须为有效的绝对路径"
 
@@ -5131,17 +5136,21 @@ msgstr "SDL2"
 msgid "SEGA Visual Memory Unit"
 msgstr "SEGA Visual Memory Unit"
 
-#: src/gui/mod.rs:740
+#: src/gui/mod.rs:755
 msgid "SHA-256"
 msgstr "SHA-256"
 
-#: src/net/mod.rs:84 src/plugin/resources.rs:169
+#: src/net/mod.rs:106 src/plugin/resources.rs:169
 msgid "SHA-256 verification failed; the component was not installed"
 msgstr "SHA-256 校验失败，组件未安装"
 
-#: src/net/mod.rs:86
+#: src/net/mod.rs:111
 msgid "SHA-256: {digest}\n"
 msgstr "SHA-256：{digest}\n"
+
+#: src/net/mod.rs:109
+msgid "SHA-512 verification failed. The component was not installed."
+msgstr "SHA-512 校验失败，未安装组件。"
 
 #: plugins/sega/manifest.json
 msgid "SMS, GG or ZIP"
@@ -5163,7 +5172,7 @@ msgstr "Saturn"
 msgid "Save"
 msgstr "保存"
 
-#: src/gui/mod.rs:807
+#: src/gui/mod.rs:822
 msgid "Saving library and settings…"
 msgstr "正在保存游戏库与设置…"
 
@@ -5175,11 +5184,11 @@ msgstr "扫描线"
 msgid "Scanned directory exceeds 10000 entries"
 msgstr "扫描目录条目超过 10000"
 
-#: src/gui/mod.rs:564
+#: src/gui/mod.rs:570
 msgid "Scanning local Wine and Proton installations…"
 msgstr "正在扫描本机 Wine 与 Proton…"
 
-#: src/process/hooks.rs:14
+#: src/process/hooks.rs:15
 msgid "Script command is empty"
 msgstr "脚本命令为空"
 
@@ -5187,7 +5196,7 @@ msgstr "脚本命令为空"
 msgid "Script exceeds the step limit"
 msgstr "脚本步骤超过限制"
 
-#: src/process/hooks.rs:37
+#: src/process/hooks.rs:39
 msgid "Script exited abnormally: {status}"
 msgstr "脚本退出异常：{status}"
 
@@ -5335,7 +5344,7 @@ msgstr "选择本地安装包、程序或核心库"
 msgid "Select a method to continue"
 msgstr "选择一种方式继续"
 
-#: src/gui/config.rs:341
+#: src/gui/config.rs:340
 msgid "Select a native application or Wine"
 msgstr "请选择原生程序或 Wine"
 
@@ -5416,7 +5425,7 @@ msgstr "请选择现有 .exe 或 .msi 安装程序的绝对路径"
 msgid "Select the component installation root"
 msgstr "选择组件安装根目录"
 
-#: src/gui/config.rs:344
+#: src/gui/config.rs:343
 msgid "Select the game executable"
 msgstr "请选择游戏可执行文件"
 
@@ -5527,6 +5536,10 @@ msgstr "快照（转储）"
 msgid "Snes9x"
 msgstr "Snes9x"
 
+#: src/game/mod.rs:75
+msgid "Sniper is unavailable. Using the regular runtime.\n"
+msgstr "Sniper 不可用，使用常规运行时。\n"
+
 #: plugins/arcade/manifest.json plugins/commodore/manifest.json
 msgid "Software"
 msgstr "软件"
@@ -5605,7 +5618,7 @@ msgstr "在游戏前启动客户端"
 msgid "Start in Splore"
 msgstr "启动 Splore"
 
-#: src/game/wine.rs:143
+#: src/game/wine.rs:152
 msgid "Starting Wine client: {path}\n"
 msgstr "正在启动 Wine 客户端 {path}\n"
 
@@ -5681,7 +5694,7 @@ msgstr "请先停止运行中的任务，再调整游戏顺序"
 msgid "Stop task"
 msgstr "终止任务"
 
-#: src/gui/mod.rs:653
+#: src/gui/mod.rs:659
 msgid "Stopping current task…"
 msgstr "正在停止当前任务…"
 
@@ -5769,7 +5782,7 @@ msgstr "任务日志"
 msgid "Task Manager"
 msgstr "任务管理器"
 
-#: src/context/mod.rs:20 src/net/mod.rs:44 src/net/mod.rs:92
+#: src/context/mod.rs:20 src/net/mod.rs:117 src/net/mod.rs:59
 #: src/plugin_io/mod.rs:59 src/plugin_sdk/mod.rs:87
 msgid "Task cancelled"
 msgstr "任务已取消"
@@ -5838,7 +5851,7 @@ msgstr "extract 缺少 file/src"
 msgid "The extract nested option is unsupported"
 msgstr "extract nested 暂不支持"
 
-#: src/game/execution.rs:64
+#: src/game/execution.rs:84
 msgid "The killswitch must be an existing absolute path"
 msgstr "killswitch 须为已存在的绝对路径"
 
@@ -5886,7 +5899,7 @@ msgstr "此模拟器通过游戏内菜单或配置文件设置；请在游戏运
 msgid "This game is already running"
 msgstr "该游戏已经在运行"
 
-#: src/gui/mod.rs:651
+#: src/gui/mod.rs:657
 msgid "This game is no longer in the library"
 msgstr "此游戏已不在游戏库中"
 
@@ -5902,7 +5915,7 @@ msgstr ""
 "此 prefix 可能属于普通 Wine。请使用新 prefix，或显式设置 "
 "allow_prefix_conversion=true 允许 Proton 转换"
 
-#: src/game/execution.rs:102
+#: src/game/execution.rs:117
 msgid ""
 "This terminal launches through a background service and cannot be reliably "
 "monitored; use xterm, foot, kitty or konsole --separate"
@@ -5910,7 +5923,7 @@ msgstr ""
 "此终端通过后台服务启动，暂不能可靠监控；请选 xterm、foot、kitty 或 konsole --"
 "separate"
 
-#: src/plugin/resources.rs:157 src/runtime/mod.rs:209
+#: src/plugin/resources.rs:157 src/runtime/mod.rs:214
 msgid "This version is installed; skipping download\n"
 msgstr "该版本已安装，跳过下载\n"
 
@@ -5974,7 +5987,7 @@ msgstr "UMU 游戏标识"
 msgid "USA"
 msgstr "美国"
 
-#: src/game/prefix/dll.rs:162
+#: src/game/prefix/dll.rs:162 src/game/prefix/dll.rs:199
 msgid "Unable to configure {path}: {error}"
 msgstr "无法配置 {path}，原因是 {error}"
 
@@ -6002,7 +6015,7 @@ msgstr "VDF 多余的闭括号"
 msgid "Unexpected file in DLL backup directory"
 msgstr "DLL 备份目录中有意外的文件"
 
-#: src/game/wine.rs:109
+#: src/game/wine.rs:118
 msgid "Unknown Wine tool"
 msgstr "未知 Wine 工具"
 
@@ -6072,7 +6085,7 @@ msgstr "不支持的插件方法"
 msgid "Unsupported plugin protocol"
 msgstr "不支持此插件协议"
 
-#: src/game/mod.rs:66
+#: src/game/mod.rs:69
 msgid ""
 "Unsupported runner: {runner}; select a native application or standard Wine"
 msgstr "不支持 runner：{runner}；请选择原生程序或标准 Wine"
@@ -6099,7 +6112,7 @@ msgstr "不支持此会话生命周期"
 msgid "Unterminated VDF quote"
 msgstr "VDF 引号不完整"
 
-#: src/runtime/mod.rs:214
+#: src/runtime/mod.rs:228
 msgid ""
 "Upstream provides no SHA-256; downloading over HTTPS and recording the local "
 "digest\n"
@@ -6253,7 +6266,7 @@ msgstr "等待启动前命令完成"
 msgid "Wait for the current task to finish"
 msgstr "请等待当前任务完成"
 
-#: src/gui/mod.rs:645
+#: src/gui/mod.rs:651
 msgid "Wait for the resource removal to finish before launching a game"
 msgstr "请等待资源删除完成后再启动游戏"
 
@@ -6305,7 +6318,7 @@ msgstr "Wine 架构须为 auto、win32 或 win64"
 msgid "Wine archive is missing bin/wine"
 msgstr "Wine 归档缺少 bin/wine"
 
-#: src/game/wine.rs:134
+#: src/game/wine.rs:143
 msgid "Wine client not found: {path}\n"
 msgstr "找不到 Wine 客户端 {path}\n"
 
@@ -6341,7 +6354,7 @@ msgstr "Wine 模式须为 wine 或 umu"
 msgid "Wine prefix is a broken symbolic link: {path}"
 msgstr "Wine prefix 是失效的符号链接 {path}"
 
-#: src/game/prefix.rs:88
+#: src/game/prefix.rs:89
 msgid "Wine prefix is missing a local drive_c directory"
 msgstr "Wine prefix 缺少本地 drive_c 目录"
 
@@ -6353,7 +6366,7 @@ msgstr "Wine prefix 须为目录绝对路径"
 msgid "Wine prefix settings"
 msgstr "Wine prefix 设置"
 
-#: src/process/mod.rs:73
+#: src/process/mod.rs:76
 msgid "Wine setup timed out"
 msgstr "Wine 设置超时"
 
@@ -6389,7 +6402,7 @@ msgstr "WonderSwan/Color"
 msgid "Working directory"
 msgstr "工作目录"
 
-#: src/game/mod.rs:76
+#: src/game/mod.rs:89
 msgid "Working directory must be a valid absolute path"
 msgstr "工作目录须为有效的绝对路径"
 
@@ -6709,11 +6722,11 @@ msgstr "{label}须为整数"
 msgid "{label} must be between {minimum} and {maximum}"
 msgstr "{label}须在 {minimum} 至 {maximum} 之间"
 
-#: src/gui/mod.rs:753
+#: src/gui/mod.rs:768
 msgid "{label} · {current}"
 msgstr "{label} · {current}"
 
-#: src/gui/mod.rs:752
+#: src/gui/mod.rs:767
 msgid "{label} · {current} / {total} MiB"
 msgstr "{label} · {current} / {total} MiB"
 
@@ -6721,7 +6734,7 @@ msgstr "{label} · {current} / {total} MiB"
 msgid "{minutes} minutes"
 msgstr "{minutes} 分钟"
 
-#: src/gui/mod.rs:740
+#: src/gui/mod.rs:755
 msgid "{name} {version} · {checksum}"
 msgstr "{name} {version} · {checksum}"
 
@@ -6729,7 +6742,7 @@ msgstr "{name} {version} · {checksum}"
 msgid "{path}: configuration must be a mapping"
 msgstr "{path}：配置须为映射"
 
-#: src/process/mod.rs:78
+#: src/process/mod.rs:81
 msgid "{program} failed during Wine setup ({status})"
 msgstr "设置 Wine 时 {program} 执行失败（{status}）"
 
