@@ -51,8 +51,23 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
     let (command, data) = map.iter().next().ok_or_else(|| crate::tr!("Empty step"))?;
     match text(command)? {
       "mkdir" | "copy" | "extract" | "execute" | "chmodx" => {},
-      "task" if matches!(get(data,"name").as_str(), Some("wineexec" | "wine.wineexec" | "create_prefix" | "wine.create_prefix")) => {},
+      "task" if matches!(get(data,"name").as_str(), Some("wineexec" | "wine.wineexec" | "create_prefix" | "wine.create_prefix" | "winetricks" | "wine.winetricks" | "winecfg" | "wine.winecfg")) => {},
       other => return Err(crate::tr!("Unsupported command {other}; the script was not executed", other = other)),
+    }
+  }
+  if runner == "wine"
+  {
+    let empty = serde_yaml::Mapping::new();
+    let options = get(body, "wine").as_mapping().unwrap_or(&empty);
+    let game = get(body, "game").as_mapping().unwrap_or(&empty);
+    storage::apply_wine_options(&mut settings.wine_options, options, game)?;
+    if let Some(version) = options.get("version").and_then(Value::as_str).filter(|v| !v.is_empty())
+    {
+      settings.wine = version.into();
+      settings.custom_wine = options.get("custom_wine_path").and_then(Value::as_str).unwrap_or_default().into();
+      settings.wine_options.mode.clear();
+      settings.wine_options.proton_path.clear();
+      crate::runtime::resolve_wine(&mut settings, Path::new(""), context)?;
     }
   }
   let root = storage::managed::create(context)?.canonicalize().map_err(|e| e.to_string())?;
@@ -132,14 +147,39 @@ fn run(file: &str, mut settings: GameSettings, context: &TaskContext) -> Result<
         }
         "task" => {
           if let Some(prefix) = get(data,"prefix").as_str() { settings.prefix = path(prefix,&root,&vars)?.to_string_lossy().into_owned(); }
-          if get(data,"name").as_str().is_some_and(|s| s.ends_with("create_prefix")) {
-            if settings.wine_options.mode == "umu" { return Err(crate::tr!("UMU initializes Proton prefixes on first launch; standalone create_prefix steps are unsupported")); }
-            let mut environment = settings.environment.clone(); let program = super::wine::prepare(&settings,&mut environment)?;
-            crate::process::run(crate::types::LaunchSpec { executable: program, arguments: vec!["wineboot".into(),"-u".into()], environment, ..Default::default() },context.clone())?;
-          } else {
-            settings.executable = path(text(get(data,"executable"))?,&root,&vars)?.to_string_lossy().into_owned();
-            settings.arguments = crate::util::arguments(get(data,"args").as_str().unwrap_or(""))?.iter().map(|arg| substitute(arg,&vars).and_then(|value| shlex::try_quote(&value).map(|value| value.into_owned()).map_err(|e| e.to_string()))).collect::<Result<Vec<_>,_>>()?.join(" ");
-            crate::process::run(super::prepare(&settings)?,context.clone())?;
+          let task = text(get(data, "name"))?.trim_start_matches("wine.");
+          let mut step = settings.clone();
+          step.runner = "wine".into();
+          if let Some(arch) = get(data, "arch").as_str() { step.arch = arch.into(); }
+          if let Some(verb) = get(data, "proton_verb").as_str() { step.wine_options.proton_verb = verb.into(); }
+          if let Some(env) = get(data, "env").as_mapping()
+          {
+            for (key, value) in env { step.environment.insert(text(key)?.into(), substitute(text(value)?, &vars)?); }
+          }
+          let arguments = |key: &str| -> Result<Vec<String>, String> {
+            crate::util::arguments(get(data, key).as_str().unwrap_or(""))?.iter()
+              .map(|arg| substitute(arg, &vars)).collect()
+          };
+          match task
+          {
+            "create_prefix" => {
+              let (_, mut env) = super::wine::environment(&step)?;
+              super::prefix::prepare(&step, context, &mut env)?;
+              settings.arch = step.arch;
+            }
+            "winetricks" | "winecfg" => {
+              let mut args = arguments("app")?;
+              args.extend(arguments("args")?);
+              if task == "winetricks" && args.is_empty() { return Err(crate::tr!("Winetricks requires a verb in an installation script")); }
+              let spec = super::wine::tool_spec(&step, task, args, false, context)?;
+              crate::process::run(spec, context.clone())?;
+            }
+            _ => {
+              step.executable = path(text(get(data,"executable"))?, &root, &vars)?.to_string_lossy().into_owned();
+              step.arguments = shlex::try_join(arguments("args")?.iter().map(String::as_str)).map_err(|e| e.to_string())?;
+              if let Some(cwd) = get(data, "working_dir").as_str() { step.working_directory = path(cwd, &root, &vars)?.to_string_lossy().into_owned(); }
+              crate::process::run(super::prepare(&step, context)?, context.clone())?;
+            }
           }
         }
         _ => unreachable!(),

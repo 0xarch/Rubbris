@@ -4,6 +4,7 @@ pub mod persistence;
 mod enhancements;
 pub mod execution;
 pub mod wine;
+mod prefix;
 use std::{collections::BTreeMap, path::PathBuf};
 use crate::{process, storage, task::{self, TaskHandle}, types::{GameSettings, LaunchSpec, TaskEvent}, util};
 
@@ -12,7 +13,8 @@ pub fn launch(settings: GameSettings) -> TaskHandle
   task::spawn(move |context|
   {
     if settings.provider.is_some() { return crate::plugin::launch(&settings, &context); }
-    let spec = prepare(&settings)?;
+    let mut spec = prepare(&settings, &context)?;
+    let _client = if settings.runner == "wine" { wine::start_client(&settings, &mut spec, &context)? } else { None };
     for note in &settings.notes { context.log(crate::tr!("Note: {note}\n", note = note)); }
     context.log(crate::tr!("Launching: {program} {arguments}\n", program = spec.executable.display(), arguments = format!("{:?}", spec.arguments)));
     process::run(spec, context)
@@ -41,12 +43,8 @@ pub fn read_library(database: PathBuf, config: PathBuf, runners: PathBuf, compon
   })
 }
 
-pub fn prepare(settings: &GameSettings) -> Result<LaunchSpec, String>
+fn base_environment(settings: &GameSettings) -> Result<BTreeMap<String, String>, String>
 {
-  if !crate::types::supports_runner(&settings.runner)
-  {
-    return Err(crate::tr!("Unsupported runner: {runner}; select a native application or standard Wine", runner = settings.runner));
-  }
   let mut environment = settings.environment.clone();
   if !settings.execution.disable_runtime { crate::runtime::apply_environment(&settings.runtime_directory, &mut environment)?;
     if settings.execution.prefer_system_libs { execution::prefer_system_libraries(&mut environment)?; } }
@@ -58,35 +56,35 @@ pub fn prepare(settings: &GameSettings) -> Result<LaunchSpec, String>
       return Err(crate::tr!("Invalid environment variable: {key}", key = format!("{:?}", key)));
     }
   }
-  let target = util::expand_home(&settings.executable)?;
+  Ok(environment)
+}
+
+pub fn prepare(settings: &GameSettings, context: &crate::context::TaskContext) -> Result<LaunchSpec, String>
+{
+  if !crate::types::supports_runner(&settings.runner)
+  {
+    return Err(crate::tr!("Unsupported runner: {runner}; select a native application or standard Wine", runner = settings.runner));
+  }
+  let wine_game = settings.runner == "wine";
+  let resolve = if wine_game { wine::path } else { util::expand_home };
+  let target = resolve(&settings.executable)?;
   if !target.is_absolute() || !target.is_file()
-  {
-    return Err(crate::tr!("Game executable must be a valid absolute file path"));
-  }
-  let working_directory = if settings.working_directory.is_empty()
-  {
-    target.parent().map(PathBuf::from)
-  }
-  else { Some(util::expand_home(&settings.working_directory)?) };
-  if let Some(path) = &working_directory
-    && (!path.is_absolute() || !path.is_dir())
+  { return Err(crate::tr!("Game executable must be a valid absolute file path")); }
+  let working_directory = if settings.working_directory.is_empty() { target.parent().map(PathBuf::from) }
+    else { Some(resolve(&settings.working_directory)?) };
+  if let Some(path) = &working_directory && (!path.is_absolute() || !path.is_dir())
   { return Err(crate::tr!("Working directory must be a valid absolute path")); }
   let mut arguments = util::arguments(&settings.arguments)?;
-  let executable = match settings.runner.as_str()
+  let (executable, environment) = if wine_game
   {
-    "linux" => util::executable(&target.to_string_lossy())?,
-    "wine" =>
-    {
-      let program = wine::prepare(settings, &mut environment)?;
-      arguments.insert(0, target.to_string_lossy().into_owned());
-      if target.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("msi"))
-      { arguments.insert(0, "/i".into()); arguments.insert(0, "msiexec".into()); }
-      program
-    }
-    other => return Err(crate::tr!("Unsupported runner: {other}", other = other)),
-  };
+    arguments = wine::arguments(&target, working_directory.as_deref(), arguments);
+    wine::environment(settings)?
+  }
+  else { (util::executable(&target.to_string_lossy())?, base_environment(settings)?) };
   let spec = enhancements::apply(LaunchSpec { executable, arguments, working_directory, environment, execution: settings.execution.clone() }, &settings.tools)?;
-  execution::wrap(spec)
+  let mut spec = execution::wrap(spec)?;
+  if wine_game { prefix::prepare(settings, context, &mut spec.environment)?; }
+  Ok(spec)
 }
 
 pub fn parse_environment(text: &str) -> Result<BTreeMap<String, String>, String>

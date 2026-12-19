@@ -14,6 +14,11 @@ impl Hook
     if args.is_empty() { return Err(crate::tr!("Script command is empty")); }
     let program = util::executable(&args.remove(0))?;
     context.log(crate::tr!("Running command: {program} {arguments}\n", program = program.display(), arguments = format!("{:?}", args)));
+    Self::spawn(program, args, spec, context)
+  }
+
+  pub fn spawn(program: std::path::PathBuf, args: Vec<String>, spec: &LaunchSpec, context: &TaskContext) -> Result<Self, String>
+  {
     let mut command = Command::new(program);
     command.args(args).envs(&spec.environment).process_group(0).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     if let Some(path) = &spec.working_directory { command.current_dir(path); }
@@ -23,15 +28,24 @@ impl Hook
     Ok(Self { child })
   }
 
+  pub fn finished(&mut self) -> Result<bool, String>
+  {
+    match self.child.try_wait().map_err(|e| e.to_string())?
+    {
+      None => Ok(false),
+      Some(status) if status.success() => Ok(true),
+      Some(status) => Err(crate::tr!("Script exited abnormally: {status}", status = status)),
+    }
+  }
+
   pub fn wait(&mut self, context: &TaskContext) -> Result<(), String>
   {
-    loop
+    while !self.finished()?
     {
       context.check()?;
-      if let Some(status) = self.child.try_wait().map_err(|e| e.to_string())?
-      { return if status.success() { Ok(()) } else { Err(crate::tr!("Script exited abnormally: {status}", status = status)) }; }
       thread::sleep(Duration::from_millis(50));
     }
+    Ok(())
   }
 }
 

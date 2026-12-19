@@ -24,6 +24,18 @@ impl Games
   pub fn contains(&self, index: usize) -> bool { self.0.borrow().iter().any(|task| task.index == index) }
   pub fn cancel(&self, index: Option<usize>) { for task in self.0.borrow().iter() { if index.is_none_or(|index| index == task.index) { task.handle.cancel(); } } }
   pub fn elapsed(&self, index: usize) -> u64 { self.0.borrow().iter().find(|task| task.index == index).and_then(|task| task.started).map(|time| time.elapsed().as_secs()).unwrap_or(0) }
+  fn prefix(settings: &crate::types::GameSettings) -> Result<String, String>
+  {
+    let path = if settings.runner == "wine" { crate::util::wine::prefix(settings)? }
+      else if let Some(prefix) = settings.provider.as_ref().and_then(|p| p.data.get("prefix")).and_then(serde_json::Value::as_str).filter(|v| !v.is_empty())
+      { crate::util::expand_home(prefix)? }
+      else { return Ok(String::new()); };
+    Ok(path.canonicalize().unwrap_or(path).to_string_lossy().into_owned())
+  }
+  pub fn using_prefix(&self, settings: &crate::types::GameSettings) -> bool
+  {
+    Self::prefix(settings).is_ok_and(|path| !path.is_empty() && self.0.borrow().iter().any(|task| task.prefix == path))
+  }
   pub fn start(&self, index: usize, mut game: LibraryGame, parent: &gtk::ApplicationWindow, list: &gtk::ListBox) -> Result<(), String>
   {
     if let Some(error)=crate::plugin::unavailable(&game.settings) {return Err(error);}
@@ -33,8 +45,7 @@ impl Games
     let desktop = !desktop.display.is_empty() || !desktop.resolution.is_empty() || desktop.reset_desktop || desktop.use_us_layout || desktop.disable_compositor;
     if self.busy() && (desktop || self.0.borrow().iter().any(|task| task.desktop))
     { return Err(crate::tr!("A game is running. Global desktop settings cannot be changed concurrently")); }
-    let configured_prefix=if game.settings.runner=="wine" {game.settings.prefix.as_str()} else {game.settings.provider.as_ref().and_then(|provider|provider.data.get("prefix")).and_then(serde_json::Value::as_str).unwrap_or("")};
-    let prefix=if configured_prefix.is_empty() {String::new()} else {let path=crate::util::expand_home(configured_prefix)?;path.canonicalize().unwrap_or(path).to_string_lossy().into_owned()};
+    let prefix = Self::prefix(&game.settings)?;
     if !prefix.is_empty() && self.0.borrow().iter().any(|task| task.prefix == prefix) { return Err(crate::tr!("A game is using this Wine prefix. Stop that task first")); }
     let shell = super::widgets::WindowShell::new(parent, &crate::tr!("Log · {name}", name = game.name), 720, 560);
     let output = gtk::TextView::builder().editable(false).monospace(true).wrap_mode(gtk::WrapMode::WordChar).build();

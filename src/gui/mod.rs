@@ -539,17 +539,18 @@ pub fn build(application: &gtk::Application)
     let scan = form.wine_options.scan.clone(); add_game.tools.scan.connect_clicked(move |_| scan.emit_clicked());
   }
   let mut wine_commands = Vec::new();
-  for (id, label) in [("winecfg", crate::tr!("Wine configuration")), ("regedit", crate::tr!("Registry Editor")), ("wineconsole", crate::tr!("Wine console")), ("control", crate::tr!("Control Panel")), ("taskmgr", crate::tr!("Task Manager")), ("winetricks", crate::tr!("Winetricks"))]
+  for (id, label) in [("winecfg", crate::tr!("Wine configuration")), ("regedit", crate::tr!("Registry Editor")), ("wineconsole", crate::tr!("Wine console")), ("control", crate::tr!("Control Panel")), ("taskmgr", crate::tr!("Task Manager")), ("winetricks", crate::tr!("Winetricks")), ("wineshell", crate::tr!("Wine terminal"))]
   {
     let button = gtk::Button::with_label(&label); wine_actions.append(&button); wine_commands.push((label, button.clone()));
-    let (active, games, view, status, menu) = (active.clone(), games.clone(), view.clone(), status.clone(), wine_button.clone());
+    let (active, games, view, status, menu, running) = (active.clone(), games.clone(), view.clone(), status.clone(), wine_button.clone(), running.clone());
     let root = components.root.clone();
     button.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
       if let Some(mut game) = view.selected().and_then(|index| games.borrow().get(index).cloned())
       {
         game.settings.wine_options.component_root = root.text().into();
-        menu.popdown(); status.set_text(&crate::tr!("Running Wine tool…")); *active.borrow_mut() = Some(game::wine::utility(game.settings, id.to_string()));
+        let shared = running.using_prefix(&game.settings);
+        menu.popdown(); status.set_text(&crate::tr!("Running Wine tool…")); *active.borrow_mut() = Some(game::wine::utility(game.settings, id.to_string(), shared));
       }
     });
   }

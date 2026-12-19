@@ -80,8 +80,9 @@ impl AddGame
   pub fn script_path(&self) -> String { self.script.text().into() }
   pub fn request(&self) -> Option<(String, String, crate::types::GameSettings)>
   {
-    let name = self.name.text().trim().to_string(); let setup = self.setup.text().to_string(); let wine = self.wine.text().to_string();
-    if name.is_empty() || setup.is_empty() || wine.is_empty() { self.error.set_text(crate::tr!("Enter the game name, installer and Wine executable").as_str()); self.error.set_visible(true); None }
-    else { self.error.set_visible(false); self.settings().map(|settings| (name, setup, settings)) }
+    let name = self.name.text().trim().to_string(); let setup = self.setup.text().to_string();
+    let settings = self.settings()?;
+    if name.is_empty() || setup.is_empty() || (settings.wine_options.mode != "umu" && settings.wine.is_empty()) { self.error.set_text(crate::tr!("Enter the game name, installer and Wine executable").as_str()); self.error.set_visible(true); None }
+    else { self.error.set_visible(false); Some((name, setup, settings)) }
   }
 }

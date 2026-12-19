@@ -1,5 +1,15 @@
 mod desktop;
 mod hooks;
+pub use hooks::Hook;
+
+pub fn client_running(client: &std::path::Path) -> bool
+{
+  let Ok(entries) = std::fs::read_dir("/proc") else { return false; };
+  entries.flatten().filter(|entry| entry.file_name().to_string_lossy().parse::<u32>().is_ok())
+    .any(|entry| std::fs::read(entry.path().join("cmdline")).is_ok_and(|cmd|
+      cmd.split(|byte| *byte == 0).any(|arg| arg == client.as_os_str().as_encoded_bytes())))
+}
+
 use std::{os::unix::process::CommandExt, time::Instant};
 use std::{io::{BufReader, Read}, process::{Command, Stdio}, thread, time::Duration};
 use crate::{context::TaskContext, types::LaunchSpec};

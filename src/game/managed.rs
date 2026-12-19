@@ -33,7 +33,7 @@ pub fn install(name: String, setup: String, mut settings: crate::types::GameSett
     let cached = directory.join("installer"); std::fs::create_dir(&cached).map_err(|e| e.to_string())?;
     let local = cached.join(setup.file_name().ok_or_else(|| crate::tr!("Invalid installer filename"))?); std::fs::copy(&setup, &local).map_err(|e| e.to_string())?;
     settings.executable = local.to_string_lossy().into_owned(); settings.working_directory = directory.join("files").to_string_lossy().into_owned();
-    let result = super::prepare(&settings).and_then(|spec| crate::process::run(spec, context.clone()));
+    let result = super::prepare(&settings, &context).and_then(|spec| crate::process::run(spec, context.clone()));
     let mut draft = settings; draft.executable.clear();
     // Never save the installer itself as the game's launch target.
     context.events.send(TaskEvent::GameDraft(Box::new(LibraryGame { name, settings: draft, error: None }))).map_err(|e| e.to_string())?;
