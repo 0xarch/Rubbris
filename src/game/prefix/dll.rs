@@ -168,3 +168,36 @@ pub(super) fn configure(drive: &Path, settings: &GameSettings, environment: &mut
   enable_native(environment, native);
   Ok(())
 }
+
+// Proton's prefix upgrade can fail on a dangling link from a removed build.
+// Keep a recoverable copy and leave untracked links and real files untouched.
+pub(super) fn retire_stale_links(prefix: &Path, context: &TaskContext) -> Result<(), String>
+{
+  let tracked = prefix.join("tracked_files");
+  if !tracked.symlink_metadata().is_ok_and(|m| m.is_file() && m.len() <= 8 * 1024 * 1024) { return Ok(()); }
+  let Ok(manifest) = fs::read_to_string(tracked) else { return Ok(()); };
+  let Some(windows) = subdirectory(prefix, "drive_c").and_then(|p| subdirectory(&p, "windows")) else { return Ok(()); };
+  for system in ["system32", "syswow64"]
+  {
+    let Some(directory) = subdirectory(&windows, system) else { continue; };
+    let mut backup = None;
+    let parent = Path::new("drive_c/windows").join(system);
+    for path in manifest.lines().map(Path::new).filter(|path| path.parent() == Some(&parent))
+    {
+      context.check()?;
+      let Some(name) = path.file_name() else { continue; };
+      let link = directory.join(name);
+      let Ok(target) = fs::read_link(&link) else { continue; };
+      if !target.components().any(|part| matches!(part.as_os_str().to_str(), Some("files" | "dist")))
+        || !matches!(link.try_exists(), Ok(false)) { continue; }
+      if backup.is_none()
+      {
+        let temp = tempfile::Builder::new().prefix(".rubbris-stale-").tempdir_in(&directory).map_err(|e| e.to_string())?;
+        backup = Some(temp.keep());
+      }
+      if let Some(root) = &backup
+      { fs::rename(&link, root.join(name)).map_err(|e| crate::tr!("Unable to configure {path}: {error}", path = link.display(), error = e))?; }
+    }
+  }
+  Ok(())
+}

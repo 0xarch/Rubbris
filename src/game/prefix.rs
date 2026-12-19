@@ -78,6 +78,7 @@ pub fn prepare(settings: &GameSettings, context: &TaskContext, environment: &mut
   if !prefix.join("user.reg").is_file() || !prefix.join("system.reg").is_file() { create_directory(&prefix)?; }
   let lock = fs::File::open(&prefix).map_err(|e| e.to_string())?;
   lock.try_lock().map_err(|e| crate::tr!("Cannot lock Wine prefix for setup: {error}", error = e))?;
+  if umu { dll::retire_stale_links(&prefix, context)?; }
   let new = !prefix.join("user.reg").is_file() || !prefix.join("system.reg").is_file();
   if new || !edits.is_empty()
   {
