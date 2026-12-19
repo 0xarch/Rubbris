@@ -2,24 +2,6 @@ use std::{fs, io::Write, path::{Path, PathBuf}};
 use crate::{context::TaskContext, process, types::{LaunchSpec, WineOptions}};
 use super::Environment;
 
-// Only reject a driver when this is a recognizable Wine layout. Wrappers
-// and distribution-specific layouts can still supply it at runtime.
-fn supports_wayland(program: &Path) -> bool
-{
-  let Some(root) = program.parent().and_then(Path::parent) else { return true; };
-  let mut known = false;
-  for lib in ["lib", "lib64"]
-  {
-    for arch in ["x86_64-windows", "i386-windows"]
-    {
-      let dir = root.join(lib).join("wine").join(arch);
-      if dir.join("winewayland.drv").is_file() { return true; }
-      known |= dir.join("ntdll.dll").is_file();
-    }
-  }
-  !known
-}
-
 // Generate an ASCII REGEDIT4 file from a fixed set of values. Use Wine's
 // registry service so a running wineserver cannot overwrite edits to user.reg.
 pub(super) fn changes(options: &WineOptions, umu: bool, environment: &Environment, context: &TaskContext) -> Result<String, String>
@@ -30,7 +12,8 @@ pub(super) fn changes(options: &WineOptions, umu: bool, environment: &Environmen
     edits.push_str(&format!("\r\n[HKEY_CURRENT_USER\\{section}]\r\n\"{key}\"={value}\r\n"));
   };
   let graphics = if umu { "" } else if options.wayland { "wayland" } else { get("Graphics") };
-  let graphics = if graphics == "wayland" && environment.get("WINE").is_some_and(|path| !supports_wayland(Path::new(path)))
+  let wine_root = environment.get("WINE").and_then(|path| Path::new(path).parent()).and_then(Path::parent);
+  let graphics = if graphics == "wayland" && wine_root.is_some_and(|root| !crate::util::wine::wayland_supported(root))
   {
     context.log(crate::tr!("The selected Wine build has no Wayland driver. Keeping the existing graphics driver.\n"));
     ""
