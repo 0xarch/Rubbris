@@ -1,10 +1,19 @@
 # Changelog
 
-## 未发布
+## 0.20.0
 
-- 修正 Lutris 游戏的系统 Wine、WineHQ、Wine-GE、Proton 和 GE-Proton 解析，支持固定版本、UMU 自动发现、平台标识与运行时目录。
-- 统一游戏、安装器与 Wine 工具的 prefix 初始化、架构检查、注册表和图形组件配置。支持客户端预启动、Wine 终端、UMU Winetricks 及 BAT、CMD、LNK 启动。
-- 扩充组件来源，支持旧版 GE-Proton 的 SHA-512 校验、Sniper 自动发现、UMU 准备进度和脱离进程组的 Wine 会话跟踪。
+### Wine 与 Proton
+
+- 修正 Wine-GE 被误判为 Proton 的问题。导入 Lutris 游戏时识别系统 Wine、WineHQ、Wine-GE、Steam 库中的 Proton 和固定版本的 GE-Proton。补全平台与游戏标识，保留手动指定的运行器和环境变量。
+- 自动查找 UMU，根据商店和应用 ID 匹配游戏。游戏、安装器和 Wine 工具共用前缀初始化与架构检查。将普通 Wine 前缀转换为 Proton 前缀需要显式允许。
+- 在游戏设置中配置虚拟桌面、DPI、图形与音频驱动、Wayland、HDR、反作弊运行时及 DLL 加载顺序。可部署已安装的 DXVK、VKD3D、DXVK-NVAPI、D3D Extras 和 dgVoodoo2，并在停用时恢复受管文件。
+- 支持客户端预启动、Wine 终端、UMU Winetricks 及 BAT、CMD、LNK 文件启动。跟踪脱离进程组的 Wine 游戏，停止时清理本次启动的相关进程。前缀准备时间不计入游玩时长。
+
+### 组件与界面
+
+- 扩充 Lutris 和 Wine-GE 下载来源，按所选游戏查询固定版本的 GE-Proton，使用上游校验值验证安装包。自动查找 Sniper 运行时，在任务列表显示 UMU 准备进度。
+- 精简游戏库、安装向导、插件和运行器设置的中英文提示，移除详情页预留区与无内容的设置入口。
+- 发行版归档在上传前核验主程序、官方插件和原生包的校验值，恢复二进制文件的执行权限。
 
 ## 0.18.0
 

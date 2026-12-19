@@ -1,5 +1,5 @@
 pkgname=rubbris
-pkgver=0.18.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc='GTK4 game library and launcher'
 arch=('x86_64')

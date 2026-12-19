@@ -9,7 +9,7 @@ fn client(url: &str) -> Result<Client, String>
   let loopback = matches!(url.host_str(), Some("127.0.0.1" | "[::1]" | "localhost"));
   if url.scheme() != "https" && !(url.scheme() == "http" && loopback)
   { return Err(crate::tr!("Download URL must use HTTPS (HTTP is allowed for loopback tests)")); }
-  Client::builder().user_agent("Rubbris/0.9.0")
+  Client::builder().user_agent(concat!("Rubbris/", env!("CARGO_PKG_VERSION")))
     .https_only(!loopback).connect_timeout(Duration::from_secs(15))
     .read_timeout(Duration::from_secs(30)).redirect(reqwest::redirect::Policy::limited(8))
     .build().map_err(|e| e.to_string())
