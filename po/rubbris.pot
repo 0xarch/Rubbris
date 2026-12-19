@@ -224,15 +224,15 @@ msgstr ""
 msgid "8192"
 msgstr ""
 
-#: src/gui/running.rs:35
+#: src/gui/running.rs:48
 msgid "A game is running. Global desktop settings cannot be changed concurrently"
 msgstr ""
 
-#: src/gui/running.rs:38
+#: src/gui/running.rs:50
 msgid "A game is using this Wine prefix. Stop that task first"
 msgstr ""
 
-#: src/gui/wine_options.rs:74
+#: src/gui/wine_options.rs:82
 msgid "A separate prefix is recommended for Proton."
 msgstr ""
 
@@ -280,7 +280,7 @@ msgstr ""
 msgid "Absolute Wine prefix path"
 msgstr ""
 
-#: src/gui/mod.rs:108 src/gui/mod.rs:168 src/gui/mod.rs:438
+#: src/gui/mod.rs:108 src/gui/mod.rs:168 src/gui/mod.rs:443
 msgid "Add Game"
 msgstr ""
 
@@ -364,11 +364,11 @@ msgstr ""
 msgid "All games"
 msgstr ""
 
-#: src/gui/wine_options.rs:78
+#: src/gui/wine_options.rs:86
 msgid "Allow Proton to convert an existing Wine prefix (a separate prefix is recommended)"
 msgstr ""
 
-#: src/gui/wine_options.rs:78
+#: src/gui/wine_options.rs:86
 msgid "Allow conversion of an existing Wine prefix"
 msgstr ""
 
@@ -392,11 +392,11 @@ msgstr ""
 msgid "Another task is using these resources; wait for it to finish"
 msgstr ""
 
-#: src/gui/wine_options.rs:88
+#: src/gui/wine_options.rs:150
 msgid "Anti-Cheat Runtimes"
 msgstr ""
 
-#: src/process/mod.rs:30
+#: src/process/mod.rs:90
 msgid "AntiMicroX configuration file does not exist"
 msgstr ""
 
@@ -412,6 +412,10 @@ msgstr ""
 msgid "Application ID"
 msgstr ""
 
+#: src/game/prefix/registry.rs:90
+msgid "Applying Wine registry settings…\n"
+msgstr ""
+
 #: plugins/retroarch/manifest.json
 msgid "Arcade (various)"
 msgstr ""
@@ -420,7 +424,7 @@ msgstr ""
 msgid "Arcade games"
 msgstr ""
 
-#: src/storage/components.rs:75
+#: src/storage/components.rs:76
 msgid "Archive contains an unresolvable link: {path}"
 msgstr ""
 
@@ -440,7 +444,7 @@ msgstr ""
 msgid "Archive is empty"
 msgstr ""
 
-#: src/storage/components.rs:76
+#: src/storage/components.rs:77
 msgid "Archive link escapes the component directory"
 msgstr ""
 
@@ -544,7 +548,11 @@ msgstr ""
 msgid "Audio and video"
 msgstr ""
 
-#: plugins/arcade/manifest.json
+#: src/gui/wine_options.rs:106
+msgid "Audio driver"
+msgstr ""
+
+#: plugins/arcade/manifest.json src/gui/wine_options.rs:120
 msgid "Auto"
 msgstr ""
 
@@ -558,6 +566,10 @@ msgstr ""
 
 #: plugins/arcade/main.rs:57
 msgid "Autoboot delay must be between 0 and 120 seconds"
+msgstr ""
+
+#: src/gui/wine_options.rs:143
+msgid "Automatic"
 msgstr ""
 
 #: src/gui/mod.rs:760
@@ -632,7 +644,7 @@ msgstr ""
 msgid "Base configuration file"
 msgstr ""
 
-#: src/gui/wine_options.rs:90
+#: src/gui/wine_options.rs:155
 msgid "BattlEye"
 msgstr ""
 
@@ -736,7 +748,7 @@ msgstr ""
 msgid "CRT shader directory"
 msgstr ""
 
-#: src/gui/appearance.rs:29 src/gui/mod.rs:466 src/gui/mod.rs:487 src/gui/mod.rs:54 src/gui/mod.rs:69 src/gui/plugin_ui.rs:10 src/gui/plugin_ui.rs:116
+#: src/gui/appearance.rs:29 src/gui/mod.rs:471 src/gui/mod.rs:492 src/gui/mod.rs:54 src/gui/mod.rs:69 src/gui/plugin_ui.rs:10 src/gui/plugin_ui.rs:116
 msgid "Cancel"
 msgstr ""
 
@@ -744,12 +756,16 @@ msgstr ""
 msgid "Cancel Operation"
 msgstr ""
 
-#: src/process/mod.rs:49
+#: src/process/mod.rs:109
 msgid "Cancelled"
 msgstr ""
 
 #: src/storage/sqlite.rs:31
 msgid "Cannot allocate an SQLite connection"
+msgstr ""
+
+#: src/game/prefix.rs:19
+msgid "Cannot create prefix {path}: {error}"
 msgstr ""
 
 #: src/storage/discovery.rs:14 src/util/mod.rs:8
@@ -762,6 +778,10 @@ msgstr ""
 
 #: src/storage/managed.rs:7
 msgid "Cannot determine the game data directory"
+msgstr ""
+
+#: src/game/prefix.rs:80
+msgid "Cannot lock Wine prefix for setup: {error}"
 msgstr ""
 
 #: src/process/desktop.rs:60
@@ -928,7 +948,7 @@ msgstr ""
 msgid "Commodore games"
 msgstr ""
 
-#: src/gui/wine_options.rs:81
+#: src/gui/wine_options.rs:89
 msgid "Compatibility and Display"
 msgstr ""
 
@@ -936,15 +956,11 @@ msgstr ""
 msgid "Compatibility mode"
 msgstr ""
 
-#: src/gui/add_game.rs:38 src/gui/add_game.rs:60 src/gui/add_game.rs:67 src/gui/wine_options.rs:57 src/gui/wine_options.rs:66
+#: src/gui/add_game.rs:38 src/gui/add_game.rs:60 src/gui/add_game.rs:67 src/gui/wine_options.rs:65 src/gui/wine_options.rs:74
 msgid "Compatibility tools"
 msgstr ""
 
-#: src/gui/components.rs:34
-msgid "Compatibility tools apply to the game selected when installation starts. Deploy DLL packages to the prefix separately."
-msgstr ""
-
-#: src/gui/mod.rs:665
+#: src/gui/mod.rs:680
 msgid "Complete installation · Select executable"
 msgstr ""
 
@@ -976,7 +992,7 @@ msgstr ""
 msgid "Compressed ROM"
 msgstr ""
 
-#: src/gui/mod.rs:517
+#: src/gui/mod.rs:522
 msgid "Configuration applied; waiting for autosave"
 msgstr ""
 
@@ -1020,8 +1036,16 @@ msgstr ""
 msgid "Configuration was not successfully loaded; refusing to overwrite"
 msgstr ""
 
+#: src/game/wine.rs:66
+msgid "Configure a terminal application first"
+msgstr ""
+
 #: src/gui/add_game.rs:42
 msgid "Configure an installed native or Wine game"
+msgstr ""
+
+#: src/gui/wine_options.rs:112
+msgid "Configure game controllers"
 msgstr ""
 
 #: src/gui/mod.rs:254
@@ -1040,7 +1064,7 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: src/gui/mod.rs:535
+#: src/gui/mod.rs:542
 msgid "Control Panel"
 msgstr ""
 
@@ -1056,7 +1080,7 @@ msgstr ""
 msgid "Controller configuration file"
 msgstr ""
 
-#: src/gui/wine_options.rs:78
+#: src/gui/wine_options.rs:86
 msgid "Conversion may modify the prefix. Switching versions does not undo those changes."
 msgstr ""
 
@@ -1068,11 +1092,15 @@ msgstr ""
 msgid "Could not calculate BIOS checksum"
 msgstr ""
 
+#: src/game/prefix/profile.rs:17
+msgid "Could not link Wine user profiles: {error}\n"
+msgstr ""
+
 #: src/gui/config.rs:91
 msgid "Create a Rubbris game data directory"
 msgstr ""
 
-#: src/gui/mod.rs:453
+#: src/gui/mod.rs:458
 msgid "Creating game data directory…"
 msgstr ""
 
@@ -1120,7 +1148,7 @@ msgstr ""
 msgid "Cylinder"
 msgstr ""
 
-#: src/gui/wine_options.rs:87
+#: src/gui/wine_options.rs:149
 msgid "DLL overrides"
 msgstr ""
 
@@ -1130,6 +1158,14 @@ msgstr ""
 
 #: plugins/retroarch/manifest.json
 msgid "DOS"
+msgstr ""
+
+#: src/gui/wine_options.rs:133
+msgid "DPI"
+msgstr ""
+
+#: src/gui/wine_options.rs:109
+msgid "DPI scaling"
 msgstr ""
 
 #: plugins/retroarch/manifest.json
@@ -1144,11 +1180,11 @@ msgstr ""
 msgid "Database"
 msgstr ""
 
-#: src/gui/mod.rs:571
+#: src/gui/mod.rs:582
 msgid "Database and configuration directories must use absolute paths"
 msgstr ""
 
-#: src/gui/wine_options.rs:72
+#: src/gui/wine_options.rs:80
 msgid "Default (initialize, then launch)"
 msgstr ""
 
@@ -1164,7 +1200,7 @@ msgstr ""
 msgid "Delete category"
 msgstr ""
 
-#: src/gui/mod.rs:465
+#: src/gui/mod.rs:470
 msgid "Delete data and record?"
 msgstr ""
 
@@ -1216,7 +1252,7 @@ msgstr ""
 msgid "Disable library runtime"
 msgstr ""
 
-#: plugins/odyssey/manifest.json src/gui/wine_options.rs:37
+#: plugins/odyssey/manifest.json src/gui/wine_options.rs:120 src/gui/wine_options.rs:45
 msgid "Disabled"
 msgstr ""
 
@@ -1268,7 +1304,7 @@ msgstr ""
 msgid "Download complete"
 msgstr ""
 
-#: src/runtime/mod.rs:132
+#: src/runtime/mod.rs:232
 msgid "Download did not complete"
 msgstr ""
 
@@ -1276,7 +1312,7 @@ msgstr ""
 msgid "Download exceeds the 8 GiB limit"
 msgstr ""
 
-#: src/runtime/mod.rs:127
+#: src/runtime/mod.rs:227
 msgid "Download failed; retrying ({attempt}/3): {error}\n"
 msgstr ""
 
@@ -1288,7 +1324,7 @@ msgstr ""
 msgid "Download tools or configure this game’s emulator profile"
 msgstr ""
 
-#: src/gui/mod.rs:591
+#: src/gui/mod.rs:605
 msgid "Downloading and installing component…"
 msgstr ""
 
@@ -1308,11 +1344,11 @@ msgstr ""
 msgid "Duplicate VDF key"
 msgstr ""
 
-#: src/gui/wine_options.rs:90
+#: src/gui/wine_options.rs:155
 msgid "EAC"
 msgstr ""
 
-#: src/game/script.rs:65
+#: src/game/script.rs:80
 msgid "Each files entry must be a mapping"
 msgstr ""
 
@@ -1392,7 +1428,7 @@ msgstr ""
 msgid "Enable only this display (off / primary / display name)"
 msgstr ""
 
-#: src/gui/wine_options.rs:37
+#: src/gui/wine_options.rs:120 src/gui/wine_options.rs:45
 msgid "Enabled"
 msgstr ""
 
@@ -1412,15 +1448,15 @@ msgstr ""
 msgid "Enter a valid installed Vita application title ID"
 msgstr ""
 
-#: src/gui/mod.rs:590
+#: src/gui/mod.rs:604
 msgid "Enter an absolute path for the component installation root"
 msgstr ""
 
-#: src/game/mod.rs:110
+#: src/game/mod.rs:94
 msgid "Enter one KEY=VALUE environment variable per line"
 msgstr ""
 
-#: src/gui/add_game.rs:84
+#: src/gui/add_game.rs:85
 msgid "Enter the game name, installer and Wine executable"
 msgstr ""
 
@@ -1432,8 +1468,12 @@ msgstr ""
 msgid "Environment variables and DLL overrides must be strings, numbers or booleans"
 msgstr ""
 
-#: src/gui/wine_options.rs:84
+#: src/gui/wine_options.rs:92
 msgid "Esync"
+msgstr ""
+
+#: src/util/wine.rs:104
+msgid "Esync requires a hard open-file limit of at least 524288. Disable Esync or increase the limit."
 msgstr ""
 
 #: plugins/sega/manifest.json
@@ -1464,7 +1504,7 @@ msgstr ""
 msgid "Exit Dolphin with the game"
 msgstr ""
 
-#: src/util/wine.rs:9
+#: src/util/wine.rs:34
 msgid "Explicitly specify a Wine prefix"
 msgstr ""
 
@@ -1472,11 +1512,11 @@ msgstr ""
 msgid "Extended Kickstart ROM"
 msgstr ""
 
-#: src/game/script.rs:174 src/game/script.rs:182 src/game/script.rs:196
+#: src/game/script.rs:214 src/game/script.rs:222 src/game/script.rs:236
 msgid "Extracted link escapes the managed directory"
 msgstr ""
 
-#: src/game/script.rs:190
+#: src/game/script.rs:230
 msgid "Extracted link is cyclic or exceeds the depth limit"
 msgstr ""
 
@@ -1484,7 +1524,7 @@ msgstr ""
 msgid "Extracting component"
 msgstr ""
 
-#: src/game/script.rs:161
+#: src/game/script.rs:201
 msgid "Extraction destination already exists: {path}"
 msgstr ""
 
@@ -1504,7 +1544,7 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: src/storage/components.rs:60
+#: src/storage/components.rs:61
 msgid "Failed to finalize installation: {error}"
 msgstr ""
 
@@ -1512,7 +1552,7 @@ msgstr ""
 msgid "Failed to move game data to Trash; the library record was preserved"
 msgstr ""
 
-#: src/storage/discovery.rs:103 src/storage/discovery.rs:98
+#: src/storage/discovery.rs:204 src/storage/discovery.rs:209
 msgid "Failed to read Steam library directories: {error}\n"
 msgstr ""
 
@@ -1552,11 +1592,11 @@ msgstr ""
 msgid "Fetch Available Versions"
 msgstr ""
 
-#: src/gui/mod.rs:589
+#: src/gui/mod.rs:603
 msgid "Fetch and select a component version first"
 msgstr ""
 
-#: src/gui/mod.rs:582
+#: src/gui/mod.rs:596
 msgid "Fetching component catalog…"
 msgstr ""
 
@@ -1612,7 +1652,7 @@ msgstr ""
 msgid "Force mouse grab"
 msgstr ""
 
-#: src/game/mod.rs:123
+#: src/game/mod.rs:107
 msgid "Found {count} local Wine, Proton or UMU launchers"
 msgstr ""
 
@@ -1628,8 +1668,12 @@ msgstr ""
 msgid "French"
 msgstr ""
 
-#: src/gui/wine_options.rs:84
+#: src/gui/wine_options.rs:92
 msgid "Fsync"
+msgstr ""
+
+#: src/util/wine.rs:106
+msgid "Fsync is unavailable on this kernel. Disable Fsync for this game."
 msgstr ""
 
 #: plugins/sony/manifest.json
@@ -1650,6 +1694,10 @@ msgstr ""
 
 #: src/gui/components.rs:27
 msgid "GE-Proton"
+msgstr ""
+
+#: src/gui/wine_options.rs:180
+msgid "GE-Proton (Latest)"
 msgstr ""
 
 #: src/gui/execution_options.rs:32
@@ -1696,7 +1744,7 @@ msgstr ""
 msgid "Game cards"
 msgstr ""
 
-#: src/gui/mod.rs:446
+#: src/gui/mod.rs:451
 msgid "Game configuration"
 msgstr ""
 
@@ -1720,7 +1768,7 @@ msgstr ""
 msgid "Game engine"
 msgstr ""
 
-#: src/game/mod.rs:78
+#: src/game/mod.rs:72
 msgid "Game executable must be a valid absolute file path"
 msgstr ""
 
@@ -1748,7 +1796,7 @@ msgstr ""
 msgid "Game information"
 msgstr ""
 
-#: src/gui/running.rs:49
+#: src/gui/running.rs:61
 msgid "Game is running"
 msgstr ""
 
@@ -1760,7 +1808,7 @@ msgstr ""
 msgid "Game name is empty"
 msgstr ""
 
-#: src/gui/mod.rs:500
+#: src/gui/mod.rs:505
 msgid "Game removed from library; waiting for autosave"
 msgstr ""
 
@@ -1868,6 +1916,14 @@ msgstr ""
 msgid "Graphics card"
 msgstr ""
 
+#: src/gui/wine_options.rs:135
+msgid "Graphics components"
+msgstr ""
+
+#: src/gui/wine_options.rs:105
+msgid "Graphics driver"
+msgstr ""
+
 #: plugins/commodore/manifest.json
 msgid "Graphics renderer"
 msgstr ""
@@ -1948,7 +2004,7 @@ msgstr ""
 msgid "Imported {count} games"
 msgstr ""
 
-#: plugins/steam/library.rs:23 src/storage/discovery.rs:45
+#: plugins/steam/library.rs:23 src/storage/discovery.rs:48
 msgid "Incomplete VDF escape sequence"
 msgstr ""
 
@@ -1956,7 +2012,7 @@ msgstr ""
 msgid "Incomplete quote or escape sequence in arguments"
 msgstr ""
 
-#: src/gui/wine_options.rs:37
+#: src/gui/wine_options.rs:45
 msgid "Inherit / Default"
 msgstr ""
 
@@ -1972,8 +2028,16 @@ msgstr ""
 msgid "Initialize the plugin before calling methods"
 msgstr ""
 
+#: src/game/prefix.rs:32
+msgid "Initializing Wine prefix: {path}\n"
+msgstr ""
+
 #: src/gui/components.rs:35 src/gui/plugin_resources.rs:66
 msgid "Install Selected Version"
+msgstr ""
+
+#: src/util/wine/proton.rs:99
+msgid "Install UMU Launcher or select the umu-run executable"
 msgstr ""
 
 #: src/gui/add_game.rs:66
@@ -2036,11 +2100,11 @@ msgstr ""
 msgid "Installation unavailable"
 msgstr ""
 
-#: src/gui/wine_options.rs:89
+#: src/gui/wine_options.rs:154
 msgid "Installed BattlEye runtime directory (optional)"
 msgstr ""
 
-#: src/gui/wine_options.rs:89
+#: src/gui/wine_options.rs:154
 msgid "Installed EAC runtime directory (optional)"
 msgstr ""
 
@@ -2052,7 +2116,11 @@ msgstr ""
 msgid "Installed application title ID"
 msgstr ""
 
-#: src/runtime/mod.rs:99
+#: src/gui/components.rs:34
+msgid "Installed components apply to the game selected when installation starts. Configure DLL deployment in the game’s Wine settings."
+msgstr ""
+
+#: src/runtime/mod.rs:199
 msgid "Installed {name} {version}: {destination}"
 msgstr ""
 
@@ -2064,7 +2132,7 @@ msgstr ""
 msgid "Installer finished; select the game executable to finish adding the game"
 msgstr ""
 
-#: src/gui/mod.rs:430
+#: src/gui/mod.rs:435
 msgid "Installing from Lutris script…"
 msgstr ""
 
@@ -2092,7 +2160,7 @@ msgstr ""
 msgid "Invalid Atari option: {key}"
 msgstr ""
 
-#: src/util/wine.rs:34
+#: src/util/wine.rs:142
 msgid "Invalid DLL overrides format"
 msgstr ""
 
@@ -2100,7 +2168,7 @@ msgstr ""
 msgid "Invalid Gamescope window mode"
 msgstr ""
 
-#: src/plugin_sdk/catalog.rs:59 src/runtime/mod.rs:69
+#: src/plugin_sdk/catalog.rs:59 src/runtime/mod.rs:144
 msgid "Invalid GitHub release catalog format"
 msgstr ""
 
@@ -2116,7 +2184,11 @@ msgstr ""
 msgid "Invalid Lutris runner catalog"
 msgstr ""
 
-#: src/runtime/mod.rs:47
+#: src/runtime/mod.rs:123
+msgid "Invalid Lutris runner catalog format"
+msgstr ""
+
+#: src/runtime/mod.rs:108
 msgid "Invalid Lutris runtime catalog format"
 msgstr ""
 
@@ -2144,7 +2216,7 @@ msgstr ""
 msgid "Invalid Nintendo platform"
 msgstr ""
 
-#: src/util/wine.rs:74
+#: src/util/wine/proton.rs:109
 msgid "Invalid Proton verb"
 msgstr ""
 
@@ -2176,7 +2248,19 @@ msgstr ""
 msgid "Invalid Steam App ID"
 msgstr ""
 
-#: src/runtime/mod.rs:20
+#: src/runtime/mod.rs:243
+msgid "Invalid UMU game database"
+msgstr ""
+
+#: src/game/prefix/dll.rs:47 src/game/prefix/dll.rs:63
+msgid "Invalid Wine DLL backup"
+msgstr ""
+
+#: src/game/prefix/registry.rs:31
+msgid "Invalid Wine registry setting: {key}"
+msgstr ""
+
+#: src/runtime/mod.rs:36
 msgid "Invalid Wine version name"
 msgstr ""
 
@@ -2184,7 +2268,7 @@ msgstr ""
 msgid "Invalid action ID"
 msgstr ""
 
-#: src/game/script.rs:108
+#: src/game/script.rs:123
 msgid "Invalid archive name"
 msgstr ""
 
@@ -2200,11 +2284,11 @@ msgstr ""
 msgid "Invalid component name or version"
 msgstr ""
 
-#: src/process/mod.rs:31
+#: src/process/mod.rs:91
 msgid "Invalid configuration path encoding"
 msgstr ""
 
-#: src/game/script.rs:94
+#: src/game/script.rs:109
 msgid "Invalid destination path encoding"
 msgstr ""
 
@@ -2236,11 +2320,11 @@ msgstr ""
 msgid "Invalid environment variable name"
 msgstr ""
 
-#: src/game/mod.rs:111
+#: src/game/mod.rs:95
 msgid "Invalid environment variable name or value"
 msgstr ""
 
-#: src/game/mod.rs:72
+#: src/game/mod.rs:56
 msgid "Invalid environment variable: {key}"
 msgstr ""
 
@@ -2312,7 +2396,7 @@ msgstr ""
 msgid "Invalid quoted emulator arguments"
 msgstr ""
 
-#: src/game/script.rs:67 src/plugin/resources.rs:27
+#: src/game/script.rs:82 src/plugin/resources.rs:27
 msgid "Invalid resource identifier"
 msgstr ""
 
@@ -2320,11 +2404,11 @@ msgstr ""
 msgid "Invalid resource installation record"
 msgstr ""
 
-#: src/storage/mod.rs:108
+#: src/storage/mod.rs:157
 msgid "Invalid runner or configpath"
 msgstr ""
 
-#: src/game/script.rs:87
+#: src/game/script.rs:102
 msgid "Invalid step"
 msgstr ""
 
@@ -2376,6 +2460,10 @@ msgstr ""
 msgid "Joystick 1"
 msgstr ""
 
+#: src/gui/wine_options.rs:116
+msgid "Keep existing"
+msgstr ""
+
 #: src/gui/config.rs:89
 msgid "Keep game files and platform installation records"
 msgstr ""
@@ -2396,7 +2484,7 @@ msgstr ""
 msgid "Language, Audio and Input"
 msgstr ""
 
-#: src/gui/wine_options.rs:84
+#: src/gui/wine_options.rs:92
 msgid "Large address awareness"
 msgstr ""
 
@@ -2404,7 +2492,7 @@ msgstr ""
 msgid "Launch Game"
 msgstr ""
 
-#: src/gui/wine_options.rs:66
+#: src/gui/wine_options.rs:74
 msgid "Launch Mode"
 msgstr ""
 
@@ -2416,7 +2504,7 @@ msgstr ""
 msgid "Launch arguments"
 msgstr ""
 
-#: src/process/mod.rs:54
+#: src/process/mod.rs:115
 msgid "Launch failed: {error}"
 msgstr ""
 
@@ -2424,20 +2512,24 @@ msgstr ""
 msgid "Launch request sent to {name}"
 msgstr ""
 
-#: src/storage/mod.rs:180
-msgid "Launch uses existing prefix components without automatically installing DXVK/VKD3D DLLs or changing the registry; UMU/Proton requires its corresponding mode and runtime configuration."
-msgstr ""
-
 #: plugins/sony/manifest.json
 msgid "Launcher default"
 msgstr ""
 
-#: src/game/mod.rs:17
+#: src/game/mod.rs:19
 msgid "Launching: {program} {arguments}\n"
 msgstr ""
 
 #: plugins/steam/manifest.json
 msgid "Leave blank to detect automatically, or specify a Steam root directory containing steamapps"
+msgstr ""
+
+#: src/gui/wine_options.rs:78
+msgid "Leave blank to detect the UMU game ID"
+msgstr ""
+
+#: src/gui/wine_options.rs:77
+msgid "Leave blank to find UMU automatically"
 msgstr ""
 
 #: src/gui/enhancements.rs:62
@@ -2454,14 +2546,6 @@ msgstr ""
 
 #: plugins/arcade/manifest.json plugins/atari/manifest.json plugins/commodore/manifest.json plugins/intellivision/manifest.json plugins/mednafen/manifest.json plugins/msx/manifest.json plugins/nintendo/manifest.json plugins/odyssey/manifest.json plugins/pico8/manifest.json plugins/retroarch/manifest.json plugins/sega/manifest.json plugins/sony/manifest.json plugins/xbox/manifest.json
 msgid "Leave blank to use the selected installation or search PATH"
-msgstr ""
-
-#: src/gui/wine_options.rs:70
-msgid "Leave blank to use umu-default"
-msgstr ""
-
-#: src/gui/wine_options.rs:69
-msgid "Leave blank to use umu-run from PATH"
 msgstr ""
 
 #: src/gui/library.rs:246 src/gui/preferences.rs:52 src/gui/preferences.rs:70
@@ -3572,6 +3656,10 @@ msgstr ""
 msgid "Limit CPU count"
 msgstr ""
 
+#: src/gui/wine_options.rs:111
+msgid "Link desktop folders"
+msgstr ""
+
 #: src/storage/archive.rs:94
 msgid "Link has no parent directory"
 msgstr ""
@@ -3588,11 +3676,11 @@ msgstr ""
 msgid "Load configuration file"
 msgstr ""
 
-#: src/game/mod.rs:54
+#: src/game/mod.rs:42
 msgid "Loaded {count} installed games; select an entry to load its configuration"
 msgstr ""
 
-#: src/storage/mod.rs:203
+#: src/storage/mod.rs:232
 msgid "Loading cancelled"
 msgstr ""
 
@@ -3604,7 +3692,7 @@ msgstr ""
 msgid "Locale (e.g. zh_CN.UTF-8)"
 msgstr ""
 
-#: src/gui/running.rs:39
+#: src/gui/running.rs:51
 msgid "Log · {name}"
 msgstr ""
 
@@ -3628,11 +3716,11 @@ msgstr ""
 msgid "Lutris Script Installation"
 msgstr ""
 
-#: src/runtime/mod.rs:12
-msgid "Lutris did not specify a Wine version; select one in the Wine executable field to avoid implicitly switching the prefix"
+#: src/gui/components.rs:27
+msgid "Lutris Wine runners"
 msgstr ""
 
-#: src/storage/discovery.rs:129
+#: src/storage/discovery.rs:310
 msgid "Lutris runners"
 msgstr ""
 
@@ -3740,7 +3828,7 @@ msgstr ""
 msgid "MangoHud configuration contains invalid characters"
 msgstr ""
 
-#: src/gui/wine_options.rs:109 src/gui/wine_options.rs:59
+#: src/gui/wine_options.rs:179 src/gui/wine_options.rs:67
 msgid "Manual path / Current configuration"
 msgstr ""
 
@@ -3796,23 +3884,27 @@ msgstr ""
 msgid "Missing URL"
 msgstr ""
 
-#: plugins/steam/library.rs:41 src/storage/discovery.rs:68
+#: plugins/steam/library.rs:41 src/storage/discovery.rs:71
 msgid "Missing VDF key"
 msgstr ""
 
-#: plugins/steam/library.rs:42 plugins/steam/library.rs:44 src/storage/discovery.rs:69 src/storage/discovery.rs:72
+#: plugins/steam/library.rs:42 plugins/steam/library.rs:44 src/storage/discovery.rs:72 src/storage/discovery.rs:75
 msgid "Missing VDF value"
+msgstr ""
+
+#: src/game/prefix.rs:74
+msgid "Missing Wine prefix"
 msgstr ""
 
 #: src/plugin/mod.rs:298
 msgid "Missing cache directory"
 msgstr ""
 
-#: plugins/steam/library.rs:47 src/storage/discovery.rs:78
+#: plugins/steam/library.rs:47 src/storage/discovery.rs:81
 msgid "Missing closing brace in VDF"
 msgstr ""
 
-#: src/runtime/mod.rs:15
+#: src/runtime/mod.rs:25
 msgid "Missing custom_wine_path"
 msgstr ""
 
@@ -3840,8 +3932,12 @@ msgstr ""
 msgid "Missing provider"
 msgstr ""
 
-#: src/game/script.rs:75
+#: src/game/script.rs:90
 msgid "Missing script directory"
+msgstr ""
+
+#: src/game/prefix/dll.rs:137
+msgid "Missing {component} installation, keeping the existing prefix DLLs.\n"
 msgstr ""
 
 #: src/gui/execution_options.rs:38
@@ -3850,6 +3946,10 @@ msgstr ""
 
 #: plugins/retroarch/manifest.json
 msgid "Moonlight"
+msgstr ""
+
+#: src/gui/wine_options.rs:107
+msgid "Mouse warp override"
 msgstr ""
 
 #: src/gui/library.rs:87
@@ -3864,11 +3964,11 @@ msgstr ""
 msgid "Move only data directories created by Rubbris to Trash"
 msgstr ""
 
-#: src/gui/mod.rs:465
+#: src/gui/mod.rs:470
 msgid "Move the data directory for “{name}” to Trash and delete its record:\n{directory}\nGame files, the prefix, and saves in this directory will all be moved."
 msgstr ""
 
-#: src/gui/mod.rs:466
+#: src/gui/mod.rs:471
 msgid "Move to Trash and delete record"
 msgstr ""
 
@@ -4036,7 +4136,7 @@ msgstr ""
 msgid "No resource selected"
 msgstr ""
 
-#: src/gui/mod.rs:725
+#: src/gui/mod.rs:740
 msgid "No upstream checksum"
 msgstr ""
 
@@ -4056,7 +4156,7 @@ msgstr ""
 msgid "Not played yet"
 msgstr ""
 
-#: src/game/mod.rs:16
+#: src/game/mod.rs:18
 msgid "Note: {note}\n"
 msgstr ""
 
@@ -4096,7 +4196,7 @@ msgstr ""
 msgid "Odyssey 2 / Videopac games"
 msgstr ""
 
-#: src/gui/wine_options.rs:87
+#: src/gui/wine_options.rs:149
 msgid "One DLL=load-order per line, e.g. d3d11=n,b."
 msgstr ""
 
@@ -4152,8 +4252,12 @@ msgstr ""
 msgid "Optional WIDTHxHEIGHT"
 msgstr ""
 
-#: src/gui/wine_options.rs:82
+#: src/gui/wine_options.rs:90
 msgid "Optional WINEDEBUG value, e.g. -all, +all or +seh"
+msgstr ""
+
+#: src/gui/wine_options.rs:95
+msgid "Optional client executable"
 msgstr ""
 
 #: plugins/atari/manifest.json
@@ -4164,7 +4268,7 @@ msgstr ""
 msgid "Optional: a shared-library directory or a directory containing lib / lib64"
 msgstr ""
 
-#: src/gui/wine_options.rs:70
+#: src/gui/wine_options.rs:78
 msgid "Optional: steam, etc."
 msgstr ""
 
@@ -4270,10 +4374,6 @@ msgstr ""
 
 #: plugins/retroarch/manifest.json
 msgid "PLUS/4"
-msgstr ""
-
-#: src/util/wine.rs:69
-msgid "PROTONPATH must be an absolute Proton directory path or the GE-Proton automatic selector"
 msgstr ""
 
 #: plugins/retroarch/manifest.json
@@ -4420,12 +4520,24 @@ msgstr ""
 msgid "Prefix architecture"
 msgstr ""
 
+#: src/game/prefix.rs:56
+msgid "Prefix initialization did not create the registry in {path}"
+msgstr ""
+
 #: src/gui/execution_options.rs:32
 msgid "Preloaded libraries (LD_PRELOAD)"
 msgstr ""
 
 #: plugins/commodore/manifest.json
 msgid "Preserve aspect ratio"
+msgstr ""
+
+#: src/game/prefix/profile.rs:61
+msgid "Preserving Wine folder {path}: {error}\n"
+msgstr ""
+
+#: src/game/prefix/dll.rs:164
+msgid "Preserving existing DLL: {path}\n"
 msgstr ""
 
 #: plugins/arcade/manifest.json
@@ -4436,27 +4548,27 @@ msgstr ""
 msgid "Process Management"
 msgstr ""
 
-#: src/process/mod.rs:86
+#: src/process/mod.rs:149
 msgid "Process exited abnormally: {status}"
 msgstr ""
 
-#: src/process/mod.rs:85
+#: src/process/mod.rs:148
 msgid "Process group exited: {status}"
 msgstr ""
 
-#: src/process/mod.rs:66
+#: src/process/mod.rs:128
 msgid "Process group stopped"
 msgstr ""
 
-#: src/gui/wine_options.rs:85
+#: src/gui/wine_options.rs:94
 msgid "Proton HDR"
 msgstr ""
 
-#: src/util/wine.rs:51
-msgid "Proton Wayland/HDR options require UMU mode"
+#: src/util/wine.rs:220
+msgid "Proton HDR requires UMU mode"
 msgstr ""
 
-#: src/gui/wine_options.rs:74
+#: src/gui/wine_options.rs:82
 msgid "Proton and UMU"
 msgstr ""
 
@@ -4464,31 +4576,31 @@ msgstr ""
 msgid "Proton archive is missing the proton file"
 msgstr ""
 
-#: src/gui/wine_options.rs:68
-msgid "Proton directory or GE-Proton automatic selector"
+#: src/util/wine/proton.rs:46
+msgid "Proton build {version} was not found. Select its installation directory."
 msgstr ""
 
 #: plugins/xbox/manifest.json
 msgid "Proton directory or GE-Proton selector"
 msgstr ""
 
-#: src/gui/wine_options.rs:75
-msgid "Proton installation directory"
+#: src/gui/wine_options.rs:83
+msgid "Proton directory or version"
 msgstr ""
 
-#: src/gui/wine_options.rs:77
-msgid "Proton launch method"
+#: src/gui/wine_options.rs:76
+msgid "Proton directory, installed version or GE-Proton"
 msgstr ""
 
 #: src/gui/wine_options.rs:85
-msgid "Proton native Wayland"
+msgid "Proton launch method"
 msgstr ""
 
 #: plugins/xbox/manifest.json
 msgid "Proton via UMU"
 msgstr ""
 
-#: src/util/wine.rs:21
+#: src/util/wine.rs:59
 msgid "Proton/UMU does not support win32 prefixes"
 msgstr ""
 
@@ -4588,7 +4700,7 @@ msgstr ""
 msgid "Read the local game library"
 msgstr ""
 
-#: src/gui/mod.rs:572
+#: src/gui/mod.rs:583
 msgid "Reading Lutris library…"
 msgstr ""
 
@@ -4608,7 +4720,7 @@ msgstr ""
 msgid "Region"
 msgstr ""
 
-#: src/gui/mod.rs:535
+#: src/gui/mod.rs:542
 msgid "Registry Editor"
 msgstr ""
 
@@ -4620,7 +4732,7 @@ msgstr ""
 msgid "Reicast disc image paths cannot contain commas or line breaks"
 msgstr ""
 
-#: src/gui/mod.rs:487
+#: src/gui/mod.rs:492
 msgid "Remove"
 msgstr ""
 
@@ -4648,11 +4760,11 @@ msgstr ""
 msgid "Remove from Favorites"
 msgstr ""
 
-#: src/gui/mod.rs:485
+#: src/gui/mod.rs:490
 msgid "Remove from library?"
 msgstr ""
 
-#: src/gui/mod.rs:485
+#: src/gui/mod.rs:490
 msgid "Remove the Rubbris record for “{name}”, keeping game files and platform installation records. Import the game again to add it back."
 msgstr ""
 
@@ -4716,7 +4828,7 @@ msgstr ""
 msgid "Resource executable escapes its installation"
 msgstr ""
 
-#: src/game/script.rs:68
+#: src/game/script.rs:83
 msgid "Resource is missing a URL"
 msgstr ""
 
@@ -4728,7 +4840,7 @@ msgstr ""
 msgid "Restore desktop display settings on exit"
 msgstr ""
 
-#: src/runtime/mod.rs:37
+#: src/runtime/mod.rs:98
 msgid "Retrieved {count} component versions"
 msgstr ""
 
@@ -4752,7 +4864,7 @@ msgstr ""
 msgid "Rubbris"
 msgstr ""
 
-#: src/storage/discovery.rs:132 src/storage/discovery.rs:133 src/storage/discovery.rs:134
+#: src/storage/discovery.rs:222 src/storage/discovery.rs:315 src/storage/discovery.rs:316
 msgid "Rubbris components"
 msgstr ""
 
@@ -4796,11 +4908,11 @@ msgstr ""
 msgid "Runner directory"
 msgstr ""
 
-#: src/gui/mod.rs:422
+#: src/gui/mod.rs:424
 msgid "Running Windows installer…"
 msgstr ""
 
-#: src/gui/mod.rs:543
+#: src/gui/mod.rs:553
 msgid "Running Wine tool…"
 msgstr ""
 
@@ -4808,11 +4920,11 @@ msgstr ""
 msgid "Running command: {program} {arguments}\n"
 msgstr ""
 
-#: src/game/script.rs:86
+#: src/game/script.rs:101
 msgid "Running installation script"
 msgstr ""
 
-#: src/gui/mod.rs:277 src/gui/mod.rs:691
+#: src/gui/mod.rs:277 src/gui/mod.rs:706
 msgid "Running plugin task…"
 msgstr ""
 
@@ -4824,11 +4936,11 @@ msgstr ""
 msgid "Runtime directory"
 msgstr ""
 
-#: src/runtime/mod.rs:157
+#: src/runtime/mod.rs:267
 msgid "Runtime directory contains no shared libraries or supported library directories (lib, lib64, usr/lib, etc.)"
 msgstr ""
 
-#: src/runtime/mod.rs:146
+#: src/runtime/mod.rs:256
 msgid "Runtime directory must be a valid absolute path"
 msgstr ""
 
@@ -4864,7 +4976,7 @@ msgstr ""
 msgid "SEGA Visual Memory Unit"
 msgstr ""
 
-#: src/gui/mod.rs:725
+#: src/gui/mod.rs:740
 msgid "SHA-256"
 msgstr ""
 
@@ -4904,11 +5016,11 @@ msgstr ""
 msgid "Scanlines"
 msgstr ""
 
-#: src/storage/discovery.rs:145
+#: src/storage/discovery.rs:337
 msgid "Scanned directory exceeds 10000 entries"
 msgstr ""
 
-#: src/gui/mod.rs:554
+#: src/gui/mod.rs:564
 msgid "Scanning local Wine and Proton installations…"
 msgstr ""
 
@@ -4920,7 +5032,7 @@ msgstr ""
 msgid "Script exceeds the step limit"
 msgstr ""
 
-#: src/process/hooks.rs:32
+#: src/process/hooks.rs:37
 msgid "Script exited abnormally: {status}"
 msgstr ""
 
@@ -4928,7 +5040,7 @@ msgstr ""
 msgid "Script field must be text"
 msgstr ""
 
-#: src/game/script.rs:153
+#: src/game/script.rs:193
 msgid "Script finished; check the game launch configuration"
 msgstr ""
 
@@ -4952,7 +5064,7 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: src/gui/wine_options.rs:64
+#: src/gui/wine_options.rs:72
 msgid "Search Steam libraries, compatibilitytools.d, Lutris runners, Rubbris components and PATH without running discovered executables"
 msgstr ""
 
@@ -5104,7 +5216,7 @@ msgstr ""
 msgid "Select an emulator and a game ROM or image"
 msgstr ""
 
-#: src/gui/wine_options.rs:57
+#: src/gui/wine_options.rs:65
 msgid "Select an installed version or enter an executable path."
 msgstr ""
 
@@ -5148,8 +5260,12 @@ msgstr ""
 msgid "Select the game executable"
 msgstr ""
 
-#: src/util/wine.rs:54
+#: src/util/wine/proton.rs:25
 msgid "Select umu mode in Wine options"
+msgstr ""
+
+#: src/util/wine/proton.rs:102
+msgid "Select umu-run as the UMU executable"
 msgstr ""
 
 #: src/gui/plugin_resources.rs:70
@@ -5196,6 +5312,10 @@ msgstr ""
 msgid "Show Window"
 msgstr ""
 
+#: src/gui/wine_options.rs:110
+msgid "Show crash dialogs"
+msgstr ""
+
 #: src/gui/mod.rs:123
 msgid "Show or Hide Sidebar"
 msgstr ""
@@ -5204,7 +5324,7 @@ msgstr ""
 msgid "Show performance overlay"
 msgstr ""
 
-#: plugins/steam/library.rs:161 src/storage/discovery.rs:100
+#: plugins/steam/library.rs:161 src/storage/discovery.rs:206
 msgid "Skipping Steam library configuration: {error}\n"
 msgstr ""
 
@@ -5216,7 +5336,7 @@ msgstr ""
 msgid "Skipping local Steam playtime: {error}\n"
 msgstr ""
 
-#: src/storage/discovery.rs:141
+#: src/storage/discovery.rs:333
 msgid "Skipping {path}: {error}\n"
 msgstr ""
 
@@ -5280,12 +5400,20 @@ msgstr ""
 msgid "Sound driver"
 msgstr ""
 
-#: plugins/xbox/manifest.json src/gui/wine_options.rs:77
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:85
 msgid "Source store"
 msgstr ""
 
 #: plugins/sega/manifest.json
 msgid "Spanish"
+msgstr ""
+
+#: src/gui/wine_options.rs:271
+msgid "Specify an installed version or an absolute component directory"
+msgstr ""
+
+#: src/gui/wine_options.rs:136
+msgid "Specify an installed version or directory. Proton manages its own DXVK, VKD3D and NVAPI libraries."
 msgstr ""
 
 #: plugins/xbox/manifest.json
@@ -5296,11 +5424,19 @@ msgstr ""
 msgid "Start Installation"
 msgstr ""
 
+#: src/gui/wine_options.rs:96
+msgid "Start client before game"
+msgstr ""
+
 #: plugins/pico8/manifest.json
 msgid "Start in Splore"
 msgstr ""
 
-#: src/gui/running.rs:50
+#: src/game/wine.rs:143
+msgid "Starting Wine client: {path}\n"
+msgstr ""
+
+#: src/gui/running.rs:62
 msgid "Starting: {name}\n"
 msgstr ""
 
@@ -5316,7 +5452,7 @@ msgstr ""
 msgid "Steam configuration exceeds 32 MiB"
 msgstr ""
 
-#: src/storage/discovery.rs:127
+#: src/storage/discovery.rs:215
 msgid "Steam custom tools"
 msgstr ""
 
@@ -5328,15 +5464,15 @@ msgstr ""
 msgid "Steam games"
 msgstr ""
 
-#: src/storage/discovery.rs:128
+#: src/storage/discovery.rs:218 src/storage/discovery.rs:219
 msgid "Steam library"
 msgstr ""
 
-#: src/storage/discovery.rs:99
+#: src/storage/discovery.rs:205
 msgid "Steam library configuration exceeds 2 MiB; skipping\n"
 msgstr ""
 
-#: plugins/steam/library.rs:164 src/storage/discovery.rs:107
+#: plugins/steam/library.rs:164 src/storage/discovery.rs:213
 msgid "Steam library count exceeds 512"
 msgstr ""
 
@@ -5348,7 +5484,7 @@ msgstr ""
 msgid "Steam manifest contains unsupported unquoted content"
 msgstr ""
 
-#: src/game/script.rs:88
+#: src/game/script.rs:103
 msgid "Step {number}: {command}\n"
 msgstr ""
 
@@ -5368,11 +5504,11 @@ msgstr ""
 msgid "Stop running tasks before reordering games"
 msgstr ""
 
-#: src/gui/running.rs:47 src/gui/tasks.rs:111
+#: src/gui/running.rs:59 src/gui/tasks.rs:111
 msgid "Stop task"
 msgstr ""
 
-#: src/gui/mod.rs:638
+#: src/gui/mod.rs:653
 msgid "Stopping current task…"
 msgstr ""
 
@@ -5416,7 +5552,7 @@ msgstr ""
 msgid "Suspend KWin compositor while running"
 msgstr ""
 
-#: src/storage/discovery.rs:121
+#: src/storage/discovery.rs:304
 msgid "System Wine"
 msgstr ""
 
@@ -5432,7 +5568,7 @@ msgstr ""
 msgid "System tray disconnected"
 msgstr ""
 
-#: src/storage/discovery.rs:121
+#: src/storage/discovery.rs:304
 msgid "System {program}"
 msgstr ""
 
@@ -5452,7 +5588,7 @@ msgstr ""
 msgid "Task Log"
 msgstr ""
 
-#: src/gui/mod.rs:535
+#: src/gui/mod.rs:542
 msgid "Task Manager"
 msgstr ""
 
@@ -5492,10 +5628,6 @@ msgstr ""
 msgid "Test for netplay"
 msgstr ""
 
-#: src/util/wine.rs:65
-msgid "The Proton directory is missing the proton launcher"
-msgstr ""
-
 #: src/game/enhancements.rs:87
 msgid "The custom MangoApp executable must be named mangoapp"
 msgstr ""
@@ -5508,23 +5640,23 @@ msgstr ""
 msgid "The enabled plugin does not support this game type: {kind}"
 msgstr ""
 
-#: src/game/script.rs:120
+#: src/game/script.rs:135
 msgid "The execute command is empty"
 msgstr ""
 
-#: src/game/script.rs:126
+#: src/game/script.rs:141
 msgid "The execute command only supports successful exit code 0"
 msgstr ""
 
-#: src/game/script.rs:127
+#: src/game/script.rs:142
 msgid "The execute terminal option is unsupported"
 msgstr ""
 
-#: src/game/script.rs:103
+#: src/game/script.rs:118
 msgid "The extract command is missing file/src"
 msgstr ""
 
-#: src/game/script.rs:102
+#: src/game/script.rs:117
 msgid "The extract nested option is unsupported"
 msgstr ""
 
@@ -5536,11 +5668,23 @@ msgstr ""
 msgid "The mangoapp executable has no parent directory"
 msgstr ""
 
-#: src/util/wine.rs:20
+#: src/game/prefix.rs:27
+msgid "The prefix filesystem must support symbolic links: {error}"
+msgstr ""
+
+#: src/game/prefix.rs:23
+msgid "The prefix must be a directory you own with read, write and search permissions"
+msgstr ""
+
+#: src/game/prefix/registry.rs:18
+msgid "The selected Wine build has no Wayland driver. Keeping the existing graphics driver.\n"
+msgstr ""
+
+#: src/util/wine.rs:55
 msgid "The selected architecture does not match the existing prefix"
 msgstr ""
 
-#: src/game/script.rs:93
+#: src/game/script.rs:108
 msgid "The source file has no name"
 msgstr ""
 
@@ -5552,15 +5696,11 @@ msgstr ""
 msgid "This emulator uses in-game menus or configuration files; configure it while the game is running"
 msgstr ""
 
-#: src/runtime/mod.rs:8
-msgid "This entry uses Proton/UMU; version 0.2.0 supports standard Wine. Select a compatible Wine executable and prefix manually"
-msgstr ""
-
-#: src/gui/running.rs:30
+#: src/gui/running.rs:43
 msgid "This game is already running"
 msgstr ""
 
-#: src/gui/mod.rs:636
+#: src/gui/mod.rs:651
 msgid "This game is no longer in the library"
 msgstr ""
 
@@ -5568,7 +5708,7 @@ msgstr ""
 msgid "This plugin does not provide an emulator configuration window"
 msgstr ""
 
-#: src/util/wine.rs:59
+#: src/util/wine/proton.rs:96
 msgid "This prefix may belong to standard Wine. Use a new prefix or explicitly set allow_prefix_conversion=true to allow Proton conversion"
 msgstr ""
 
@@ -5576,7 +5716,7 @@ msgstr ""
 msgid "This terminal launches through a background service and cannot be reliably monitored; use xterm, foot, kitty or konsole --separate"
 msgstr ""
 
-#: src/plugin/resources.rs:157 src/runtime/mod.rs:109
+#: src/plugin/resources.rs:157 src/runtime/mod.rs:209
 msgid "This version is installed; skipping download\n"
 msgstr ""
 
@@ -5592,7 +5732,7 @@ msgstr ""
 msgid "Too many UI controls"
 msgstr ""
 
-#: plugins/steam/library.rs:31 src/storage/discovery.rs:59
+#: plugins/steam/library.rs:31 src/storage/discovery.rs:62
 msgid "Too many VDF entries"
 msgstr ""
 
@@ -5624,27 +5764,27 @@ msgstr ""
 msgid "UMU Launcher"
 msgstr ""
 
-#: plugins/xbox/manifest.json src/gui/wine_options.rs:76
+#: src/storage/components.rs:50
+msgid "UMU archive is missing umu-run"
+msgstr ""
+
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:84
 msgid "UMU executable"
 msgstr ""
 
-#: plugins/xbox/manifest.json src/gui/wine_options.rs:77
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:85
 msgid "UMU game ID"
-msgstr ""
-
-#: src/game/script.rs:136
-msgid "UMU initializes Proton prefixes on first launch; standalone create_prefix steps are unsupported"
-msgstr ""
-
-#: src/game/mod.rs:36
-msgid "UMU selected for this Proton entry; specify its Proton installation directory to avoid silently switching to the latest version"
 msgstr ""
 
 #: plugins/sega/manifest.json
 msgid "USA"
 msgstr ""
 
-#: src/storage/mod.rs:179
+#: src/game/prefix/dll.rs:162
+msgid "Unable to configure {path}: {error}"
+msgstr ""
+
+#: src/storage/mod.rs:214
 msgid "Unapplied system options: {options}"
 msgstr ""
 
@@ -5660,15 +5800,19 @@ msgstr ""
 msgid "Unexpected RPC response ID"
 msgstr ""
 
-#: plugins/steam/library.rs:40 src/storage/discovery.rs:67
+#: plugins/steam/library.rs:40 src/storage/discovery.rs:70
 msgid "Unexpected closing brace in VDF"
 msgstr ""
 
-#: src/game/wine.rs:9
+#: src/game/prefix/dll.rs:69
+msgid "Unexpected file in DLL backup directory"
+msgstr ""
+
+#: src/game/wine.rs:109
 msgid "Unknown Wine tool"
 msgstr ""
 
-#: src/runtime/mod.rs:66
+#: src/runtime/mod.rs:140
 msgid "Unknown component source"
 msgstr ""
 
@@ -5680,7 +5824,15 @@ msgstr ""
 msgid "Unregistered plugin game type"
 msgstr ""
 
-#: src/gui/wine_options.rs:81
+#: src/game/prefix/dll.rs:39
+msgid "Unsafe DLL backup directory"
+msgstr ""
+
+#: src/gui/wine_options.rs:101
+msgid "Unset options leave the prefix unchanged. Select Auto to restore the default driver."
+msgstr ""
+
+#: src/gui/wine_options.rs:89
 msgid "Unspecified options use runner defaults."
 msgstr ""
 
@@ -5700,7 +5852,7 @@ msgstr ""
 msgid "Unsupported emulator package format"
 msgstr ""
 
-#: src/game/script.rs:108
+#: src/game/script.rs:123
 msgid "Unsupported extract format: {other}"
 msgstr ""
 
@@ -5716,15 +5868,11 @@ msgstr ""
 msgid "Unsupported plugin protocol"
 msgstr ""
 
-#: src/game/mod.rs:100
-msgid "Unsupported runner: {other}"
-msgstr ""
-
-#: src/game/mod.rs:62
+#: src/game/mod.rs:66
 msgid "Unsupported runner: {runner}; select a native application or standard Wine"
 msgstr ""
 
-#: src/storage/mod.rs:103
+#: src/storage/mod.rs:152
 msgid "Unsupported runner: {runner}; this entry requires a native application or standard Wine configuration"
 msgstr ""
 
@@ -5740,11 +5888,11 @@ msgstr ""
 msgid "Unsupported session lifecycle"
 msgstr ""
 
-#: plugins/steam/library.rs:27 src/storage/discovery.rs:50
+#: plugins/steam/library.rs:27 src/storage/discovery.rs:53
 msgid "Unterminated VDF quote"
 msgstr ""
 
-#: src/runtime/mod.rs:114
+#: src/runtime/mod.rs:214
 msgid "Upstream provides no SHA-256; downloading over HTTPS and recording the local digest\n"
 msgstr ""
 
@@ -5768,12 +5916,16 @@ msgstr ""
 msgid "Use an Installation Script"
 msgstr ""
 
-#: src/gui/wine_options.rs:88
+#: src/gui/wine_options.rs:150
 msgid "Use installed runtime directories."
 msgstr ""
 
 #: plugins/commodore/manifest.json
 msgid "Use joysticks"
+msgstr ""
+
+#: src/gui/wine_options.rs:98
+msgid "Use system Winetricks"
 msgstr ""
 
 #: src/gui/add_game.rs:67
@@ -5788,7 +5940,7 @@ msgstr ""
 msgid "Uzebox"
 msgstr ""
 
-#: plugins/steam/library.rs:35 src/storage/discovery.rs:63
+#: plugins/steam/library.rs:35 src/storage/discovery.rs:66
 msgid "VDF nesting exceeds the depth limit"
 msgstr ""
 
@@ -5810,6 +5962,10 @@ msgstr ""
 
 #: src/gui/components.rs:31 src/gui/plugin_resources.rs:62
 msgid "Version"
+msgstr ""
+
+#: src/gui/wine_options.rs:145
+msgid "Version or directory"
 msgstr ""
 
 #: plugins/sega/manifest.json
@@ -5844,7 +6000,7 @@ msgstr ""
 msgid "View Tasks"
 msgstr ""
 
-#: src/gui/running.rs:45
+#: src/gui/running.rs:57
 msgid "View logs"
 msgstr ""
 
@@ -5854,6 +6010,14 @@ msgstr ""
 
 #: plugins/retroarch/manifest.json
 msgid "Virtual Boy"
+msgstr ""
+
+#: src/gui/wine_options.rs:108
+msgid "Virtual desktop"
+msgstr ""
+
+#: src/gui/wine_options.rs:132
+msgid "Virtual desktop size"
 msgstr ""
 
 #: plugins/sony/manifest.json
@@ -5876,11 +6040,11 @@ msgstr ""
 msgid "Wait for pre-launch command"
 msgstr ""
 
-#: src/gui/mod.rs:508
+#: src/gui/mod.rs:513
 msgid "Wait for the current task to finish"
 msgstr ""
 
-#: src/gui/mod.rs:631
+#: src/gui/mod.rs:645
 msgid "Wait for the resource removal to finish before launching a game"
 msgstr ""
 
@@ -5908,7 +6072,11 @@ msgstr ""
 msgid "Wine"
 msgstr ""
 
-#: src/gui/wine_options.rs:84
+#: src/game/prefix/registry.rs:62
+msgid "Wine DPI must be a positive integer"
+msgstr ""
+
+#: src/gui/wine_options.rs:92
 msgid "Wine FSR"
 msgstr ""
 
@@ -5920,7 +6088,7 @@ msgstr ""
 msgid "Wine Tools"
 msgstr ""
 
-#: src/util/wine.rs:18
+#: src/util/wine.rs:61
 msgid "Wine architecture must be auto, win32 or win64"
 msgstr ""
 
@@ -5928,19 +6096,23 @@ msgstr ""
 msgid "Wine archive is missing bin/wine"
 msgstr ""
 
-#: src/gui/mod.rs:535
+#: src/game/wine.rs:134
+msgid "Wine client not found: {path}\n"
+msgstr ""
+
+#: src/gui/mod.rs:542
 msgid "Wine configuration"
 msgstr ""
 
-#: src/gui/mod.rs:535
+#: src/gui/mod.rs:542
 msgid "Wine console"
 msgstr ""
 
-#: src/gui/wine_options.rs:82
+#: src/gui/wine_options.rs:90
 msgid "Wine debug output"
 msgstr ""
 
-#: plugins/xbox/manifest.json src/gui/wine_options.rs:67
+#: plugins/xbox/manifest.json src/gui/wine_options.rs:75
 msgid "Wine executable"
 msgstr ""
 
@@ -5952,24 +6124,48 @@ msgstr ""
 msgid "Wine games"
 msgstr ""
 
-#: src/util/wine.rs:8
+#: src/util/wine/proton.rs:17
 msgid "Wine mode must be wine or umu"
 msgstr ""
 
-#: src/util/wine.rs:11
+#: src/game/prefix.rs:15
+msgid "Wine prefix is a broken symbolic link: {path}"
+msgstr ""
+
+#: src/game/prefix.rs:88
+msgid "Wine prefix is missing a local drive_c directory"
+msgstr ""
+
+#: src/game/prefix.rs:75 src/util/wine.rs:23
 msgid "Wine prefix must be an absolute directory path"
 msgstr ""
 
-#: src/gui/components.rs:27
-msgid "Wine · Lutris"
+#: src/gui/wine_options.rs:100
+msgid "Wine prefix settings"
 msgstr ""
 
-#: src/gui/mod.rs:535
+#: src/process/mod.rs:73
+msgid "Wine setup timed out"
+msgstr ""
+
+#: src/gui/mod.rs:542
+msgid "Wine terminal"
+msgstr ""
+
+#: src/game/prefix/registry.rs:43
+msgid "Wine virtual desktop size must use WIDTHxHEIGHT"
+msgstr ""
+
+#: src/gui/components.rs:27
+msgid "Wine · Lutris (GitHub)"
+msgstr ""
+
+#: src/gui/mod.rs:542
 msgid "Winetricks"
 msgstr ""
 
-#: src/game/wine.rs:14
-msgid "Winetricks with UMU requires a supported external entry point and cannot be launched automatically"
+#: src/game/script.rs:173
+msgid "Winetricks requires a verb in an installation script"
 msgstr ""
 
 #: plugins/retroarch/manifest.json
@@ -5984,7 +6180,7 @@ msgstr ""
 msgid "Working directory"
 msgstr ""
 
-#: src/game/mod.rs:87
+#: src/game/mod.rs:76
 msgid "Working directory must be a valid absolute path"
 msgstr ""
 
@@ -6064,15 +6260,15 @@ msgstr ""
 msgid "Zorro III RAM (KiB)"
 msgstr ""
 
-#: src/gui/running.rs:70
+#: src/gui/running.rs:86
 msgid "[{name}] Background task disconnected\n"
 msgstr ""
 
-#: src/gui/running.rs:68
+#: src/gui/running.rs:84
 msgid "[{name}] {message}"
 msgstr ""
 
-#: src/gui/running.rs:69
+#: src/gui/running.rs:85
 msgid "[{name}] {result}\n"
 msgstr ""
 
@@ -6284,7 +6480,7 @@ msgstr ""
 msgid "{hours} hours {minutes} minutes"
 msgstr ""
 
-#: src/util/wine.rs:45
+#: src/util/wine.rs:129
 msgid "{key} must point to an installed runtime directory"
 msgstr ""
 
@@ -6292,7 +6488,7 @@ msgstr ""
 msgid "{kind} · Check configuration"
 msgstr ""
 
-#: src/gui/wine_options.rs:111
+#: src/gui/wine_options.rs:182
 msgid "{kind} · {name} · {source}"
 msgstr ""
 
@@ -6316,12 +6512,16 @@ msgstr ""
 msgid "{minutes} minutes"
 msgstr ""
 
-#: src/gui/mod.rs:725
+#: src/gui/mod.rs:740
 msgid "{name} {version} · {checksum}"
 msgstr ""
 
 #: src/storage/mod.rs:21
 msgid "{path}: configuration must be a mapping"
+msgstr ""
+
+#: src/process/mod.rs:78
+msgid "{program} failed during Wine setup ({status})"
 msgstr ""
 
 #: src/process/desktop.rs:23
