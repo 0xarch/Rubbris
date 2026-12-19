@@ -752,7 +752,7 @@ pub fn build(application: &gtk::Application)
           }
           Ok(TaskEvent::LocalRunners(result)) => { add_game.tools.found(result.clone()); form.wine_options.found(result); }
           Ok(TaskEvent::Catalog(result)) if resource_task.get() => emulator_resources.set_catalog(result),
-          Ok(TaskEvent::Catalog(result)) => { components.releases.remove_all(); for release in &result { components.releases.append_text(&crate::tr!("{name} {version} · {checksum}", name = release.name, version = release.version, checksum = if release.sha256.is_some() { crate::tr!("SHA-256") } else { crate::tr!("No upstream checksum") })); } *available.borrow_mut() = result; if !available.borrow().is_empty() { components.releases.set_active(Some(0)); } }
+          Ok(TaskEvent::Catalog(result)) => { components.releases.remove_all(); for release in &result { components.releases.append_text(&crate::tr!("{name} {version} · {checksum}", name = release.name, version = release.version, checksum = if release.sha256.is_some() { crate::tr!("SHA-256") } else if release.kind == "proton" { "SHA-512".into() } else { crate::tr!("No upstream checksum") })); } *available.borrow_mut() = result; if !available.borrow().is_empty() { components.releases.set_active(Some(0)); } }
           Ok(TaskEvent::Installed { kind, path }) => {
             runtime::apply_component(&mut defaults.borrow_mut(), &kind, &path);
             if let Some(index) = install_target.take() && let Some(game) = games.borrow_mut().get_mut(index)

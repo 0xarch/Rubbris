@@ -182,6 +182,11 @@ fn catalog(source: &str, pin: Option<&str>, context: &TaskContext) -> Result<Vec
       let version = if name == "wine" { filename.trim_end_matches(".tar.xz").to_string() }
         else { release["tag_name"].as_str().unwrap_or(filename).into() };
       let sha256 = asset["digest"].as_str().and_then(|s| s.strip_prefix("sha256:")).map(str::to_string);
+      if source == "proton" && sha256.is_none()
+      {
+        let checksum = format!("{}.sha512sum", filename.trim_end_matches(".tar.gz"));
+        if !assets.iter().any(|asset| asset["name"] == checksum) { continue; }
+      }
       result.push(ComponentRelease { name: name.into(), version, url: url.into(), sha256, kind: name.into() });
     }
   }
@@ -211,13 +216,22 @@ pub fn install_release(release: &ComponentRelease, root: &Path, context: &TaskCo
   }
   let work = installation.workspace()?;
   let archive = work.path().join("download.part");
-  if release.sha256.is_none() { context.log(crate::tr!("Upstream provides no SHA-256; downloading over HTTPS and recording the local digest\n")); }
+  // Older GE releases predate GitHub asset digests. Verify their official
+  // checksum file and still record SHA-256 in the local installation manifest.
+  let sha512 = if release.kind == "proton" && release.sha256.is_none()
+  {
+    let base = release.url.strip_suffix(".tar.gz").ok_or_else(|| crate::tr!("Invalid SHA-512 checksum"))?;
+    Some(net::sha512sum(&format!("{base}.sha512sum"), context)?)
+  }
+  else { None };
+  if release.sha256.is_none() && sha512.is_none()
+  { context.log(crate::tr!("Upstream provides no SHA-256; downloading over HTTPS and recording the local digest\n")); }
   let mut downloaded = None;
   for attempt in 0..3
   {
     context.check()?;
     let attempt_path = archive.with_extension(format!("part-{attempt}"));
-    match net::download(&release.url, &attempt_path, release.sha256.as_deref(), context)
+    match net::download_checked(&release.url, &attempt_path, release.sha256.as_deref(), sha512.as_deref(), context)
     {
       Ok(digest) => { downloaded = Some((attempt_path, digest)); break; }
       Err(error) =>
