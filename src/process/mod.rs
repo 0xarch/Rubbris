@@ -58,6 +58,7 @@ pub fn run_helper(spec: LaunchSpec, context: &TaskContext) -> Result<(), String>
   command.process_group(0).envs(&spec.environment).args(&spec.arguments)
     .stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
   if let Some(path) = &spec.working_directory { command.current_dir(path); }
+  let session = session::Session::tag(&mut command, &spec);
   let mut child = command.spawn().map_err(|e| format!("{}: {e}", spec.executable.display()))?;
   if let Some(output) = child.stdout.take() { forward(output, context.clone()); }
   if let Some(output) = child.stderr.take() { forward(output, context.clone()); }
@@ -67,7 +68,9 @@ pub fn run_helper(spec: LaunchSpec, context: &TaskContext) -> Result<(), String>
     let result = child.try_wait();
     if result.is_err() || context.is_cancelled() || Instant::now() >= deadline
     {
-      terminate_group(child.id() as i32, &mut child);
+      let group = child.id() as i32;
+      terminate_group(group, &mut child);
+      if let Some(session) = &session { session.stop(group); }
       context.check()?;
       result.map_err(|e| e.to_string())?;
       return Err(crate::tr!("Wine setup timed out"));

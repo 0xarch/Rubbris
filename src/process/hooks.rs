@@ -4,6 +4,7 @@ use crate::{context::TaskContext, types::LaunchSpec, util};
 pub struct Hook
 {
   child: Child,
+  session: Option<super::session::Session>,
 }
 
 impl Hook
@@ -22,10 +23,11 @@ impl Hook
     let mut command = Command::new(program);
     command.args(args).envs(&spec.environment).process_group(0).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     if let Some(path) = &spec.working_directory { command.current_dir(path); }
+    let session = super::session::Session::tag(&mut command, spec);
     let mut child = command.spawn().map_err(|e| e.to_string())?;
     if let Some(output) = child.stdout.take() { super::forward(output, context.clone()); }
     if let Some(output) = child.stderr.take() { super::forward(output, context.clone()); }
-    Ok(Self { child })
+    Ok(Self { child, session })
   }
 
   pub fn finished(&mut self) -> Result<bool, String>
@@ -53,6 +55,8 @@ impl Drop for Hook
 {
   fn drop(&mut self)
   {
-    super::terminate_group(self.child.id() as i32, &mut self.child);
+    let group = self.child.id() as i32;
+    super::terminate_group(group, &mut self.child);
+    if let Some(session) = &self.session { session.stop(group); }
   }
 }
