@@ -1,5 +1,11 @@
 # Changelog
 
+## 未发布
+
+- 修正 Lutris 游戏的系统 Wine、WineHQ、Wine-GE、Proton 和 GE-Proton 解析，支持固定版本、UMU 自动发现、平台标识与运行时目录。
+- 统一游戏、安装器与 Wine 工具的 prefix 初始化、架构检查、注册表和图形组件配置。支持客户端预启动、Wine 终端、UMU Winetricks 及 BAT、CMD、LNK 启动。
+- 扩充组件来源，支持旧版 GE-Proton 的 SHA-512 校验、Sniper 自动发现、UMU 准备进度和脱离进程组的 Wine 会话跟踪。
+
 ## 0.18.0
 
 - 添加独立进程 JSON-RPC 插件系统、声明式配置/导入页面、资源服务、SemVer 依赖及跨插件调用；Steam 导入、媒体、时长和启动抽离为官方插件，默认仅启用 Steam。

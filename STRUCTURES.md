@@ -36,7 +36,7 @@ Rubbris 使用 Rust、GTK4 和 libadwaita。模块按五层组织，只允许同
 
 设置提供 pga.db、配置目录和 runners 路径，默认基于 `~/.local/share/lutris`。填入默认值只计算路径。显式导入通过只读 SQLite 连接读取已安装条目，按 system.yml、runner 配置、游戏配置依次合并；环境变量逐项覆盖。相对游戏路径基于数据库 directory 解析，命令参数使用 shlex 分词。
 
-重复条目保留本地配置，补全空媒体路径，时长取已有值和导入值的较大值。媒体按 slug 查找本地 banners 与图标，只引用已有文件。Lutris 小时时长转换为秒，负数和非有限值拒绝使用。单条配置错误保留为可检查条目。
+重复条目保留本地配置，补全空媒体路径及缺失的 Wine 平台标识和 Lutris runtime 目录，时长取已有值和导入值的较大值。媒体按 slug 查找本地 banners 与图标，只引用已有文件。Lutris 小时时长转换为秒，负数和非有限值拒绝使用。单条配置错误保留为可检查条目。
 
 ### Steam
 
@@ -52,25 +52,27 @@ Steam 条目按 App ID 标识，使用 `steam -applaunch <appid>` 提交启动�
 
 原生和 Wine 启动参数由 Rust 构造，命令不隐式经过 shell。默认工作目录为可执行文件目录。核心运行器为 linux 和 wine；Steam 与模拟器使用 provider 字段通过插件调度。缺失插件保留配置并报告错误。
 
-每次启动创建独立进程组，直接进程退出后继续监控组内成员。取消、killswitch 消失或剩余进程全部被排除监控时，对进程组发送 SIGTERM，最多等待两秒后对存活成员发送 SIGKILL。扫描 `/proc` 忽略僵尸进程。前置、后置和辅助命令也清理自身进程组，即使直接子进程已回收。
+每次启动创建独立进程组，直接进程退出后继续监控组内成员。Wine 任务通过独立环境标记识别脱离进程组的游戏和容器进程，使用 Linux pidfd 定向发送停止信号。取消、killswitch 消失或剩余进程全部被排除监控时，对进程组发送 SIGTERM，最多等待两秒后对存活成员发送 SIGKILL。扫描 `/proc` 忽略僵尸进程。前置、后置和辅助命令也清理自身进程组，即使直接子进程已回收。
 
-进程包含名单优先于排除名单。等待式前置命令失败会阻止启动，非等待式前置命令随游戏清理；非取消结束执行后置命令。脱离进程组的后台进程、既有 wineserver 和外部服务不属于组清理范围，不执行全局 wineserver -k。
+进程包含名单优先于排除名单。等待式前置命令失败会阻止启动，非等待式前置命令随游戏清理；非取消结束执行后置命令。缺少会话标记的组外进程、既有 wineserver 和外部服务不属于清理范围。停止任务不执行全局 `wineserver -k`。
 
-`ExecutionOptions` 保存命令前缀、终端、CPU、语言、音频、输入、库路径、脚本及桌面选项。包装顺序从内到外为显示工具、命令前缀、CPU、Sniper、终端。CPU 从可用 cpuset 选择核心并调用 taskset，终端须具有直接子进程语义；Sniper 使用显式路径。支持 Mesa/NVIDIA GPU 环境、PulseAudio 延迟、SDL 映射、LD_PRELOAD、系统库优先、屏保抑制和 AntiMicroX profile。
+`ExecutionOptions` 保存命令前缀、终端、CPU、语言、音频、输入、库路径、脚本及桌面选项。包装顺序从内到外为 Sniper、显示工具、命令前缀、CPU 和终端。CPU 从可用 cpuset 选择核心并调用 taskset，终端须具有直接子进程语义。Sniper 接受显式路径，留空时搜索 UMU、Steam 和 PATH，自动发现失败则使用常规运行时。容器内使用固定脚本补充库路径，游戏参数独立传递。支持 Mesa/NVIDIA GPU 环境、PulseAudio 延迟、SDL 映射、LD_PRELOAD、系统库优先、屏保抑制和 AntiMicroX profile。
 
 X11 桌面操作读取并尝试恢复显示、键盘和 KWin 合成器状态，命令超时五秒。Wayland 拒绝这些全局 X11 操作，可使用 Gamescope。复杂布局、非 KWin 合成器、自动 GPU 枚举和后台服务式终端存在兼容边界。
 
 ## Wine、UMU 与兼容工具
 
-标准 Wine 支持系统程序、显式路径和 Lutris runner。prefix 必须填写，架构支持 auto、win32、win64，显式架构与既有 system.reg 冲突时拒绝启动。MSI 使用 msiexec /i。
+标准 Wine 支持系统命令、WineHQ、显式路径、Wine-GE 和 Lutris runner。后台扫描 PATH、Steam 库和 compatibilitytools.d、Lutris runners 与 Rubbris 组件目录，按类型和规范路径去重。版本解析优先匹配原名，再尝试架构后缀和 Wine-GE 别名。导入时读取 Lutris 配置中的运行器、运行时和 UMU 目录。已有库中的未解析版本在后台加载时匹配。
 
-UMU 使用 umu_program 与 proton_path 调用 Proton，不直接调用 Proton 内部 Wine。GAMEID 默认 umu-default，STORE 可选，PROTON_VERB 支持 waitforexitandrun、run、runinprefix。UMU 拒绝 win32；含普通 Wine 数据且缺少 Proton 标识的 prefix 需要显式允许转换。具体 Proton 版本须选择安装目录，GE-Proton 自动选择器单独保留其语义。
+Proton、GE-Proton 和通过 files/bin 或 dist/bin 指定的 Proton 内部 Wine 由 umu-run 执行。Lutris 未指定 Wine 版本或选择 ge-proton 时由 UMU 管理 GE-Proton。固定版本须匹配本地安装，缺失时可通过组件管理器获取。PROTON_VERB 支持 waitforexitandrun、run、runinprefix。显式环境变量优先于自动生成的 UMU 参数。GAMEID 可来自 UMU_ID、游戏设置或已安装的 umu-games 数据库，缺省为 umu-default。平台与应用标识来自 Lutris 的 service 和 service_id。重定向 HOME 或数据目录时通过 UMU_FOLDERS_PATH 复用运行时。任务行显示 UMU 的下载、解压和更新进度。
 
-支持 WINEDEBUG、esync/fsync、FSR、大地址感知、DLL overrides、Proton Wayland/HDR、BattlEye/EAC 运行时目录和 HOST_LC_ALL 传递。工具菜单提供 winecfg、regedit、wineconsole、control、taskmgr 与系统 Winetricks；UMU 工具复用相同环境，UMU Winetricks 不自动调用。
+prefix 取自游戏配置、WINEPREFIX 或游戏路径附近已有的 Wine 目录，无法确定时要求填写。架构支持 auto、win32 和 win64，与 system.reg 冲突时拒绝启动。UMU 拒绝 win32，普通 Wine prefix 需显式允许转换。后台在准备阶段锁定目录，检查新 prefix 的所有权、权限和符号链接能力，通过 wineboot 或 UMU createprefix 初始化。准备工作不计入游戏时长。
 
-兼容工具发现由后台任务扫描已知 Steam 库、compatibilitytools.d、Lutris runners、Rubbris 组件目录及 PATH。打开配置时扫描，也可手动刷新。扫描不执行发现的程序，不修改 prefix；结果按类型与规范路径去重，每目录最多一万直接条目。刷新保留手工配置，选择条目才更新版本。发现列表不持久化。
+游戏路径兼容反斜杠和唯一的大小写匹配。MSI 使用 msiexec /i，BAT 和 CMD 使用 cmd /C，LNK 使用 start /unix。可配置客户端预启动。工具菜单提供 winecfg、regedit、wineconsole、control、taskmgr、Winetricks 和 Wine 终端。运行同一游戏的工具跳过重复准备，UMU 使用 runinprefix。不同游戏共用 prefix 时互斥。
 
-DXVK/VKD3D/NVAPI/D3D extras 的 prefix 部署与回滚、虚拟桌面/DPI/注册表及完整版本能力探测不属于组件下载流程，不能以控件存在推断完整 Lutris 兼容性。
+启动环境支持调试等级、esync/fsync、FSR、大地址感知、DLL overrides、Wayland、Proton HDR、BattlEye 和 EAC 运行时。根据系统能力和已安装组件选择图形配置。注册表设置覆盖图形与音频驱动、虚拟桌面、DPI、鼠标捕获和崩溃对话框。用户目录链接保留已有非空目录和独立存档。
+
+`game/prefix` 在启动准备时从已安装目录部署 DXVK、VKD3D、DXVK-NVAPI、D3D Extras 和 dgVoodoo2。Wine 内置 DLL 备份在 .rubbris-dlls，关闭组件时恢复由 Rubbris 管理的链接，保留无法识别的本地 DLL。Proton 自行管理核心图形 DLL。清理 Proton 失效链接仅处理 tracked_files 记录中指向已移除构建的链接，并保留备份。
 
 ## 显示与性能
 
@@ -80,11 +82,11 @@ Gamescope 与 MangoHud 同用时采用 mangoapp，不叠加普通 MangoHud 包�
 
 ## 组件下载与安装
 
-`runtime` 协调官方版本目录查询、下载、解压和提交。支持 Lutris Wine、GE-Proton、UMU Launcher、DXVK、VKD3D-Proton 和受支持的 Lutris 共享库运行时。版本目录需显式获取，GitHub 源展示最近五次稳定发布资源。
+`runtime` 协调官方版本目录查询、下载、解压和提交。支持 Lutris Wine 目录、Wine-GE、GE-Proton、UMU Launcher、DXVK、VKD3D-Proton，以及 Lutris 共享库、图形组件、反作弊运行时、Winetricks 和 umu-games。版本目录需显式获取。GitHub 源从最近 30 条发布记录筛选稳定版，并按所选游戏的固定 GE-Proton 标签补查版本。
 
 `net` 使用 reqwest、Tokio 和系统信任根。连接超时 15 秒，读超时 30 秒，最多八次重定向；仅回环测试允许 HTTP。目录上限 8 MiB、下载上限 8 GiB，失败最多尝试三次，每次重新下载。取消逐步检查。
 
-下载增量计算 SHA-256，有上游摘要时验证，无摘要资源标记来源并记录本地摘要。归档支持 tar、tar.gz、tar.xz、tar.zst 和 ZIP，路径最多 64 层、条目最多二十万、展开最多 32 GiB。拒绝越界、特殊文件及不支持的链接；普通文件先展开，链接随后建立。
+下载增量计算 SHA-256，有上游摘要时验证。缺少 GitHub 摘要的 GE-Proton 包使用上游 .sha512sum 校验。其他无摘要资源标记来源并记录本地摘要。归档支持 tar、tar.gz、tar.xz、tar.zst 和 ZIP，路径最多 64 层、条目最多二十万、展开最多 32 GiB。拒绝越界、特殊文件及不支持的链接；普通文件先展开，链接随后建立。
 
 安装目录为 `<root>/<kind>/<name>/<version>`。临时目录位于同一文件系统，通过不覆盖目标的原子重命名提交。匹配的已安装版本跳过下载，其他已有目录拒绝覆盖。`.rubbris-install.json` 记录来源、版本和摘要，失败或取消清理临时文件。
 
@@ -100,7 +102,7 @@ Gamescope 与 MangoHud 同用时采用 mangoapp，不叠加普通 MangoHud 包�
 
 `game/script` 使用 serde_yaml 解析 Lutris JSON/YAML、script 包装和官网 results，要求单一安装版本，文件最多 8 MiB、步骤最多一千。支持 files 资源、URL/本地缓存、可选摘要、资源 ID、GAMEDIR/CACHE 变量及 game 配置。
 
-指令包括 mkdir、单文件 copy、extract、chmodx、execute、Wine create_prefix 与 wineexec。extract 使用暂存区，可展开单一顶层目录，目标存在时拒绝覆盖；移动前验证链接在最终位置仍受托管边界约束，复制追加文件名后重新校验目标。execute 不隐式使用 shell，支持参数、环境、工作目录及成功码 0。未知指令在创建目录和下载前拒绝。
+指令包括 mkdir、单文件 copy、extract、chmodx、execute、Wine 的 create_prefix、wineexec、winecfg 和 winetricks。Wine 任务复用游戏的运行器解析、环境和 prefix 准备流程。extract 使用暂存区，可展开单一顶层目录，目标存在时拒绝覆盖；移动前验证链接在最终位置仍受托管边界约束，复制追加文件名后重新校验目标。execute 不隐式使用 shell，支持参数、环境、工作目录及成功码 0。未知指令在创建目录和下载前拒绝。
 
 Scoped 表示资源、脚本、文件与 prefix 由 Rubbris 管理；外部安装进程拥有普通用户权限，不构成系统沙箱。nested extract、终端 execute、非零成功码、交互资源提示和完整 Lutris 指令集不在支持范围内。
 
@@ -142,4 +144,4 @@ build.rs 通过 glib-compile-resources 内嵌应用 SVG，GUI 注册 IconTheme �
 
 终端验证使用临时样本，覆盖导入、存储、命令环境、回环下载、归档边界、取消和进程组清理。翻译检查覆盖目录格式、占位符及语言回退。GUI、托盘显示、主题缩放、真实游戏和桌面工具效果由人工验证，编译或模拟命令通过不代表实际桌面兼容。
 
-平台范围为本地 Lutris 和 Steam 导入，不包括 Lutris 账号、Discord 及其他游戏平台。游戏迁移、完整安装器语义、云存档和自动 prefix DLL 部署不属于已实现能力。
+平台范围为本地 Lutris 和 Steam 导入，不包括 Lutris 账号、Discord 及其他游戏平台。游戏迁移、完整安装器语义和云存档不属于已实现能力。
