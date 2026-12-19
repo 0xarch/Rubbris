@@ -203,8 +203,7 @@ impl GameForm
     self.executable.set_text(&s.executable); self.arguments.set_text(&s.arguments); self.directory.set_text(&s.working_directory);
     self.runner.set_sensitive(s.provider.is_none());
     self.executable.set_sensitive(s.provider.is_none()); self.arguments.set_sensitive(s.provider.is_none());
-    let resolved = s.wine_options.mode == "umu" || s.wine.starts_with('/') || matches!(s.wine.as_str(), "wine" | "wine64");
-    self.wine.set_text(if resolved { &s.wine } else { "" }); self.prefix.set_text(&s.prefix);
+    self.wine.set_text(&s.wine); self.prefix.set_text(&s.prefix);
     self.arch.set_active_id(Some(if s.arch.is_empty() { "auto" } else { &s.arch })); self.runtime.set_text(&s.runtime_directory);
     self.environment.buffer().set_text(&s.environment.iter().map(|(k,v)| format!("{k}={v}")).collect::<Vec<_>>().join("\n"));
     self.wine_options.load(&s.wine_options);

@@ -546,10 +546,16 @@ pub fn build(application: &gtk::Application)
     let root = components.root.clone();
     button.connect_clicked(move |_| {
       if active.borrow().is_some() { return; }
-      if let Some(mut game) = view.selected().and_then(|index| games.borrow().get(index).cloned())
+      if let Some(index) = view.selected() && let Some(mut game) = games.borrow().get(index).cloned()
       {
         game.settings.wine_options.component_root = root.text().into();
         let shared = running.using_prefix(&game.settings);
+        if shared && !running.contains(index)
+        {
+          menu.popdown();
+          status.set_text(&crate::tr!("A game is using this Wine prefix. Stop that task first"));
+          return;
+        }
         menu.popdown(); status.set_text(&crate::tr!("Running Wine tool…")); *active.borrow_mut() = Some(game::wine::utility(game.settings, id.to_string(), shared));
       }
     });
@@ -725,6 +731,15 @@ pub fn build(application: &gtk::Application)
                   _=>false,
                 })
                 {
+                  if existing.settings.source == "lutris" && incoming.settings.source == "lutris" && incoming.settings.runner == "wine"
+                  {
+                    let old = &mut existing.settings.wine_options;
+                    let imported = incoming.settings.wine_options;
+                    if old.service.is_empty() { old.service = imported.service.clone(); }
+                    if old.appid.is_empty() && old.service == imported.service { old.appid = imported.appid; }
+                    if let Some(root) = imported.components.get("lutris-runtime")
+                    { old.components.entry("lutris-runtime".into()).or_insert_with(|| root.clone()); }
+                  }
                   existing.settings.source = incoming.settings.source.clone();
                   if existing.settings.icon_path.is_empty() { existing.settings.icon_path = incoming.settings.icon_path; }
                   if existing.settings.banner_path.is_empty() { existing.settings.banner_path = incoming.settings.banner_path; }
